@@ -7,6 +7,7 @@ import {
   SHOP_ODDS_BY_LEVEL,
 } from "@/game/champions";
 import { getCraftedItemForComponents, getItemDef } from "@/game/items";
+import { getItemImageUrl, getTraitImageUrl, getUnitImageUrl } from "@/game/assets";
 import { evaluateBoardTraits } from "@/game/traits";
 import { BENCH_SLOTS } from "@/game/hex";
 import type { UnitCost } from "@/game/types";
@@ -57,7 +58,6 @@ export const BottomHud: React.FC = () => {
     return new Set(summaries.filter((t) => t.activeBreakpoint > 0).map((t) => t.nameEn));
   }, [human]);
 
-  // 현재 선택된 기물 상세 정보 조회
   const inspectedUnit = useMemo(() => {
     if (!selectedUnitUid) return null;
     if (combat) {
@@ -83,9 +83,7 @@ export const BottomHud: React.FC = () => {
       }
     }
     const poolList =
-      mode === "sandbox"
-        ? [...sandboxAllyUnits, ...sandboxEnemyUnits]
-        : human?.units ?? [];
+      mode === "sandbox" ? [...sandboxAllyUnits, ...sandboxEnemyUnits] : human?.units ?? [];
     const ou = poolList.find((u) => u.uid === selectedUnitUid);
     if (!ou) return null;
     const def = getChampionDef(ou.defId);
@@ -107,7 +105,6 @@ export const BottomHud: React.FC = () => {
     };
   }, [selectedUnitUid, combat, mode, sandboxAllyUnits, sandboxEnemyUnits, human, phase]);
 
-  // 샌드박스 모드에서는 하단에 간결한 선택 기물 인스펙터 바만 렌더링
   if (mode === "sandbox") {
     return (
       <footer
@@ -135,31 +132,72 @@ export const BottomHud: React.FC = () => {
         {inspectedUnit && (
           <div
             style={{
-              minWidth: 420,
+              minWidth: 450,
               padding: "8px 12px",
               borderRadius: 9,
               background: "rgba(15, 23, 42, 0.92)",
               border: `1.5px solid ${COST_COLOR[inspectedUnit.def.cost]}`,
               display: "flex",
               alignItems: "center",
-              justifyContent: "space-between",
               gap: 12,
             }}
           >
-            <div>
+            <img
+              src={getUnitImageUrl(inspectedUnit.def.id)}
+              alt={inspectedUnit.def.nameKo}
+              style={{
+                width: 48,
+                height: 48,
+                borderRadius: 8,
+                objectFit: "cover",
+                border: `2px solid ${COST_COLOR[inspectedUnit.def.cost]}`,
+              }}
+            />
+            <div style={{ flex: 1, minWidth: 0 }}>
               <div style={{ fontWeight: 900, fontSize: 13.5, color: "#fde68a" }}>
                 {inspectedUnit.def.nameKo} {"★".repeat(inspectedUnit.star)}{" "}
                 <span style={{ fontSize: 11, color: "#94a3b8" }}>
                   ({inspectedUnit.def.traitsKo.join(" · ")})
                 </span>
               </div>
-              <div style={{ fontSize: 11, color: "#cbd5e1", marginTop: 2 }}>
+              <div
+                style={{
+                  fontSize: 11,
+                  color: "#cbd5e1",
+                  marginTop: 2,
+                  whiteSpace: "nowrap",
+                  overflow: "hidden",
+                  textOverflow: "ellipsis",
+                }}
+              >
                 스킬 [{inspectedUnit.def.skill.nameKo}]: {inspectedUnit.def.skill.descKo}
               </div>
+              {inspectedUnit.items.length > 0 && (
+                <div style={{ display: "flex", gap: 4, marginTop: 4 }}>
+                  {inspectedUnit.items.map((iid, i) => (
+                    <img
+                      key={i}
+                      src={getItemImageUrl(iid)}
+                      alt=""
+                      title={getItemDef(iid)?.nameKo}
+                      style={{
+                        width: 20,
+                        height: 20,
+                        borderRadius: 4,
+                        border: "1px solid rgba(255,255,255,0.4)",
+                      }}
+                    />
+                  ))}
+                </div>
+              )}
             </div>
             <div style={{ textAlign: "right", fontSize: 11, color: "#94a3b8", whiteSpace: "nowrap" }}>
-              <div>체력 {inspectedUnit.hp} · 마나 {inspectedUnit.mana}</div>
-              <div>공격 {inspectedUnit.ad} · 방/마저 {inspectedUnit.armor}/{inspectedUnit.mr}</div>
+              <div>
+                체력 {inspectedUnit.hp} · 마나 {inspectedUnit.mana}
+              </div>
+              <div>
+                공격 {inspectedUnit.ad} · 방/마저 {inspectedUnit.armor}/{inspectedUnit.mr}
+              </div>
             </div>
           </div>
         )}
@@ -181,9 +219,8 @@ export const BottomHud: React.FC = () => {
 
   return (
     <footer className="tft-bottom">
-      {/* 상단 스트립: 좌측 아이템 모루 랙 | 중앙 9칸 챔피언 대기석 | 우측 기물 인스펙터 */}
+      {/* 상단 스트립: 좌측 실제 아이템 아이콘 랙 | 중앙 9칸 초상화 대기석 | 우측 상태 바 */}
       <div className="bench-strip">
-        {/* 아이템 대기석 */}
         <div className="item-rack">
           {human.itemBench.length === 0 ? (
             <span style={{ fontSize: 11, color: "#64748b", paddingLeft: 8 }}>
@@ -226,16 +263,29 @@ export const BottomHud: React.FC = () => {
                       : `${def.nameKo}\n${def.descKo}\n(클릭 후 챔피언 클릭 또는 드래그하여 장착)`
                   }
                 >
-                  <span
+                  <img
+                    src={getItemImageUrl(def.id)}
+                    alt={def.nameKo}
                     style={{
-                      width: 14,
-                      height: 14,
-                      borderRadius: 3,
-                      background: def.color,
-                      marginBottom: 2,
+                      width: 26,
+                      height: 26,
+                      borderRadius: 4,
+                      objectFit: "cover",
+                      marginBottom: 1,
                     }}
                   />
-                  <span style={{ color: "#f8fafc", textAlign: "center", lineHeight: 1.05 }}>
+                  <span
+                    style={{
+                      color: "#f8fafc",
+                      fontSize: 9.5,
+                      textAlign: "center",
+                      lineHeight: 1.05,
+                      whiteSpace: "nowrap",
+                      overflow: "hidden",
+                      textOverflow: "ellipsis",
+                      maxWidth: "100%",
+                    }}
+                  >
                     {def.shortTag}
                   </span>
                 </div>
@@ -244,7 +294,7 @@ export const BottomHud: React.FC = () => {
           )}
         </div>
 
-        {/* 9칸 챔피언 대기석 */}
+        {/* 9칸 챔피언 대기석 (실제 초상화 + 장착 아이템 아이콘) */}
         <div className="unit-bench">
           {Array.from({ length: BENCH_SLOTS }).map((_, slotIdx) => {
             const unit = human.units.find((u) => u.benchSlot === slotIdx);
@@ -259,9 +309,8 @@ export const BottomHud: React.FC = () => {
                 }`}
                 style={{
                   borderColor: def ? COST_COLOR[def.cost] : undefined,
-                  background: def
-                    ? `linear-gradient(180deg, rgba(19, 29, 51, 0.95), rgba(10, 15, 28, 0.95))`
-                    : undefined,
+                  overflow: "hidden",
+                  padding: 0,
                 }}
                 draggable={Boolean(unit)}
                 onDragStart={(e) => {
@@ -299,43 +348,96 @@ export const BottomHud: React.FC = () => {
               >
                 {unit && def ? (
                   <>
+                    <img
+                      src={getUnitImageUrl(def.id)}
+                      alt={def.nameKo}
+                      style={{
+                        position: "absolute",
+                        inset: 0,
+                        width: "100%",
+                        height: "100%",
+                        objectFit: "cover",
+                        opacity: 0.78,
+                      }}
+                    />
                     <div
                       style={{
-                        fontSize: 9.5,
-                        fontWeight: 900,
-                        color: unit.star === 3 ? "#fde047" : unit.star === 2 ? "#e2e8f0" : "#d97706",
+                        position: "absolute",
+                        inset: 0,
+                        background:
+                          "linear-gradient(180deg, rgba(6,10,20,0.45) 0%, rgba(6,10,20,0.15) 45%, rgba(6,10,20,0.92) 100%)",
                       }}
-                    >
-                      {"★".repeat(unit.star)}
-                    </div>
+                    />
                     <div
                       style={{
-                        fontSize: 11,
-                        fontWeight: 800,
-                        color: "#f8fafc",
-                        whiteSpace: "nowrap",
-                        overflow: "hidden",
-                        textOverflow: "ellipsis",
-                        maxWidth: "100%",
+                        position: "relative",
+                        zIndex: 2,
+                        width: "100%",
+                        height: "100%",
+                        display: "flex",
+                        flexDirection: "column",
+                        justifyContent: "space-between",
+                        alignItems: "center",
+                        padding: "2px 3px",
                       }}
                     >
-                      {def.nameKo}
-                    </div>
-                    {unit.items.length > 0 && (
-                      <div style={{ display: "flex", gap: 2, marginTop: 2 }}>
-                        {unit.items.map((iid, i) => (
-                          <span
-                            key={i}
-                            style={{
-                              width: 8,
-                              height: 8,
-                              borderRadius: 2,
-                              background: getItemDef(iid)?.color ?? "#fbbf24",
-                            }}
-                          />
-                        ))}
+                      <div
+                        style={{
+                          width: "100%",
+                          display: "flex",
+                          justifyContent: "space-between",
+                          alignItems: "center",
+                        }}
+                      >
+                        <span
+                          style={{
+                            fontSize: 9.5,
+                            fontWeight: 900,
+                            color:
+                              unit.star === 3
+                                ? "#fde047"
+                                : unit.star === 2
+                                  ? "#e2e8f0"
+                                  : "#f59e0b",
+                            textShadow: "0 1px 3px #000",
+                          }}
+                        >
+                          {"★".repeat(unit.star)}
+                        </span>
+                        {unit.items.length > 0 && (
+                          <div style={{ display: "flex", gap: 1 }}>
+                            {unit.items.map((iid, i) => (
+                              <img
+                                key={i}
+                                src={getItemImageUrl(iid)}
+                                alt=""
+                                style={{
+                                  width: 12,
+                                  height: 12,
+                                  borderRadius: 2,
+                                  border: "1px solid rgba(255,255,255,0.6)",
+                                }}
+                              />
+                            ))}
+                          </div>
+                        )}
                       </div>
-                    )}
+
+                      <div
+                        style={{
+                          fontSize: 10.5,
+                          fontWeight: 800,
+                          color: "#ffffff",
+                          textShadow: "0 1px 3px #000",
+                          whiteSpace: "nowrap",
+                          overflow: "hidden",
+                          textOverflow: "ellipsis",
+                          maxWidth: "100%",
+                        }}
+                      >
+                        {def.nameKo}
+                      </div>
+                    </div>
                   </>
                 ) : (
                   <span style={{ fontSize: 10, color: "#334155" }}>{slotIdx + 1}</span>
@@ -345,7 +447,6 @@ export const BottomHud: React.FC = () => {
           })}
         </div>
 
-        {/* 우측 선택 아이템/기물 퀵 안내 또는 배치 인원 표시 */}
         <div
           style={{
             height: 60,
@@ -354,22 +455,34 @@ export const BottomHud: React.FC = () => {
             background: "rgba(11, 17, 30, 0.9)",
             border: "1px solid rgba(218, 173, 76, 0.3)",
             display: "flex",
-            flexDirection: "column",
-            justifyContent: "center",
+            alignItems: "center",
+            gap: 8,
             fontSize: 11.5,
           }}
         >
           {selectedBenchItemDef ? (
             <>
-              <div style={{ fontWeight: 800, color: "#38bdf8" }}>
-                선택됨: [{selectedBenchItemDef.nameKo}]
-              </div>
-              <div style={{ fontSize: 10.5, color: "#cbd5e1", marginTop: 2 }}>
-                장착할 챔피언 또는 조합할 다른 재료를 클릭하세요.
+              <img
+                src={getItemImageUrl(selectedBenchItemDef.id)}
+                alt={selectedBenchItemDef.nameKo}
+                style={{
+                  width: 34,
+                  height: 34,
+                  borderRadius: 6,
+                  border: `1.5px solid ${selectedBenchItemDef.color}`,
+                }}
+              />
+              <div style={{ minWidth: 0 }}>
+                <div style={{ fontWeight: 800, color: "#38bdf8" }}>
+                  [{selectedBenchItemDef.nameKo}] 선택됨
+                </div>
+                <div style={{ fontSize: 10.5, color: "#cbd5e1", marginTop: 1 }}>
+                  장착할 기물 또는 조합 재료를 클릭하세요.
+                </div>
               </div>
             </>
           ) : (
-            <>
+            <div style={{ width: "100%" }}>
               <div style={{ display: "flex", justifyContent: "space-between", fontWeight: 800 }}>
                 <span style={{ color: "#fde68a" }}>
                   전장 배치: {boardCount} / {maxTeam}명
@@ -379,14 +492,13 @@ export const BottomHud: React.FC = () => {
               <div style={{ fontSize: 10.5, color: "#94a3b8", marginTop: 3 }}>
                 기물 드래그·클릭 배치 | 더블클릭 승하차 | 우클릭 판매
               </div>
-            </>
+            </div>
           )}
         </div>
       </div>
 
       {/* 하단 메인 상점 행 */}
       <div className="shop-bar">
-        {/* 좌측 레벨/XP 구매 & 상점 새로고침 */}
         <div className="xp-reroll-col">
           <div
             style={{
@@ -425,7 +537,6 @@ export const BottomHud: React.FC = () => {
           </button>
         </div>
 
-        {/* 중앙 확률 바 + 골드/이자 + 5칸 상점 카드 */}
         <div className="shop-center-col">
           <div className="shop-meta-strip">
             <div style={{ display: "flex", gap: 8, alignItems: "center", fontWeight: 700 }}>
@@ -459,6 +570,7 @@ export const BottomHud: React.FC = () => {
             </div>
           </div>
 
+          {/* 실제 TFT 초상화 아트워크가 꽉 차는 5칸 상점 카드 */}
           <div className="shop-cards-grid">
             {Array.from({ length: 5 }).map((_, idx) => {
               const slot = shop[idx];
@@ -485,108 +597,163 @@ export const BottomHud: React.FC = () => {
                   onClick={() => buyShopSlot(idx)}
                   className={`shop-card cost-border-${def.cost}`}
                   style={{
-                    opacity: canAfford ? 1 : 0.58,
-                    background: `linear-gradient(155deg, ${def.accentColor}28 0%, #10182b 65%, #0a0f1d 100%)`,
+                    opacity: canAfford ? 1 : 0.56,
+                    padding: 0,
                   }}
                 >
-                  {/* 상단 페어/합성/시너지 배지 */}
-                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start" }}>
-                    <div style={{ display: "flex", flexDirection: "column", gap: 2 }}>
-                      {def.traitsKo.map((tk) => (
-                        <span
-                          key={tk}
-                          style={{
-                            fontSize: 10,
-                            fontWeight: 700,
-                            color: "#e2e8f0",
-                            background: "rgba(9, 13, 24, 0.72)",
-                            padding: "1px 5px",
-                            borderRadius: 4,
-                            width: "fit-content",
-                          }}
-                        >
-                          {tk}
-                        </span>
-                      ))}
-                    </div>
-
-                    {(willThreeStar || willTwoStar) && (
-                      <span
-                        style={{
-                          fontSize: 10,
-                          fontWeight: 900,
-                          padding: "2px 6px",
-                          borderRadius: 99,
-                          background: willThreeStar ? "#fde047" : "#38bdf8",
-                          color: "#090d16",
-                        }}
-                      >
-                        {willThreeStar ? "★★★ 합성!" : "★★ 합성!"}
-                      </span>
-                    )}
-                    {!willTwoStar && hasPair && (
-                      <span
-                        style={{
-                          fontSize: 9.5,
-                          fontWeight: 800,
-                          padding: "1px 5px",
-                          borderRadius: 99,
-                          background: "rgba(250, 204, 21, 0.22)",
-                          border: "1px solid #fde047",
-                          color: "#fde047",
-                        }}
-                      >
-                        보유 중
-                      </span>
-                    )}
-                    {!hasPair && sharesActiveTrait && (
-                      <span
-                        style={{
-                          fontSize: 9.5,
-                          fontWeight: 800,
-                          padding: "1px 5px",
-                          borderRadius: 99,
-                          background: "rgba(74, 222, 128, 0.18)",
-                          color: "#4ade80",
-                        }}
-                      >
-                        시너지
-                      </span>
-                    )}
-                  </div>
-
-                  {/* 하단 이름 & 가격 */}
+                  {/* 배경 실제 캐릭터 일러스트 초상화 */}
+                  <img
+                    src={getUnitImageUrl(def.id)}
+                    alt={def.nameKo}
+                    style={{
+                      position: "absolute",
+                      right: 0,
+                      top: 0,
+                      width: "78%",
+                      height: "100%",
+                      objectFit: "cover",
+                      objectPosition: "center 20%",
+                    }}
+                  />
+                  {/* 가독성 그라데이션 오버레이 */}
                   <div
                     style={{
+                      position: "absolute",
+                      inset: 0,
+                      background:
+                        "linear-gradient(95deg, rgba(10,15,28,0.96) 0%, rgba(10,15,28,0.72) 48%, rgba(10,15,28,0.12) 100%), linear-gradient(180deg, rgba(8,12,22,0.05) 55%, rgba(6,10,18,0.94) 100%)",
+                    }}
+                  />
+
+                  <div
+                    style={{
+                      position: "relative",
+                      zIndex: 2,
+                      height: "100%",
+                      padding: "5px 7px",
                       display: "flex",
+                      flexDirection: "column",
                       justifyContent: "space-between",
-                      alignItems: "center",
-                      borderTop: "1px solid rgba(255,255,255,0.1)",
-                      paddingTop: 4,
                     }}
                   >
-                    <span
+                    <div
                       style={{
-                        fontSize: 12.5,
-                        fontWeight: 900,
-                        color: "#ffffff",
-                        whiteSpace: "nowrap",
-                        overflow: "hidden",
-                        textOverflow: "ellipsis",
+                        display: "flex",
+                        justifyContent: "space-between",
+                        alignItems: "flex-start",
                       }}
                     >
-                      {def.nameKo}
-                    </span>
-                    <span
+                      <div style={{ display: "flex", flexDirection: "column", gap: 2 }}>
+                        {def.traitsKo.map((tk, tIdx) => {
+                          const tIcon = getTraitImageUrl(def.traitsEn[tIdx]);
+                          return (
+                            <span
+                              key={tk}
+                              style={{
+                                display: "inline-flex",
+                                alignItems: "center",
+                                gap: 3,
+                                fontSize: 9.5,
+                                fontWeight: 700,
+                                color: "#f1f5f9",
+                                background: "rgba(6, 10, 20, 0.78)",
+                                padding: "1px 5px",
+                                borderRadius: 4,
+                                width: "fit-content",
+                              }}
+                            >
+                              {tIcon && (
+                                <img
+                                  src={tIcon}
+                                  alt=""
+                                  style={{ width: 10, height: 10, opacity: 0.9 }}
+                                />
+                              )}
+                              {tk}
+                            </span>
+                          );
+                        })}
+                      </div>
+
+                      {(willThreeStar || willTwoStar) && (
+                        <span
+                          style={{
+                            fontSize: 9.5,
+                            fontWeight: 900,
+                            padding: "2px 6px",
+                            borderRadius: 99,
+                            background: willThreeStar ? "#fde047" : "#38bdf8",
+                            color: "#090d16",
+                            boxShadow: "0 2px 6px rgba(0,0,0,0.6)",
+                          }}
+                        >
+                          {willThreeStar ? "★★★ 합성!" : "★★ 합성!"}
+                        </span>
+                      )}
+                      {!willTwoStar && hasPair && (
+                        <span
+                          style={{
+                            fontSize: 9.5,
+                            fontWeight: 800,
+                            padding: "1px 5px",
+                            borderRadius: 99,
+                            background: "rgba(15, 23, 42, 0.88)",
+                            border: "1px solid #fde047",
+                            color: "#fde047",
+                          }}
+                        >
+                          보유 중
+                        </span>
+                      )}
+                      {!hasPair && sharesActiveTrait && (
+                        <span
+                          style={{
+                            fontSize: 9.5,
+                            fontWeight: 800,
+                            padding: "1px 5px",
+                            borderRadius: 99,
+                            background: "rgba(15, 23, 42, 0.88)",
+                            border: "1px solid #4ade80",
+                            color: "#4ade80",
+                          }}
+                        >
+                          시너지
+                        </span>
+                      )}
+                    </div>
+
+                    <div
                       style={{
-                        fontSize: 12,
-                        fontWeight: 900,
-                        color: COST_COLOR[def.cost],
-                        marginLeft: 4,
+                        display: "flex",
+                        justifyContent: "space-between",
+                        alignItems: "center",
                       }}
                     >
-                      🪙{def.cost}
-                    </span>
+                      <span
+                        style={{
+                          fontSize: 12.5,
+                          fontWeight: 900,
+                          color: "#ffffff",
+                          textShadow: "0 1px 4px #000",
+                          whiteSpace: "nowrap",
+                          overflow: "hidden",
+                          textOverflow: "ellipsis",
+                        }}
+                      >
+                        {def.nameKo}
+                      </span>
+                      <span
+                        style={{
+                          fontSize: 12,
+                          fontWeight: 900,
+                          color: COST_COLOR[def.cost],
+                          textShadow: "0 1px 4px #000",
+                          marginLeft: 4,
+                        }}
+                      >
+                        🪙{def.cost}
+                      </span>
+                    </div>
                   </div>
                 </div>
               );
@@ -594,71 +761,122 @@ export const BottomHud: React.FC = () => {
           </div>
         </div>
 
-        {/* 우측 선택된 기물 상세 능력치 & 스킬 & 판매 카드 */}
+        {/* 우측 선택된 기물 상세 초상화 & 장착 아이템 & 판매 인스펙터 */}
         <div
           style={{
             borderRadius: 8,
             background: "rgba(13, 20, 36, 0.94)",
             border: "1px solid rgba(148, 163, 184, 0.24)",
-            padding: "7px 10px",
+            padding: "6px 9px",
             display: "flex",
-            flexDirection: "column",
-            justifyContent: "space-between",
+            alignItems: "center",
+            gap: 9,
             fontSize: 11,
           }}
         >
           {inspectedUnit ? (
             <>
-              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                <div style={{ fontWeight: 900, fontSize: 12.5, color: "#fde68a" }}>
-                  {inspectedUnit.def.nameKo} {"★".repeat(inspectedUnit.star)}
-                </div>
-                {inspectedUnit.canSell && (
-                  <button
-                    className="hex-btn hex-btn-crimson"
-                    style={{ padding: "2px 8px", fontSize: 10.5 }}
-                    onClick={() => sellUnit(inspectedUnit.uid)}
-                  >
-                    판매 (E) +{getUnitSellValue(inspectedUnit.def.cost, inspectedUnit.star)}G
-                  </button>
-                )}
-              </div>
-
-              <div style={{ color: "#94a3b8", fontSize: 10.5 }}>
-                체력 {inspectedUnit.hp} · 마나 {inspectedUnit.mana} · 사거리 {inspectedUnit.def.range}칸
-                <br />
-                공격 {inspectedUnit.ad} · 주문 {inspectedUnit.ap} · 방/마저 {inspectedUnit.armor}/{inspectedUnit.mr}
-              </div>
-
+              <img
+                src={getUnitImageUrl(inspectedUnit.def.id)}
+                alt={inspectedUnit.def.nameKo}
+                style={{
+                  width: 54,
+                  height: 54,
+                  minWidth: 54,
+                  borderRadius: 8,
+                  objectFit: "cover",
+                  border: `2px solid ${COST_COLOR[inspectedUnit.def.cost]}`,
+                }}
+              />
               <div
                 style={{
-                  color: "#cbd5e1",
-                  fontSize: 10.5,
-                  whiteSpace: "nowrap",
-                  overflow: "hidden",
-                  textOverflow: "ellipsis",
+                  flex: 1,
+                  minWidth: 0,
+                  display: "flex",
+                  flexDirection: "column",
+                  justifyContent: "space-between",
+                  gap: 3,
                 }}
-                title={`${inspectedUnit.def.skill.nameKo}: ${inspectedUnit.def.skill.descKo}`}
               >
-                <strong style={{ color: "#38bdf8" }}>[{inspectedUnit.def.skill.nameKo}]</strong>{" "}
-                {inspectedUnit.def.skill.descKo}
+                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                  <div
+                    style={{
+                      fontWeight: 900,
+                      fontSize: 12,
+                      color: "#fde68a",
+                      whiteSpace: "nowrap",
+                      overflow: "hidden",
+                      textOverflow: "ellipsis",
+                    }}
+                  >
+                    {inspectedUnit.def.nameKo} {"★".repeat(inspectedUnit.star)}
+                  </div>
+                  {inspectedUnit.canSell && (
+                    <button
+                      className="hex-btn hex-btn-crimson"
+                      style={{ padding: "2px 7px", fontSize: 10 }}
+                      onClick={() => sellUnit(inspectedUnit.uid)}
+                    >
+                      판매 +{getUnitSellValue(inspectedUnit.def.cost, inspectedUnit.star)}G
+                    </button>
+                  )}
+                </div>
+
+                <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
+                  <span style={{ color: "#94a3b8", fontSize: 10 }}>
+                    HP {inspectedUnit.hp} · AD {inspectedUnit.ad} · 사거리 {inspectedUnit.def.range}
+                  </span>
+                  {inspectedUnit.items.length > 0 && (
+                    <div style={{ display: "flex", gap: 2, marginLeft: "auto" }}>
+                      {inspectedUnit.items.map((iid, i) => (
+                        <img
+                          key={i}
+                          src={getItemImageUrl(iid)}
+                          alt=""
+                          title={getItemDef(iid)?.nameKo}
+                          style={{
+                            width: 16,
+                            height: 16,
+                            borderRadius: 3,
+                            border: "1px solid rgba(255,255,255,0.45)",
+                          }}
+                        />
+                      ))}
+                    </div>
+                  )}
+                </div>
+
+                <div
+                  style={{
+                    color: "#cbd5e1",
+                    fontSize: 10,
+                    whiteSpace: "nowrap",
+                    overflow: "hidden",
+                    textOverflow: "ellipsis",
+                  }}
+                  title={`${inspectedUnit.def.skill.nameKo}: ${inspectedUnit.def.skill.descKo}`}
+                >
+                  <strong style={{ color: "#38bdf8" }}>[{inspectedUnit.def.skill.nameKo}]</strong>{" "}
+                  {inspectedUnit.def.skill.descKo}
+                </div>
               </div>
             </>
           ) : (
             <div
               style={{
+                width: "100%",
                 height: "100%",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
                 color: "#64748b",
                 textAlign: "center",
-                lineHeight: 1.5,
+                lineHeight: 1.45,
               }}
             >
               전장 또는 대기석의 챔피언을 클릭하면
               <br />
-              상세 능력치·스킬·판매 버튼이 표시됩니다.
+              초상화·능력치·스킬·판매 버튼이 표시됩니다.
             </div>
           )}
         </div>

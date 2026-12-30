@@ -5,11 +5,20 @@ import {
   getArtifactItems,
   getCompletedCraftableItems,
   getEmblemItems,
-  getItemDef,
   getRadiantItems,
 } from "@/game/items";
+import { getItemImageUrl, getUnitImageUrl } from "@/game/assets";
 import { META_COMPS } from "@/game/metaComps";
 import type { StarLevel, UnitCost } from "@/game/types";
+
+const COST_COLOR: Record<UnitCost, string> = {
+  1: "#94a3b8",
+  2: "#22c55e",
+  3: "#38bdf8",
+  4: "#c084fc",
+  5: "#f59e0b",
+  7: "#fde047",
+};
 
 export const SandboxPanel: React.FC = () => {
   const [editTeam, setEditTeam] = useState<"ally" | "enemy">("ally");
@@ -94,7 +103,6 @@ export const SandboxPanel: React.FC = () => {
           )}
         </div>
 
-        {/* 편집 진영 토글 */}
         <div style={{ display: "flex", gap: 5 }}>
           <button
             className={`hex-btn ${editTeam === "ally" ? "hex-btn-cyan" : ""}`}
@@ -120,7 +128,6 @@ export const SandboxPanel: React.FC = () => {
           </button>
         </div>
 
-        {/* 서브 탭 */}
         <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 4 }}>
           {[
             ["presets", "메타 40덱"],
@@ -140,7 +147,6 @@ export const SandboxPanel: React.FC = () => {
         </div>
       </div>
 
-      {/* 선택된 기물 빠른 별 등급 / 아이템 초기화 컨트롤 */}
       {selectedSandboxInfo && !combat && (
         <div
           style={{
@@ -153,10 +159,17 @@ export const SandboxPanel: React.FC = () => {
             fontSize: 11.5,
           }}
         >
-          <span style={{ fontWeight: 800, color: "#fde047" }}>
-            {getChampionDef(selectedSandboxInfo.unit.defId)?.nameKo} (
-            {selectedSandboxInfo.team === "ally" ? "아군" : "적군"})
-          </span>
+          <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
+            <img
+              src={getUnitImageUrl(selectedSandboxInfo.unit.defId)}
+              alt=""
+              style={{ width: 24, height: 24, borderRadius: 5, objectFit: "cover" }}
+            />
+            <span style={{ fontWeight: 800, color: "#fde047" }}>
+              {getChampionDef(selectedSandboxInfo.unit.defId)?.nameKo} (
+              {selectedSandboxInfo.team === "ally" ? "아군" : "적군"})
+            </span>
+          </div>
           <div style={{ display: "flex", gap: 4 }}>
             {([1, 2, 3] as StarLevel[]).map((st) => (
               <button
@@ -184,28 +197,28 @@ export const SandboxPanel: React.FC = () => {
       )}
 
       <div className="panel-scroll">
+        {/* lolchess 스타일 메타 40덱 초상화 라인업 카드 */}
         {subTab === "presets" && (
           <>
             <div style={{ fontSize: 11, color: "#94a3b8", padding: "2px 4px" }}>
-              클릭 시 <strong>{editTeam === "ally" ? "아군(하단)" : "적군(상단)"}</strong>에 해당 세트 19(`19.2b`) 메타 덱과 핵심 3신기를 자동 배치합니다.
+              클릭 시 <strong>{editTeam === "ally" ? "아군(하단)" : "적군(상단)"}</strong>에 세트 19(`19.2b`) 메타 덱과 핵심 3신기를 자동 배치합니다.
             </div>
             {META_COMPS.map((comp) => (
               <div
                 key={comp.slug}
                 onClick={() => sandboxLoadMetaPreset(editTeam, comp.slug)}
                 style={{
-                  padding: "7px 9px",
-                  borderRadius: 7,
-                  background: "rgba(19, 29, 51, 0.85)",
-                  border: "1px solid rgba(148, 163, 184, 0.22)",
+                  padding: "8px 9px",
+                  borderRadius: 8,
+                  background: "rgba(19, 29, 51, 0.88)",
+                  border: "1px solid rgba(148, 163, 184, 0.24)",
                   cursor: "pointer",
                   display: "flex",
-                  alignItems: "center",
-                  justifyContent: "space-between",
+                  flexDirection: "column",
                   gap: 6,
                 }}
               >
-                <div style={{ minWidth: 0 }}>
+                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 6 }}>
                   <div
                     style={{
                       fontSize: 12,
@@ -218,32 +231,55 @@ export const SandboxPanel: React.FC = () => {
                   >
                     {comp.nameKo}
                   </div>
-                  <div style={{ fontSize: 10.5, color: "#94a3b8" }}>
-                    {comp.style} · {comp.endBoard.length}기물
-                  </div>
+                  <span
+                    style={{
+                      padding: "2px 7px",
+                      borderRadius: 5,
+                      fontWeight: 900,
+                      fontSize: 10.5,
+                      background:
+                        comp.tier === "S"
+                          ? "#f43f5e"
+                          : comp.tier === "A"
+                            ? "#f59e0b"
+                            : "#38bdf8",
+                      color: "#fff",
+                    }}
+                  >
+                    {comp.tier}
+                  </span>
                 </div>
-                <span
-                  style={{
-                    padding: "2px 7px",
-                    borderRadius: 5,
-                    fontWeight: 900,
-                    fontSize: 11,
-                    background:
-                      comp.tier === "S"
-                        ? "#f43f5e"
-                        : comp.tier === "A"
-                          ? "#f59e0b"
-                          : "#38bdf8",
-                    color: "#fff",
-                  }}
-                >
-                  {comp.tier}
-                </span>
+
+                {/* 구성 챔피언 초상화 스트립 */}
+                <div style={{ display: "flex", gap: 3, flexWrap: "wrap" }}>
+                  {comp.endBoard.slice(0, 9).map((uId) => {
+                    const cDef = getChampionDef(uId);
+                    const isCarry = comp.carries.includes(uId);
+                    return (
+                      <img
+                        key={uId}
+                        src={getUnitImageUrl(uId)}
+                        alt={cDef?.nameKo ?? ""}
+                        title={cDef?.nameKo}
+                        style={{
+                          width: 26,
+                          height: 26,
+                          borderRadius: 5,
+                          objectFit: "cover",
+                          border: `1.5px solid ${
+                            isCarry ? "#fde047" : cDef ? COST_COLOR[cDef.cost] : "#64748b"
+                          }`,
+                        }}
+                      />
+                    );
+                  })}
+                </div>
               </div>
             ))}
           </>
         )}
 
+        {/* 94 기물 실제 초상화 스포너 */}
         {subTab === "units" && (
           <>
             <div style={{ display: "flex", gap: 4, flexWrap: "wrap" }}>
@@ -292,13 +328,27 @@ export const SandboxPanel: React.FC = () => {
                   onClick={() => sandboxSpawnUnit(editTeam, c.id, spawnStar)}
                   className={`hex-btn cost-border-${c.cost}`}
                   style={{
-                    justifyContent: "space-between",
-                    padding: "6px 8px",
+                    justifyContent: "flex-start",
+                    padding: "4px 6px",
                     borderWidth: 1.5,
+                    gap: 6,
                   }}
                 >
+                  <img
+                    src={getUnitImageUrl(c.id)}
+                    alt={c.nameKo}
+                    style={{
+                      width: 26,
+                      height: 26,
+                      minWidth: 26,
+                      borderRadius: 5,
+                      objectFit: "cover",
+                    }}
+                  />
                   <span
                     style={{
+                      flex: 1,
+                      textAlign: "left",
                       overflow: "hidden",
                       textOverflow: "ellipsis",
                       whiteSpace: "nowrap",
@@ -313,6 +363,7 @@ export const SandboxPanel: React.FC = () => {
           </>
         )}
 
+        {/* 실제 아이템·상징·유물·찬란한 템 아이콘 무기고 */}
         {subTab === "items" && (
           <>
             <div style={{ fontSize: 11, color: "#94a3b8", marginBottom: 4 }}>
@@ -344,8 +395,9 @@ export const SandboxPanel: React.FC = () => {
                   style={{
                     justifyContent: "flex-start",
                     borderColor: it.color,
-                    padding: "5px 7px",
+                    padding: "4px 6px",
                     fontSize: 11,
+                    gap: 6,
                   }}
                   title={it.descKo}
                   onClick={() => {
@@ -357,13 +409,15 @@ export const SandboxPanel: React.FC = () => {
                     );
                   }}
                 >
-                  <span
+                  <img
+                    src={getItemImageUrl(it.id)}
+                    alt={it.nameKo}
                     style={{
-                      width: 10,
-                      height: 10,
-                      minWidth: 10,
-                      borderRadius: 2,
-                      background: it.color,
+                      width: 22,
+                      height: 22,
+                      minWidth: 22,
+                      borderRadius: 4,
+                      objectFit: "cover",
                     }}
                   />
                   <span
@@ -411,7 +465,9 @@ export const SandboxPanel: React.FC = () => {
                 key={row.uid}
                 style={{
                   display: "flex",
+                  alignItems: "center",
                   justifyContent: "space-between",
+                  gap: 7,
                   padding: "5px 8px",
                   borderRadius: 6,
                   background: "rgba(15, 23, 42, 0.8)",
@@ -419,10 +475,17 @@ export const SandboxPanel: React.FC = () => {
                   fontSize: 11.5,
                 }}
               >
-                <span>
-                  [{row.team === "ally" ? "아군" : "적군"}] {getChampionDef(row.defId)?.nameKo}{" "}
-                  {"★".repeat(row.star)}
-                </span>
+                <div style={{ display: "flex", alignItems: "center", gap: 6, minWidth: 0 }}>
+                  <img
+                    src={getUnitImageUrl(row.defId)}
+                    alt=""
+                    style={{ width: 22, height: 22, borderRadius: 4, objectFit: "cover" }}
+                  />
+                  <span style={{ whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+                    [{row.team === "ally" ? "아군" : "적군"}] {getChampionDef(row.defId)?.nameKo}{" "}
+                    {"★".repeat(row.star)}
+                  </span>
+                </div>
                 <strong>{row.total.toLocaleString()}</strong>
               </div>
             ))}

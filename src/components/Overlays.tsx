@@ -3,6 +3,7 @@ import { useGameStore } from "@/store/gameStore";
 import { ALL_GALAXIES, getGalaxyDef } from "@/game/augmentsAndGalaxies";
 import { getChampionDef } from "@/game/champions";
 import { getItemDef } from "@/game/items";
+import { getItemImageUrl, getUnitImageUrl } from "@/game/assets";
 import type { UnitCost } from "@/game/types";
 
 const COST_COLOR: Record<UnitCost, string> = {
@@ -13,6 +14,19 @@ const COST_COLOR: Record<UnitCost, string> = {
   5: "#f59e0b",
   7: "#fde047",
 };
+
+const SHOWCASE_HERO_IDS = [
+  "DA_19_Ahri",
+  "DA_AkaliKDA19",
+  "DA_Aphelios19",
+  "DA_Jinx19",
+  "DA_Kayle19",
+  "DA_Aurora19",
+  "DA_Sona19",
+  "DA_Smeech19",
+  "DA_Rakan19",
+  "DA_BaronNashor19",
+];
 
 export const Overlays: React.FC = () => {
   const mode = useGameStore((s) => s.mode);
@@ -39,7 +53,6 @@ export const Overlays: React.FC = () => {
 
   if (mode === "sandbox") return null;
 
-  // 1) 메인 로비 & 은하계 25종 선택 화면
   if (phase === "lobby") {
     const activeG =
       selectedLobbyGalaxy === "random" ? null : getGalaxyDef(selectedLobbyGalaxy);
@@ -47,7 +60,7 @@ export const Overlays: React.FC = () => {
     return (
       <div className="modal-backdrop">
         <div className="modal-card" style={{ maxWidth: 980 }}>
-          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 16 }}>
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 16 }}>
             <div>
               <div style={{ fontSize: 12.5, fontWeight: 800, color: "#c084fc", letterSpacing: 1 }}>
                 TEAMFIGHT TACTICS — SET 19 (19.2b)
@@ -56,15 +69,64 @@ export const Overlays: React.FC = () => {
                 전략적 팀 전투 — 세트 19: 프리즘 투어
               </h1>
               <p style={{ fontSize: 13, color: "#cbd5e1", marginTop: 6, lineHeight: 1.55 }}>
-                실제 19.2b 기물 94종(7코스트 투어 레전드 포함) · 시너지 49종 & 공식 콜라보 40세트 · 은하계 25종 ·
-                조합템/상징/오른 유물/찬란한 템 · 2-1/3-2/4-2 증강 · 공동 선택 초밥집 · 메타 덱 AI 봇 7인 토너먼트
+                실제 19.2b 기물 94종 초상화 · 시너지 49종 & 공식 콜라보 40세트 · 은하계 25종 ·
+                조합템/상징/오른 유물/찬란한 템 아이콘 · 2-1/3-2/4-2 증강 · 공동 선택 초밥집 · 메타 덱 AI 봇 7인 토너먼트
               </p>
             </div>
           </div>
 
+          {/* 세트 19 대표 챔피언 초상화 쇼케이스 배너 */}
           <div
             style={{
-              marginTop: 18,
+              display: "grid",
+              gridTemplateColumns: "repeat(10, 1fr)",
+              gap: 8,
+              marginTop: 14,
+            }}
+          >
+            {SHOWCASE_HERO_IDS.map((id) => {
+              const def = getChampionDef(id);
+              if (!def) return null;
+              return (
+                <div
+                  key={id}
+                  style={{
+                    borderRadius: 9,
+                    overflow: "hidden",
+                    border: `2px solid ${COST_COLOR[def.cost]}`,
+                    position: "relative",
+                    aspectRatio: "1 / 1",
+                    background: "#0f172a",
+                  }}
+                  title={`${def.nameKo} (${def.cost}코스트)`}
+                >
+                  <img
+                    src={getUnitImageUrl(id)}
+                    alt={def.nameKo}
+                    style={{ width: "100%", height: "100%", objectFit: "cover" }}
+                  />
+                  <div
+                    style={{
+                      position: "absolute",
+                      inset: "auto 0 0 0",
+                      background: "linear-gradient(180deg, transparent, rgba(5,8,18,0.92))",
+                      fontSize: 10,
+                      fontWeight: 800,
+                      color: "#fff",
+                      textAlign: "center",
+                      padding: "6px 2px 3px",
+                    }}
+                  >
+                    {def.nameKo}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
+          <div
+            style={{
+              marginTop: 14,
               padding: "14px 16px",
               borderRadius: 10,
               background: "rgba(15, 23, 42, 0.85)",
@@ -88,7 +150,7 @@ export const Overlays: React.FC = () => {
                 display: "grid",
                 gridTemplateColumns: "repeat(5, 1fr)",
                 gap: 6,
-                maxHeight: 210,
+                maxHeight: 185,
                 overflowY: "auto",
                 paddingRight: 4,
               }}
@@ -112,13 +174,13 @@ export const Overlays: React.FC = () => {
 
             <div
               style={{
-                marginTop: 12,
-                padding: "10px 12px",
+                marginTop: 10,
+                padding: "9px 12px",
                 borderRadius: 8,
                 background: "rgba(7, 11, 21, 0.9)",
                 border: "1px solid rgba(245, 196, 81, 0.3)",
                 fontSize: 12.5,
-                lineHeight: 1.5,
+                lineHeight: 1.48,
               }}
             >
               {activeG ? (
@@ -139,7 +201,7 @@ export const Overlays: React.FC = () => {
             </div>
           </div>
 
-          <div style={{ display: "flex", gap: 12, marginTop: 20 }}>
+          <div style={{ display: "flex", gap: 12, marginTop: 16 }}>
             <button
               className="hex-btn hex-btn-gold"
               style={{ flex: 2, padding: "13px 20px", fontSize: 15.5, fontWeight: 900 }}
@@ -160,7 +222,6 @@ export const Overlays: React.FC = () => {
     );
   }
 
-  // 2) 2-1 / 3-2 / 4-2 마법공학 증강 선택 모달 (전장 확인 접기 토글 지원!)
   if (phase === "augment") {
     if (peekBoard) {
       return (
@@ -214,18 +275,33 @@ export const Overlays: React.FC = () => {
                 <div>
                   <div
                     style={{
-                      fontSize: 11,
-                      fontWeight: 800,
-                      color:
-                        aug.tier === "prismatic"
-                          ? "#f0abfc"
-                          : aug.tier === "gold"
-                            ? "#fde047"
-                            : "#cbd5e1",
-                      marginBottom: 6,
+                      display: "flex",
+                      justifyContent: "space-between",
+                      alignItems: "center",
+                      marginBottom: 8,
                     }}
                   >
-                    {aug.tier.toUpperCase()} AUGMENT
+                    <span
+                      style={{
+                        fontSize: 11,
+                        fontWeight: 800,
+                        color:
+                          aug.tier === "prismatic"
+                            ? "#f0abfc"
+                            : aug.tier === "gold"
+                              ? "#fde047"
+                              : "#cbd5e1",
+                      }}
+                    >
+                      {aug.tier.toUpperCase()} AUGMENT
+                    </span>
+                    {aug.grantedEmblemId && (
+                      <img
+                        src={getItemImageUrl(aug.grantedEmblemId)}
+                        alt=""
+                        style={{ width: 28, height: 28, borderRadius: 6 }}
+                      />
+                    )}
                   </div>
                   <div style={{ fontSize: 17, fontWeight: 900, color: "#ffffff", marginBottom: 8 }}>
                     {aug.nameKo}
@@ -266,9 +342,9 @@ export const Overlays: React.FC = () => {
     );
   }
 
-  // 3) X-4 회전하는 공동 선택(초밥집) 원형 아레나 모달
+  // 회전 공동 선택(초밥집) — 실제 캐릭터 초상화 + 아이템 아이콘 렌더링!
   if (phase === "carousel") {
-    const radiusPx = 158;
+    const radiusPx = 162;
     return (
       <div className="modal-backdrop">
         <div className="modal-card" style={{ maxWidth: 680, textAlign: "center" }}>
@@ -284,8 +360,8 @@ export const Overlays: React.FC = () => {
           <div
             style={{
               position: "relative",
-              width: 410,
-              height: 410,
+              width: 430,
+              height: 430,
               margin: "18px auto 8px",
               borderRadius: "50%",
               background:
@@ -294,7 +370,6 @@ export const Overlays: React.FC = () => {
               boxShadow: "inset 0 0 36px rgba(56, 189, 248, 0.25)",
             }}
           >
-            {/* 중앙 포탈 코어 */}
             <div
               style={{
                 position: "absolute",
@@ -320,8 +395,8 @@ export const Overlays: React.FC = () => {
               const champ = getChampionDef(entry.unitDefId);
               const item = getItemDef(entry.itemId);
               if (!champ || !item) return null;
-              const x = 205 + Math.cos(entry.angleRad) * radiusPx;
-              const y = 205 + Math.sin(entry.angleRad) * radiusPx;
+              const x = 215 + Math.cos(entry.angleRad) * radiusPx;
+              const y = 215 + Math.sin(entry.angleRad) * radiusPx;
               const taken = Boolean(entry.pickedByPlayerId);
 
               return (
@@ -329,35 +404,69 @@ export const Overlays: React.FC = () => {
                   key={entry.id}
                   disabled={taken || !carouselCanHumanPick}
                   onClick={() => pickCarouselEntry(entry.id)}
+                  title={`${champ.nameKo} + ${item.nameKo}`}
                   style={{
                     position: "absolute",
                     left: x,
                     top: y,
                     transform: "translate(-50%, -50%)",
-                    width: 86,
-                    padding: "6px 5px",
-                    borderRadius: 10,
-                    background: taken ? "rgba(15, 23, 42, 0.4)" : "#131d35",
+                    width: 88,
+                    padding: "6px 4px",
+                    borderRadius: 12,
+                    background: taken ? "rgba(15, 23, 42, 0.4)" : "rgba(19, 29, 53, 0.94)",
                     border: `2px solid ${taken ? "#334155" : COST_COLOR[champ.cost]}`,
-                    opacity: taken ? 0.28 : 1,
+                    opacity: taken ? 0.25 : 1,
                     display: "flex",
                     flexDirection: "column",
                     alignItems: "center",
                     gap: 3,
-                    boxShadow: taken ? "none" : "0 6px 16px rgba(0,0,0,0.65)",
+                    boxShadow: taken ? "none" : "0 6px 16px rgba(0,0,0,0.7)",
                   }}
                 >
-                  <span style={{ fontSize: 12, fontWeight: 900, color: "#fff" }}>
+                  <div style={{ position: "relative", width: 46, height: 46 }}>
+                    <img
+                      src={getUnitImageUrl(champ.id)}
+                      alt={champ.nameKo}
+                      style={{
+                        width: 46,
+                        height: 46,
+                        borderRadius: "50%",
+                        objectFit: "cover",
+                        border: `2px solid ${COST_COLOR[champ.cost]}`,
+                      }}
+                    />
+                    <img
+                      src={getItemImageUrl(item.id)}
+                      alt={item.nameKo}
+                      style={{
+                        position: "absolute",
+                        right: -4,
+                        bottom: -3,
+                        width: 22,
+                        height: 22,
+                        borderRadius: 5,
+                        border: `1.5px solid ${item.color}`,
+                        background: "#090d16",
+                      }}
+                    />
+                  </div>
+                  <span
+                    style={{
+                      fontSize: 11,
+                      fontWeight: 900,
+                      color: "#fff",
+                      maxWidth: "100%",
+                      whiteSpace: "nowrap",
+                      overflow: "hidden",
+                      textOverflow: "ellipsis",
+                    }}
+                  >
                     {champ.nameKo}
                   </span>
                   <span
                     style={{
-                      fontSize: 10,
+                      fontSize: 9.5,
                       fontWeight: 800,
-                      padding: "2px 5px",
-                      borderRadius: 4,
-                      background: "rgba(9, 13, 24, 0.9)",
-                      border: `1px solid ${item.color}`,
                       color: item.color,
                       maxWidth: "100%",
                       whiteSpace: "nowrap",
@@ -376,7 +485,6 @@ export const Overlays: React.FC = () => {
     );
   }
 
-  // 4) 최종 순위 / 우승 결과 화면
   if (phase === "gameover") {
     const human = players.find((p) => p.id === humanPlayerId);
     const rank = human?.eliminatedRank ?? 1;

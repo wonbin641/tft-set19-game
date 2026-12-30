@@ -2,6 +2,12 @@ import React, { useEffect, useRef, useState } from "react";
 import { useGameStore } from "@/store/gameStore";
 import { getChampionDef } from "@/game/champions";
 import { getItemDef } from "@/game/items";
+import {
+  getCachedCanvasImage,
+  getItemImageUrl,
+  getUnitImageUrl,
+  subscribeAssetLoads,
+} from "@/game/assets";
 import { getKdaSpotlightHexes } from "@/game/traits";
 import {
   ARENA_COLS,
@@ -11,7 +17,7 @@ import {
   playerBoardToAllyArena,
   playerBoardToEnemyArena,
 } from "@/game/hex";
-import type { ArenaHex, CombatUnitSnapshot, OwnedUnit, UnitCost } from "@/game/types";
+import type { ArenaHex, OwnedUnit, UnitCost } from "@/game/types";
 
 const COST_COLOR: Record<UnitCost, string> = {
   1: "#94a3b8",
@@ -28,17 +34,13 @@ interface ScreenPt {
   scale: number;
 }
 
-/**
- * 논리 전장 좌표(lx: 0..6.5, ly: 0..6.06)를 2.5D 아이소메트릭 원근 화면 좌표로 투영
- */
 function projectLogicalToScreen(
   lx: number,
   ly: number,
   width: number,
   height: number,
 ): ScreenPt {
-  const normY = ly / (7 * 0.8660254); // 0(최상단 적 후열) .. 1(최하단 아군 후열)
-  // 상단은 살짝 좁고 하단은 넓어지는 2.5D 사다리꼴 원근감
+  const normY = ly / (7 * 0.8660254);
   const perspectiveScale = 0.82 + normY * 0.26;
   const usableH = Math.min(height * 0.82, width * 0.56);
   const baseHexW = Math.min((width * 0.78) / 7.4, usableH / 5.4);
@@ -47,7 +49,6 @@ function projectLogicalToScreen(
   const topY = (height - usableH) * 0.5 + 16;
 
   const dx = (lx - 3.25) * baseHexW * perspectiveScale;
-  // 원근 Y 압축 (상단일수록 약간 조밀)
   const perspY = Math.pow(Math.max(0, normY), 1.08) * usableH;
 
   return {
@@ -78,12 +79,19 @@ function drawHexPolygon(
 export const ArenaCanvas: React.FC = () => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const [hoverHex, setHoverHex] = useState<ArenaHex | null>(null);
+  const [assetVer, setAssetVer] = useState(0);
   const [draggingUnit, setDraggingUnit] = useState<{
     uid: string;
     team: "ally" | "enemy";
     mouseX: number;
     mouseY: number;
   } | null>(null);
+
+  useEffect(() => {
+    return subscribeAssetLoads(() => {
+      setAssetVer((v) => v + 1);
+    });
+  }, []);
 
   const mode = useGameStore((s) => s.mode);
   const phase = useGameStore((s) => s.phase);
@@ -107,7 +115,6 @@ export const ArenaCanvas: React.FC = () => {
   const sandboxMoveUnit = useGameStore((s) => s.sandboxMoveUnit);
   const sandboxRemoveUnit = useGameStore((s) => s.sandboxRemoveUnit);
 
-  // 마우스 좌표에서 가장 가까운 육각형 칸 역탐색
   const pickHexAt = (mx: number, my: number): ArenaHex | null => {
     const canvas = canvasRef.current;
     if (!canvas) return null;
@@ -120,7 +127,7 @@ export const ArenaCanvas: React.FC = () => {
         const log = hexToLogical(r, c);
         const pt = projectLogicalToScreen(log.x, log.y, rect.width, rect.height);
         const dx = mx - pt.sx;
-        const dy = (my - pt.sy) * 1.28; // 2.5D 세로 압축 보정
+        const dy = (my - pt.sy) * 1.28;
         const d = Math.hypot(dx, dy);
         if (d < 36 * pt.scale && d < bestDist) {
           bestDist = d;
@@ -131,7 +138,6 @@ export const ArenaCanvas: React.FC = () => {
     return best;
   };
 
-  // 현재 준비 단계(비전투)에서 전장에 표시할 아군/적군 유닛 계산
   const getPlanningDisplayUnits = (): {
     allyUnits: OwnedUnit[];
     enemyUnits: OwnedUnit[];
@@ -144,7 +150,9 @@ export const ArenaCanvas: React.FC = () => {
         isScoutingOther: false,
       };
     }
-    const viewed = players.find((p) => p.id === scoutingPlayerId) ?? players.find((p) => p.id === humanPlayerId);
+    const viewed =
+      players.find((p) => p.id === scoutingPlayerId) ??
+      players.find((p) => p.id === humanPlayerId);
     const isScoutingOther = Boolean(viewed && viewed.id !== humanPlayerId);
     return {
       allyUnits: viewed ? viewed.units.filter((u) => u.boardPos !== null) : [],
@@ -153,7 +161,9 @@ export const ArenaCanvas: React.FC = () => {
     };
   };
 
-  const findPlanningUnitAtHex = (hex: ArenaHex): { unit: OwnedUnit; team: "ally" | "enemy" } | null => {
+  const findPlanningUnitAtHex = (
+    hex: ArenaHex,
+  ): { unit: OwnedUnit; team: "ally" | "enemy" } | null => {
     const { allyUnits, enemyUnits } = getPlanningDisplayUnits();
     if (hex.row >= 4) {
       const pRow = hex.row - 4;
@@ -176,7 +186,6 @@ export const ArenaCanvas: React.FC = () => {
     const mx = e.clientX - rect.left;
     const my = e.clientY - rect.top;
 
-    // 1) 전리품 구슬 클릭 수령 체크
     if (mode === "tournament" && lootOrbs.length > 0) {
       for (const orb of lootOrbs) {
         const log = hexToLogical(orb.arenaRow, orb.arenaCol);
@@ -194,7 +203,6 @@ export const ArenaCanvas: React.FC = () => {
       return;
     }
 
-    // 전투 진행 중이면 유닛 클릭 시 인스펙터 선택만 수행
     if (combat && (mode === "sandbox" || phase === "combat" || phase === "post_combat")) {
       const clickedCombatUnit = combat.units.find(
         (u) => u.alive && u.row === hex.row && u.col === hex.col,
@@ -206,7 +214,6 @@ export const ArenaCanvas: React.FC = () => {
     const found = findPlanningUnitAtHex(hex);
     const { isScoutingOther } = getPlanningDisplayUnits();
 
-    // 우클릭: 빠른 판매(토너먼트 대기/준비) 또는 삭제(샌드박스)
     if (e.button === 2 && found && !isScoutingOther) {
       if (mode === "sandbox") {
         sandboxRemoveUnit(found.team, found.unit.uid);
@@ -216,7 +223,6 @@ export const ArenaCanvas: React.FC = () => {
       return;
     }
 
-    // 아이템 대기석에서 아이템이 선택된 상태로 아군 유닛을 클릭하면 즉시 장착/합성!
     if (
       mode === "tournament" &&
       !isScoutingOther &&
@@ -228,7 +234,6 @@ export const ArenaCanvas: React.FC = () => {
       return;
     }
 
-    // 이미 선택된 유닛(대기석 유닛 포함)이 있고 빈 칸/다른 칸을 클릭한 경우 이동!
     if (selectedUnitUid && !isScoutingOther) {
       if (mode === "tournament" && phase === "planning" && hex.row >= 4) {
         if (!found || found.unit.uid !== selectedUnitUid) {
@@ -302,7 +307,6 @@ export const ArenaCanvas: React.FC = () => {
     setDraggingUnit(null);
   };
 
-  // HTML5 드래그 앤 드롭 (하단 대기석 기물 / 아이템 슬롯 -> 전장 육각형 직접 드롭 지원!)
   const handleDragOver = (e: React.DragEvent<HTMLCanvasElement>) => {
     e.preventDefault();
     const canvas = canvasRef.current;
@@ -336,7 +340,6 @@ export const ArenaCanvas: React.FC = () => {
     }
   };
 
-  // 2.5D 전장 렌더링 루프
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -357,7 +360,6 @@ export const ArenaCanvas: React.FC = () => {
     ctx.scale(dpr, dpr);
     ctx.clearRect(0, 0, width, height);
 
-    // 1) 세트 19 프리즘 투어 무대 배경 글로우
     const stageGrad = ctx.createRadialGradient(
       width * 0.5,
       height * 0.42,
@@ -372,7 +374,6 @@ export const ArenaCanvas: React.FC = () => {
     ctx.fillStyle = stageGrad;
     ctx.fillRect(0, 0, width, height);
 
-    // 중앙 진영 분리선 (네온 리버 라인)
     const riverLeft = projectLogicalToScreen(-0.3, 3.5 * 0.866, width, height);
     const riverRight = projectLogicalToScreen(6.8, 3.5 * 0.866, width, height);
     ctx.save();
@@ -387,7 +388,6 @@ export const ArenaCanvas: React.FC = () => {
 
     const spotlights = combat?.spotlightHexes ?? getKdaSpotlightHexes(stage);
 
-    // 선택된 유닛의 공격 사거리 표시용 기준 칸
     let selectedHexForRange: { hex: ArenaHex; range: number } | null = null;
     if (!combat && selectedUnitUid) {
       const { allyUnits, enemyUnits } = getPlanningDisplayUnits();
@@ -410,11 +410,9 @@ export const ArenaCanvas: React.FC = () => {
       }
     }
 
-    // 2) 8×7 2.5D 아이소메트릭 육각형 타일 렌더링
     for (let r = 0; r < ARENA_ROWS; r++) {
       for (let c = 0; c < ARENA_COLS; c++) {
         const isEnemyHalf = r < 4;
-        // 토너먼트 준비 단계에서는 아군 4×7을 선명하게, 적군 4×7은 은은한 무대 타일로 표현
         const dimEnemy = mode === "tournament" && !combat && isEnemyHalf;
         const log = hexToLogical(r, c);
         const pt = projectLogicalToScreen(log.x, log.y, width, height);
@@ -427,12 +425,10 @@ export const ArenaCanvas: React.FC = () => {
           selectedHexForRange &&
           hexDistance(selectedHexForRange.hex, { row: r, col: c }) <= selectedHexForRange.range;
 
-        // 2.5D 타일 측면 두께 음영
         drawHexPolygon(ctx, pt.sx, pt.sy + 4 * pt.scale, rx, ry);
         ctx.fillStyle = dimEnemy ? "rgba(8, 12, 22, 0.35)" : "rgba(6, 10, 20, 0.85)";
         ctx.fill();
 
-        // 상판 타일
         drawHexPolygon(ctx, pt.sx, pt.sy, rx, ry);
         if (isHovered) {
           ctx.fillStyle =
@@ -464,7 +460,6 @@ export const ArenaCanvas: React.FC = () => {
               : "rgba(125, 211, 252, 0.32)";
         ctx.stroke();
 
-        // K/DA 스포트라이트 무대 문양 표시
         if (isSpotlight && !dimEnemy) {
           ctx.save();
           ctx.beginPath();
@@ -477,17 +472,12 @@ export const ArenaCanvas: React.FC = () => {
       }
     }
 
-    // 3) PvE 전리품 구슬(Loot Orbs) 렌더링
     for (const orb of lootOrbs) {
       const log = hexToLogical(orb.arenaRow, orb.arenaCol);
       const pt = projectLogicalToScreen(log.x, log.y, width, height);
       const r = 18 * pt.scale;
       const orbColor =
-        orb.rarity === "gold"
-          ? "#fde047"
-          : orb.rarity === "blue"
-            ? "#38bdf8"
-            : "#cbd5e1";
+        orb.rarity === "gold" ? "#fde047" : orb.rarity === "blue" ? "#38bdf8" : "#cbd5e1";
 
       ctx.save();
       const g = ctx.createRadialGradient(pt.sx - 4, pt.sy - 10, 2, pt.sx, pt.sy - 6, r * 1.4);
@@ -510,7 +500,7 @@ export const ArenaCanvas: React.FC = () => {
       ctx.restore();
     }
 
-    // 4) 유닛 렌더링 헬퍼 (준비 단계 및 실시간 전투 공통 고품질 2.5D 토큰)
+    // 실제 캐릭터 초상화 & 아이템 아이콘이 적용된 2.5D 기물 토큰 렌더링
     const drawUnitToken = (params: {
       uid: string;
       defId: string;
@@ -535,161 +525,174 @@ export const ArenaCanvas: React.FC = () => {
       if (!def) return;
 
       const pt = projectLogicalToScreen(params.lx, params.ly, width, height);
-      const starSizeMult = params.star === 3 ? 1.24 : params.star === 2 ? 1.11 : 1.0;
+      const starSizeMult = params.star === 3 ? 1.22 : params.star === 2 ? 1.1 : 1.0;
       const s = pt.scale * starSizeMult;
 
-      // 공격 모션 살짝 전진 오프셋
       const lungeX = (params.attackAnim ?? 0) * (params.facingLeft ? -9 : 9) * s;
       const lungeY = (params.attackAnim ?? 0) * (params.team === "ally" ? -7 : 7) * s;
       const cx = pt.sx + lungeX;
-      const cy = pt.sy - 8 * s + lungeY;
+      const cy = pt.sy - 9 * s + lungeY;
 
       ctx.save();
       if (params.stealthed) ctx.globalAlpha = 0.48;
 
-      // 바닥 그림자
+      // 타원 바닥 그림자
       ctx.beginPath();
-      ctx.ellipse(pt.sx, pt.sy + 8 * pt.scale, 23 * s, 11 * s, 0, 0, Math.PI * 2);
-      ctx.fillStyle = "rgba(0, 0, 0, 0.52)";
+      ctx.ellipse(pt.sx, pt.sy + 9 * pt.scale, 24 * s, 11 * s, 0, 0, Math.PI * 2);
+      ctx.fillStyle = "rgba(0, 0, 0, 0.58)";
       ctx.fill();
 
-      // 선택 하이라이트 링
+      // 선택 링
       if (selectedUnitUid === params.uid) {
         ctx.beginPath();
-        ctx.ellipse(pt.sx, pt.sy + 3 * pt.scale, 28 * s, 16 * s, 0, 0, Math.PI * 2);
+        ctx.ellipse(pt.sx, pt.sy + 3 * pt.scale, 29 * s, 17 * s, 0, 0, Math.PI * 2);
         ctx.strokeStyle = "#38bdf8";
-        ctx.lineWidth = 2.5;
+        ctx.lineWidth = 2.6;
         ctx.stroke();
       }
 
       // 3성 황금 오라 / 스킬 시전 파동
       if (params.star === 3 || (params.castAnim ?? 0) > 0.05) {
         ctx.beginPath();
-        ctx.arc(cx, cy, 26 * s + (params.castAnim ?? 0) * 10, 0, Math.PI * 2);
+        ctx.arc(cx, cy, 27 * s + (params.castAnim ?? 0) * 10, 0, Math.PI * 2);
         ctx.strokeStyle =
-          (params.castAnim ?? 0) > 0.05
-            ? def.skill.color
-            : "rgba(250, 204, 21, 0.75)";
-        ctx.lineWidth = 2.4;
+          (params.castAnim ?? 0) > 0.05 ? def.skill.color : "rgba(250, 204, 21, 0.8)";
+        ctx.lineWidth = 2.5;
         ctx.stroke();
       }
 
-      // 기물 원통 받침대 + 코스트 테두리
       const borderCol = COST_COLOR[def.cost] ?? "#94a3b8";
-      const radius = 21 * s;
-      const bodyGrad = ctx.createLinearGradient(cx - radius, cy - radius, cx + radius, cy + radius);
-      bodyGrad.addColorStop(0, def.accentColor);
-      bodyGrad.addColorStop(1, "#0f172a");
+      const radius = 22.5 * s;
+      const portraitImg = getCachedCanvasImage(getUnitImageUrl(def.id));
 
+      // 원형 클리핑 후 실제 챔피언 초상화 렌더링!
+      ctx.save();
       ctx.beginPath();
       ctx.arc(cx, cy, radius, 0, Math.PI * 2);
-      ctx.fillStyle = bodyGrad;
-      ctx.fill();
-      ctx.lineWidth = params.star === 3 ? 3.4 : params.star === 2 ? 2.6 : 2.0;
+      ctx.closePath();
+      ctx.clip();
+
+      if (portraitImg) {
+        ctx.drawImage(
+          portraitImg,
+          cx - radius * 1.06,
+          cy - radius * 1.06,
+          radius * 2.12,
+          radius * 2.12,
+        );
+      } else {
+        const bodyGrad = ctx.createLinearGradient(cx - radius, cy - radius, cx + radius, cy + radius);
+        bodyGrad.addColorStop(0, def.accentColor);
+        bodyGrad.addColorStop(1, "#0f172a");
+        ctx.fillStyle = bodyGrad;
+        ctx.fillRect(cx - radius, cy - radius, radius * 2, radius * 2);
+      }
+      ctx.restore();
+
+      // 코스트 메탈릭 테두리 링
+      ctx.beginPath();
+      ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+      ctx.lineWidth = params.star === 3 ? 3.5 : params.star === 2 ? 2.7 : 2.1;
       ctx.strokeStyle = borderCol;
       ctx.stroke();
 
-      // 팀 구분 하단 반원 링 (아군 에메랄드 / 적군 크림슨)
+      // 아군(에메랄드) / 적군(크림슨) 하단 진영 아크
       ctx.beginPath();
-      ctx.arc(cx, cy, radius + 2.2, 0.15 * Math.PI, 0.85 * Math.PI);
+      ctx.arc(cx, cy, radius + 2.4, 0.14 * Math.PI, 0.86 * Math.PI);
       ctx.strokeStyle = params.team === "ally" ? "#4ade80" : "#fb7185";
-      ctx.lineWidth = 2.4;
+      ctx.lineWidth = 2.5;
       ctx.stroke();
 
-      // 기물 한글 약칭 (2글자 선명 표기)
-      const shortKo = def.nameKo.replace(/\s*\([^)]+\)$/, "").slice(0, 2);
-      ctx.fillStyle = "#ffffff";
-      ctx.font = `900 ${Math.max(10, Math.round(12.5 * s))}px Pretendard, sans-serif`;
-      ctx.textAlign = "center";
-      ctx.textBaseline = "middle";
-      ctx.shadowColor = "rgba(0,0,0,0.85)";
-      ctx.shadowBlur = 4;
-      ctx.fillText(shortKo, cx, cy);
-      ctx.shadowBlur = 0;
-
-      // 기절/화상 상태 아이콘
+      // 상태 이상 아이콘
       if (params.stunned) {
-        ctx.fillStyle = "#fde047";
-        ctx.font = `800 ${Math.round(11 * s)}px sans-serif`;
-        ctx.fillText("💫", cx + 18 * s, cy - 14 * s);
+        ctx.font = `800 ${Math.round(12 * s)}px sans-serif`;
+        ctx.fillText("💫", cx + 19 * s, cy - 15 * s);
       } else if (params.burning) {
-        ctx.fillStyle = "#fb923c";
-        ctx.font = `800 ${Math.round(11 * s)}px sans-serif`;
-        ctx.fillText("🔥", cx - 18 * s, cy - 14 * s);
+        ctx.font = `800 ${Math.round(12 * s)}px sans-serif`;
+        ctx.fillText("🔥", cx - 19 * s, cy - 15 * s);
       }
 
       // 상단 별 등급 + 체력바 + 마나바
-      const barW = 48 * pt.scale;
+      const barW = 50 * pt.scale;
       const hpH = 6 * pt.scale;
       const manaH = 3.6 * pt.scale;
       const barX = cx - barW * 0.5;
       const barY = cy - radius - 14 * pt.scale;
 
-      // 별 표시 (★ / ★★ / ★★★)
       const starsStr = params.star === 3 ? "★★★" : params.star === 2 ? "★★" : "★";
       ctx.font = `900 ${Math.max(9, Math.round(10.5 * pt.scale))}px sans-serif`;
-      ctx.fillStyle = params.star === 3 ? "#fde047" : params.star === 2 ? "#e2e8f0" : "#d97706";
-      ctx.fillText(starsStr, cx, barY - 6 * pt.scale);
+      ctx.textAlign = "center";
+      ctx.strokeStyle = "rgba(0,0,0,0.9)";
+      ctx.lineWidth = 2.5;
+      ctx.strokeText(starsStr, cx, barY - 5 * pt.scale);
+      ctx.fillStyle = params.star === 3 ? "#fde047" : params.star === 2 ? "#e2e8f0" : "#f59e0b";
+      ctx.fillText(starsStr, cx, barY - 5 * pt.scale);
 
-      // 체력 배경
       ctx.fillStyle = "rgba(9, 13, 24, 0.92)";
       ctx.fillRect(barX - 1, barY - 1, barW + 2, hpH + manaH + 3);
 
-      // 체력 게이지
       const hpFillW = Math.max(0, Math.min(1, params.hpRatio)) * barW;
       ctx.fillStyle = params.team === "ally" ? "#22c55e" : "#ef4444";
       ctx.fillRect(barX, barY, hpFillW, hpH);
 
-      // 보호막 흰색 오버레이
       if (params.shieldRatio > 0) {
         const shW = Math.min(barW, params.shieldRatio * barW);
-        ctx.fillStyle = "rgba(241, 245, 249, 0.88)";
+        ctx.fillStyle = "rgba(241, 245, 249, 0.9)";
         ctx.fillRect(barX + Math.max(0, barW - shW), barY, shW, hpH);
       }
 
-      // TFT 스타일 250 HP 눈금선
       const segments = Math.min(12, Math.max(2, Math.floor(params.maxHp / 300)));
       ctx.fillStyle = "rgba(0, 0, 0, 0.45)";
       for (let seg = 1; seg < segments; seg++) {
         ctx.fillRect(barX + (barW * seg) / segments, barY, 0.8, hpH);
       }
 
-      // 마나 게이지
       if (params.maxMana > 0) {
         const manaFillW = Math.max(0, Math.min(1, params.manaRatio)) * barW;
         ctx.fillStyle = "#38bdf8";
         ctx.fillRect(barX, barY + hpH + 1, manaFillW, manaH);
       }
 
-      // 장착 아이템 미니 슬롯 3칸 (기물 발밑 좌우 정렬)
+      // 실제 장착 아이템 썸네일 3칸 렌더링!
       if (params.items.length > 0) {
-        const badgeSize = 11 * pt.scale;
-        const totalW = params.items.length * (badgeSize + 2);
+        const badgeSize = 14.5 * pt.scale;
+        const gap = 2 * pt.scale;
+        const totalW = params.items.length * badgeSize + (params.items.length - 1) * gap;
         let ix = cx - totalW * 0.5;
-        const iy = cy + radius - 2 * pt.scale;
+        const iy = cy + radius - 6 * pt.scale;
         for (const itemId of params.items) {
           const iDef = getItemDef(itemId);
-          ctx.fillStyle = iDef?.color ?? "#fbbf24";
-          ctx.fillRect(ix, iy, badgeSize, badgeSize);
-          ctx.strokeStyle = "#090d16";
-          ctx.lineWidth = 1.2;
+          const itemImg = getCachedCanvasImage(getItemImageUrl(itemId));
+          ctx.fillStyle = "#090d16";
+          ctx.fillRect(ix - 0.8, iy - 0.8, badgeSize + 1.6, badgeSize + 1.6);
+          if (itemImg) {
+            ctx.drawImage(itemImg, ix, iy, badgeSize, badgeSize);
+          } else {
+            ctx.fillStyle = iDef?.color ?? "#fbbf24";
+            ctx.fillRect(ix, iy, badgeSize, badgeSize);
+          }
+          ctx.strokeStyle = iDef?.color ?? "#fde68a";
+          ctx.lineWidth = 1.1;
           ctx.strokeRect(ix, iy, badgeSize, badgeSize);
-          ix += badgeSize + 2;
+          ix += badgeSize + gap;
         }
       }
 
-      // 하단 기물 전체 한글 이름 라벨
-      ctx.font = `700 ${Math.max(9, Math.round(10 * pt.scale))}px Pretendard, sans-serif`;
-      ctx.fillStyle = "#e2e8f0";
-      ctx.shadowColor = "rgba(0,0,0,0.95)";
-      ctx.shadowBlur = 3;
-      ctx.fillText(def.nameKo, cx, cy + radius + 14 * pt.scale);
+      // 하단 챔피언 이름 배지
+      const nameOffsetY =
+        params.items.length > 0 ? cy + radius + 17 * pt.scale : cy + radius + 13 * pt.scale;
+      ctx.font = `800 ${Math.max(9, Math.round(10 * pt.scale))}px Pretendard, sans-serif`;
+      ctx.textAlign = "center";
+      ctx.strokeStyle = "rgba(4, 7, 15, 0.96)";
+      ctx.lineWidth = 3.2;
+      ctx.strokeText(def.nameKo, cx, nameOffsetY);
+      ctx.fillStyle = "#f8fafc";
+      ctx.fillText(def.nameKo, cx, nameOffsetY);
+
       ctx.restore();
     };
 
-    // 5) 전투 중이면 실시간 유닛/투사체/VFX/데미지 텍스트 렌더링, 준비 중이면 보드 유닛 렌더링
     if (combat && (mode === "sandbox" || phase === "combat" || phase === "post_combat")) {
-      // Y좌표(원근 깊이) 순 정렬 렌더링으로 자연스러운 2.5D 깊이감 확보
       const aliveUnits = [...combat.units]
         .filter((u) => u.alive)
         .sort((a, b) => a.renderY - b.renderY);
@@ -717,7 +720,6 @@ export const ArenaCanvas: React.FC = () => {
         });
       }
 
-      // VFX 이펙트 (충격파 링, 광선, 번개, 폭발, 보호막, 치유)
       for (const v of combat.vfx) {
         const t = Math.min(1, v.age / Math.max(0.05, v.duration));
         const p1 = projectLogicalToScreen(v.x, v.y, width, height);
@@ -751,7 +753,11 @@ export const ArenaCanvas: React.FC = () => {
           ctx.moveTo(p1.sx + r, p1.sy - r * 0.8);
           ctx.lineTo(p1.sx - r, p1.sy + r * 0.6);
           ctx.stroke();
-        } else if ((v.kind === "beam" || v.kind === "lightning") && v.toX !== undefined && v.toY !== undefined) {
+        } else if (
+          (v.kind === "beam" || v.kind === "lightning") &&
+          v.toX !== undefined &&
+          v.toY !== undefined
+        ) {
           const p2 = projectLogicalToScreen(v.toX, v.toY, width, height);
           ctx.strokeStyle = v.color;
           ctx.lineWidth = v.kind === "beam" ? 5.5 : 2.6;
@@ -768,7 +774,6 @@ export const ArenaCanvas: React.FC = () => {
         ctx.restore();
       }
 
-      // 비행 투사체
       for (const p of combat.projectiles) {
         const lx = p.fromX + (p.toX - p.fromX) * p.progress;
         const ly = p.fromY + (p.toY - p.fromY) * p.progress;
@@ -783,7 +788,6 @@ export const ArenaCanvas: React.FC = () => {
         ctx.restore();
       }
 
-      // 플로팅 데미지 & 치명타 숫자
       for (const ft of combat.floatingTexts) {
         const pt = projectLogicalToScreen(ft.x, ft.y, width, height);
         const alpha = Math.max(0, 1 - ft.age / ft.duration);
@@ -799,7 +803,6 @@ export const ArenaCanvas: React.FC = () => {
         ctx.restore();
       }
     } else {
-      // 준비 단계 보드 기물 렌더링
       const { allyUnits, enemyUnits } = getPlanningDisplayUnits();
       const renderList: { u: OwnedUnit; team: "ally" | "enemy"; hex: ArenaHex }[] = [];
 
@@ -834,26 +837,32 @@ export const ArenaCanvas: React.FC = () => {
         });
       }
 
-      // 드래그 중인 고스트 토큰
+      // 드래그 중인 실제 초상화 고스트 토큰
       if (draggingUnit) {
         const allSource = draggingUnit.team === "ally" ? allyUnits : enemyUnits;
         const du = allSource.find((x) => x.uid === draggingUnit.uid);
         const def = du ? getChampionDef(du.defId) : undefined;
         if (du && def) {
+          const ghostImg = getCachedCanvasImage(getUnitImageUrl(def.id));
           ctx.save();
-          ctx.globalAlpha = 0.72;
+          ctx.globalAlpha = 0.82;
           ctx.beginPath();
-          ctx.arc(draggingUnit.mouseX, draggingUnit.mouseY, 22, 0, Math.PI * 2);
-          ctx.fillStyle = def.accentColor;
-          ctx.fill();
+          ctx.arc(draggingUnit.mouseX, draggingUnit.mouseY, 24, 0, Math.PI * 2);
+          ctx.clip();
+          if (ghostImg) {
+            ctx.drawImage(ghostImg, draggingUnit.mouseX - 25, draggingUnit.mouseY - 25, 50, 50);
+          } else {
+            ctx.fillStyle = def.accentColor;
+            ctx.fillRect(draggingUnit.mouseX - 25, draggingUnit.mouseY - 25, 50, 50);
+          }
+          ctx.restore();
+
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(draggingUnit.mouseX, draggingUnit.mouseY, 24, 0, Math.PI * 2);
           ctx.strokeStyle = "#fde047";
-          ctx.lineWidth = 2.5;
+          ctx.lineWidth = 2.6;
           ctx.stroke();
-          ctx.fillStyle = "#fff";
-          ctx.font = "800 12px Pretendard, sans-serif";
-          ctx.textAlign = "center";
-          ctx.textBaseline = "middle";
-          ctx.fillText(def.nameKo.slice(0, 3), draggingUnit.mouseX, draggingUnit.mouseY);
           ctx.restore();
         }
       }
@@ -875,6 +884,7 @@ export const ArenaCanvas: React.FC = () => {
     sandboxEnemyUnits,
     hoverHex,
     draggingUnit,
+    assetVer,
   ]);
 
   return (

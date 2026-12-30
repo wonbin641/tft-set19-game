@@ -2,6 +2,7 @@ import React, { useMemo, useState } from "react";
 import { useGameStore } from "@/store/gameStore";
 import { evaluateBoardTraits } from "@/game/traits";
 import { getAugmentDef } from "@/game/augmentsAndGalaxies";
+import { getTraitImageUrl } from "@/game/assets";
 import type { ActiveTraitSummary } from "@/game/types";
 
 export const TraitSidebar: React.FC = () => {
@@ -41,7 +42,6 @@ export const TraitSidebar: React.FC = () => {
         <span style={{ fontSize: 11, color: "#94a3b8" }}>{traits.length}종</span>
       </div>
 
-      {/* 보유 증강 요약 (토너먼트 모드) */}
       {mode === "tournament" && viewedPlayer && viewedPlayer.augments.length > 0 && (
         <div
           style={{
@@ -98,54 +98,100 @@ export const TraitSidebar: React.FC = () => {
             전장에 챔피언을 배치하면 세트 19 시너지와 콜라보 40세트가 자동 계산됩니다.
           </div>
         ) : (
-          traits.map((t) => (
-            <div
-              key={t.id}
-              className="trait-row"
-              onMouseEnter={() => setHoveredTrait(t)}
-              onMouseLeave={() => setHoveredTrait(null)}
-            >
-              <div className={`trait-hex trait-${t.tier}`}>{t.count}</div>
-              <div style={{ flex: 1, minWidth: 0 }}>
-                <div
-                  style={{
-                    fontSize: 12,
-                    fontWeight: 800,
-                    color: t.tier === "inactive" ? "#94a3b8" : "#f8fafc",
-                    whiteSpace: "nowrap",
-                    overflow: "hidden",
-                    textOverflow: "ellipsis",
-                  }}
-                >
-                  {t.nameKo}
-                  {t.collabMatch && (
-                    <span style={{ color: "#fde047", marginLeft: 4, fontSize: 10.5 }}>
-                      #{t.collabMatch.groupId}
-                    </span>
+          traits.map((t) => {
+            const iconUrl = getTraitImageUrl(t.id) || getTraitImageUrl(t.nameEn);
+            const darkIcon =
+              t.tier === "gold" || t.tier === "silver" || t.tier === "prismatic";
+
+            return (
+              <div
+                key={t.id}
+                className="trait-row"
+                onMouseEnter={() => setHoveredTrait(t)}
+                onMouseLeave={() => setHoveredTrait(null)}
+              >
+                <div className={`trait-hex trait-${t.tier}`}>
+                  {iconUrl ? (
+                    <img
+                      src={iconUrl}
+                      alt={t.nameKo}
+                      style={{
+                        width: 16,
+                        height: 16,
+                        filter: darkIcon ? "brightness(0.12)" : "brightness(1)",
+                        opacity: t.tier === "inactive" ? 0.55 : 0.95,
+                      }}
+                    />
+                  ) : (
+                    t.count
                   )}
                 </div>
-                <div style={{ fontSize: 10.5, color: "#94a3b8", display: "flex", gap: 3, flexWrap: "wrap" }}>
-                  {t.breakpoints.map((bp, i) => (
-                    <React.Fragment key={bp}>
-                      {i > 0 && <span>/</span>}
-                      <span
-                        style={{
-                          fontWeight: bp === t.activeBreakpoint ? 900 : 500,
-                          color: bp === t.activeBreakpoint ? "#fde047" : "#64748b",
-                        }}
-                      >
-                        {bp}
+
+                <div
+                  style={{
+                    minWidth: 20,
+                    height: 20,
+                    borderRadius: 4,
+                    background: "rgba(9, 13, 24, 0.85)",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    fontSize: 11.5,
+                    fontWeight: 900,
+                    color: t.tier === "inactive" ? "#94a3b8" : "#fde047",
+                  }}
+                >
+                  {t.count}
+                </div>
+
+                <div style={{ flex: 1, minWidth: 0 }}>
+                  <div
+                    style={{
+                      fontSize: 12,
+                      fontWeight: 800,
+                      color: t.tier === "inactive" ? "#94a3b8" : "#f8fafc",
+                      whiteSpace: "nowrap",
+                      overflow: "hidden",
+                      textOverflow: "ellipsis",
+                    }}
+                  >
+                    {t.nameKo}
+                    {t.collabMatch && (
+                      <span style={{ color: "#fde047", marginLeft: 4, fontSize: 10.5 }}>
+                        #{t.collabMatch.groupId}
                       </span>
-                    </React.Fragment>
-                  ))}
+                    )}
+                  </div>
+                  <div
+                    style={{
+                      fontSize: 10.5,
+                      color: "#94a3b8",
+                      display: "flex",
+                      gap: 3,
+                      flexWrap: "wrap",
+                    }}
+                  >
+                    {t.breakpoints.map((bp, i) => (
+                      <React.Fragment key={bp}>
+                        {i > 0 && <span>/</span>}
+                        <span
+                          style={{
+                            fontWeight: bp === t.activeBreakpoint ? 900 : 500,
+                            color: bp === t.activeBreakpoint ? "#fde047" : "#64748b",
+                          }}
+                        >
+                          {bp}
+                        </span>
+                      </React.Fragment>
+                    ))}
+                  </div>
                 </div>
               </div>
-            </div>
-          ))
+            );
+          })
         )}
       </div>
 
-      {/* 하단 상세 툴팁 카드 */}
       {hoveredTrait && (
         <div
           style={{

@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from "react";
 import { useGameStore } from "@/store/gameStore";
 import { getChampionDef } from "@/game/champions";
+import { getUnitImageUrl } from "@/game/assets";
 
 export const ScoreboardSidebar: React.FC = () => {
   const [tab, setTab] = useState<"standings" | "damage">("standings");
@@ -82,6 +83,7 @@ export const ScoreboardSidebar: React.FC = () => {
             const isScouting = scoutingPlayerId === p.id;
             const isFightingNow = phase === "combat" && currentOpponentId === p.id;
             const interest = Math.min(5, Math.floor(Math.max(0, p.gold) / 10));
+            const topUnits = p.units.filter((u) => u.boardPos !== null).slice(0, 5);
 
             return (
               <div
@@ -146,7 +148,9 @@ export const ScoreboardSidebar: React.FC = () => {
                           <span style={{ color: "#fb923c", marginLeft: 4 }}>🔥{p.streak}연승</span>
                         )}
                         {p.streak <= -2 && (
-                          <span style={{ color: "#38bdf8", marginLeft: 4 }}>💧{Math.abs(p.streak)}연패</span>
+                          <span style={{ color: "#38bdf8", marginLeft: 4 }}>
+                            💧{Math.abs(p.streak)}연패
+                          </span>
                         )}
                       </div>
                     </div>
@@ -157,22 +161,19 @@ export const ScoreboardSidebar: React.FC = () => {
                       style={{
                         fontSize: 13.5,
                         fontWeight: 900,
-                        color: isDead
-                          ? "#64748b"
-                          : p.hp <= 25
-                            ? "#fb7185"
-                            : "#f8fafc",
+                        color: isDead ? "#64748b" : p.hp <= 25 ? "#fb7185" : "#f8fafc",
                       }}
                     >
                       {isDead ? `${p.eliminatedRank}위` : p.hp}
                     </div>
                     {isFightingNow && (
-                      <span style={{ fontSize: 9.5, color: "#fda4af", fontWeight: 800 }}>교전 중 ⚔</span>
+                      <span style={{ fontSize: 9.5, color: "#fda4af", fontWeight: 800 }}>
+                        교전 중 ⚔
+                      </span>
                     )}
                   </div>
                 </div>
 
-                {/* 체력 게이지 */}
                 <div
                   style={{
                     height: 5,
@@ -194,18 +195,37 @@ export const ScoreboardSidebar: React.FC = () => {
                   />
                 </div>
 
-                {/* AI 메타 덱 태그 (정찰 안내) */}
-                {!p.isHuman && !isDead && p.aiCompNameKo && (
-                  <div
-                    style={{
-                      fontSize: 10,
-                      color: "#cbd5e1",
-                      whiteSpace: "nowrap",
-                      overflow: "hidden",
-                      textOverflow: "ellipsis",
-                    }}
-                  >
-                    덱: {p.aiCompNameKo}
+                {/* 상대 전략가 배치 기물 미니 초상화 프리뷰 */}
+                {!isDead && topUnits.length > 0 && (
+                  <div style={{ display: "flex", alignItems: "center", gap: 3, marginTop: 1 }}>
+                    {topUnits.map((u) => (
+                      <img
+                        key={u.uid}
+                        src={getUnitImageUrl(u.defId)}
+                        alt=""
+                        style={{
+                          width: 18,
+                          height: 18,
+                          borderRadius: 4,
+                          objectFit: "cover",
+                          border: "1px solid rgba(255,255,255,0.28)",
+                        }}
+                      />
+                    ))}
+                    {!p.isHuman && p.aiCompNameKo && (
+                      <span
+                        style={{
+                          fontSize: 9.5,
+                          color: "#94a3b8",
+                          marginLeft: 3,
+                          whiteSpace: "nowrap",
+                          overflow: "hidden",
+                          textOverflow: "ellipsis",
+                        }}
+                      >
+                        {p.aiCompNameKo}
+                      </span>
+                    )}
                   </div>
                 )}
               </div>
@@ -250,43 +270,74 @@ export const ScoreboardSidebar: React.FC = () => {
                     borderRadius: 7,
                     background: "rgba(15, 23, 42, 0.8)",
                     border: "1px solid rgba(148,163,184,0.18)",
+                    display: "flex",
+                    alignItems: "center",
+                    gap: 8,
                   }}
                 >
-                  <div
+                  <img
+                    src={getUnitImageUrl(row.defId)}
+                    alt={def?.nameKo ?? ""}
                     style={{
-                      display: "flex",
-                      justifyContent: "space-between",
-                      fontSize: 11.5,
-                      fontWeight: 700,
-                      marginBottom: 4,
+                      width: 30,
+                      height: 30,
+                      borderRadius: 6,
+                      objectFit: "cover",
+                      border: "1.5px solid rgba(245, 196, 81, 0.5)",
                     }}
-                  >
-                    <span>
-                      {def?.nameKo ?? row.defId}{" "}
-                      <span style={{ color: "#fde047" }}>{"★".repeat(row.star)}</span>
-                    </span>
-                    <span style={{ color: "#f8fafc", fontWeight: 900 }}>
-                      {row.total.toLocaleString()}
-                    </span>
-                  </div>
-                  <div
-                    style={{
-                      height: 7,
-                      borderRadius: 4,
-                      background: "#090d16",
-                      display: "flex",
-                      overflow: "hidden",
-                    }}
-                  >
-                    <div style={{ width: `${physW}%`, background: "#fb923c" }} title={`물리 ${row.phys}`} />
-                    <div style={{ width: `${magW}%`, background: "#38bdf8" }} title={`마법 ${row.magic}`} />
-                    <div style={{ width: `${trueW}%`, background: "#f8fafc" }} title={`고정 ${row.trueDmg}`} />
-                  </div>
-                  {row.heal > 0 && (
-                    <div style={{ fontSize: 10, color: "#4ade80", marginTop: 2 }}>
-                      치유량 +{row.heal.toLocaleString()}
+                  />
+                  <div style={{ flex: 1, minWidth: 0 }}>
+                    <div
+                      style={{
+                        display: "flex",
+                        justifyContent: "space-between",
+                        fontSize: 11.5,
+                        fontWeight: 700,
+                        marginBottom: 4,
+                      }}
+                    >
+                      <span
+                        style={{
+                          whiteSpace: "nowrap",
+                          overflow: "hidden",
+                          textOverflow: "ellipsis",
+                        }}
+                      >
+                        {def?.nameKo ?? row.defId}{" "}
+                        <span style={{ color: "#fde047" }}>{"★".repeat(row.star)}</span>
+                      </span>
+                      <span style={{ color: "#f8fafc", fontWeight: 900 }}>
+                        {row.total.toLocaleString()}
+                      </span>
                     </div>
-                  )}
+                    <div
+                      style={{
+                        height: 6,
+                        borderRadius: 4,
+                        background: "#090d16",
+                        display: "flex",
+                        overflow: "hidden",
+                      }}
+                    >
+                      <div
+                        style={{ width: `${physW}%`, background: "#fb923c" }}
+                        title={`물리 ${row.phys}`}
+                      />
+                      <div
+                        style={{ width: `${magW}%`, background: "#38bdf8" }}
+                        title={`마법 ${row.magic}`}
+                      />
+                      <div
+                        style={{ width: `${trueW}%`, background: "#f8fafc" }}
+                        title={`고정 ${row.trueDmg}`}
+                      />
+                    </div>
+                    {row.heal > 0 && (
+                      <div style={{ fontSize: 10, color: "#4ade80", marginTop: 2 }}>
+                        치유량 +{row.heal.toLocaleString()}
+                      </div>
+                    )}
+                  </div>
                 </div>
               );
             })

@@ -1,6 +1,9 @@
+import fs from "node:fs";
+import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { getAllChampions, getChampionDef } from "@/game/champions";
 import {
+  getAllItems,
   getArtifactItems,
   getCompletedCraftableItems,
   getComponentItems,
@@ -8,6 +11,7 @@ import {
   getEmblemItems,
   getRadiantItems,
 } from "@/game/items";
+import { getItemImageUrl, getTraitImageUrl, getUnitImageUrl } from "@/game/assets";
 import { computeTeamTraitModifiers, evaluateBoardTraits } from "@/game/traits";
 import { ALL_GALAXIES, getAllAugments, rollAugmentChoices } from "@/game/augmentsAndGalaxies";
 import {
@@ -160,5 +164,20 @@ describe("TFT 세트 19 (19.2b) 데이터베이스 및 게임 엔진 검증", ()
     const rolled = rollAugmentChoices("2-1", "galaxy-prismatic-party", []);
     expect(rolled.tier).toBe("prismatic");
     expect(rolled.choices.length).toBe(3);
+  });
+
+  it("기물 94종·아이템 141종·특성 이미지 파일이 모두 public/assets에 실제로 존재한다", () => {
+    const publicDir = path.resolve(__dirname, "..", "public");
+    for (const c of getAllChampions()) {
+      const rel = getUnitImageUrl(c.id).replace(/^\.\//, "");
+      expect(rel.length).toBeGreaterThan(0);
+      expect(fs.existsSync(path.join(publicDir, rel)), `기물 이미지 누락: ${c.id}`).toBe(true);
+    }
+    for (const it of getAllItems()) {
+      const rel = getItemImageUrl(it.id).replace(/^\.\//, "");
+      expect(rel.length).toBeGreaterThan(0);
+      expect(fs.existsSync(path.join(publicDir, rel)), `아이템 이미지 누락: ${it.id}`).toBe(true);
+    }
+    expect(fs.existsSync(path.join(publicDir, getTraitImageUrl("K/DA").replace(/^\.\//, "")))).toBe(true);
   });
 });
