@@ -1,0 +1,70 @@
+{
+  "name": "tft-set19-game",
+  "version": "1.0.0",
+  "private": true,
+  "author": "TFT Set 19 Standalone",
+  "license": "MIT",
+  "description": "전략적 팀 전투(TFT) 세트 19: 프리즘 투어 (19.2b) — 8인 풀 게임 & 샌드박스 전투 시뮬레이터",
+  "type": "module",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "dev": "vite --port 5180 --strictPort",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --port 5180 --strictPort",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "generate-icon": "node scripts/generate-icon.mjs",
+    "electron:start": "npm run build && electron .",
+    "electron:smoke": "electron . --smoke-test",
+    "pack:win": "npm run build && node scripts/generate-icon.mjs && electron-builder --win portable --x64"
+  },
+  "build": {
+    "appId": "com.tft.set19.game",
+    "productName": "TFT Set 19 Prismatic Tour",
+    "electronDist": "node_modules/electron/dist",
+    "asar": false,
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "package.json",
+      "dist/**/*",
+      "electron/**/*",
+      "build/icon.png",
+      "!node_modules/**/*"
+    ],
+    "win": {
+      "icon": "build/icon.ico",
+      "signAndEditExecutable": false,
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "portable": {
+      "artifactName": "TFT-Set19-Game-${version}-Portable.exe"
+    }
+  },
+  "dependencies": {
+    "lucide-react": "0.511.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "zustand": "5.1.1"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.5",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "4.7.0",
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0",
+    "typescript": "5.9.3",
+    "vite": "6.4.6",
+    "vitest": "3.2.7"
+  }
+}

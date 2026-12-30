@@ -1,0 +1,167 @@
+import React, { useMemo, useState } from "react";
+import { useGameStore } from "@/store/gameStore";
+import { evaluateBoardTraits } from "@/game/traits";
+import { getAugmentDef } from "@/game/augmentsAndGalaxies";
+import type { ActiveTraitSummary } from "@/game/types";
+
+export const TraitSidebar: React.FC = () => {
+  const mode = useGameStore((s) => s.mode);
+  const players = useGameStore((s) => s.players);
+  const humanPlayerId = useGameStore((s) => s.humanPlayerId);
+  const scoutingPlayerId = useGameStore((s) => s.scoutingPlayerId);
+  const sandboxAllyUnits = useGameStore((s) => s.sandboxAllyUnits);
+  const [hoveredTrait, setHoveredTrait] = useState<ActiveTraitSummary | null>(null);
+
+  const viewedPlayer = useMemo(() => {
+    if (mode === "sandbox") return null;
+    return (
+      players.find((p) => p.id === scoutingPlayerId) ??
+      players.find((p) => p.id === humanPlayerId) ??
+      null
+    );
+  }, [mode, players, scoutingPlayerId, humanPlayerId]);
+
+  const boardUnits = useMemo(() => {
+    if (mode === "sandbox") return sandboxAllyUnits;
+    return viewedPlayer ? viewedPlayer.units.filter((u) => u.boardPos !== null) : [];
+  }, [mode, sandboxAllyUnits, viewedPlayer]);
+
+  const traits = useMemo(() => evaluateBoardTraits(boardUnits), [boardUnits]);
+
+  return (
+    <aside className="side-panel side-left">
+      <div className="panel-header">
+        <span>
+          {mode === "sandbox"
+            ? "아군 활성 시너지"
+            : viewedPlayer && !viewedPlayer.isHuman
+              ? `${viewedPlayer.name} 시너지`
+              : "활성 시너지 & 콜라보"}
+        </span>
+        <span style={{ fontSize: 11, color: "#94a3b8" }}>{traits.length}종</span>
+      </div>
+
+      {/* 보유 증강 요약 (토너먼트 모드) */}
+      {mode === "tournament" && viewedPlayer && viewedPlayer.augments.length > 0 && (
+        <div
+          style={{
+            padding: "6px 8px",
+            borderBottom: "1px solid rgba(148,163,184,0.16)",
+            display: "flex",
+            flexDirection: "column",
+            gap: 4,
+          }}
+        >
+          <div style={{ fontSize: 10.5, color: "#c084fc", fontWeight: 800 }}>
+            마법공학 증강 ({viewedPlayer.augments.length}/3)
+          </div>
+          {viewedPlayer.augments.map((augId) => {
+            const def = getAugmentDef(augId);
+            const tierColor =
+              def?.tier === "prismatic"
+                ? "#e879f9"
+                : def?.tier === "gold"
+                  ? "#fbbf24"
+                  : "#cbd5e1";
+            return (
+              <div
+                key={augId}
+                title={def?.descKo}
+                style={{
+                  fontSize: 11,
+                  padding: "3px 6px",
+                  borderRadius: 5,
+                  background: "rgba(15, 23, 42, 0.85)",
+                  border: `1px solid ${tierColor}`,
+                  color: "#f1f5f9",
+                  fontWeight: 700,
+                }}
+              >
+                ✦ {def?.nameKo ?? augId}
+              </div>
+            );
+          })}
+        </div>
+      )}
+
+      <div className="panel-scroll">
+        {traits.length === 0 ? (
+          <div
+            style={{
+              padding: "18px 10px",
+              textAlign: "center",
+              fontSize: 12,
+              color: "#64748b",
+              lineHeight: 1.5,
+            }}
+          >
+            전장에 챔피언을 배치하면 세트 19 시너지와 콜라보 40세트가 자동 계산됩니다.
+          </div>
+        ) : (
+          traits.map((t) => (
+            <div
+              key={t.id}
+              className="trait-row"
+              onMouseEnter={() => setHoveredTrait(t)}
+              onMouseLeave={() => setHoveredTrait(null)}
+            >
+              <div className={`trait-hex trait-${t.tier}`}>{t.count}</div>
+              <div style={{ flex: 1, minWidth: 0 }}>
+                <div
+                  style={{
+                    fontSize: 12,
+                    fontWeight: 800,
+                    color: t.tier === "inactive" ? "#94a3b8" : "#f8fafc",
+                    whiteSpace: "nowrap",
+                    overflow: "hidden",
+                    textOverflow: "ellipsis",
+                  }}
+                >
+                  {t.nameKo}
+                  {t.collabMatch && (
+                    <span style={{ color: "#fde047", marginLeft: 4, fontSize: 10.5 }}>
+                      #{t.collabMatch.groupId}
+                    </span>
+                  )}
+                </div>
+                <div style={{ fontSize: 10.5, color: "#94a3b8", display: "flex", gap: 3, flexWrap: "wrap" }}>
+                  {t.breakpoints.map((bp, i) => (
+                    <React.Fragment key={bp}>
+                      {i > 0 && <span>/</span>}
+                      <span
+                        style={{
+                          fontWeight: bp === t.activeBreakpoint ? 900 : 500,
+                          color: bp === t.activeBreakpoint ? "#fde047" : "#64748b",
+                        }}
+                      >
+                        {bp}
+                      </span>
+                    </React.Fragment>
+                  ))}
+                </div>
+              </div>
+            </div>
+          ))
+        )}
+      </div>
+
+      {/* 하단 상세 툴팁 카드 */}
+      {hoveredTrait && (
+        <div
+          style={{
+            padding: "9px 10px",
+            borderTop: "1px solid rgba(245, 196, 81, 0.35)",
+            background: "rgba(7, 11, 21, 0.96)",
+            fontSize: 11.5,
+            lineHeight: 1.45,
+          }}
+        >
+          <div style={{ fontWeight: 800, color: "#fde047", marginBottom: 3 }}>
+            {hoveredTrait.nameKo} ({hoveredTrait.count})
+          </div>
+          <div style={{ color: "#cbd5e1" }}>{hoveredTrait.descKo}</div>
+        </div>
+      )}
+    </aside>
+  );
+};

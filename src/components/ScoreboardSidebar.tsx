@@ -1,0 +1,298 @@
+import React, { useMemo, useState } from "react";
+import { useGameStore } from "@/store/gameStore";
+import { getChampionDef } from "@/game/champions";
+
+export const ScoreboardSidebar: React.FC = () => {
+  const [tab, setTab] = useState<"standings" | "damage">("standings");
+  const [dmgTeam, setDmgTeam] = useState<"ally" | "enemy">("ally");
+
+  const players = useGameStore((s) => s.players);
+  const humanPlayerId = useGameStore((s) => s.humanPlayerId);
+  const scoutingPlayerId = useGameStore((s) => s.scoutingPlayerId);
+  const currentOpponentId = useGameStore((s) => s.currentOpponentId);
+  const phase = useGameStore((s) => s.phase);
+  const combat = useGameStore((s) => s.combat);
+  const combatTickVersion = useGameStore((s) => s.combatTickVersion);
+  const scoutPlayer = useGameStore((s) => s.scoutPlayer);
+
+  const sortedPlayers = useMemo(() => {
+    return [...players].sort((a, b) => {
+      if (a.eliminatedRank !== null && b.eliminatedRank !== null) {
+        return a.eliminatedRank - b.eliminatedRank;
+      }
+      if (a.eliminatedRank !== null) return 1;
+      if (b.eliminatedRank !== null) return -1;
+      return b.hp - a.hp;
+    });
+  }, [players]);
+
+  const damageRows = useMemo(() => {
+    void combatTickVersion;
+    if (!combat) return [];
+    const filtered = combat.units.filter((u) => u.team === dmgTeam);
+    return filtered
+      .map((u) => ({
+        uid: u.uid,
+        defId: u.defId,
+        star: u.star,
+        phys: u.damageDealtPhysical,
+        magic: u.damageDealtMagic,
+        trueDmg: u.damageDealtTrue,
+        total: u.damageDealtPhysical + u.damageDealtMagic + u.damageDealtTrue,
+        heal: u.healingDone,
+      }))
+      .sort((a, b) => b.total - a.total);
+  }, [combat, combatTickVersion, dmgTeam]);
+
+  const maxTotalDmg = Math.max(1, damageRows[0]?.total ?? 1);
+
+  return (
+    <aside className="side-panel side-right">
+      <div className="panel-header" style={{ padding: "6px 8px", gap: 6 }}>
+        <button
+          className={`hex-btn ${tab === "standings" ? "hex-btn-active" : ""}`}
+          style={{ flex: 1, padding: "4px 6px", fontSize: 11.5 }}
+          onClick={() => setTab("standings")}
+        >
+          8인 현황·정찰
+        </button>
+        <button
+          className={`hex-btn ${tab === "damage" ? "hex-btn-active" : ""}`}
+          style={{ flex: 1, padding: "4px 6px", fontSize: 11.5 }}
+          onClick={() => setTab("damage")}
+        >
+          전투 딜량표
+        </button>
+      </div>
+
+      {tab === "standings" ? (
+        <div className="panel-scroll">
+          {scoutingPlayerId !== humanPlayerId && phase === "planning" && (
+            <button
+              className="hex-btn hex-btn-cyan"
+              style={{ width: "100%", marginBottom: 4 }}
+              onClick={() => scoutPlayer(humanPlayerId)}
+            >
+              ↩ 내 전장으로 복귀 (1)
+            </button>
+          )}
+
+          {sortedPlayers.map((p, idx) => {
+            const isDead = p.eliminatedRank !== null;
+            const isScouting = scoutingPlayerId === p.id;
+            const isFightingNow = phase === "combat" && currentOpponentId === p.id;
+            const interest = Math.min(5, Math.floor(Math.max(0, p.gold) / 10));
+
+            return (
+              <div
+                key={p.id}
+                onClick={() => {
+                  if (phase === "planning" && !isDead) scoutPlayer(p.id);
+                }}
+                style={{
+                  padding: "7px 9px",
+                  borderRadius: 8,
+                  background: isScouting
+                    ? "rgba(14, 116, 144, 0.32)"
+                    : p.isHuman
+                      ? "rgba(245, 158, 11, 0.14)"
+                      : "rgba(15, 23, 42, 0.78)",
+                  border: isFightingNow
+                    ? "1.5px solid #fb7185"
+                    : isScouting
+                      ? "1.5px solid #38bdf8"
+                      : p.isHuman
+                        ? "1.5px solid rgba(245, 196, 81, 0.6)"
+                        : "1px solid rgba(148, 163, 184, 0.18)",
+                  opacity: isDead ? 0.45 : 1,
+                  cursor: phase === "planning" && !isDead ? "pointer" : "default",
+                  display: "flex",
+                  flexDirection: "column",
+                  gap: 4,
+                }}
+              >
+                <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+                  <div style={{ display: "flex", alignItems: "center", gap: 6, minWidth: 0 }}>
+                    <span
+                      style={{
+                        width: 22,
+                        height: 22,
+                        borderRadius: "50%",
+                        background: p.avatarColor,
+                        display: "inline-flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        fontSize: 12,
+                      }}
+                    >
+                      {p.avatarEmoji}
+                    </span>
+                    <div style={{ minWidth: 0 }}>
+                      <div
+                        style={{
+                          fontSize: 12,
+                          fontWeight: 800,
+                          color: p.isHuman ? "#fde68a" : "#f1f5f9",
+                          whiteSpace: "nowrap",
+                          overflow: "hidden",
+                          textOverflow: "ellipsis",
+                        }}
+                      >
+                        {idx + 1}. {p.name}
+                      </div>
+                      <div style={{ fontSize: 10, color: "#94a3b8" }}>
+                        Lv.{p.level} · 이자 +{interest}G
+                        {p.streak >= 2 && (
+                          <span style={{ color: "#fb923c", marginLeft: 4 }}>🔥{p.streak}연승</span>
+                        )}
+                        {p.streak <= -2 && (
+                          <span style={{ color: "#38bdf8", marginLeft: 4 }}>💧{Math.abs(p.streak)}연패</span>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+
+                  <div style={{ textAlign: "right" }}>
+                    <div
+                      style={{
+                        fontSize: 13.5,
+                        fontWeight: 900,
+                        color: isDead
+                          ? "#64748b"
+                          : p.hp <= 25
+                            ? "#fb7185"
+                            : "#f8fafc",
+                      }}
+                    >
+                      {isDead ? `${p.eliminatedRank}위` : p.hp}
+                    </div>
+                    {isFightingNow && (
+                      <span style={{ fontSize: 9.5, color: "#fda4af", fontWeight: 800 }}>교전 중 ⚔</span>
+                    )}
+                  </div>
+                </div>
+
+                {/* 체력 게이지 */}
+                <div
+                  style={{
+                    height: 5,
+                    borderRadius: 99,
+                    background: "rgba(9, 13, 24, 0.9)",
+                    overflow: "hidden",
+                  }}
+                >
+                  <div
+                    style={{
+                      width: `${Math.max(0, Math.min(100, (p.hp / p.maxHp) * 100))}%`,
+                      height: "100%",
+                      background: p.isHuman
+                        ? "linear-gradient(90deg, #f59e0b, #fde047)"
+                        : p.hp <= 25
+                          ? "#f43f5e"
+                          : "#38bdf8",
+                    }}
+                  />
+                </div>
+
+                {/* AI 메타 덱 태그 (정찰 안내) */}
+                {!p.isHuman && !isDead && p.aiCompNameKo && (
+                  <div
+                    style={{
+                      fontSize: 10,
+                      color: "#cbd5e1",
+                      whiteSpace: "nowrap",
+                      overflow: "hidden",
+                      textOverflow: "ellipsis",
+                    }}
+                  >
+                    덱: {p.aiCompNameKo}
+                  </div>
+                )}
+              </div>
+            );
+          })}
+        </div>
+      ) : (
+        <div className="panel-scroll">
+          <div style={{ display: "flex", gap: 6, marginBottom: 4 }}>
+            <button
+              className={`hex-btn ${dmgTeam === "ally" ? "hex-btn-cyan" : ""}`}
+              style={{ flex: 1, fontSize: 11, padding: "3px 6px" }}
+              onClick={() => setDmgTeam("ally")}
+            >
+              아군 딜량
+            </button>
+            <button
+              className={`hex-btn ${dmgTeam === "enemy" ? "hex-btn-crimson" : ""}`}
+              style={{ flex: 1, fontSize: 11, padding: "3px 6px" }}
+              onClick={() => setDmgTeam("enemy")}
+            >
+              적군 딜량
+            </button>
+          </div>
+
+          {damageRows.length === 0 ? (
+            <div style={{ padding: 18, textAlign: "center", fontSize: 12, color: "#64748b" }}>
+              전투가 시작되면 챔피언별 물리/마법/고정 피해량과 회복량이 실시간 집계됩니다.
+            </div>
+          ) : (
+            damageRows.map((row) => {
+              const def = getChampionDef(row.defId);
+              const physW = (row.phys / maxTotalDmg) * 100;
+              const magW = (row.magic / maxTotalDmg) * 100;
+              const trueW = (row.trueDmg / maxTotalDmg) * 100;
+
+              return (
+                <div
+                  key={row.uid}
+                  style={{
+                    padding: "6px 8px",
+                    borderRadius: 7,
+                    background: "rgba(15, 23, 42, 0.8)",
+                    border: "1px solid rgba(148,163,184,0.18)",
+                  }}
+                >
+                  <div
+                    style={{
+                      display: "flex",
+                      justifyContent: "space-between",
+                      fontSize: 11.5,
+                      fontWeight: 700,
+                      marginBottom: 4,
+                    }}
+                  >
+                    <span>
+                      {def?.nameKo ?? row.defId}{" "}
+                      <span style={{ color: "#fde047" }}>{"★".repeat(row.star)}</span>
+                    </span>
+                    <span style={{ color: "#f8fafc", fontWeight: 900 }}>
+                      {row.total.toLocaleString()}
+                    </span>
+                  </div>
+                  <div
+                    style={{
+                      height: 7,
+                      borderRadius: 4,
+                      background: "#090d16",
+                      display: "flex",
+                      overflow: "hidden",
+                    }}
+                  >
+                    <div style={{ width: `${physW}%`, background: "#fb923c" }} title={`물리 ${row.phys}`} />
+                    <div style={{ width: `${magW}%`, background: "#38bdf8" }} title={`마법 ${row.magic}`} />
+                    <div style={{ width: `${trueW}%`, background: "#f8fafc" }} title={`고정 ${row.trueDmg}`} />
+                  </div>
+                  {row.heal > 0 && (
+                    <div style={{ fontSize: 10, color: "#4ade80", marginTop: 2 }}>
+                      치유량 +{row.heal.toLocaleString()}
+                    </div>
+                  )}
+                </div>
+              );
+            })
+          )}
+        </div>
+      )}
+    </aside>
+  );
+};

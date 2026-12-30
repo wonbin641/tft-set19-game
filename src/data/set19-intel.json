@@ -1,0 +1,4463 @@
+{
+  "generatedAt": "2026-12-27T08:16:33.330Z",
+  "setNumber": 19,
+  "effectivePatch": "19.2b",
+  "ddragonVersion": "16.24.1",
+  "sources": {
+    "riotDDragon": "https://ddragon.leagueoflegends.com/cdn/16.24.1/data/ko_KR/",
+    "collabAndArtifacts": "EchoKong24/hadestft (2026-12-27)",
+    "galaxiesAndRules": "EddieH80/dao-tft (2026-12-27)",
+    "krChallengerStats": "carsonhu/tftstats-site (19.2 KR Challenger, 4369 games / 14191 boards)",
+    "combatSimulator": "moreda-a/tft-simulator (19.2b 57 comps / 129 carries)"
+  },
+  "collabSona": "소나",
+  "collabGroups": [
+    {
+      "id": 1,
+      "champions": [
+        "타릭",
+        "카밀",
+        "이즈리얼",
+        "세나",
+        "티버",
+        "문도 박사"
+      ]
+    },
+    {
+      "id": 2,
+      "champions": [
+        "나르",
+        "카밀",
+        "나서스",
+        "유미",
+        "쉬바나"
+      ]
+    },
+    {
+      "id": 3,
+      "champions": [
+        "케넨",
+        "세트",
+        "카서스",
+        "바드",
+        "이블린",
+        "트위스티드 페이트"
+      ]
+    },
+    {
+      "id": 4,
+      "champions": [
+        "릴리아",
+        "카서스",
+        "카밀",
+        "브라움",
+        "오로라"
+      ]
+    },
+    {
+      "id": 5,
+      "champions": [
+        "타릭",
+        "케인",
+        "레나타 글라스크",
+        "바드",
+        "쉬바나"
+      ]
+    },
+    {
+      "id": 6,
+      "champions": [
+        "나르",
+        "케넨",
+        "그라가스",
+        "아무무",
+        "오로라"
+      ]
+    },
+    {
+      "id": 7,
+      "champions": [
+        "케인",
+        "바루스",
+        "카서스",
+        "일라오이",
+        "티버",
+        "그레이브즈"
+      ]
+    },
+    {
+      "id": 8,
+      "champions": [
+        "엘리스",
+        "케인",
+        "카서스",
+        "말자하",
+        "진"
+      ]
+    },
+    {
+      "id": 9,
+      "champions": [
+        "세트",
+        "유나라",
+        "키아나",
+        "브라움",
+        "자야"
+      ]
+    },
+    {
+      "id": 10,
+      "champions": [
+        "케넨",
+        "나르",
+        "이즈리얼",
+        "레나타 글라스크",
+        "이블린",
+        "로크"
+      ]
+    },
+    {
+      "id": 11,
+      "champions": [
+        "케인",
+        "유나라",
+        "나서스",
+        "세나",
+        "이블린",
+        "누누와 윌럼프"
+      ]
+    },
+    {
+      "id": 12,
+      "champions": [
+        "나르",
+        "유나라",
+        "그라가스",
+        "키아나",
+        "신드라",
+        "블라디미르"
+      ]
+    },
+    {
+      "id": 13,
+      "champions": [
+        "바루스",
+        "조이",
+        "나서스",
+        "바드",
+        "드레이븐"
+      ]
+    },
+    {
+      "id": 14,
+      "champions": [
+        "엘리스",
+        "나르",
+        "그라가스",
+        "키아나",
+        "이즈리얼",
+        "징크스"
+      ]
+    },
+    {
+      "id": 15,
+      "champions": [
+        "카타리나",
+        "럭스",
+        "레넥톤",
+        "크산테",
+        "이블린",
+        "렐"
+      ]
+    },
+    {
+      "id": 16,
+      "champions": [
+        "릴리아",
+        "일라오이",
+        "레나타 글라스크",
+        "브라이어",
+        "멜"
+      ]
+    },
+    {
+      "id": 17,
+      "champions": [
+        "카타리나",
+        "조이",
+        "그라가스",
+        "말자하",
+        "가렌"
+      ]
+    },
+    {
+      "id": 18,
+      "champions": [
+        "릴리아",
+        "세트",
+        "레나타 글라스크",
+        "드레이븐",
+        "징크스",
+        "바이"
+      ]
+    },
+    {
+      "id": 19,
+      "champions": [
+        "릴리아",
+        "이즈리얼",
+        "레넥톤",
+        "말자하",
+        "징크스",
+        "제리"
+      ]
+    },
+    {
+      "id": 20,
+      "champions": [
+        "카타리나",
+        "유나라",
+        "레넥톤",
+        "드레이븐",
+        "아리"
+      ]
+    },
+    {
+      "id": 21,
+      "champions": [
+        "카타리나",
+        "타릭",
+        "카서스",
+        "갈리오",
+        "자야"
+      ]
+    },
+    {
+      "id": 22,
+      "champions": [
+        "세트",
+        "조이",
+        "레나타 글라스크",
+        "세나",
+        "티버",
+        "렐"
+      ]
+    },
+    {
+      "id": 23,
+      "champions": [
+        "유나라",
+        "조이",
+        "일라오이",
+        "크산테",
+        "진"
+      ]
+    },
+    {
+      "id": 24,
+      "champions": [
+        "바루스",
+        "럭스",
+        "레넥톤",
+        "브라움",
+        "가렌"
+      ]
+    },
+    {
+      "id": 25,
+      "champions": [
+        "세트",
+        "그라가스",
+        "카서스",
+        "브라이어",
+        "유미"
+      ]
+    },
+    {
+      "id": 26,
+      "champions": [
+        "릴리아",
+        "럭스",
+        "키아나",
+        "바드",
+        "요릭"
+      ]
+    },
+    {
+      "id": 27,
+      "champions": [
+        "엘리스",
+        "그라가스",
+        "레나타 글라스크",
+        "드레이븐",
+        "그레이브즈"
+      ]
+    },
+    {
+      "id": 28,
+      "champions": [
+        "나르",
+        "타릭",
+        "일라오이",
+        "말자하",
+        "아리"
+      ]
+    },
+    {
+      "id": 29,
+      "champions": [
+        "카타리나",
+        "바루스",
+        "일라오이",
+        "세나",
+        "티버",
+        "트위스티드 페이트"
+      ]
+    },
+    {
+      "id": 30,
+      "champions": [
+        "엘리스",
+        "조이",
+        "나서스",
+        "브라움",
+        "요네"
+      ]
+    },
+    {
+      "id": 31,
+      "champions": [
+        "타릭",
+        "바루스",
+        "키아나",
+        "브라이어",
+        "베인",
+        "미스 포츈"
+      ]
+    },
+    {
+      "id": 32,
+      "champions": [
+        "릴리아",
+        "유나라",
+        "이즈리얼",
+        "갈리오",
+        "가렌"
+      ]
+    },
+    {
+      "id": 33,
+      "champions": [
+        "나르",
+        "그라가스",
+        "레넥톤",
+        "크산테",
+        "멜"
+      ]
+    },
+    {
+      "id": 34,
+      "champions": [
+        "케넨",
+        "카서스",
+        "레넥톤",
+        "드레이븐",
+        "요네"
+      ]
+    },
+    {
+      "id": 35,
+      "champions": [
+        "세트",
+        "바루스",
+        "나서스",
+        "말자하",
+        "오로라"
+      ]
+    },
+    {
+      "id": 36,
+      "champions": [
+        "케넨",
+        "조이",
+        "럭스",
+        "갈리오",
+        "이블린",
+        "문도 박사"
+      ]
+    },
+    {
+      "id": 37,
+      "champions": [
+        "카타리나",
+        "릴리아",
+        "카서스",
+        "신드라",
+        "징크스",
+        "누누와 윌럼프"
+      ]
+    },
+    {
+      "id": 38,
+      "champions": [
+        "케인",
+        "레나타 글라스크",
+        "레넥톤",
+        "브라움",
+        "이블린",
+        "문도 박사"
+      ]
+    },
+    {
+      "id": 39,
+      "champions": [
+        "조이",
+        "카밀",
+        "일라오이",
+        "바드",
+        "자야"
+      ]
+    },
+    {
+      "id": 40,
+      "champions": [
+        "엘리스",
+        "카서스",
+        "키아나",
+        "크산테",
+        "아리"
+      ]
+    }
+  ],
+  "galaxies": [
+    {
+      "id": "galaxy-augment-crescendo",
+      "nameKo": "증강 크레센도",
+      "nameEn": "Augment Crescendo",
+      "aliases": [
+        "증강 크레센도",
+        "Augment Crescendo",
+        "크레센도"
+      ],
+      "favoredStyles": [],
+      "slightStyles": [],
+      "favoredUnits": [],
+      "favoredEmblems": false,
+      "unplayableHeroAugment": "gold",
+      "koAdvice": "실버 영웅 증강 덱 소폭 유리 / 2-1 골드 영웅 증강 덱 불가"
+    },
+    {
+      "id": "galaxy-cheaper-levels",
+      "nameKo": "레벨업 할인",
+      "nameEn": "Cheaper Levels",
+      "aliases": [
+        "레벨업 할인",
+        "Cheaper Levels",
+        "저렴한 레벨업"
+      ],
+      "favoredStyles": [
+        "fast-8",
+        "fast-9"
+      ],
+      "slightStyles": [],
+      "favoredUnits": [],
+      "favoredEmblems": false,
+      "unplayableHeroAugment": null,
+      "koAdvice": "패스트 8·패스트 9 운영 강하게 유리"
+    },
+    {
+      "id": "galaxy-golden-gala",
+      "nameKo": "골든 갈라",
+      "nameEn": "Golden Gala",
+      "aliases": [
+        "골든 갈라",
+        "Golden Gala",
+        "황금 갈라"
+      ],
+      "favoredStyles": [],
+      "slightStyles": [],
+      "favoredUnits": [],
+      "favoredEmblems": false,
+      "unplayableHeroAugment": null,
+      "koAdvice": "특정 덱 편향 없음 — 초반 상점과 아이템 각대로 유연하게 운영하세요."
+    },
+    {
+      "id": "galaxy-scouting-party",
+      "nameKo": "정찰 파티",
+      "nameEn": "Scouting Party",
+      "aliases": [
+        "정찰 파티",
+        "Scouting Party",
+        "스카우팅 파티"
+      ],
+      "favoredStyles": [],
+      "slightStyles": [],
+      "favoredUnits": [],
+      "favoredEmblems": false,
+      "unplayableHeroAugment": null,
+      "koAdvice": "특정 덱 편향 없음 — 초반 상점과 아이템 각대로 유연하게 운영하세요."
+    },
+    {
+      "id": "galaxy-completed-item-anvil",
+      "nameKo": "완성 아이템 모루",
+      "nameEn": "Completed Item Anvil",
+      "aliases": [
+        "완성 아이템 모루",
+        "Completed Item Anvil",
+        "완성템 모루"
+      ],
+      "favoredStyles": [],
+      "slightStyles": [],
+      "favoredUnits": [],
+      "favoredEmblems": false,
+      "unplayableHeroAugment": null,
+      "koAdvice": "특정 덱 편향 없음 — 초반 상점과 아이템 각대로 유연하게 운영하세요."
+    },
+    {
+      "id": "galaxy-component-anvils",
+      "nameKo": "조합 아이템 모루",
+      "nameEn": "Component Anvils",
+      "aliases": [
+        "조합 아이템 모루",
+        "Component Anvils",
+        "조합템 모루"
+      ],
+      "favoredStyles": [],
+      "slightStyles": [],
+      "favoredUnits": [],
+      "favoredEmblems": false,
+      "unplayableHeroAugment": null,
+      "koAdvice": "특정 덱 편향 없음 — 초반 상점과 아이템 각대로 유연하게 운영하세요."
+    },
+    {
+      "id": "galaxy-gold-subscription",
+      "nameKo": "골드 구독",
+      "nameEn": "Gold Subscription",
+      "aliases": [
+        "골드 구독",
+        "Gold Subscription"
+      ],
+      "favoredStyles": [
+        "reroll-3",
+        "fast-8",
+        "fast-9"
+      ],
+      "slightStyles": [],
+      "favoredUnits": [],
+      "favoredEmblems": false,
+      "unplayableHeroAugment": null,
+      "koAdvice": "3코 리롤·패스트 8·패스트 9 운영 강하게 유리"
+    },
+    {
+      "id": "galaxy-golden-finale",
+      "nameKo": "골든 피날레",
+      "nameEn": "Golden Finale",
+      "aliases": [
+        "골든 피날레",
+        "Golden Finale",
+        "황금 피날레"
+      ],
+      "favoredStyles": [],
+      "slightStyles": [],
+      "favoredUnits": [],
+      "favoredEmblems": false,
+      "unplayableHeroAugment": null,
+      "koAdvice": "특정 덱 편향 없음 — 초반 상점과 아이템 각대로 유연하게 운영하세요."
+    },
+    {
+      "id": "galaxy-golden-prelude",
+      "nameKo": "골든 프렐류드",
+      "nameEn": "Golden Prelude",
+      "aliases": [
+        "골든 프렐류드",
+        "Golden Prelude",
+        "황금 서곡"
+      ],
+      "favoredStyles": [],
+      "slightStyles": [],
+      "favoredUnits": [],
+      "favoredEmblems": false,
+      "unplayableHeroAugment": null,
+      "koAdvice": "골드 영웅 증강 덱 소폭 유리"
+    },
+    {
+      "id": "galaxy-gwens-gifts",
+      "nameKo": "그웬의 선물",
+      "nameEn": "Gwen's Gifts",
+      "aliases": [
+        "그웬의 선물",
+        "Gwen's Gifts",
+        "Gwens Gifts"
+      ],
+      "favoredStyles": [],
+      "slightStyles": [],
+      "favoredUnits": [],
+      "favoredEmblems": false,
+      "unplayableHeroAugment": null,
+      "koAdvice": "특정 덱 편향 없음 — 초반 상점과 아이템 각대로 유연하게 운영하세요."
+    },
+    {
+      "id": "galaxy-item-forge",
+      "nameKo": "아이템 대장간",
+      "nameEn": "Item Forge",
+      "aliases": [
+        "아이템 대장간",
+        "Item Forge"
+      ],
+      "favoredStyles": [],
+      "slightStyles": [],
+      "favoredUnits": [],
+      "favoredEmblems": false,
+      "unplayableHeroAugment": null,
+      "koAdvice": "특정 덱 편향 없음 — 초반 상점과 아이템 각대로 유연하게 운영하세요."
+    },
+    {
+      "id": "galaxy-reroll-subscription",
+      "nameKo": "리롤 구독",
+      "nameEn": "Reroll Subscription",
+      "aliases": [
+        "리롤 구독",
+        "Reroll Subscription",
+        "새로고침 구독"
+      ],
+      "favoredStyles": [
+        "reroll-1",
+        "reroll-2",
+        "reroll-3"
+      ],
+      "slightStyles": [],
+      "favoredUnits": [
+        "세라핀"
+      ],
+      "favoredEmblems": false,
+      "unplayableHeroAugment": null,
+      "koAdvice": "1코 리롤·2코 리롤·3코 리롤 운영 강하게 유리 / 세라핀 활용 덱 강하게 유리"
+    },
+    {
+      "id": "galaxy-scuttle-party",
+      "nameKo": "바위 게 파티",
+      "nameEn": "Scuttle Party",
+      "aliases": [
+        "바위 게 파티",
+        "Scuttle Party",
+        "바위게 파티",
+        "바위 게 웅덩이"
+      ],
+      "favoredStyles": [
+        "reroll-3",
+        "fast-8",
+        "fast-9"
+      ],
+      "slightStyles": [],
+      "favoredUnits": [],
+      "favoredEmblems": false,
+      "unplayableHeroAugment": null,
+      "koAdvice": "3코 리롤·패스트 8·패스트 9 운영 강하게 유리"
+    },
+    {
+      "id": "galaxy-2-cost-start",
+      "nameKo": "2단계 시작",
+      "nameEn": "2 Cost Start",
+      "aliases": [
+        "2단계 시작",
+        "2 Cost Start",
+        "2코스트 시작"
+      ],
+      "favoredStyles": [],
+      "slightStyles": [
+        "reroll-2"
+      ],
+      "favoredUnits": [],
+      "favoredEmblems": false,
+      "unplayableHeroAugment": null,
+      "koAdvice": "2코 리롤 운영 유리"
+    },
+    {
+      "id": "galaxy-3-cost-start",
+      "nameKo": "3단계 시작",
+      "nameEn": "3 Cost Start",
+      "aliases": [
+        "3단계 시작",
+        "3 Cost Start",
+        "3코스트 시작"
+      ],
+      "favoredStyles": [],
+      "slightStyles": [
+        "reroll-3"
+      ],
+      "favoredUnits": [],
+      "favoredEmblems": false,
+      "unplayableHeroAugment": null,
+      "koAdvice": "3코 리롤 운영 유리"
+    },
+    {
+      "id": "galaxy-upgraded-start",
+      "nameKo": "업그레이드 시작",
+      "nameEn": "Upgraded Start",
+      "aliases": [
+        "업그레이드 시작",
+        "Upgraded Start",
+        "2성 시작"
+      ],
+      "favoredStyles": [],
+      "slightStyles": [
+        "reroll-1"
+      ],
+      "favoredUnits": [],
+      "favoredEmblems": false,
+      "unplayableHeroAugment": null,
+      "koAdvice": "1코 리롤 운영 유리"
+    },
+    {
+      "id": "galaxy-beat-drop",
+      "nameKo": "비트 드롭",
+      "nameEn": "Beat Drop",
+      "aliases": [
+        "비트 드롭",
+        "Beat Drop"
+      ],
+      "favoredStyles": [],
+      "slightStyles": [],
+      "favoredUnits": [],
+      "favoredEmblems": false,
+      "unplayableHeroAugment": null,
+      "koAdvice": "특정 덱 편향 없음 — 초반 상점과 아이템 각대로 유연하게 운영하세요."
+    },
+    {
+      "id": "galaxy-emblem-ensemble",
+      "nameKo": "상징의 향연",
+      "nameEn": "Emblem Ensemble",
+      "aliases": [
+        "상징의 향연",
+        "Emblem Ensemble",
+        "상징 앙상블"
+      ],
+      "favoredStyles": [],
+      "slightStyles": [],
+      "favoredUnits": [],
+      "favoredEmblems": true,
+      "unplayableHeroAugment": null,
+      "koAdvice": "상징 활용 덱 강하게 유리"
+    },
+    {
+      "id": "galaxy-prismatic-finale",
+      "nameKo": "프리즘 피날레",
+      "nameEn": "Prismatic Finale",
+      "aliases": [
+        "프리즘 피날레",
+        "Prismatic Finale"
+      ],
+      "favoredStyles": [],
+      "slightStyles": [],
+      "favoredUnits": [],
+      "favoredEmblems": false,
+      "unplayableHeroAugment": null,
+      "koAdvice": "특정 덱 편향 없음 — 초반 상점과 아이템 각대로 유연하게 운영하세요."
+    },
+    {
+      "id": "galaxy-prismatic-opener",
+      "nameKo": "프리즘 오프너",
+      "nameEn": "Prismatic Opener",
+      "aliases": [
+        "프리즘 오프너",
+        "Prismatic Opener",
+        "프리즘 서곡"
+      ],
+      "favoredStyles": [],
+      "slightStyles": [],
+      "favoredUnits": [],
+      "favoredEmblems": false,
+      "unplayableHeroAugment": "any",
+      "koAdvice": "영웅 증강 덱 선택 불가(프리즘 시작)"
+    },
+    {
+      "id": "galaxy-prismatic-party",
+      "nameKo": "프리즘 파티",
+      "nameEn": "Prismatic Party",
+      "aliases": [
+        "프리즘 파티",
+        "Prismatic Party"
+      ],
+      "favoredStyles": [],
+      "slightStyles": [
+        "reroll-3",
+        "fast-8",
+        "fast-9"
+      ],
+      "favoredUnits": [],
+      "favoredEmblems": false,
+      "unplayableHeroAugment": null,
+      "koAdvice": "3코 리롤·패스트 8·패스트 9 운영 유리"
+    },
+    {
+      "id": "galaxy-star-attraction",
+      "nameKo": "스타 어트랙션",
+      "nameEn": "Star Attraction",
+      "aliases": [
+        "스타 어트랙션",
+        "Star Attraction",
+        "별의 매력"
+      ],
+      "favoredStyles": [
+        "fast-8",
+        "fast-9"
+      ],
+      "slightStyles": [],
+      "favoredUnits": [],
+      "favoredEmblems": false,
+      "unplayableHeroAugment": null,
+      "koAdvice": "패스트 8·패스트 9 운영 강하게 유리"
+    },
+    {
+      "id": "galaxy-lucky-treasure",
+      "nameKo": "행운의 보물",
+      "nameEn": "Lucky Treasure",
+      "aliases": [
+        "행운의 보물",
+        "Lucky Treasure"
+      ],
+      "favoredStyles": [],
+      "slightStyles": [
+        "reroll-1",
+        "reroll-2",
+        "reroll-3"
+      ],
+      "favoredUnits": [],
+      "favoredEmblems": false,
+      "unplayableHeroAugment": null,
+      "koAdvice": "1코 리롤·2코 리롤·3코 리롤 운영 유리"
+    },
+    {
+      "id": "galaxy-prismatic-tour",
+      "nameKo": "프리즘 투어",
+      "nameEn": "Prismatic Tour",
+      "aliases": [
+        "프리즘 투어",
+        "Prismatic Tour"
+      ],
+      "favoredStyles": [
+        "reroll-3",
+        "fast-8",
+        "fast-9"
+      ],
+      "slightStyles": [],
+      "favoredUnits": [],
+      "favoredEmblems": false,
+      "unplayableHeroAugment": null,
+      "koAdvice": "3코 리롤·패스트 8·패스트 9 운영 강하게 유리"
+    },
+    {
+      "id": "galaxy-superstar",
+      "nameKo": "슈퍼스타",
+      "nameEn": "Superstar",
+      "aliases": [
+        "슈퍼스타",
+        "Superstar"
+      ],
+      "favoredStyles": [],
+      "slightStyles": [
+        "fast-8",
+        "fast-9"
+      ],
+      "favoredUnits": [],
+      "favoredEmblems": false,
+      "unplayableHeroAugment": null,
+      "koAdvice": "패스트 8·패스트 9 운영 유리"
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "DA_Artifact_TitanicHydra",
+      "nameKo": "거대한 히드라",
+      "tier": "S",
+      "krAvgPlacement": 3.44,
+      "krTop4Rate": 67.2,
+      "krGames": 137,
+      "holders": [
+        {
+          "champion": "바이",
+          "priority": "최우선",
+          "pairItems": [
+            "피바라기",
+            "스테락의 도전"
+          ]
+        },
+        {
+          "champion": "스미치",
+          "priority": "추천",
+          "pairItems": [
+            "피바라기",
+            "밤의 끝자락"
+          ]
+        },
+        {
+          "champion": "요네",
+          "priority": "추천",
+          "pairItems": [
+            "피바라기",
+            "거인의 결의"
+          ]
+        },
+        {
+          "champion": "브라이어",
+          "priority": "차선",
+          "pairItems": [
+            "피바라기",
+            "거인의 결의"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DA_Artifact_HorizonFocus",
+      "nameKo": "지평선의 초점",
+      "tier": "S",
+      "krAvgPlacement": 3.76,
+      "krTop4Rate": 66.7,
+      "krGames": 108,
+      "holders": [
+        {
+          "champion": "갈리오",
+          "priority": "최우선",
+          "pairItems": [
+            "가고일 돌갑옷",
+            "워모그의 갑옷"
+          ]
+        },
+        {
+          "champion": "레오나",
+          "priority": "추천",
+          "pairItems": [
+            "가고일 돌갑옷",
+            "정령의 형상"
+          ]
+        },
+        {
+          "champion": "자크",
+          "priority": "추천",
+          "pairItems": [
+            "워모그의 갑옷",
+            "정령의 형상"
+          ]
+        },
+        {
+          "champion": "렐",
+          "priority": "차선",
+          "pairItems": [
+            "가고일 돌갑옷",
+            "수호자의 맹세"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DA_Artifact_SilvermereDawn",
+      "nameKo": "은빛 여명",
+      "tier": "S",
+      "krAvgPlacement": 3.59,
+      "krTop4Rate": 67,
+      "krGames": 103,
+      "holders": [
+        {
+          "champion": "스미치",
+          "priority": "최우선",
+          "pairItems": [
+            "피바라기",
+            "스테락의 도전"
+          ]
+        },
+        {
+          "champion": "바이",
+          "priority": "추천",
+          "pairItems": [
+            "스테락의 도전",
+            "밤의 끝자락"
+          ]
+        },
+        {
+          "champion": "리 신",
+          "priority": "추천",
+          "pairItems": [
+            "스테락의 도전",
+            "밤의 끝자락"
+          ]
+        },
+        {
+          "champion": "야스오",
+          "priority": "차선",
+          "pairItems": [
+            "밤의 끝자락",
+            "정의의 손길"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DA_Artifact_GamblersBlade",
+      "nameKo": "도박꾼의 칼날",
+      "tier": "S",
+      "krAvgPlacement": 3.51,
+      "krTop4Rate": 67.6,
+      "krGames": 488,
+      "holders": [
+        {
+          "champion": "카이사",
+          "priority": "최우선",
+          "pairItems": [
+            "구인수의 격노검",
+            "크라켄의 분노"
+          ]
+        },
+        {
+          "champion": "트위스티드 페이트",
+          "priority": "추천",
+          "pairItems": [
+            "구인수의 격노검",
+            "마법공학 총검"
+          ]
+        },
+        {
+          "champion": "멜",
+          "priority": "추천",
+          "pairItems": [
+            "쇼진의 창",
+            "구인수의 격노검"
+          ]
+        },
+        {
+          "champion": "징크스",
+          "priority": "차선",
+          "pairItems": [
+            "구인수의 격노검",
+            "무한의 대검"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DA_Artifact_Dawncore",
+      "nameKo": "새벽심장",
+      "tier": "A",
+      "krAvgPlacement": 3.67,
+      "krTop4Rate": 66.3,
+      "krGames": 190,
+      "holders": [
+        {
+          "champion": "아리",
+          "priority": "최우선",
+          "pairItems": [
+            "보석 건틀릿",
+            "라바돈의 죽음모자"
+          ]
+        },
+        {
+          "champion": "멜",
+          "priority": "추천",
+          "pairItems": [
+            "보석 건틀릿",
+            "대천사의 지팡이"
+          ]
+        },
+        {
+          "champion": "오로라",
+          "priority": "추천",
+          "pairItems": [
+            "보석 건틀릿",
+            "모렐로노미콘"
+          ]
+        },
+        {
+          "champion": "블라디미르",
+          "priority": "차선",
+          "pairItems": [
+            "보석 건틀릿",
+            "대천사의 지팡이"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DA_Artifact_GoldCollector",
+      "nameKo": "황금 징수의 총",
+      "tier": "A",
+      "krAvgPlacement": 3.89,
+      "krTop4Rate": 62.4,
+      "krGames": 471,
+      "holders": [
+        {
+          "champion": "진",
+          "priority": "최우선",
+          "pairItems": [
+            "무한의 대검",
+            "최후의 속삭임"
+          ]
+        },
+        {
+          "champion": "미스 포츈",
+          "priority": "추천",
+          "pairItems": [
+            "무한의 대검",
+            "최후의 속삭임"
+          ]
+        },
+        {
+          "champion": "징크스",
+          "priority": "추천",
+          "pairItems": [
+            "무한의 대검",
+            "구인수의 격노검"
+          ]
+        },
+        {
+          "champion": "드레이븐",
+          "priority": "차선",
+          "pairItems": [
+            "무한의 대검",
+            "최후의 속삭임"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DA_Artifact_StatikkShiv",
+      "nameKo": "스태틱의 단검",
+      "tier": "A",
+      "krAvgPlacement": 3.96,
+      "krTop4Rate": 63.7,
+      "krGames": 80,
+      "holders": [
+        {
+          "champion": "트위스티드 페이트",
+          "priority": "최우선",
+          "pairItems": [
+            "구인수의 격노검",
+            "보석 건틀릿"
+          ]
+        },
+        {
+          "champion": "케일",
+          "priority": "추천",
+          "pairItems": [
+            "구인수의 격노검",
+            "내셔의 이빨"
+          ]
+        },
+        {
+          "champion": "제리",
+          "priority": "추천",
+          "pairItems": [
+            "구인수의 격노검",
+            "최후의 속삭임"
+          ]
+        },
+        {
+          "champion": "카이사",
+          "priority": "차선",
+          "pairItems": [
+            "구인수의 격노검",
+            "쇼진의 창"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DA_Artifact_LichBane",
+      "nameKo": "리치베인",
+      "tier": "A",
+      "krAvgPlacement": 3.7,
+      "krTop4Rate": 64.1,
+      "krGames": 145,
+      "holders": [
+        {
+          "champion": "아리",
+          "priority": "최우선",
+          "pairItems": [
+            "푸른 파수꾼",
+            "보석 건틀릿"
+          ]
+        },
+        {
+          "champion": "이블린",
+          "priority": "추천",
+          "pairItems": [
+            "정의의 손길",
+            "보석 건틀릿"
+          ]
+        },
+        {
+          "champion": "그웬",
+          "priority": "추천",
+          "pairItems": [
+            "정의의 손길",
+            "보석 건틀릿"
+          ]
+        },
+        {
+          "champion": "럭스",
+          "priority": "차선",
+          "pairItems": [
+            "쇼진의 창",
+            "보석 건틀릿"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DA_Artifact_HellfireHatchet",
+      "nameKo": "지옥불 손도끼",
+      "tier": "A",
+      "krAvgPlacement": 3.98,
+      "krTop4Rate": 65.6,
+      "krGames": 125,
+      "holders": [
+        {
+          "champion": "스미치",
+          "priority": "최우선",
+          "pairItems": [
+            "거인의 결의",
+            "밤의 끝자락"
+          ]
+        },
+        {
+          "champion": "브라이어",
+          "priority": "추천",
+          "pairItems": [
+            "거인의 결의",
+            "무한의 대검"
+          ]
+        },
+        {
+          "champion": "요네",
+          "priority": "추천",
+          "pairItems": [
+            "거인의 결의",
+            "스테락의 도전"
+          ]
+        },
+        {
+          "champion": "바이",
+          "priority": "차선",
+          "pairItems": [
+            "스테락의 도전",
+            "거인의 결의"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DA_Artifact_BlightingJewel",
+      "nameKo": "역병의 보석",
+      "tier": "A",
+      "krAvgPlacement": 4.1,
+      "krTop4Rate": 57.2,
+      "krGames": 138,
+      "holders": [
+        {
+          "champion": "멜",
+          "priority": "최우선",
+          "pairItems": [
+            "보석 건틀릿",
+            "대천사의 지팡이"
+          ]
+        },
+        {
+          "champion": "말자하",
+          "priority": "추천",
+          "pairItems": [
+            "모렐로노미콘",
+            "대천사의 지팡이"
+          ]
+        },
+        {
+          "champion": "블라디미르",
+          "priority": "추천",
+          "pairItems": [
+            "대천사의 지팡이",
+            "보석 건틀릿"
+          ]
+        },
+        {
+          "champion": "티모",
+          "priority": "차선",
+          "pairItems": [
+            "모렐로노미콘",
+            "쇼진의 창"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DA_Artifact_EternalPact",
+      "nameKo": "영원한 서약",
+      "tier": "A",
+      "krAvgPlacement": 4.07,
+      "krTop4Rate": 60.3,
+      "krGames": 116,
+      "holders": [
+        {
+          "champion": "블라디미르",
+          "priority": "최우선",
+          "pairItems": [
+            "보석 건틀릿",
+            "대천사의 지팡이"
+          ]
+        },
+        {
+          "champion": "멜",
+          "priority": "추천",
+          "pairItems": [
+            "보석 건틀릿",
+            "내셔의 이빨"
+          ]
+        },
+        {
+          "champion": "아리",
+          "priority": "추천",
+          "pairItems": [
+            "보석 건틀릿",
+            "내셔의 이빨"
+          ]
+        },
+        {
+          "champion": "탈리야",
+          "priority": "차선",
+          "pairItems": [
+            "보석 건틀릿",
+            "쇼진의 창"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DA_Item_Artifact_TalismanOfAscension",
+      "nameKo": "승천의 부적",
+      "tier": "A",
+      "krAvgPlacement": 3.23,
+      "krTop4Rate": 75,
+      "krGames": 48,
+      "holders": [
+        {
+          "champion": "문도 박사",
+          "priority": "최우선",
+          "pairItems": [
+            "워모그의 갑옷",
+            "정령의 형상"
+          ]
+        },
+        {
+          "champion": "쉬바나",
+          "priority": "추천",
+          "pairItems": [
+            "워모그의 갑옷",
+            "가고일 돌갑옷"
+          ]
+        },
+        {
+          "champion": "자크",
+          "priority": "추천",
+          "pairItems": [
+            "워모그의 갑옷",
+            "정령의 형상"
+          ]
+        },
+        {
+          "champion": "갈리오",
+          "priority": "차선",
+          "pairItems": [
+            "가고일 돌갑옷",
+            "워모그의 갑옷"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DA_Artifact_Fishbones",
+      "nameKo": "생선대가리",
+      "tier": "B",
+      "krAvgPlacement": 4.75,
+      "krTop4Rate": 47.4,
+      "krGames": 97,
+      "holders": [
+        {
+          "champion": "진",
+          "priority": "최우선",
+          "pairItems": [
+            "무한의 대검",
+            "최후의 속삭임"
+          ]
+        },
+        {
+          "champion": "드레이븐",
+          "priority": "추천",
+          "pairItems": [
+            "무한의 대검",
+            "구인수의 격노검"
+          ]
+        },
+        {
+          "champion": "아펠리오스",
+          "priority": "추천",
+          "pairItems": [
+            "구인수의 격노검",
+            "무한의 대검"
+          ]
+        },
+        {
+          "champion": "징크스",
+          "priority": "차선",
+          "pairItems": [
+            "구인수의 격노검",
+            "무한의 대검"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DA_Artifact_SeekersArmguard",
+      "nameKo": "추적자의 팔목 보호대",
+      "tier": "B",
+      "krAvgPlacement": 4.08,
+      "krTop4Rate": 55.1,
+      "krGames": 89,
+      "holders": [
+        {
+          "champion": "그웬",
+          "priority": "최우선",
+          "pairItems": [
+            "보석 건틀릿",
+            "정의의 손길"
+          ]
+        },
+        {
+          "champion": "이블린",
+          "priority": "추천",
+          "pairItems": [
+            "보석 건틀릿",
+            "정의의 손길"
+          ]
+        },
+        {
+          "champion": "잭스",
+          "priority": "추천",
+          "pairItems": [
+            "거인의 결의",
+            "쇼진의 창"
+          ]
+        },
+        {
+          "champion": "블라디미르",
+          "priority": "차선",
+          "pairItems": [
+            "보석 건틀릿",
+            "대천사의 지팡이"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DA_Artifact_MogulsMail",
+      "nameKo": "거물의 갑옷",
+      "tier": "B",
+      "krAvgPlacement": 4.24,
+      "krTop4Rate": 54.7,
+      "krGames": 225,
+      "holders": [
+        {
+          "champion": "갈리오",
+          "priority": "최우선",
+          "pairItems": [
+            "가고일 돌갑옷",
+            "정령의 형상"
+          ]
+        },
+        {
+          "champion": "레오나",
+          "priority": "추천",
+          "pairItems": [
+            "가고일 돌갑옷",
+            "워모그의 갑옷"
+          ]
+        },
+        {
+          "champion": "문도 박사",
+          "priority": "추천",
+          "pairItems": [
+            "정령의 형상",
+            "워모그의 갑옷"
+          ]
+        },
+        {
+          "champion": "크산테",
+          "priority": "차선",
+          "pairItems": [
+            "가고일 돌갑옷",
+            "워모그의 갑옷"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DA_Artifact_LightshieldCrest",
+      "nameKo": "라이트실드 문장",
+      "tier": "B",
+      "krAvgPlacement": 4.26,
+      "krTop4Rate": 55,
+      "krGames": 169,
+      "holders": [
+        {
+          "champion": "레오나",
+          "priority": "최우선",
+          "pairItems": [
+            "가고일 돌갑옷",
+            "덤불 조끼"
+          ]
+        },
+        {
+          "champion": "갈리오",
+          "priority": "추천",
+          "pairItems": [
+            "가고일 돌갑옷",
+            "용의 발톱"
+          ]
+        },
+        {
+          "champion": "브라움",
+          "priority": "추천",
+          "pairItems": [
+            "가고일 돌갑옷",
+            "덤불 조끼"
+          ]
+        },
+        {
+          "champion": "크산테",
+          "priority": "차선",
+          "pairItems": [
+            "가고일 돌갑옷",
+            "용의 발톱"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DA_Artifact_NavoriFlickerblade",
+      "nameKo": "명멸검",
+      "tier": "B",
+      "krAvgPlacement": 3.62,
+      "krTop4Rate": 66.1,
+      "krGames": 109,
+      "holders": [
+        {
+          "champion": "트위스티드 페이트",
+          "priority": "최우선",
+          "pairItems": [
+            "마법공학 총검",
+            "보석 건틀릿"
+          ]
+        },
+        {
+          "champion": "카이사",
+          "priority": "추천",
+          "pairItems": [
+            "크라켄의 분노",
+            "무한의 대검"
+          ]
+        },
+        {
+          "champion": "케일",
+          "priority": "추천",
+          "pairItems": [
+            "내셔의 이빨",
+            "보석 건틀릿"
+          ]
+        },
+        {
+          "champion": "징크스",
+          "priority": "차선",
+          "pairItems": [
+            "무한의 대검",
+            "최후의 속삭임"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DA_Artifact_WitsEnd",
+      "nameKo": "마법사의 최후",
+      "tier": "B",
+      "krAvgPlacement": 3.9,
+      "krTop4Rate": 61.1,
+      "krGames": 90,
+      "holders": [
+        {
+          "champion": "잭스",
+          "priority": "최우선",
+          "pairItems": [
+            "거인의 결의",
+            "쇼진의 창"
+          ]
+        },
+        {
+          "champion": "요네",
+          "priority": "추천",
+          "pairItems": [
+            "거인의 결의",
+            "스테락의 도전"
+          ]
+        },
+        {
+          "champion": "바이",
+          "priority": "추천",
+          "pairItems": [
+            "거인의 결의",
+            "스테락의 도전"
+          ]
+        },
+        {
+          "champion": "브라이어",
+          "priority": "차선",
+          "pairItems": [
+            "거인의 결의",
+            "무한의 대검"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DA_Artifact_Hullcrusher",
+      "nameKo": "선체분쇄자",
+      "tier": "B",
+      "krAvgPlacement": 4.1,
+      "krTop4Rate": 58.4,
+      "krGames": 77,
+      "holders": [
+        {
+          "champion": "갈리오",
+          "priority": "최우선",
+          "pairItems": [
+            "가고일 돌갑옷",
+            "정령의 형상"
+          ]
+        },
+        {
+          "champion": "문도 박사",
+          "priority": "추천",
+          "pairItems": [
+            "워모그의 갑옷",
+            "정령의 형상"
+          ]
+        },
+        {
+          "champion": "쉬바나",
+          "priority": "추천",
+          "pairItems": [
+            "가고일 돌갑옷",
+            "정령의 형상"
+          ]
+        },
+        {
+          "champion": "렐",
+          "priority": "차선",
+          "pairItems": [
+            "가고일 돌갑옷",
+            "수호자의 맹세"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DA_Artifact_Mittens",
+      "nameKo": "방한 장갑",
+      "tier": "B",
+      "krAvgPlacement": 4.01,
+      "krTop4Rate": 61.9,
+      "krGames": 97,
+      "holders": [
+        {
+          "champion": "스미치",
+          "priority": "최우선",
+          "pairItems": [
+            "피바라기",
+            "밤의 끝자락"
+          ]
+        },
+        {
+          "champion": "브라이어",
+          "priority": "추천",
+          "pairItems": [
+            "피바라기",
+            "무한의 대검"
+          ]
+        },
+        {
+          "champion": "카이사",
+          "priority": "추천",
+          "pairItems": [
+            "구인수의 격노검",
+            "무한의 대검"
+          ]
+        },
+        {
+          "champion": "파이크",
+          "priority": "차선",
+          "pairItems": [
+            "무한의 대검",
+            "밤의 끝자락"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DA_Artifact_Manazane",
+      "nameKo": "마나자네",
+      "tier": "B",
+      "krAvgPlacement": 4.01,
+      "krTop4Rate": 57.1,
+      "krGames": 133,
+      "holders": [
+        {
+          "champion": "미스 포츈",
+          "priority": "최우선",
+          "pairItems": [
+            "무한의 대검",
+            "최후의 속삭임"
+          ]
+        },
+        {
+          "champion": "오로라",
+          "priority": "추천",
+          "pairItems": [
+            "보석 건틀릿",
+            "라바돈의 죽음모자"
+          ]
+        },
+        {
+          "champion": "탈리야",
+          "priority": "추천",
+          "pairItems": [
+            "보석 건틀릿",
+            "라바돈의 죽음모자"
+          ]
+        },
+        {
+          "champion": "멜",
+          "priority": "차선",
+          "pairItems": [
+            "보석 건틀릿",
+            "라바돈의 죽음모자"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DA_Artifact_DeathsDefiance",
+      "nameKo": "죽음의 저항",
+      "tier": "B",
+      "krAvgPlacement": 3.78,
+      "krTop4Rate": 68.3,
+      "krGames": 60,
+      "holders": [
+        {
+          "champion": "스미치",
+          "priority": "최우선",
+          "pairItems": [
+            "스테락의 도전",
+            "거인의 결의"
+          ]
+        },
+        {
+          "champion": "바이",
+          "priority": "추천",
+          "pairItems": [
+            "스테락의 도전",
+            "거인의 결의"
+          ]
+        },
+        {
+          "champion": "브라이어",
+          "priority": "추천",
+          "pairItems": [
+            "거인의 결의",
+            "무한의 대검"
+          ]
+        },
+        {
+          "champion": "야스오",
+          "priority": "차선",
+          "pairItems": [
+            "무한의 대검",
+            "거인의 결의"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DA_Artifact_RapidFireCannon",
+      "nameKo": "고속 연사포",
+      "tier": "B",
+      "krAvgPlacement": 4.35,
+      "krTop4Rate": 53.5,
+      "krGames": 86,
+      "holders": [
+        {
+          "champion": "모데카이저",
+          "priority": "최우선",
+          "pairItems": [
+            "내셔의 이빨",
+            "보석 건틀릿"
+          ]
+        },
+        {
+          "champion": "요네",
+          "priority": "추천",
+          "pairItems": [
+            "피바라기",
+            "거인의 결의"
+          ]
+        },
+        {
+          "champion": "그웬",
+          "priority": "추천",
+          "pairItems": [
+            "보석 건틀릿",
+            "정의의 손길"
+          ]
+        },
+        {
+          "champion": "브라이어",
+          "priority": "차선",
+          "pairItems": [
+            "무한의 대검",
+            "피바라기"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DA_Artifact_CappaJuice",
+      "nameKo": "카파 주스",
+      "tier": "C",
+      "krAvgPlacement": 3.93,
+      "krTop4Rate": 59.5,
+      "krGames": 42,
+      "holders": [
+        {
+          "champion": "카이사",
+          "priority": "최우선",
+          "pairItems": [
+            "구인수의 격노검",
+            "무한의 대검"
+          ]
+        },
+        {
+          "champion": "트위스티드 페이트",
+          "priority": "추천",
+          "pairItems": [
+            "구인수의 격노검",
+            "보석 건틀릿"
+          ]
+        },
+        {
+          "champion": "징크스",
+          "priority": "추천",
+          "pairItems": [
+            "구인수의 격노검",
+            "무한의 대검"
+          ]
+        },
+        {
+          "champion": "아칼리",
+          "priority": "차선",
+          "pairItems": [
+            "정의의 손길",
+            "밤의 끝자락"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DA_Artifact_AegisOfDawn",
+      "nameKo": "새벽의 방패",
+      "tier": "C",
+      "krAvgPlacement": 3.95,
+      "krTop4Rate": 59.3,
+      "krGames": 59,
+      "holders": [
+        {
+          "champion": "레오나",
+          "priority": "최우선",
+          "pairItems": [
+            "가고일 돌갑옷",
+            "워모그의 갑옷"
+          ]
+        },
+        {
+          "champion": "갈리오",
+          "priority": "추천",
+          "pairItems": [
+            "가고일 돌갑옷",
+            "워모그의 갑옷"
+          ]
+        },
+        {
+          "champion": "브라움",
+          "priority": "추천",
+          "pairItems": [
+            "가고일 돌갑옷",
+            "정령의 형상"
+          ]
+        },
+        {
+          "champion": "크산테",
+          "priority": "차선",
+          "pairItems": [
+            "가고일 돌갑옷",
+            "워모그의 갑옷"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DA_Artifact_VoidGauntlet",
+      "nameKo": "공허 건틀릿",
+      "tier": "C",
+      "krAvgPlacement": 3.52,
+      "krTop4Rate": 70.5,
+      "krGames": 44,
+      "holders": [
+        {
+          "champion": "문도 박사",
+          "priority": "최우선",
+          "pairItems": [
+            "워모그의 갑옷",
+            "정령의 형상"
+          ]
+        },
+        {
+          "champion": "갈리오",
+          "priority": "추천",
+          "pairItems": [
+            "가고일 돌갑옷",
+            "워모그의 갑옷"
+          ]
+        },
+        {
+          "champion": "쉬바나",
+          "priority": "추천",
+          "pairItems": [
+            "가고일 돌갑옷",
+            "정령의 형상"
+          ]
+        },
+        {
+          "champion": "자크",
+          "priority": "차선",
+          "pairItems": [
+            "워모그의 갑옷",
+            "정령의 형상"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DA_Artifact_TheIndomitable",
+      "nameKo": "불굴",
+      "tier": "C",
+      "krAvgPlacement": 4.52,
+      "krTop4Rate": 49.5,
+      "krGames": 109,
+      "holders": [
+        {
+          "champion": "문도 박사",
+          "priority": "최우선",
+          "pairItems": [
+            "정령의 형상",
+            "가고일 돌갑옷"
+          ]
+        },
+        {
+          "champion": "갈리오",
+          "priority": "추천",
+          "pairItems": [
+            "가고일 돌갑옷",
+            "정령의 형상"
+          ]
+        },
+        {
+          "champion": "쉬바나",
+          "priority": "추천",
+          "pairItems": [
+            "가고일 돌갑옷",
+            "정령의 형상"
+          ]
+        },
+        {
+          "champion": "누누와 윌럼프",
+          "priority": "차선",
+          "pairItems": [
+            "정령의 형상",
+            "워모그의 갑옷"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DA_Artifact_AegisOfDusk",
+      "nameKo": "황혼의 방패",
+      "tier": "C",
+      "krAvgPlacement": 4.55,
+      "krTop4Rate": 50,
+      "krGames": 40,
+      "holders": [
+        {
+          "champion": "갈리오",
+          "priority": "최우선",
+          "pairItems": [
+            "가고일 돌갑옷",
+            "워모그의 갑옷"
+          ]
+        },
+        {
+          "champion": "레오나",
+          "priority": "추천",
+          "pairItems": [
+            "가고일 돌갑옷",
+            "정령의 형상"
+          ]
+        },
+        {
+          "champion": "쉬바나",
+          "priority": "추천",
+          "pairItems": [
+            "가고일 돌갑옷",
+            "정령의 형상"
+          ]
+        },
+        {
+          "champion": "렐",
+          "priority": "차선",
+          "pairItems": [
+            "가고일 돌갑옷",
+            "수호자의 맹세"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DA_Artifact_InfinityForce",
+      "nameKo": "무한한 삼위일체",
+      "tier": "C",
+      "krAvgPlacement": 4.38,
+      "krTop4Rate": 47.9,
+      "krGames": 96,
+      "holders": [
+        {
+          "champion": "잭스",
+          "priority": "최우선",
+          "pairItems": [
+            "거인의 결의",
+            "피바라기"
+          ]
+        },
+        {
+          "champion": "바이",
+          "priority": "추천",
+          "pairItems": [
+            "피바라기",
+            "스테락의 도전"
+          ]
+        },
+        {
+          "champion": "요네",
+          "priority": "추천",
+          "pairItems": [
+            "피바라기",
+            "거인의 결의"
+          ]
+        },
+        {
+          "champion": "스미치",
+          "priority": "차선",
+          "pairItems": [
+            "피바라기",
+            "밤의 끝자락"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DA_Artifact_LudensTempest",
+      "nameKo": "루덴의 폭풍",
+      "tier": "C",
+      "krAvgPlacement": 3.95,
+      "krTop4Rate": 59.5,
+      "krGames": 37,
+      "holders": [
+        {
+          "champion": "아리",
+          "priority": "최우선",
+          "pairItems": [
+            "보석 건틀릿",
+            "라바돈의 죽음모자"
+          ]
+        },
+        {
+          "champion": "진",
+          "priority": "추천",
+          "pairItems": [
+            "무한의 대검",
+            "최후의 속삭임"
+          ]
+        },
+        {
+          "champion": "탈리야",
+          "priority": "추천",
+          "pairItems": [
+            "보석 건틀릿",
+            "쇼진의 창"
+          ]
+        },
+        {
+          "champion": "이블린",
+          "priority": "차선",
+          "pairItems": [
+            "보석 건틀릿",
+            "정의의 손길"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DA_Artifact_ForbiddenIdol",
+      "nameKo": "금지된 우상",
+      "tier": "C",
+      "krAvgPlacement": 4.44,
+      "krTop4Rate": 47.9,
+      "krGames": 48,
+      "holders": [
+        {
+          "champion": "가렌",
+          "priority": "최우선",
+          "pairItems": [
+            "정령의 형상",
+            "가고일 돌갑옷"
+          ]
+        },
+        {
+          "champion": "레오나",
+          "priority": "추천",
+          "pairItems": [
+            "가고일 돌갑옷",
+            "정령의 형상"
+          ]
+        },
+        {
+          "champion": "라칸",
+          "priority": "추천",
+          "pairItems": [
+            "가고일 돌갑옷",
+            "정령의 형상"
+          ]
+        },
+        {
+          "champion": "크산테",
+          "priority": "차선",
+          "pairItems": [
+            "가고일 돌갑옷",
+            "정령의 형상"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DA_Artifact_ZhonyasParadox",
+      "nameKo": "존야의 역설",
+      "tier": "C",
+      "krAvgPlacement": 4.17,
+      "krTop4Rate": 58.5,
+      "krGames": 53,
+      "holders": [
+        {
+          "champion": "그웬",
+          "priority": "최우선",
+          "pairItems": [
+            "보석 건틀릿",
+            "정의의 손길"
+          ]
+        },
+        {
+          "champion": "이블린",
+          "priority": "추천",
+          "pairItems": [
+            "보석 건틀릿",
+            "정의의 손길"
+          ]
+        },
+        {
+          "champion": "블라디미르",
+          "priority": "추천",
+          "pairItems": [
+            "대천사의 지팡이",
+            "보석 건틀릿"
+          ]
+        },
+        {
+          "champion": "아칼리",
+          "priority": "차선",
+          "pairItems": [
+            "정의의 손길",
+            "보석 건틀릿"
+          ]
+        }
+      ]
+    }
+  ],
+  "krChallenger": {
+    "games": 4369,
+    "boards": 14191,
+    "units": {
+      "브라움": {
+        "apiName": "DA_Braum19",
+        "nameKo": "브라움",
+        "avgPlacement": 4.12,
+        "top4Rate": 56.7,
+        "winRate": 16.2,
+        "games": 2412,
+        "avg3Star": 3.02
+      },
+      "트위스티드 페이트": {
+        "apiName": "DA_TwistedFate19",
+        "nameKo": "트위스티드 페이트",
+        "avgPlacement": 3.61,
+        "top4Rate": 67.5,
+        "winRate": 20.3,
+        "games": 2170,
+        "avg3Star": 1
+      },
+      "잔나": {
+        "apiName": "DA_Janna19",
+        "nameKo": "잔나",
+        "avgPlacement": 3.57,
+        "top4Rate": 66.7,
+        "winRate": 21.2,
+        "games": 415,
+        "avg3Star": null
+      },
+      "세트": {
+        "apiName": "DA_Sett19",
+        "nameKo": "세트",
+        "avgPlacement": 4.52,
+        "top4Rate": 48.8,
+        "winRate": 13.4,
+        "games": 1071,
+        "avg3Star": 4.68
+      },
+      "바루스": {
+        "apiName": "DA_Varus19",
+        "nameKo": "바루스",
+        "avgPlacement": 5.43,
+        "top4Rate": 31.7,
+        "winRate": 10,
+        "games": 60,
+        "avg3Star": 5.59
+      },
+      "알리스타": {
+        "apiName": "DA_Alistar19",
+        "nameKo": "알리스타",
+        "avgPlacement": 4.18,
+        "top4Rate": 58.4,
+        "winRate": 13.5,
+        "games": 652,
+        "avg3Star": 1
+      },
+      "스웨인": {
+        "apiName": "DA_Swain19",
+        "nameKo": "스웨인",
+        "avgPlacement": 4.19,
+        "top4Rate": 56.4,
+        "winRate": 14.6,
+        "games": 2914,
+        "avg3Star": 2.97
+      },
+      "문도 박사": {
+        "apiName": "DA_DrMundo19",
+        "nameKo": "문도 박사",
+        "avgPlacement": 3.73,
+        "top4Rate": 63.4,
+        "winRate": 23.6,
+        "games": 1424,
+        "avg3Star": null
+      },
+      "나르": {
+        "apiName": "DA_Gnar19",
+        "nameKo": "나르",
+        "avgPlacement": 4.16,
+        "top4Rate": 58.6,
+        "winRate": 11.9,
+        "games": 1432,
+        "avg3Star": 4.46
+      },
+      "오공": {
+        "apiName": "DA_Wukong19",
+        "nameKo": "오공",
+        "avgPlacement": 3.96,
+        "top4Rate": 59.2,
+        "winRate": 17.8,
+        "games": 561,
+        "avg3Star": null
+      },
+      "레나타 글라스크": {
+        "apiName": "DA_RenataGlasc19",
+        "nameKo": "레나타 글라스크",
+        "avgPlacement": 4.36,
+        "top4Rate": 52.1,
+        "winRate": 19,
+        "games": 284,
+        "avg3Star": 3.82
+      },
+      "쉬바나": {
+        "apiName": "DA_Shyvana19",
+        "nameKo": "쉬바나",
+        "avgPlacement": 4.14,
+        "top4Rate": 56.6,
+        "winRate": 14.8,
+        "games": 1605,
+        "avg3Star": 1
+      },
+      "알룬": {
+        "apiName": "DA_Alune19",
+        "nameKo": "알룬",
+        "avgPlacement": 4.31,
+        "top4Rate": 52.7,
+        "winRate": 14.3,
+        "games": 1612,
+        "avg3Star": null
+      },
+      "이블린": {
+        "apiName": "DA_Evelynn19",
+        "nameKo": "이블린",
+        "avgPlacement": 3.66,
+        "top4Rate": 66.5,
+        "winRate": 19.2,
+        "games": 1171,
+        "avg3Star": 3.03
+      },
+      "일라오이": {
+        "apiName": "DA_Illaoi19",
+        "nameKo": "일라오이",
+        "avgPlacement": 4.21,
+        "top4Rate": 54.2,
+        "winRate": 17.9,
+        "games": 2682,
+        "avg3Star": 4.24
+      },
+      "제리": {
+        "apiName": "DA_Zeri19",
+        "nameKo": "제리",
+        "avgPlacement": 3.34,
+        "top4Rate": 70.7,
+        "winRate": 27.8,
+        "games": 536,
+        "avg3Star": null
+      },
+      "티모": {
+        "apiName": "DA_Teemo19",
+        "nameKo": "티모",
+        "avgPlacement": 4.33,
+        "top4Rate": 50.4,
+        "winRate": 17.4,
+        "games": 115,
+        "avg3Star": null
+      },
+      "멜": {
+        "apiName": "DA_Mel19",
+        "nameKo": "멜",
+        "avgPlacement": 4.08,
+        "top4Rate": 58.8,
+        "winRate": 14.6,
+        "games": 3101,
+        "avg3Star": null
+      },
+      "그라가스": {
+        "apiName": "DA_Gragas19",
+        "nameKo": "그라가스",
+        "avgPlacement": 3.84,
+        "top4Rate": 62.6,
+        "winRate": 18.8,
+        "games": 1526,
+        "avg3Star": 3.41
+      },
+      "그레이브즈": {
+        "apiName": "DA_Graves19",
+        "nameKo": "그레이브즈",
+        "avgPlacement": 3.71,
+        "top4Rate": 67.3,
+        "winRate": 15.1,
+        "games": 1877,
+        "avg3Star": 1.5
+      },
+      "나서스": {
+        "apiName": "DA_Nasus19",
+        "nameKo": "나서스",
+        "avgPlacement": 4.13,
+        "top4Rate": 56.1,
+        "winRate": 20.4,
+        "games": 1817,
+        "avg3Star": 3.78
+      },
+      "티버": {
+        "apiName": "DA_Tibbers19",
+        "nameKo": "티버",
+        "avgPlacement": 3.96,
+        "top4Rate": 59.4,
+        "winRate": 17.6,
+        "games": 773,
+        "avg3Star": 4.25
+      },
+      "리 신": {
+        "apiName": "DA_LeeSin19",
+        "nameKo": "리 신",
+        "avgPlacement": 3.24,
+        "top4Rate": 73.2,
+        "winRate": 22.2,
+        "games": 410,
+        "avg3Star": null
+      },
+      "비에고": {
+        "apiName": "DA_Viego19",
+        "nameKo": "비에고",
+        "avgPlacement": 4.29,
+        "top4Rate": 54.6,
+        "winRate": 15.3,
+        "games": 1027,
+        "avg3Star": 3.55
+      },
+      "아리": {
+        "apiName": "DA_19_Ahri",
+        "nameKo": "아리",
+        "avgPlacement": 4.24,
+        "top4Rate": 54,
+        "winRate": 16.2,
+        "games": 2023,
+        "avg3Star": 1
+      },
+      "엘리스": {
+        "apiName": "DA_Elise19",
+        "nameKo": "엘리스",
+        "avgPlacement": 4.56,
+        "top4Rate": 47,
+        "winRate": 13.6,
+        "games": 574,
+        "avg3Star": 4.76
+      },
+      "세라핀": {
+        "apiName": "DA_Seraphine19_Indie",
+        "nameKo": "세라핀",
+        "avgPlacement": 4.09,
+        "top4Rate": 56.8,
+        "winRate": 21.9,
+        "games": 1359,
+        "avg3Star": 3.89
+      },
+      "오로라": {
+        "apiName": "DA_Aurora19",
+        "nameKo": "오로라",
+        "avgPlacement": 3.74,
+        "top4Rate": 64.8,
+        "winRate": 17.3,
+        "games": 1593,
+        "avg3Star": 1.4
+      },
+      "에코": {
+        "apiName": "DA_Ekko19",
+        "nameKo": "에코",
+        "avgPlacement": 3.77,
+        "top4Rate": 63.8,
+        "winRate": 19.7,
+        "games": 1727,
+        "avg3Star": 2.87
+      },
+      "신드라": {
+        "apiName": "DA_Syndra19",
+        "nameKo": "신드라",
+        "avgPlacement": 4.16,
+        "top4Rate": 58.4,
+        "winRate": 11.3,
+        "games": 461,
+        "avg3Star": 3.7
+      },
+      "케인": {
+        "apiName": "DA_Kayn19",
+        "nameKo": "케인",
+        "avgPlacement": 4.49,
+        "top4Rate": 49.5,
+        "winRate": 12.5,
+        "games": 1028,
+        "avg3Star": 4.29
+      },
+      "파이크": {
+        "apiName": "DA_Pyke19",
+        "nameKo": "파이크",
+        "avgPlacement": 3.8,
+        "top4Rate": 65.3,
+        "winRate": 16.7,
+        "games": 2073,
+        "avg3Star": null
+      },
+      "케일": {
+        "apiName": "DA_Kayle19",
+        "nameKo": "케일",
+        "avgPlacement": 4.21,
+        "top4Rate": 57.4,
+        "winRate": 11.2,
+        "games": 1247,
+        "avg3Star": 1
+      },
+      "키아나": {
+        "apiName": "DA_Qiyana19",
+        "nameKo": "키아나",
+        "avgPlacement": 3.64,
+        "top4Rate": 67.2,
+        "winRate": 19.3,
+        "games": 1148,
+        "avg3Star": 3.44
+      },
+      "로크": {
+        "apiName": "DA_Locke19",
+        "nameKo": "로크",
+        "avgPlacement": 4.1,
+        "top4Rate": 59.8,
+        "winRate": 12.2,
+        "games": 1666,
+        "avg3Star": 1
+      },
+      "그웬": {
+        "apiName": "DA_Gwen19",
+        "nameKo": "그웬",
+        "avgPlacement": 3.85,
+        "top4Rate": 61.4,
+        "winRate": 17.6,
+        "games": 756,
+        "avg3Star": null
+      },
+      "브라이어": {
+        "apiName": "DA_Briar19",
+        "nameKo": "브라이어",
+        "avgPlacement": 4.18,
+        "top4Rate": 60.3,
+        "winRate": 14.8,
+        "games": 229,
+        "avg3Star": 3.54
+      },
+      "블라디미르": {
+        "apiName": "DA_Vladimir19",
+        "nameKo": "블라디미르",
+        "avgPlacement": 3.58,
+        "top4Rate": 66,
+        "winRate": 25.5,
+        "games": 1154,
+        "avg3Star": null
+      },
+      "카밀": {
+        "apiName": "DA_Camille19",
+        "nameKo": "카밀",
+        "avgPlacement": 4.39,
+        "top4Rate": 51.1,
+        "winRate": 12.6,
+        "games": 182,
+        "avg3Star": 4.81
+      },
+      "조이": {
+        "apiName": "DA_Zoe19",
+        "nameKo": "조이",
+        "avgPlacement": 4.67,
+        "top4Rate": 47.3,
+        "winRate": 7.1,
+        "games": 112,
+        "avg3Star": 5.28
+      },
+      "레오나": {
+        "apiName": "DA_Leona19",
+        "nameKo": "레오나",
+        "avgPlacement": 4.01,
+        "top4Rate": 57.9,
+        "winRate": 19.3,
+        "games": 4809,
+        "avg3Star": 1
+      },
+      "렐": {
+        "apiName": "DA_Rell19",
+        "nameKo": "렐",
+        "avgPlacement": 3.25,
+        "top4Rate": 72.7,
+        "winRate": 26.1,
+        "games": 1809,
+        "avg3Star": 1
+      },
+      "아펠리오스": {
+        "apiName": "DA_Aphelios19",
+        "nameKo": "아펠리오스",
+        "avgPlacement": 4.3,
+        "top4Rate": 52.5,
+        "winRate": 13,
+        "games": 952,
+        "avg3Star": null
+      },
+      "바드": {
+        "apiName": "DA_Bard19",
+        "nameKo": "바드",
+        "avgPlacement": 4.17,
+        "top4Rate": 57.1,
+        "winRate": 14,
+        "games": 2009,
+        "avg3Star": 3.56
+      },
+      "루시안": {
+        "apiName": "DA_Lucian19",
+        "nameKo": "루시안",
+        "avgPlacement": 4.33,
+        "top4Rate": 52.5,
+        "winRate": 14.7,
+        "games": 2943,
+        "avg3Star": 4.33
+      },
+      "직스": {
+        "apiName": "DA_Ziggs19",
+        "nameKo": "직스",
+        "avgPlacement": 4.47,
+        "top4Rate": 50.8,
+        "winRate": 10.2,
+        "games": 638,
+        "avg3Star": 4.51
+      },
+      "야스오": {
+        "apiName": "DA_Yasuo19",
+        "nameKo": "야스오",
+        "avgPlacement": 3.97,
+        "top4Rate": 60.5,
+        "winRate": 20.2,
+        "games": 481,
+        "avg3Star": 1
+      },
+      "갈리오": {
+        "apiName": "DA_Galio19",
+        "nameKo": "갈리오",
+        "avgPlacement": 4.22,
+        "top4Rate": 55.1,
+        "winRate": 15.3,
+        "games": 4979,
+        "avg3Star": 3.28
+      },
+      "카서스": {
+        "apiName": "DA_Karthus19",
+        "nameKo": "카서스",
+        "avgPlacement": 4.77,
+        "top4Rate": 45.5,
+        "winRate": 10.6,
+        "games": 435,
+        "avg3Star": 4.56
+      },
+      "진": {
+        "apiName": "DA_Jhin19",
+        "nameKo": "진",
+        "avgPlacement": 4.33,
+        "top4Rate": 52.9,
+        "winRate": 15.1,
+        "games": 584,
+        "avg3Star": 1
+      },
+      "트리스타나": {
+        "apiName": "DA_Tristana19",
+        "nameKo": "트리스타나",
+        "avgPlacement": 4.72,
+        "top4Rate": 44.3,
+        "winRate": 15.4,
+        "games": 149,
+        "avg3Star": 4.66
+      },
+      "니코": {
+        "apiName": "DA_Neeko19",
+        "nameKo": "니코",
+        "avgPlacement": 4.33,
+        "top4Rate": 53.1,
+        "winRate": 15.6,
+        "games": 275,
+        "avg3Star": 4.71
+      },
+      "애니": {
+        "apiName": "DA_Annie19",
+        "nameKo": "애니",
+        "avgPlacement": 4.26,
+        "top4Rate": 54.2,
+        "winRate": 12.5,
+        "games": 1525,
+        "avg3Star": 4.07
+      },
+      "유미": {
+        "apiName": "DA_Yuumi19",
+        "nameKo": "유미",
+        "avgPlacement": 4.21,
+        "top4Rate": 54.9,
+        "winRate": 15.2,
+        "games": 2478,
+        "avg3Star": 1
+      },
+      "니달리": {
+        "apiName": "DA_Nidalee19",
+        "nameKo": "니달리",
+        "avgPlacement": 3.37,
+        "top4Rate": 69.9,
+        "winRate": 26.6,
+        "games": 1070,
+        "avg3Star": null
+      },
+      "라칸": {
+        "apiName": "DA_Rakan19",
+        "nameKo": "라칸",
+        "avgPlacement": 2.03,
+        "top4Rate": 94.2,
+        "winRate": 46.3,
+        "games": 812,
+        "avg3Star": null
+      },
+      "애쉬": {
+        "apiName": "DA_Ashe19",
+        "nameKo": "애쉬",
+        "avgPlacement": 4.3,
+        "top4Rate": 55.2,
+        "winRate": 5.2,
+        "games": 288,
+        "avg3Star": 4.15
+      },
+      "코부코": {
+        "apiName": "DA_Kobuko19",
+        "nameKo": "코부코",
+        "avgPlacement": 4.75,
+        "top4Rate": 44.9,
+        "winRate": 13.8,
+        "games": 138,
+        "avg3Star": 4.63
+      },
+      "릴리아": {
+        "apiName": "DA_Lillia19",
+        "nameKo": "릴리아",
+        "avgPlacement": 4.07,
+        "top4Rate": 57.1,
+        "winRate": 21.7,
+        "games": 1360,
+        "avg3Star": 3.83
+      },
+      "드레이븐": {
+        "apiName": "DA_Draven19",
+        "nameKo": "드레이븐",
+        "avgPlacement": 3.99,
+        "top4Rate": 59.1,
+        "winRate": 18.7,
+        "games": 1435,
+        "avg3Star": 3.27
+      },
+      "쓰레쉬": {
+        "apiName": "DA_Thresh19",
+        "nameKo": "쓰레쉬",
+        "avgPlacement": 4.29,
+        "top4Rate": 53,
+        "winRate": 16.3,
+        "games": 698,
+        "avg3Star": 1.5
+      },
+      "누누와 윌럼프": {
+        "apiName": "DA_Nunu19",
+        "nameKo": "누누와 윌럼프",
+        "avgPlacement": 3.34,
+        "top4Rate": 70.4,
+        "winRate": 25.8,
+        "games": 1397,
+        "avg3Star": 1
+      },
+      "카이사": {
+        "apiName": "DA_Kaisa19",
+        "nameKo": "카이사",
+        "avgPlacement": 4.11,
+        "top4Rate": 56.8,
+        "winRate": 19.3,
+        "games": 1051,
+        "avg3Star": 3.38
+      },
+      "룰루": {
+        "apiName": "DA_Lulu19",
+        "nameKo": "룰루",
+        "avgPlacement": 4.4,
+        "top4Rate": 52.7,
+        "winRate": 8.3,
+        "games": 336,
+        "avg3Star": 4.25
+      },
+      "아칼리(True Damage)": {
+        "apiName": "DA_Akali_TrueDamage19",
+        "nameKo": "아칼리(True Damage)",
+        "avgPlacement": 3.05,
+        "top4Rate": 77.2,
+        "winRate": 30.7,
+        "games": 391,
+        "avg3Star": null
+      },
+      "아칼리": {
+        "apiName": "DA_Akali_TrueDamage19",
+        "nameKo": "아칼리(True Damage)",
+        "avgPlacement": 3.05,
+        "top4Rate": 77.2,
+        "winRate": 30.7,
+        "games": 391,
+        "avg3Star": null
+      },
+      "크산테": {
+        "apiName": "DA_KSante19",
+        "nameKo": "크산테",
+        "avgPlacement": 4.11,
+        "top4Rate": 56.5,
+        "winRate": 17.5,
+        "games": 6026,
+        "avg3Star": 2.98
+      },
+      "럭스": {
+        "apiName": "DA_Lux19",
+        "nameKo": "럭스",
+        "avgPlacement": 4.32,
+        "top4Rate": 52.3,
+        "winRate": 18.7,
+        "games": 193,
+        "avg3Star": 3.78
+      },
+      "카타리나": {
+        "apiName": "DA_Katarina19",
+        "nameKo": "카타리나",
+        "avgPlacement": 4.72,
+        "top4Rate": 45.1,
+        "winRate": 15.5,
+        "games": 71,
+        "avg3Star": 5.5
+      },
+      "타릭": {
+        "apiName": "DA_Taric19",
+        "nameKo": "타릭",
+        "avgPlacement": 4.2,
+        "top4Rate": 58.8,
+        "winRate": 9.3,
+        "games": 1499,
+        "avg3Star": 4.11
+      },
+      "모데카이저": {
+        "apiName": "DA_Mordekaiser19",
+        "nameKo": "모데카이저",
+        "avgPlacement": 4.47,
+        "top4Rate": 49.8,
+        "winRate": 12.6,
+        "games": 470,
+        "avg3Star": null
+      },
+      "아칼리(K/DA)": {
+        "apiName": "DA_AkaliKDA19",
+        "nameKo": "아칼리(K/DA)",
+        "avgPlacement": 3.93,
+        "top4Rate": 55.7,
+        "winRate": 18.6,
+        "games": 70,
+        "avg3Star": null
+      },
+      "올라프": {
+        "apiName": "DA_Olaf19",
+        "nameKo": "올라프",
+        "avgPlacement": 4.15,
+        "top4Rate": 58,
+        "winRate": 12.9,
+        "games": 3386,
+        "avg3Star": 4.42
+      },
+      "소나": {
+        "apiName": "DA_Sona19",
+        "nameKo": "소나",
+        "avgPlacement": 2.1,
+        "top4Rate": 88.8,
+        "winRate": 56.8,
+        "games": 437,
+        "avg3Star": null
+      },
+      "사미라": {
+        "apiName": "DA_Samira19",
+        "nameKo": "사미라",
+        "avgPlacement": 4.3,
+        "top4Rate": 53.4,
+        "winRate": 15.7,
+        "games": 427,
+        "avg3Star": 3.78
+      },
+      "잭스": {
+        "apiName": "DA_Jax19",
+        "nameKo": "잭스",
+        "avgPlacement": 4,
+        "top4Rate": 58.1,
+        "winRate": 22.2,
+        "games": 1731,
+        "avg3Star": 3.86
+      },
+      "말자하": {
+        "apiName": "DA_Malzahar19",
+        "nameKo": "말자하",
+        "avgPlacement": 4.18,
+        "top4Rate": 55.6,
+        "winRate": 15.4,
+        "games": 577,
+        "avg3Star": 3.36
+      },
+      "미스 포츈": {
+        "apiName": "DA_MissFortune19",
+        "nameKo": "미스 포츈",
+        "avgPlacement": 3.58,
+        "top4Rate": 66.1,
+        "winRate": 25.3,
+        "games": 947,
+        "avg3Star": null
+      },
+      "징크스": {
+        "apiName": "DA_Jinx19",
+        "nameKo": "징크스",
+        "avgPlacement": 4.14,
+        "top4Rate": 56.8,
+        "winRate": 14.3,
+        "games": 1448,
+        "avg3Star": 1.56
+      },
+      "세나": {
+        "apiName": "DA_Senna19",
+        "nameKo": "세나",
+        "avgPlacement": 4.32,
+        "top4Rate": 53.4,
+        "winRate": 19,
+        "games": 337,
+        "avg3Star": 3.66
+      },
+      "유나라": {
+        "apiName": "DA_Yunara19",
+        "nameKo": "유나라",
+        "avgPlacement": 4.58,
+        "top4Rate": 46.4,
+        "winRate": 15.2,
+        "games": 125,
+        "avg3Star": 4.78
+      },
+      "베인": {
+        "apiName": "DA_Vayne19",
+        "nameKo": "베인",
+        "avgPlacement": 3.97,
+        "top4Rate": 60.9,
+        "winRate": 15.8,
+        "games": 2204,
+        "avg3Star": 1
+      },
+      "자야": {
+        "apiName": "DA_Xayah19",
+        "nameKo": "자야",
+        "avgPlacement": 4.13,
+        "top4Rate": 56,
+        "winRate": 17,
+        "games": 736,
+        "avg3Star": 1
+      },
+      "바이": {
+        "apiName": "DA_Vi19",
+        "nameKo": "바이",
+        "avgPlacement": 3.05,
+        "top4Rate": 75.5,
+        "winRate": 31.6,
+        "games": 1367,
+        "avg3Star": 1
+      },
+      "아무무": {
+        "apiName": "DA_Amumu19",
+        "nameKo": "아무무",
+        "avgPlacement": 3.88,
+        "top4Rate": 61,
+        "winRate": 23.3,
+        "games": 808,
+        "avg3Star": 3.23
+      },
+      "이즈리얼": {
+        "apiName": "DA_Ezreal19",
+        "nameKo": "이즈리얼",
+        "avgPlacement": 4.65,
+        "top4Rate": 46.2,
+        "winRate": 10.9,
+        "games": 818,
+        "avg3Star": 4.42
+      },
+      "내셔 남작": {
+        "apiName": "DA_BaronNashor19",
+        "nameKo": "내셔 남작",
+        "avgPlacement": 2.82,
+        "top4Rate": 78.8,
+        "winRate": 38.5,
+        "games": 104,
+        "avg3Star": null
+      },
+      "가렌": {
+        "apiName": "DA_Garen19",
+        "nameKo": "가렌",
+        "avgPlacement": 4.22,
+        "top4Rate": 54.8,
+        "winRate": 16.5,
+        "games": 2655,
+        "avg3Star": 1
+      },
+      "스미치": {
+        "apiName": "DA_Smeech19",
+        "nameKo": "스미치",
+        "avgPlacement": 2.97,
+        "top4Rate": 79.4,
+        "winRate": 28,
+        "games": 2051,
+        "avg3Star": null
+      },
+      "케넨": {
+        "apiName": "DA_Kennen19",
+        "nameKo": "케넨",
+        "avgPlacement": 3.94,
+        "top4Rate": 60.6,
+        "winRate": 19.2,
+        "games": 2125,
+        "avg3Star": 3.79
+      },
+      "요릭": {
+        "apiName": "DA_Yorick19",
+        "nameKo": "요릭",
+        "avgPlacement": 4.12,
+        "top4Rate": 58.9,
+        "winRate": 12.1,
+        "games": 3081,
+        "avg3Star": 1
+      },
+      "자크": {
+        "apiName": "DA_Zac19",
+        "nameKo": "자크",
+        "avgPlacement": 4.07,
+        "top4Rate": 60.5,
+        "winRate": 10.7,
+        "games": 1835,
+        "avg3Star": 1
+      },
+      "레넥톤": {
+        "apiName": "DA_Renekton19",
+        "nameKo": "레넥톤",
+        "avgPlacement": 4.41,
+        "top4Rate": 52.8,
+        "winRate": 13.7,
+        "games": 439,
+        "avg3Star": 4.38
+      },
+      "탈리야": {
+        "apiName": "DA_Taliyah19",
+        "nameKo": "탈리야",
+        "avgPlacement": 4.07,
+        "top4Rate": 61.6,
+        "winRate": 9.3,
+        "games": 258,
+        "avg3Star": null
+      },
+      "요네": {
+        "apiName": "DA_Yone19",
+        "nameKo": "요네",
+        "avgPlacement": 4.24,
+        "top4Rate": 54.7,
+        "winRate": 15,
+        "games": 1743,
+        "avg3Star": 1.18
+      }
+    },
+    "emblems": [
+      {
+        "apiName": "DA_Manager19_Emblem",
+        "nameKo": "매니저 상징",
+        "avgPlacement": 2.91,
+        "top4Rate": 79.2,
+        "winRate": 32,
+        "games": 403,
+        "topHolders": [
+          "유미",
+          "갈리오",
+          "크산테"
+        ]
+      },
+      {
+        "apiName": "DA_Mosher19_Emblem",
+        "nameKo": "학살자 상징",
+        "avgPlacement": 3.12,
+        "top4Rate": 75.6,
+        "winRate": 30.2,
+        "games": 837,
+        "topHolders": [
+          "블라디미르",
+          "유미",
+          "니달리"
+        ]
+      },
+      {
+        "apiName": "DA_Hitmaker19_Emblem",
+        "nameKo": "스타 제조기 상징",
+        "avgPlacement": 3.37,
+        "top4Rate": 70.9,
+        "winRate": 26.5,
+        "games": 543,
+        "topHolders": [
+          "스미치",
+          "진",
+          "야스오"
+        ]
+      },
+      {
+        "apiName": "DA_Juggernaut19_Emblem",
+        "nameKo": "전쟁기계 상징",
+        "avgPlacement": 3.56,
+        "top4Rate": 66.5,
+        "winRate": 25.2,
+        "games": 436,
+        "topHolders": [
+          "그레이브즈",
+          "모데카이저",
+          "스미치"
+        ]
+      },
+      {
+        "apiName": "DA_Bodyguard19_Emblem",
+        "nameKo": "경호대 상징",
+        "avgPlacement": 3.6,
+        "top4Rate": 64.4,
+        "winRate": 28.7,
+        "games": 680,
+        "topHolders": [
+          "세라핀",
+          "바이",
+          "블라디미르"
+        ]
+      },
+      {
+        "apiName": "DA_Swiftstriker19_Emblem",
+        "nameKo": "신속타격대 상징",
+        "avgPlacement": 3.64,
+        "top4Rate": 65.5,
+        "winRate": 20.2,
+        "games": 568,
+        "topHolders": [
+          "스미치",
+          "그레이브즈",
+          "멜"
+        ]
+      },
+      {
+        "apiName": "DA_TrueDamage19_Emblem",
+        "nameKo": "True Damage 상징",
+        "avgPlacement": 3.64,
+        "top4Rate": 66.8,
+        "winRate": 23,
+        "games": 274,
+        "topHolders": [
+          "이블린",
+          "요네",
+          "미스 포츈"
+        ]
+      },
+      {
+        "apiName": "DA_Frontman19_Emblem",
+        "nameKo": "프론트맨 상징",
+        "avgPlacement": 3.7,
+        "top4Rate": 64,
+        "winRate": 21.4,
+        "games": 541,
+        "topHolders": [
+          "레오나",
+          "크산테",
+          "가렌"
+        ]
+      },
+      {
+        "apiName": "TFT_Emblem_CHANGEME",
+        "nameKo": "신동 상징",
+        "avgPlacement": 3.71,
+        "top4Rate": 63.2,
+        "winRate": 22.1,
+        "games": 435,
+        "topHolders": [
+          "아무무",
+          "레오나",
+          "크산테"
+        ]
+      },
+      {
+        "apiName": "DA_Virtuosos19_Emblem",
+        "nameKo": "클래식 상징",
+        "avgPlacement": 3.73,
+        "top4Rate": 63.4,
+        "winRate": 24.1,
+        "games": 336,
+        "topHolders": [
+          "멜",
+          "스미치",
+          "세라핀"
+        ]
+      },
+      {
+        "apiName": "DA_Oceansong19_Emblem",
+        "nameKo": "비치 팝 상징",
+        "avgPlacement": 3.8,
+        "top4Rate": 65.7,
+        "winRate": 14.4,
+        "games": 362,
+        "topHolders": [
+          "유미",
+          "파이크",
+          "누누와 윌럼프"
+        ]
+      },
+      {
+        "apiName": "DA_Choreographer19_Emblem",
+        "nameKo": "안무가 상징",
+        "avgPlacement": 3.82,
+        "top4Rate": 63.2,
+        "winRate": 20.3,
+        "games": 380,
+        "topHolders": [
+          "누누와 윌럼프",
+          "레오나",
+          "갈리오"
+        ]
+      },
+      {
+        "apiName": "DA_Arcanist19_Emblem",
+        "nameKo": "비전 마법사 상징",
+        "avgPlacement": 3.84,
+        "top4Rate": 60.6,
+        "winRate": 19.5,
+        "games": 307,
+        "topHolders": [
+          "유미",
+          "바드",
+          "케일"
+        ]
+      },
+      {
+        "apiName": "DA_Renegade19_Emblem",
+        "nameKo": "무법자 상징",
+        "avgPlacement": 3.85,
+        "top4Rate": 64,
+        "winRate": 19.8,
+        "games": 575,
+        "topHolders": [
+          "베인",
+          "아칼리",
+          "로크"
+        ]
+      },
+      {
+        "apiName": "DA_IonicSpark19_Emblem",
+        "nameKo": "Ionic Spark 상징",
+        "avgPlacement": 3.9,
+        "top4Rate": 60.1,
+        "winRate": 20.7,
+        "games": 406,
+        "topHolders": [
+          "미스 포츈",
+          "누누와 윌럼프",
+          "레오나"
+        ]
+      },
+      {
+        "apiName": "DA_KDA19_Emblem",
+        "nameKo": "K/DA 상징",
+        "avgPlacement": 3.91,
+        "top4Rate": 60.9,
+        "winRate": 20.7,
+        "games": 489,
+        "topHolders": [
+          "키아나",
+          "세라핀",
+          "스미치"
+        ]
+      },
+      {
+        "apiName": "DA_Heartsteel19_Emblem",
+        "nameKo": "HEARTSTEEL 상징",
+        "avgPlacement": 3.92,
+        "top4Rate": 59.8,
+        "winRate": 17.8,
+        "games": 580,
+        "topHolders": [
+          "레오나",
+          "누누와 윌럼프",
+          "문도 박사"
+        ]
+      },
+      {
+        "apiName": "DA_DemonVision19_Emblem",
+        "nameKo": "락 상징",
+        "avgPlacement": 3.95,
+        "top4Rate": 61.6,
+        "winRate": 15.6,
+        "games": 307,
+        "topHolders": [
+          "트위스티드 페이트",
+          "갈리오",
+          "스미치"
+        ]
+      },
+      {
+        "apiName": "DA_IllBeats19_Emblem",
+        "nameKo": "일류 비트 상징",
+        "avgPlacement": 3.98,
+        "top4Rate": 58.7,
+        "winRate": 18.8,
+        "games": 704,
+        "topHolders": [
+          "카이사",
+          "아리",
+          "스미치"
+        ]
+      },
+      {
+        "apiName": "DA_Pentakill19_Emblem",
+        "nameKo": "펜타킬 상징",
+        "avgPlacement": 4,
+        "top4Rate": 60.2,
+        "winRate": 16,
+        "games": 430,
+        "topHolders": [
+          "니달리",
+          "멜",
+          "로크"
+        ]
+      },
+      {
+        "apiName": "DA_Jazz19_Emblem",
+        "nameKo": "재즈 상징",
+        "avgPlacement": 4.12,
+        "top4Rate": 54.9,
+        "winRate": 18.4,
+        "games": 337,
+        "topHolders": [
+          "멜",
+          "크산테",
+          "스웨인"
+        ]
+      }
+    ],
+    "items": [
+      {
+        "apiName": "DA_HandOfJustice",
+        "nameKo": "정의의 손길",
+        "avgPlacement": 3.54,
+        "top4Rate": 68.7,
+        "winRate": 20.4,
+        "games": 3862,
+        "topHolders": [
+          "키아나",
+          "그레이브즈",
+          "이블린"
+        ]
+      },
+      {
+        "apiName": "DA_EdgeOfNight",
+        "nameKo": "밤의 끝자락",
+        "avgPlacement": 3.58,
+        "top4Rate": 67.5,
+        "winRate": 20.4,
+        "games": 3346,
+        "topHolders": [
+          "키아나",
+          "파이크",
+          "모데카이저"
+        ]
+      },
+      {
+        "apiName": "DA_ThiefsGloves",
+        "nameKo": "도적의 장갑",
+        "avgPlacement": 3.6,
+        "top4Rate": 66.6,
+        "winRate": 22.1,
+        "games": 5327,
+        "topHolders": [
+          "로크",
+          "파이크",
+          "크산테"
+        ]
+      },
+      {
+        "apiName": "DA_BrambleVest",
+        "nameKo": "덤불 조끼",
+        "avgPlacement": 3.62,
+        "top4Rate": 66.8,
+        "winRate": 19.8,
+        "games": 1295,
+        "topHolders": [
+          "레오나",
+          "요릭",
+          "자크"
+        ]
+      },
+      {
+        "apiName": "DA_ArchangelsStaff",
+        "nameKo": "대천사의 지팡이",
+        "avgPlacement": 3.62,
+        "top4Rate": 66.6,
+        "winRate": 20.8,
+        "games": 1783,
+        "topHolders": [
+          "유미",
+          "아리",
+          "트위스티드 페이트"
+        ]
+      },
+      {
+        "apiName": "DA_IonicSpark",
+        "nameKo": "이온 충격기",
+        "avgPlacement": 3.63,
+        "top4Rate": 65.9,
+        "winRate": 22.2,
+        "games": 2127,
+        "topHolders": [
+          "레오나",
+          "나서스",
+          "로크"
+        ]
+      },
+      {
+        "apiName": "DA_Bloodthirster",
+        "nameKo": "피바라기",
+        "avgPlacement": 3.65,
+        "top4Rate": 66,
+        "winRate": 22.2,
+        "games": 3028,
+        "topHolders": [
+          "잭스",
+          "스미치",
+          "요네"
+        ]
+      },
+      {
+        "apiName": "DA_NashorsTooth",
+        "nameKo": "내셔의 이빨",
+        "avgPlacement": 3.65,
+        "top4Rate": 67.2,
+        "winRate": 19.2,
+        "games": 2124,
+        "topHolders": [
+          "이블린",
+          "오로라",
+          "아리"
+        ]
+      },
+      {
+        "apiName": "DA_Quicksilver",
+        "nameKo": "수은",
+        "avgPlacement": 3.69,
+        "top4Rate": 67.5,
+        "winRate": 16.9,
+        "games": 891,
+        "topHolders": [
+          "그레이브즈",
+          "모데카이저",
+          "스미치"
+        ]
+      },
+      {
+        "apiName": "DA_BlueBuff",
+        "nameKo": "푸른 파수꾼",
+        "avgPlacement": 3.69,
+        "top4Rate": 64.4,
+        "winRate": 21.8,
+        "games": 2862,
+        "topHolders": [
+          "유미",
+          "아리",
+          "드레이븐"
+        ]
+      },
+      {
+        "apiName": "DA_TitansResolve",
+        "nameKo": "거인의 결의",
+        "avgPlacement": 3.7,
+        "top4Rate": 63.8,
+        "winRate": 22.8,
+        "games": 3408,
+        "topHolders": [
+          "잭스",
+          "스미치",
+          "나서스"
+        ]
+      },
+      {
+        "apiName": "DA_HextechGunblade",
+        "nameKo": "마법공학 총검",
+        "avgPlacement": 3.71,
+        "top4Rate": 64.7,
+        "winRate": 19.6,
+        "games": 2193,
+        "topHolders": [
+          "유미",
+          "트위스티드 페이트",
+          "케일"
+        ]
+      },
+      {
+        "apiName": "DA_RabadonsDeathcap",
+        "nameKo": "라바돈의 죽음모자",
+        "avgPlacement": 3.71,
+        "top4Rate": 64.9,
+        "winRate": 18.9,
+        "games": 3139,
+        "topHolders": [
+          "이블린",
+          "아리",
+          "유미"
+        ]
+      },
+      {
+        "apiName": "DA_Evenshroud",
+        "nameKo": "저녁갑주",
+        "avgPlacement": 3.76,
+        "top4Rate": 63.8,
+        "winRate": 18.2,
+        "games": 3337,
+        "topHolders": [
+          "그라가스",
+          "에코",
+          "자크"
+        ]
+      },
+      {
+        "apiName": "DA_GiantSlayer",
+        "nameKo": "거인 학살자",
+        "avgPlacement": 3.77,
+        "top4Rate": 63.3,
+        "winRate": 18.8,
+        "games": 3614,
+        "topHolders": [
+          "케일",
+          "베인",
+          "그레이브즈"
+        ]
+      },
+      {
+        "apiName": "DA_DragonsClaw",
+        "nameKo": "용의 발톱",
+        "avgPlacement": 3.77,
+        "top4Rate": 63.6,
+        "winRate": 18,
+        "games": 1284,
+        "topHolders": [
+          "레오나",
+          "요릭",
+          "나서스"
+        ]
+      },
+      {
+        "apiName": "DA_AdaptiveHelm",
+        "nameKo": "적응형 투구",
+        "avgPlacement": 3.78,
+        "top4Rate": 63.7,
+        "winRate": 20.3,
+        "games": 4457,
+        "topHolders": [
+          "블라디미르",
+          "소나",
+          "레오나"
+        ]
+      },
+      {
+        "apiName": "DA_Deathblade",
+        "nameKo": "죽음의 검",
+        "avgPlacement": 3.79,
+        "top4Rate": 64.3,
+        "winRate": 17.3,
+        "games": 2895,
+        "topHolders": [
+          "베인",
+          "징크스",
+          "그레이브즈"
+        ]
+      },
+      {
+        "apiName": "DA_WarmogsArmor",
+        "nameKo": "워모그의 갑옷",
+        "avgPlacement": 3.79,
+        "top4Rate": 63.7,
+        "winRate": 18.2,
+        "games": 4890,
+        "topHolders": [
+          "요릭",
+          "자크",
+          "레오나"
+        ]
+      },
+      {
+        "apiName": "DA_StrikersFlail",
+        "nameKo": "타격대의 철퇴",
+        "avgPlacement": 3.81,
+        "top4Rate": 63.9,
+        "winRate": 16.4,
+        "games": 3850,
+        "topHolders": [
+          "아리",
+          "케일",
+          "그레이브즈"
+        ]
+      },
+      {
+        "apiName": "DA_SteadfastHeart",
+        "nameKo": "굳건한 심장",
+        "avgPlacement": 3.83,
+        "top4Rate": 63.1,
+        "winRate": 18.3,
+        "games": 2206,
+        "topHolders": [
+          "나서스",
+          "레오나",
+          "요릭"
+        ]
+      },
+      {
+        "apiName": "DA_SteraksGage",
+        "nameKo": "스테락의 도전",
+        "avgPlacement": 3.85,
+        "top4Rate": 62,
+        "winRate": 18.6,
+        "games": 4807,
+        "topHolders": [
+          "가렌",
+          "그레이브즈",
+          "스미치"
+        ]
+      },
+      {
+        "apiName": "DA_ProtectorsVow",
+        "nameKo": "수호자의 맹세",
+        "avgPlacement": 3.86,
+        "top4Rate": 62.7,
+        "winRate": 18.9,
+        "games": 5341,
+        "topHolders": [
+          "알리스타",
+          "자크",
+          "요릭"
+        ]
+      },
+      {
+        "apiName": "DA_KrakensFury",
+        "nameKo": "크라켄의 분노",
+        "avgPlacement": 3.88,
+        "top4Rate": 62.1,
+        "winRate": 16.4,
+        "games": 2300,
+        "topHolders": [
+          "베인",
+          "카이사",
+          "징크스"
+        ]
+      },
+      {
+        "apiName": "DA_SpearOfShojin",
+        "nameKo": "쇼진의 창",
+        "avgPlacement": 3.88,
+        "top4Rate": 61.2,
+        "winRate": 19.1,
+        "games": 8085,
+        "topHolders": [
+          "아리",
+          "잭스",
+          "드레이븐"
+        ]
+      }
+    ]
+  },
+  "simBestItems": {
+    "키아나": {
+      "compSlug": "set-19-samira-qiyana",
+      "dps20Tank": 612.1,
+      "bestItemsTank": [
+        "죽음의 검",
+        "무한의 대검",
+        "최후의 속삭임"
+      ],
+      "bestItemsBackline": [
+        "죽음의 검",
+        "무한의 대검",
+        "타격대의 철퇴"
+      ]
+    },
+    "이블린": {
+      "compSlug": "set-19-kda-eve-kaisa",
+      "dps20Tank": 851.1,
+      "bestItemsTank": [
+        "거인 학살자",
+        "보석 건틀릿",
+        "내셔의 이빨"
+      ],
+      "bestItemsBackline": [
+        "보석 건틀릿",
+        "내셔의 이빨",
+        "타격대의 철퇴"
+      ]
+    },
+    "드레이븐": {
+      "compSlug": "set-19-draven-kaisa",
+      "dps20Tank": 479,
+      "bestItemsTank": [
+        "죽음의 검",
+        "거인 학살자",
+        "쇼진의 창"
+      ],
+      "bestItemsBackline": [
+        "푸른 파수꾼",
+        "죽음의 검",
+        "무한의 대검"
+      ]
+    },
+    "카이사": {
+      "compSlug": "set-19-kda-eve-kaisa",
+      "dps20Tank": 935.7,
+      "bestItemsTank": [
+        "무한의 대검",
+        "최후의 속삭임",
+        "내셔의 이빨"
+      ],
+      "bestItemsBackline": [
+        "무한의 대검",
+        "내셔의 이빨",
+        "쇼진의 창"
+      ]
+    },
+    "잭스": {
+      "compSlug": "set-19-ashe-reroll",
+      "dps20Tank": 619.2,
+      "bestItemsTank": [
+        "라바돈의 죽음모자",
+        "쇼진의 창",
+        "공허의 지팡이"
+      ],
+      "bestItemsBackline": [
+        "보석 건틀릿",
+        "라바돈의 죽음모자",
+        "쇼진의 창"
+      ]
+    },
+    "세라핀": {
+      "compSlug": "set-19-hyperpop-reroll",
+      "dps20Tank": 340.4,
+      "bestItemsTank": [
+        "거인 학살자",
+        "쇼진의 창",
+        "공허의 지팡이"
+      ],
+      "bestItemsBackline": [
+        "푸른 파수꾼",
+        "라바돈의 죽음모자",
+        "공허의 지팡이"
+      ]
+    },
+    "케일": {
+      "compSlug": "set-19-ap-juggs-kayle",
+      "dps20Tank": 413.6,
+      "bestItemsTank": [
+        "거인 학살자",
+        "보석 건틀릿",
+        "라바돈의 죽음모자"
+      ],
+      "bestItemsBackline": [
+        "보석 건틀릿",
+        "라바돈의 죽음모자",
+        "타격대의 철퇴"
+      ]
+    },
+    "멜": {
+      "compSlug": "set-19-foxtrot-ahri",
+      "dps20Tank": 569.1,
+      "bestItemsTank": [
+        "적응형 투구",
+        "대천사의 지팡이",
+        "푸른 파수꾼"
+      ],
+      "bestItemsBackline": [
+        "적응형 투구",
+        "대천사의 지팡이",
+        "푸른 파수꾼"
+      ]
+    },
+    "오로라": {
+      "compSlug": "set-19-backstage-access",
+      "dps20Tank": 426.8,
+      "bestItemsTank": [
+        "구인수의 격노검",
+        "라바돈의 죽음모자",
+        "쇼진의 창"
+      ],
+      "bestItemsBackline": [
+        "구인수의 격노검",
+        "라바돈의 죽음모자",
+        "쇼진의 창"
+      ]
+    },
+    "바드": {
+      "compSlug": "set-19-dig-on-this-jazz",
+      "dps20Tank": 453.3,
+      "bestItemsTank": [
+        "보석 건틀릿",
+        "내셔의 이빨",
+        "공허의 지팡이"
+      ],
+      "bestItemsBackline": [
+        "구인수의 격노검",
+        "라바돈의 죽음모자",
+        "쇼진의 창"
+      ]
+    },
+    "베인": {
+      "compSlug": "set-19-ad-juggs-vayne",
+      "dps20Tank": 372.2,
+      "bestItemsTank": [
+        "죽음의 검",
+        "거인 학살자",
+        "구인수의 격노검"
+      ],
+      "bestItemsBackline": [
+        "죽음의 검",
+        "구인수의 격노검",
+        "크라켄의 분노"
+      ]
+    },
+    "그레이브즈": {
+      "compSlug": "set-19-vayne-graves",
+      "dps20Tank": 463.6,
+      "bestItemsTank": [
+        "죽음의 검",
+        "거인 학살자",
+        "무한의 대검"
+      ],
+      "bestItemsBackline": [
+        "죽음의 검",
+        "무한의 대검",
+        "타격대의 철퇴"
+      ]
+    },
+    "아리": {
+      "compSlug": "set-19-ahri-alune",
+      "dps20Tank": 314.3,
+      "bestItemsTank": [
+        "보석 건틀릿",
+        "내셔의 이빨",
+        "쇼진의 창"
+      ],
+      "bestItemsBackline": [
+        "보석 건틀릿",
+        "내셔의 이빨",
+        "쇼진의 창"
+      ]
+    },
+    "유미": {
+      "compSlug": "set-19-ionic-spazz",
+      "dps20Tank": 626.9,
+      "bestItemsTank": [
+        "보석 건틀릿",
+        "내셔의 이빨",
+        "쇼진의 창"
+      ],
+      "bestItemsBackline": [
+        "보석 건틀릿",
+        "내셔의 이빨",
+        "쇼진의 창"
+      ]
+    },
+    "아펠리오스": {
+      "compSlug": "set-19-heartsteel",
+      "dps20Tank": 340.8,
+      "bestItemsTank": [
+        "죽음의 검",
+        "거인 학살자",
+        "구인수의 격노검"
+      ],
+      "bestItemsBackline": [
+        "죽음의 검",
+        "구인수의 격노검",
+        "무한의 대검"
+      ]
+    },
+    "룰루": {
+      "compSlug": "set-19-ashe-lulu",
+      "dps20Tank": 291.8,
+      "bestItemsTank": [
+        "거인 학살자",
+        "라바돈의 죽음모자",
+        "쇼진의 창"
+      ],
+      "bestItemsBackline": [
+        "보석 건틀릿",
+        "라바돈의 죽음모자",
+        "쇼진의 창"
+      ]
+    },
+    "애쉬": {
+      "compSlug": "set-19-lifeguard-on-duty-renekton",
+      "dps20Tank": 390.9,
+      "bestItemsTank": [
+        "죽음의 검",
+        "무한의 대검",
+        "최후의 속삭임"
+      ],
+      "bestItemsBackline": [
+        "죽음의 검",
+        "구인수의 격노검",
+        "무한의 대검"
+      ]
+    },
+    "징크스": {
+      "compSlug": "set-19-ionic-spazz",
+      "dps20Tank": 337.6,
+      "bestItemsTank": [
+        "거인 학살자",
+        "구인수의 격노검",
+        "최후의 속삭임"
+      ],
+      "bestItemsBackline": [
+        "죽음의 검",
+        "무한의 대검",
+        "타격대의 철퇴"
+      ]
+    },
+    "스미치": {
+      "compSlug": "set-19-ionic-spazz",
+      "dps20Tank": 1399.6,
+      "bestItemsTank": [
+        "죽음의 검",
+        "거인 학살자",
+        "무한의 대검"
+      ],
+      "bestItemsBackline": [
+        "죽음의 검",
+        "무한의 대검",
+        "타격대의 철퇴"
+      ]
+    },
+    "그웬": {
+      "compSlug": "set-19-tibbers-i-cant-see-the-stage-annie",
+      "dps20Tank": 490.1,
+      "bestItemsTank": [
+        "거인 학살자",
+        "라바돈의 죽음모자",
+        "공허의 지팡이"
+      ],
+      "bestItemsBackline": [
+        "보석 건틀릿",
+        "라바돈의 죽음모자",
+        "공허의 지팡이"
+      ]
+    },
+    "자야": {
+      "compSlug": "set-19-xayah-flex",
+      "dps20Tank": 462.2,
+      "bestItemsTank": [
+        "죽음의 검",
+        "거인 학살자",
+        "쇼진의 창"
+      ],
+      "bestItemsBackline": [
+        "죽음의 검",
+        "무한의 대검",
+        "쇼진의 창"
+      ]
+    },
+    "진": {
+      "compSlug": "set-19-jhin-flex",
+      "dps20Tank": 144.8,
+      "bestItemsTank": [
+        "죽음의 검",
+        "무한의 대검",
+        "최후의 속삭임"
+      ],
+      "bestItemsBackline": [
+        "죽음의 검",
+        "구인수의 격노검",
+        "무한의 대검"
+      ]
+    },
+    "블라디미르": {
+      "compSlug": "set-19-vlad-romance",
+      "dps20Tank": 319.4,
+      "bestItemsTank": [
+        "거인 학살자",
+        "라바돈의 죽음모자",
+        "공허의 지팡이"
+      ],
+      "bestItemsBackline": [
+        "보석 건틀릿",
+        "내셔의 이빨",
+        "라바돈의 죽음모자"
+      ]
+    },
+    "제리": {
+      "compSlug": "set-19-vlad-romance",
+      "dps20Tank": 325.8,
+      "bestItemsTank": [
+        "죽음의 검",
+        "거인 학살자",
+        "쇼진의 창"
+      ],
+      "bestItemsBackline": [
+        "죽음의 검",
+        "크라켄의 분노",
+        "쇼진의 창"
+      ]
+    },
+    "바이": {
+      "compSlug": "set-19-goth-baddie",
+      "dps20Tank": 455.9,
+      "bestItemsTank": [
+        "죽음의 검",
+        "거인 학살자",
+        "크라켄의 분노"
+      ],
+      "bestItemsBackline": [
+        "죽음의 검",
+        "크라켄의 분노",
+        "타격대의 철퇴"
+      ]
+    },
+    "누누와 윌럼프": {
+      "compSlug": "set-19-goth-baddie",
+      "dps20Tank": 530.9,
+      "bestItemsTank": [
+        "보석 건틀릿",
+        "라바돈의 죽음모자",
+        "공허의 지팡이"
+      ],
+      "bestItemsBackline": [
+        "대천사의 지팡이",
+        "보석 건틀릿",
+        "라바돈의 죽음모자"
+      ]
+    },
+    "탈리야": {
+      "compSlug": "set-19-beach-rock",
+      "dps20Tank": 293.7,
+      "bestItemsTank": [
+        "보석 건틀릿",
+        "내셔의 이빨",
+        "라바돈의 죽음모자"
+      ],
+      "bestItemsBackline": [
+        "보석 건틀릿",
+        "내셔의 이빨",
+        "라바돈의 죽음모자"
+      ]
+    },
+    "말자하": {
+      "compSlug": "set-19-malzahar-prodigy",
+      "dps20Tank": 425.9,
+      "bestItemsTank": [
+        "거인 학살자",
+        "보석 건틀릿",
+        "라바돈의 죽음모자"
+      ],
+      "bestItemsBackline": [
+        "보석 건틀릿",
+        "라바돈의 죽음모자",
+        "쇼진의 창"
+      ]
+    },
+    "알룬": {
+      "compSlug": "set-19-ahri-alune",
+      "dps20Tank": 397.5,
+      "bestItemsTank": [
+        "거인 학살자",
+        "라바돈의 죽음모자",
+        "쇼진의 창"
+      ],
+      "bestItemsBackline": [
+        "대천사의 지팡이",
+        "라바돈의 죽음모자",
+        "쇼진의 창"
+      ]
+    },
+    "세나": {
+      "compSlug": "set-19-sad-senna",
+      "dps20Tank": 809.6,
+      "bestItemsTank": [
+        "죽음의 검",
+        "무한의 대검",
+        "쇼진의 창"
+      ],
+      "bestItemsBackline": [
+        "죽음의 검",
+        "무한의 대검",
+        "쇼진의 창"
+      ]
+    },
+    "야스오": {
+      "compSlug": "set-19-sad-senna",
+      "dps20Tank": 919.1,
+      "bestItemsTank": [
+        "죽음의 검",
+        "거인 학살자",
+        "쇼진의 창"
+      ],
+      "bestItemsBackline": [
+        "죽음의 검",
+        "무한의 대검",
+        "내셔의 이빨"
+      ]
+    },
+    "아칼리": {
+      "compSlug": "set-19-sad-senna",
+      "dps20Tank": 656,
+      "bestItemsTank": [
+        "보석 건틀릿",
+        "내셔의 이빨",
+        "라바돈의 죽음모자"
+      ],
+      "bestItemsBackline": [
+        "보석 건틀릿",
+        "내셔의 이빨",
+        "라바돈의 죽음모자"
+      ]
+    },
+    "비에고": {
+      "compSlug": "set-19-slayer-viego",
+      "dps20Tank": 451.9,
+      "bestItemsTank": [
+        "죽음의 검",
+        "거인 학살자",
+        "크라켄의 분노"
+      ],
+      "bestItemsBackline": [
+        "죽음의 검",
+        "무한의 대검",
+        "타격대의 철퇴"
+      ]
+    },
+    "브라이어": {
+      "compSlug": "set-19-slayer-viego",
+      "dps20Tank": 502.8,
+      "bestItemsTank": [
+        "죽음의 검",
+        "거인 학살자",
+        "무한의 대검"
+      ],
+      "bestItemsBackline": [
+        "죽음의 검",
+        "무한의 대검",
+        "타격대의 철퇴"
+      ]
+    },
+    "소나": {
+      "compSlug": "set-19-sona-max-cap",
+      "dps20Tank": 495,
+      "bestItemsTank": [
+        "푸른 파수꾼",
+        "거인 학살자",
+        "구인수의 격노검"
+      ],
+      "bestItemsBackline": [
+        "푸른 파수꾼",
+        "구인수의 격노검",
+        "라바돈의 죽음모자"
+      ]
+    },
+    "라칸": {
+      "compSlug": "set-19-sona-max-cap",
+      "dps20Tank": 641.1,
+      "bestItemsTank": [
+        "라바돈의 죽음모자",
+        "쇼진의 창",
+        "공허의 지팡이"
+      ],
+      "bestItemsBackline": [
+        "구인수의 격노검",
+        "라바돈의 죽음모자",
+        "쇼진의 창"
+      ]
+    },
+    "모데카이저": {
+      "compSlug": "set-19-pentakayle",
+      "dps20Tank": 535.8,
+      "bestItemsTank": [
+        "거인 학살자",
+        "구인수의 격노검",
+        "라바돈의 죽음모자"
+      ],
+      "bestItemsBackline": [
+        "구인수의 격노검",
+        "보석 건틀릿",
+        "라바돈의 죽음모자"
+      ]
+    },
+    "니달리": {
+      "compSlug": "set-19-chordekaiser",
+      "dps20Tank": 377.3,
+      "bestItemsTank": [
+        "보석 건틀릿",
+        "내셔의 이빨",
+        "라바돈의 죽음모자"
+      ],
+      "bestItemsBackline": [
+        "보석 건틀릿",
+        "내셔의 이빨",
+        "라바돈의 죽음모자"
+      ]
+    },
+    "직스": {
+      "compSlug": "set-19-hyperpop-reroll",
+      "dps20Tank": 356.2,
+      "bestItemsTank": [
+        "거인 학살자",
+        "라바돈의 죽음모자",
+        "쇼진의 창"
+      ],
+      "bestItemsBackline": [
+        "구인수의 격노검",
+        "보석 건틀릿",
+        "라바돈의 죽음모자"
+      ]
+    },
+    "레나타 글라스크": {
+      "compSlug": "set-19-renata-guards",
+      "dps20Tank": 446.6,
+      "bestItemsTank": [
+        "푸른 파수꾼",
+        "라바돈의 죽음모자",
+        "쇼진의 창"
+      ],
+      "bestItemsBackline": [
+        "푸른 파수꾼",
+        "라바돈의 죽음모자",
+        "쇼진의 창"
+      ]
+    },
+    "파이크": {
+      "compSlug": "set-19-jazz-vayne",
+      "dps20Tank": 919.7,
+      "bestItemsTank": [
+        "죽음의 검",
+        "구인수의 격노검",
+        "쇼진의 창"
+      ],
+      "bestItemsBackline": [
+        "죽음의 검",
+        "구인수의 격노검",
+        "쇼진의 창"
+      ]
+    },
+    "이즈리얼": {
+      "compSlug": "set-19-lucian-ez",
+      "dps20Tank": 616.5,
+      "bestItemsTank": [
+        "푸른 파수꾼",
+        "죽음의 검",
+        "거인 학살자"
+      ],
+      "bestItemsBackline": [
+        "죽음의 검",
+        "구인수의 격노검",
+        "쇼진의 창"
+      ]
+    },
+    "루시안": {
+      "compSlug": "set-19-dig-on-this-jazz",
+      "dps20Tank": 1025.6,
+      "bestItemsTank": [
+        "무한의 대검",
+        "내셔의 이빨",
+        "쇼진의 창"
+      ],
+      "bestItemsBackline": [
+        "무한의 대검",
+        "내셔의 이빨",
+        "쇼진의 창"
+      ]
+    },
+    "케인": {
+      "compSlug": "set-19-kaynarina",
+      "dps20Tank": 604.1,
+      "bestItemsTank": [
+        "죽음의 검",
+        "거인 학살자",
+        "무한의 대검"
+      ],
+      "bestItemsBackline": [
+        "죽음의 검",
+        "무한의 대검",
+        "타격대의 철퇴"
+      ]
+    },
+    "카타리나": {
+      "compSlug": "set-19-kaynarina",
+      "dps20Tank": 853,
+      "bestItemsTank": [
+        "라바돈의 죽음모자",
+        "쇼진의 창",
+        "공허의 지팡이"
+      ],
+      "bestItemsBackline": [
+        "라바돈의 죽음모자",
+        "쇼진의 창",
+        "공허의 지팡이"
+      ]
+    },
+    "카서스": {
+      "compSlug": "set-19-jugg-karthus",
+      "dps20Tank": 344.2,
+      "bestItemsTank": [
+        "푸른 파수꾼",
+        "거인 학살자",
+        "라바돈의 죽음모자"
+      ],
+      "bestItemsBackline": [
+        "대천사의 지팡이",
+        "푸른 파수꾼",
+        "라바돈의 죽음모자"
+      ]
+    },
+    "잔나": {
+      "compSlug": "set-19-gu-feng",
+      "dps20Tank": 172.6,
+      "bestItemsTank": [
+        "푸른 파수꾼",
+        "보석 건틀릿",
+        "라바돈의 죽음모자"
+      ],
+      "bestItemsBackline": [
+        "푸른 파수꾼",
+        "보석 건틀릿",
+        "라바돈의 죽음모자"
+      ]
+    },
+    "리 신": {
+      "compSlug": "set-19-gu-feng",
+      "dps20Tank": 2531.3,
+      "bestItemsTank": [
+        "푸른 파수꾼",
+        "죽음의 검",
+        "쇼진의 창"
+      ],
+      "bestItemsBackline": [
+        "푸른 파수꾼",
+        "죽음의 검",
+        "쇼진의 창"
+      ]
+    },
+    "케넨": {
+      "compSlug": "set-19-hes-electric-kennen",
+      "dps20Tank": 376.1,
+      "bestItemsTank": [
+        "구인수의 격노검",
+        "라바돈의 죽음모자",
+        "쇼진의 창"
+      ],
+      "bestItemsBackline": [
+        "구인수의 격노검",
+        "라바돈의 죽음모자",
+        "쇼진의 창"
+      ]
+    },
+    "레넥톤": {
+      "compSlug": "set-19-lifeguard-on-duty-renekton",
+      "dps20Tank": 527.9,
+      "bestItemsTank": [
+        "죽음의 검",
+        "구인수의 격노검",
+        "무한의 대검"
+      ],
+      "bestItemsBackline": [
+        "죽음의 검",
+        "구인수의 격노검",
+        "무한의 대검"
+      ]
+    },
+    "릴리아": {
+      "compSlug": "set-19-dancin-n-prancin-lillia",
+      "dps20Tank": 412.6,
+      "bestItemsTank": [
+        "거인 학살자",
+        "라바돈의 죽음모자",
+        "쇼진의 창"
+      ],
+      "bestItemsBackline": [
+        "보석 건틀릿",
+        "내셔의 이빨",
+        "쇼진의 창"
+      ]
+    },
+    "니코": {
+      "compSlug": "set-19-dancin-n-prancin-lillia",
+      "dps20Tank": 231.7,
+      "bestItemsTank": [
+        "대천사의 지팡이",
+        "푸른 파수꾼",
+        "거인 학살자"
+      ],
+      "bestItemsBackline": [
+        "보석 건틀릿",
+        "라바돈의 죽음모자",
+        "쇼진의 창"
+      ]
+    },
+    "올라프": {
+      "compSlug": "set-19-axe-crescendo-olaf",
+      "dps20Tank": 304.6,
+      "bestItemsTank": [
+        "죽음의 검",
+        "거인 학살자",
+        "구인수의 격노검"
+      ],
+      "bestItemsBackline": [
+        "죽음의 검",
+        "구인수의 격노검",
+        "무한의 대검"
+      ]
+    },
+    "세트": {
+      "compSlug": "set-19-punch-line-sett",
+      "dps20Tank": 731.1,
+      "bestItemsTank": [
+        "죽음의 검",
+        "무한의 대검",
+        "내셔의 이빨"
+      ],
+      "bestItemsBackline": [
+        "죽음의 검",
+        "무한의 대검",
+        "내셔의 이빨"
+      ]
+    },
+    "엘리스": {
+      "compSlug": "set-19-bite-marks-elise",
+      "dps20Tank": 563.7,
+      "bestItemsTank": [
+        "대천사의 지팡이",
+        "거인 학살자",
+        "쇼진의 창"
+      ],
+      "bestItemsBackline": [
+        "보석 건틀릿",
+        "라바돈의 죽음모자",
+        "쇼진의 창"
+      ]
+    },
+    "애니": {
+      "compSlug": "set-19-tibbers-i-cant-see-the-stage-annie",
+      "dps20Tank": 525.2,
+      "bestItemsTank": [
+        "푸른 파수꾼",
+        "거인 학살자",
+        "쇼진의 창"
+      ],
+      "bestItemsBackline": [
+        "푸른 파수꾼",
+        "보석 건틀릿",
+        "타격대의 철퇴"
+      ]
+    }
+  }
+}

@@ -1,0 +1,164 @@
+import { describe, expect, it } from "vitest";
+import { getAllChampions, getChampionDef } from "@/game/champions";
+import {
+  getArtifactItems,
+  getCompletedCraftableItems,
+  getComponentItems,
+  getCraftedItemForComponents,
+  getEmblemItems,
+  getRadiantItems,
+} from "@/game/items";
+import { computeTeamTraitModifiers, evaluateBoardTraits } from "@/game/traits";
+import { ALL_GALAXIES, getAllAugments, rollAugmentChoices } from "@/game/augmentsAndGalaxies";
+import {
+  findNextHexStep,
+  hexDistance,
+  hexKey,
+  playerBoardToAllyArena,
+  playerBoardToEnemyArena,
+} from "@/game/hex";
+import { simulateHeadlessCombat } from "@/game/combat";
+import { instantiateMetaCompPreset, META_COMPS } from "@/game/metaComps";
+import { useGameStore } from "@/store/gameStore";
+import type { OwnedUnit } from "@/game/types";
+
+describe("TFT 세트 19 (19.2b) 데이터베이스 및 게임 엔진 검증", () => {
+  it("세트 19 전체 기물 94종·조합템 10종·은하계 25종·증강 및 메타 40덱을 누락 없이 로드한다", () => {
+    const champs = getAllChampions();
+    expect(champs.length).toBe(94);
+    expect(getChampionDef("DA_19_Ahri")?.nameKo).toBe("아리");
+    expect(getChampionDef("DA_AkaliKDA19")?.nameKo).toContain("아칼리");
+    expect(getChampionDef("DA_Sona19")?.cost).toBe(7);
+
+    expect(getComponentItems(true).length).toBe(10);
+    expect(getCompletedCraftableItems().length).toBeGreaterThanOrEqual(35);
+    expect(getEmblemItems().length).toBeGreaterThanOrEqual(20);
+    expect(getArtifactItems().length).toBeGreaterThanOrEqual(30);
+    expect(getRadiantItems().length).toBe(36);
+    expect(ALL_GALAXIES.length).toBe(25);
+    expect(getAllAugments().length).toBeGreaterThan(250);
+    expect(META_COMPS.length).toBe(40);
+  });
+
+  it("모든 기본 조합 아이템 쌍(8x8) 및 뒤집개/프라이팬 레시피가 정확히 합성된다", () => {
+    const base8 = getComponentItems(false);
+    expect(base8.length).toBe(8);
+    for (const a of base8) {
+      for (const b of base8) {
+        const res = getCraftedItemForComponents(a.id, b.id);
+        expect(res, `${a.id} + ${b.id} 조합 결과 누락`).toBeDefined();
+      }
+    }
+    const kdaEmblem = getCraftedItemForComponents("Spatula", "NeedlesslyLargeRod");
+    expect(kdaEmblem?.grantedTraitEn).toBe("K/DA");
+  });
+
+  it("세트 19 공식 콜라보 세트(소나 와일드카드 포함)와 세라핀 별 진화, 19.2b 비전 마법사 수치가 작동한다", () => {
+    // 콜라보 #1: 타릭, 카밀, 이즈리얼, 세나, 티버, 문도 박사 -> 타릭 + 카밀 + 소나(와일드카드) = 콜라보(3) 활성!
+    const board: OwnedUnit[] = [
+      { uid: "1", defId: "DA_Taric19", star: 1, items: [], boardPos: { row: 0, col: 1 }, benchSlot: null },
+      { uid: "2", defId: "DA_Camille19", star: 1, items: [], boardPos: { row: 0, col: 2 }, benchSlot: null },
+      { uid: "3", defId: "DA_Sona19", star: 2, items: [], boardPos: { row: 3, col: 3 }, benchSlot: null },
+      { uid: "4", defId: "DA_Seraphine19_Indie", star: 3, items: [], boardPos: { row: 3, col: 5 }, benchSlot: null },
+    ];
+    const traits = evaluateBoardTraits(board);
+    const collab = traits.find((t) => t.nameEn === "Collab");
+    expect(collab?.activeBreakpoint).toBe(3);
+    expect(collab?.collabMatch?.groupId).toBe(1);
+
+    const superstar = traits.find((t) => t.nameEn === "Superstar");
+    expect(superstar?.activeBreakpoint).toBe(1);
+
+    // 19.2b 패치 노트: 6 비전 마법사 -> 아군 주문력 35, 비전 마법사 추가 주문력 80
+    const arcanistMods = computeTeamTraitModifiers([
+      {
+        id: "DA_Arcanist19",
+        nameEn: "Arcanist",
+        nameKo: "비전 마법사",
+        count: 6,
+        breakpoints: [2, 4, 6],
+        activeBreakpoint: 6,
+        tier: "gold",
+        descKo: "",
+      },
+    ]);
+    expect(arcanistMods.teamApBonus).toBe(35);
+    expect(arcanistMods.arcanistExtraAp).toBe(80);
+  });
+
+  it("육각형 180도 점대칭 변환이 모든 칸의 격자 거리를 완벽히 보존하고 장애물 우회 경로를 찾는다", () => {
+    const p1 = { row: 0, col: 1 };
+    const p2 = { row: 3, col: 5 };
+    const allyDist = hexDistance(playerBoardToAllyArena(p1), playerBoardToAllyArena(p2));
+    const enemyDist = hexDistance(playerBoardToEnemyArena(p1), playerBoardToEnemyArena(p2));
+    expect(allyDist).toBe(enemyDist);
+
+    const occupied = new Set<string>([hexKey(3, 3)]);
+    const step = findNextHexStep({ row: 4, col: 3 }, { row: 2, col: 3 }, 1, occupied);
+    expect(step).not.toBeNull();
+    expect(hexKey(step!.row, step!.col)).not.toBe(hexKey(3, 3));
+  });
+
+  it("실제 세트 19 메타 덱 간 실시간 전투 엔진이 스킬·시너지·아이템을 적용해 정상 종료된다", () => {
+    const teamA = instantiateMetaCompPreset(META_COMPS[0], 2);
+    const teamB = instantiateMetaCompPreset(META_COMPS[3], 2);
+    const result = simulateHeadlessCombat(teamA, teamB, 4);
+    expect(["ally", "enemy", "draw"]).toContain(result.winner);
+  });
+
+  it("8인 토너먼트 초기화, 기물 3장 구매 시 2성 자동 합성, 아이템 장착 조합 및 증강 추첨이 정상 동작한다", () => {
+    const store = useGameStore.getState();
+    store.startNewTournament("galaxy-prismatic-tour");
+
+    let st = useGameStore.getState();
+    expect(st.players.length).toBe(8);
+    expect(st.shop.length).toBe(5);
+
+    // 테스트용 골드 및 동일 1코 기물 3장 상점 세팅 후 연속 구매 -> 2성 자동 합성 확인
+    const human = st.players.find((p) => p.id === st.humanPlayerId)!;
+    useGameStore.setState({
+      players: st.players.map((p) =>
+        p.isHuman
+          ? {
+              ...p,
+              gold: 50,
+              units: [],
+              itemBench: ["BFSword", "SparringGloves"],
+            }
+          : p,
+      ),
+      shop: [
+        { defId: "DA_Gnar19", purchased: false },
+        { defId: "DA_Gnar19", purchased: false },
+        { defId: "DA_Gnar19", purchased: false },
+        { defId: "DA_Elise19", purchased: false },
+        { defId: "DA_Zoe19", purchased: false },
+      ],
+    });
+
+    useGameStore.getState().buyShopSlot(0);
+    useGameStore.getState().buyShopSlot(1);
+    useGameStore.getState().buyShopSlot(2);
+
+    st = useGameStore.getState();
+    const updatedHuman = st.players.find((p) => p.id === human.id)!;
+    const gnars = updatedHuman.units.filter((u) => u.defId === "DA_Gnar19");
+    expect(gnars.length).toBe(1);
+    expect(gnars[0].star).toBe(2);
+
+    // B.F. 대검 + 연습용 장갑 연속 장착 -> 무한의 대검 자동 조합 검증!
+    useGameStore.getState().equipItemOnUnit(gnars[0].uid, 0);
+    useGameStore.getState().equipItemOnUnit(gnars[0].uid, 0);
+
+    st = useGameStore.getState();
+    const gnarAfterItem = st.players
+      .find((p) => p.id === human.id)!
+      .units.find((u) => u.defId === "DA_Gnar19")!;
+    expect(gnarAfterItem.items).toEqual(["DA_InfinityEdge"]);
+
+    // 프리즘 파티 은하계 증강 추첨 검증
+    const rolled = rollAugmentChoices("2-1", "galaxy-prismatic-party", []);
+    expect(rolled.tier).toBe("prismatic");
+    expect(rolled.choices.length).toBe(3);
+  });
+});

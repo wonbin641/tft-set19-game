@@ -1,0 +1,2111 @@
+{
+  "generatedAt": "2026-12-27T06:57:54.835Z",
+  "anchor": {
+    "setNumber": 19,
+    "setName": "프리즘 투어",
+    "basePatch": "19.2",
+    "basePatchDate": "2026-12-15",
+    "effectivePatch": "19.2b",
+    "effectivePatchDate": "2026-12-18",
+    "midPatchNotes": [
+      "Annie Shield: 325/375/525 AP → 300/350/475 AP",
+      "Jax Ability Empowered Attack Damage: 200/300/480 AP → 190/285/450 AP",
+      "Smeech once again counts R&B towards his unlock condition. This was bugged for the first day of 19.2 but was fixed shortly after.",
+      "Fixed a server crash observed in some situations where Locke fought against Yuumi and Draven during combat.",
+      "Double Up - Invisible untargetable Beach Pop instrument prop spawns on player's board after reinforcing"
+    ],
+    "patchHighlights": {
+      "traits": [
+        "비전 마법사 (6) 구간 아군 주문력: 30% → 35%",
+        "(6) 구간 비전 마법사 주문력: 75% → 80%",
+        "클래식 (4) 구간 클래식 체력 회복량: 10% → 8%",
+        "(6) 구간 피해 증폭: 35% → 38%",
+        "HEARTSTEEL (7) 구간 강화 효과: +120% → +140%",
+        "스타 제조기 (4) 스타 제조기 거물 공격력: 40% → 45%",
+        "일류 비트 골드 제공 골드 확률: 0~18% → 0~24%",
+        "처치당 골드: 스테이지 4: 2 → 1",
+        "스테이지 6+: 3/4/6 → 2",
+        "True Damage B면: 패배 시 페널티: 20% → 10%"
+      ],
+      "champions": [
+        "릴리아 체력 회복량: 주문력 305/375/575/775 → 주문력 330/400/600/800",
+        "니코 스킬 피해량: 주문력 70/105/155/275 → 주문력 74/110/165/285",
+        "바루스 기본 마나: 30/70 → 30/65",
+        "직스 적중 시 피해량: 주문력 37/56/84 → 주문력 33/50/75",
+        "애쉬 적중 시 효과 계수: 60% → 45%",
+        "카밀 스킬 피해량: 주문력 180/270/450/800 → 주문력 195/290/475/825",
+        "그라가스 체력 회복량: 주문력 60/66/74/85 → 주문력 55/60/65/75",
+        "잭스 EDM 레이저 피해량: 주문력 50/75/115 → 주문력 42/63/100",
+        "레나타 글라스크 스킬 피해량: 주문력 160/240/580/985 → 주문력 175/260/600/1,000",
+        "세라핀 스킬 피해량: 주문력 550/825/1,160 → 주문력 520/780/1,150",
+        "브라이어 강화된 기본 공격 피해량: 공격력 80/120/190 → 공격력 83/125/210",
+        "에코: 시간 되돌리기 기본 지속 효과: 30% → 35%",
+        "이블린: 방어력 및 마법 저항력 무시: 40% → 35%",
+        "크산테 보호막: 주문력 550/650/800/950 → 주문력 600/700/850/1,000",
+        "오로라 최대 스킬 도약 사거리: 10칸 → 4칸",
+        "그레이브즈 적중 시 효과 계수: 60% → 40%"
+      ],
+      "itemsAndAugments": [
+        "신규 증강 무대를 장악할 확률 100% 카이사와 이블린을 획득합니다. 가장 강한 아군 카이사가 기본 공격 시 카이사와 가장 강한 아군 이블린이 치명타 확률을 3% 얻습니다. 치명타 확률 100%일 때, 이블린은 체력이 12% 아래인 적을 처형합니다.",
+        "이제 문장과 왕관이 구를 거치지 않고 대기석에 직접 챔피언을 제공합니다. 대기석이 가득 차면 전장으로 넘어갑니다.",
+        "프리즘 퀘스트 True Damage 프리즘 투어 4패 패턴 삭제",
+        "증강 등장 최소 체력: 50 → 40",
+        "팬 무리 피해량: 595 → 700",
+        "무료 새로고침: 6 → 8",
+        "펜타킬 프리즘 투어 구울 피해량: 최대 체력의 10% → 최대 체력의 12%",
+        "챔피언 증강 물린 자국 탱커 피해량 배율: 30% → 40%",
+        "도끼 크레센도 스킬 피해량: 155/235/375/640 → 165/250/400/680",
+        "난도질 보상 골드: 12 → 7"
+      ],
+      "systemChanges": [
+        "골드 구독 홀수 스테이지가 아닌 모든 스테이지에 골드를 지급하도록 버그를 수정했습니다.",
+        "슈퍼스타 챔피언 제공 라운드: 2 → 3",
+        "**플레이어 대상 전투뿐만 아니라 모든 전투가 포함됩니다.**"
+      ]
+    },
+    "sourceUrl": "https://teamfighttactics.leagueoflegends.com/ko-kr/news/game-updates/teamfight-tactics-patch-19-2/"
+  },
+  "sources": [
+    {
+      "sourceId": "metatft",
+      "sourceName": "MetaTFT",
+      "url": "https://www.metatft.com/comps",
+      "status": "ok",
+      "detectedPatch": "19.2b (TFTSet19)",
+      "dataWindowLabel": "최근 7일 랭크 (2026-12-18 이후)",
+      "strictlyPostPatch": true,
+      "totalFetched": 68,
+      "keptAfterFilter": 30,
+      "excludedStale": 0,
+      "excludedSamples": [],
+      "sampleGames": 41802527
+    },
+    {
+      "sourceId": "opgg",
+      "sourceName": "OP.GG TFT",
+      "url": "https://tft.op.gg/meta-trends/comps",
+      "status": "ok",
+      "detectedPatch": "19.2b",
+      "dataWindowLabel": "최근 72시간 플래티넘+ (2026-12-27)",
+      "strictlyPostPatch": true,
+      "totalFetched": 53,
+      "keptAfterFilter": 53,
+      "excludedStale": 0,
+      "excludedSamples": [],
+      "sampleGames": 4750608
+    },
+    {
+      "sourceId": "lolchess",
+      "sourceName": "LoLCHESS.GG",
+      "url": "https://lolchess.gg/meta",
+      "status": "ok",
+      "detectedPatch": "19.2b",
+      "dataWindowLabel": "v19.2b (시즌 19)",
+      "strictlyPostPatch": true,
+      "totalFetched": 41,
+      "keptAfterFilter": 41,
+      "excludedStale": 0,
+      "excludedSamples": []
+    },
+    {
+      "sourceId": "tacticstools",
+      "sourceName": "Tactics.tools",
+      "url": "https://tactics.tools/team-compositions",
+      "status": "ok",
+      "detectedPatch": "live-id:16251 (Set 19)",
+      "dataWindowLabel": "최신 라이브 패치 랭크 통계",
+      "strictlyPostPatch": true,
+      "totalFetched": 45,
+      "keptAfterFilter": 24,
+      "excludedStale": 0,
+      "excludedSamples": [],
+      "sampleGames": 1000028
+    },
+    {
+      "sourceId": "tftacademy",
+      "sourceName": "TFTAcademy",
+      "url": "https://tftacademy.com/tierlist/comps",
+      "status": "ok",
+      "detectedPatch": "19.2b",
+      "dataWindowLabel": "패치 19.2b · 개별 가이드 날짜 검증 (2026-12-18 이후)",
+      "strictlyPostPatch": true,
+      "totalFetched": 57,
+      "keptAfterFilter": 57,
+      "excludedStale": 0,
+      "excludedSamples": []
+    }
+  ],
+  "consensusComps": [
+    {
+      "id": "comp-8",
+      "name": "일류 비트 드레이븐/카이사",
+      "tier": "S",
+      "sources": [
+        "OP.GG",
+        "MetaTFT",
+        "LoLCHESS",
+        "Tactics.tools"
+      ],
+      "sourceCount": 4,
+      "avgPlacement": 4.11,
+      "top4Rate": 56.5,
+      "winRate": 17,
+      "sampleGames": 2744103,
+      "playstyle": "리롤",
+      "units": [
+        "드레이븐",
+        "카이사",
+        "브라움",
+        "스웨인",
+        "베인",
+        "일라오이",
+        "올라프",
+        "트위스티드 페이트",
+        "지옥의 우상"
+      ],
+      "traits": [
+        "K/DA",
+        "락",
+        "프론트맨",
+        "일류 비트",
+        "전쟁기계"
+      ],
+      "coreBuilds": [
+        {
+          "champion": "드레이븐",
+          "items": [
+            "무한의 대검",
+            "쇼진의 창",
+            "타격대의 철퇴"
+          ],
+          "star": 3,
+          "role": "carry"
+        },
+        {
+          "champion": "카이사",
+          "items": [
+            "구인수의 격노검",
+            "크라켄의 분노",
+            "최후의 속삭임"
+          ],
+          "star": 3,
+          "role": "carry"
+        },
+        {
+          "champion": "브라움",
+          "items": [
+            "가고일 돌갑옷",
+            "정령의 형상",
+            "크라운가드"
+          ],
+          "star": 3,
+          "role": "tank"
+        }
+      ],
+      "augments": [],
+      "latestUpdatedAt": "2026-12-27",
+      "postPatchVerified": true
+    },
+    {
+      "id": "comp-2",
+      "name": "경호대 잭스",
+      "tier": "S",
+      "sources": [
+        "OP.GG",
+        "MetaTFT",
+        "LoLCHESS",
+        "Tactics.tools"
+      ],
+      "sourceCount": 4,
+      "avgPlacement": 4.17,
+      "top4Rate": 55.7,
+      "winRate": 18.3,
+      "sampleGames": 2554341,
+      "playstyle": "리롤",
+      "units": [
+        "릴리아",
+        "잭스",
+        "세라핀",
+        "나서스",
+        "케넨",
+        "레오나",
+        "크산테",
+        "바이",
+        "블라디미르"
+      ],
+      "traits": [
+        "K/DA",
+        "경호대",
+        "EDM",
+        "HEARTSTEEL",
+        "슈퍼스타"
+      ],
+      "coreBuilds": [
+        {
+          "champion": "잭스",
+          "items": [
+            "거인의 결의",
+            "쇼진의 창",
+            "피바라기"
+          ],
+          "star": 3,
+          "role": "carry"
+        },
+        {
+          "champion": "세라핀",
+          "items": [
+            "모렐로노미콘",
+            "공허의 지팡이",
+            "쇼진의 창"
+          ],
+          "star": 3,
+          "role": "other"
+        },
+        {
+          "champion": "나서스",
+          "items": [
+            "정령의 형상",
+            "워모그의 갑옷",
+            "크라운가드"
+          ],
+          "star": 3,
+          "role": "tank"
+        }
+      ],
+      "augments": [],
+      "latestUpdatedAt": "2026-12-27",
+      "postPatchVerified": true
+    },
+    {
+      "id": "comp-4",
+      "name": "무법자 키아나",
+      "tier": "S",
+      "sources": [
+        "OP.GG",
+        "MetaTFT",
+        "LoLCHESS",
+        "Tactics.tools"
+      ],
+      "sourceCount": 4,
+      "avgPlacement": 4.14,
+      "top4Rate": 57.5,
+      "winRate": 14.2,
+      "sampleGames": 2465938,
+      "playstyle": "리롤",
+      "units": [
+        "키아나",
+        "그라가스",
+        "이블린",
+        "그레이브즈",
+        "에코",
+        "케넨",
+        "크산테",
+        "오로라",
+        "레오나"
+      ],
+      "traits": [
+        "K/DA",
+        "경호대",
+        "HEARTSTEEL",
+        "전쟁기계",
+        "무법자"
+      ],
+      "coreBuilds": [
+        {
+          "champion": "키아나",
+          "items": [
+            "정의의 손길",
+            "밤의 끝자락",
+            "죽음의 검"
+          ],
+          "star": 3,
+          "role": "carry"
+        },
+        {
+          "champion": "그라가스",
+          "items": [
+            "가고일 돌갑옷",
+            "저녁갑주",
+            "정령의 형상"
+          ],
+          "star": 3,
+          "role": "tank"
+        },
+        {
+          "champion": "이블린",
+          "items": [
+            "내셔의 이빨",
+            "라바돈의 죽음모자",
+            "보석 건틀릿"
+          ],
+          "star": 3,
+          "role": "other"
+        }
+      ],
+      "augments": [],
+      "latestUpdatedAt": "2026-12-27",
+      "postPatchVerified": true
+    },
+    {
+      "id": "comp-10",
+      "name": "클래식 진",
+      "tier": "S",
+      "sources": [
+        "OP.GG",
+        "MetaTFT",
+        "LoLCHESS"
+      ],
+      "sourceCount": 3,
+      "avgPlacement": 4.1,
+      "top4Rate": 57.1,
+      "winRate": 17,
+      "sampleGames": 2845219,
+      "playstyle": "패스트 9렙",
+      "units": [
+        "진",
+        "쓰레쉬",
+        "블라디미르",
+        "멜",
+        "갈리오",
+        "크산테",
+        "나서스",
+        "루시안",
+        "스미치"
+      ],
+      "traits": [
+        "비전 마법사",
+        "경호대",
+        "앙코르",
+        "프론트맨",
+        "HEARTSTEEL"
+      ],
+      "coreBuilds": [
+        {
+          "champion": "진",
+          "items": [
+            "무한의 대검",
+            "최후의 속삭임",
+            "죽음의 검"
+          ],
+          "star": 2,
+          "role": "carry"
+        },
+        {
+          "champion": "쓰레쉬",
+          "items": [
+            "가고일 돌갑옷",
+            "정령의 형상",
+            "크라운가드"
+          ],
+          "star": 2,
+          "role": "tank"
+        },
+        {
+          "champion": "블라디미르",
+          "items": [
+            "모렐로노미콘",
+            "푸른 파수꾼",
+            "적응형 투구"
+          ],
+          "star": 1,
+          "role": "cap"
+        }
+      ],
+      "augments": [],
+      "latestUpdatedAt": "2026-12-27",
+      "postPatchVerified": true
+    },
+    {
+      "id": "comp-1",
+      "name": "안무가 모데카이저",
+      "tier": "S",
+      "sources": [
+        "OP.GG",
+        "MetaTFT",
+        "LoLCHESS"
+      ],
+      "sourceCount": 3,
+      "avgPlacement": 4.09,
+      "top4Rate": 57.4,
+      "winRate": 15.9,
+      "sampleGames": 1344178,
+      "playstyle": "패스트 9렙",
+      "units": [
+        "모데카이저",
+        "요릭",
+        "멜",
+        "가렌",
+        "렐",
+        "비에고",
+        "카서스",
+        "올라프",
+        "니달리"
+      ],
+      "traits": [
+        "비전 마법사",
+        "안무가",
+        "신스웨이브",
+        "전쟁기계",
+        "마리아치"
+      ],
+      "coreBuilds": [
+        {
+          "champion": "모데카이저",
+          "items": [
+            "구인수의 격노검",
+            "밤의 끝자락",
+            "피바라기"
+          ],
+          "star": 2,
+          "role": "carry"
+        },
+        {
+          "champion": "요릭",
+          "items": [
+            "가고일 돌갑옷",
+            "정령의 형상",
+            "워모그의 갑옷"
+          ],
+          "star": 2,
+          "role": "tank"
+        },
+        {
+          "champion": "멜",
+          "items": [
+            "공허의 지팡이",
+            "모렐로노미콘",
+            "쇼진의 창"
+          ],
+          "star": 2,
+          "role": "other"
+        }
+      ],
+      "augments": [],
+      "latestUpdatedAt": "2026-12-27",
+      "postPatchVerified": true
+    },
+    {
+      "id": "comp-3",
+      "name": "전쟁기계 애쉬",
+      "tier": "S",
+      "sources": [
+        "OP.GG",
+        "MetaTFT",
+        "LoLCHESS"
+      ],
+      "sourceCount": 3,
+      "avgPlacement": 4.09,
+      "top4Rate": 59.4,
+      "winRate": 10.7,
+      "sampleGames": 1286103,
+      "playstyle": "리롤",
+      "units": [
+        "애쉬",
+        "애니",
+        "룰루",
+        "타릭",
+        "자크",
+        "신드라",
+        "직스",
+        "요릭",
+        "봉고"
+      ],
+      "traits": [
+        "비전 마법사",
+        "안무가",
+        "하이퍼팝",
+        "전쟁기계",
+        "비치 팝"
+      ],
+      "coreBuilds": [
+        {
+          "champion": "애쉬",
+          "items": [
+            "무한의 대검",
+            "최후의 속삭임",
+            "죽음의 검"
+          ],
+          "star": 3,
+          "role": "carry"
+        },
+        {
+          "champion": "애니",
+          "items": [
+            "가고일 돌갑옷",
+            "크라운가드",
+            "정령의 형상"
+          ],
+          "star": 3,
+          "role": "tank"
+        },
+        {
+          "champion": "룰루",
+          "items": [
+            "쇼진의 창",
+            "대천사의 지팡이",
+            "푸른 파수꾼"
+          ],
+          "star": 3,
+          "role": "other"
+        }
+      ],
+      "augments": [],
+      "latestUpdatedAt": "2026-12-27",
+      "postPatchVerified": true
+    },
+    {
+      "id": "comp-13",
+      "name": "학살자 비에고",
+      "tier": "S",
+      "sources": [
+        "OP.GG",
+        "MetaTFT",
+        "LoLCHESS"
+      ],
+      "sourceCount": 3,
+      "avgPlacement": 4.18,
+      "top4Rate": 56.1,
+      "winRate": 12.7,
+      "sampleGames": 674415,
+      "playstyle": "리롤",
+      "units": [
+        "비에고",
+        "아무무",
+        "브라이어",
+        "야스오",
+        "요네",
+        "카밀",
+        "케인",
+        "가렌"
+      ],
+      "traits": [
+        "이모코어",
+        "HEARTSTEEL",
+        "학살자"
+      ],
+      "coreBuilds": [
+        {
+          "champion": "비에고",
+          "items": [
+            "무한의 대검",
+            "정의의 손길",
+            "밤의 끝자락"
+          ],
+          "star": 3,
+          "role": "carry"
+        },
+        {
+          "champion": "아무무",
+          "items": [
+            "가고일 돌갑옷",
+            "정령의 형상",
+            "크라운가드"
+          ],
+          "star": 3,
+          "role": "tank"
+        },
+        {
+          "champion": "브라이어",
+          "items": [
+            "거인의 결의",
+            "피바라기",
+            "스테락의 도전"
+          ],
+          "star": 3,
+          "role": "other"
+        }
+      ],
+      "augments": [],
+      "latestUpdatedAt": "2026-12-27",
+      "postPatchVerified": true
+    },
+    {
+      "id": "comp-51",
+      "name": "파이크",
+      "tier": "S",
+      "sources": [
+        "Tactics.tools",
+        "TFTAcademy"
+      ],
+      "sourceCount": 2,
+      "avgPlacement": 3.84,
+      "top4Rate": 67,
+      "winRate": 7.6,
+      "sampleGames": 6630,
+      "playstyle": "8~9렙 운영",
+      "units": [
+        "올라프",
+        "타릭",
+        "그레이브즈",
+        "요릭",
+        "파이크",
+        "베인",
+        "유미",
+        "트위스티드 페이트",
+        "나르"
+      ],
+      "traits": [],
+      "coreBuilds": [],
+      "augments": [],
+      "latestUpdatedAt": "2026-12-27",
+      "postPatchVerified": true
+    },
+    {
+      "id": "comp-6",
+      "name": "재주꾼 베인",
+      "tier": "A",
+      "sources": [
+        "OP.GG",
+        "MetaTFT",
+        "LoLCHESS",
+        "Tactics.tools",
+        "TFTAcademy"
+      ],
+      "sourceCount": 5,
+      "avgPlacement": 4.19,
+      "top4Rate": 57.1,
+      "winRate": 9.7,
+      "sampleGames": 456205,
+      "playstyle": "패스트 9렙",
+      "units": [
+        "요릭",
+        "올라프",
+        "트위스티드 페이트",
+        "나르",
+        "자크",
+        "브라움",
+        "스웨인",
+        "베인",
+        "SwordSmith"
+      ],
+      "traits": [
+        "락",
+        "전쟁기계",
+        "재주꾼",
+        "탱고"
+      ],
+      "coreBuilds": [
+        {
+          "champion": "베인",
+          "items": [
+            "구인수의 격노검",
+            "크라켄의 분노",
+            "최후의 속삭임"
+          ],
+          "star": 2,
+          "role": "carry"
+        },
+        {
+          "champion": "자크",
+          "items": [
+            "가고일 돌갑옷",
+            "정령의 형상",
+            "워모그의 갑옷"
+          ],
+          "star": 2,
+          "role": "tank"
+        },
+        {
+          "champion": "로크",
+          "items": [
+            "보석 건틀릿",
+            "정의의 손길",
+            "밤의 끝자락"
+          ],
+          "star": 2
+        }
+      ],
+      "augments": [],
+      "latestUpdatedAt": "2026-12-27",
+      "postPatchVerified": true
+    },
+    {
+      "id": "comp-20",
+      "name": "전쟁기계 베인",
+      "tier": "A",
+      "sources": [
+        "OP.GG",
+        "MetaTFT",
+        "LoLCHESS",
+        "Tactics.tools",
+        "TFTAcademy"
+      ],
+      "sourceCount": 5,
+      "avgPlacement": 4.31,
+      "top4Rate": 54.8,
+      "winRate": 11.5,
+      "sampleGames": 1944063,
+      "playstyle": "패스트 9렙",
+      "units": [
+        "베인",
+        "자크",
+        "트위스티드 페이트",
+        "요릭",
+        "올라프",
+        "파이크",
+        "나르",
+        "타릭",
+        "그레이브즈"
+      ],
+      "traits": [
+        "락",
+        "전쟁기계",
+        "펜타킬",
+        "재주꾼",
+        "탱고"
+      ],
+      "coreBuilds": [
+        {
+          "champion": "베인",
+          "items": [
+            "구인수의 격노검",
+            "크라켄의 분노",
+            "최후의 속삭임"
+          ],
+          "star": 2,
+          "role": "carry"
+        },
+        {
+          "champion": "그레이브즈",
+          "items": [
+            "스테락의 도전",
+            "정의의 손길",
+            "타격대의 철퇴"
+          ],
+          "star": 2,
+          "role": "other"
+        },
+        {
+          "champion": "자크",
+          "items": [
+            "가고일 돌갑옷",
+            "정령의 형상",
+            "수호자의 맹세"
+          ],
+          "star": 2,
+          "role": "tank"
+        }
+      ],
+      "augments": [],
+      "latestUpdatedAt": "2026-12-27",
+      "postPatchVerified": true
+    },
+    {
+      "id": "comp-14",
+      "name": "전쟁기계 올라프",
+      "tier": "A",
+      "sources": [
+        "OP.GG",
+        "MetaTFT",
+        "LoLCHESS",
+        "Tactics.tools",
+        "TFTAcademy"
+      ],
+      "sourceCount": 5,
+      "avgPlacement": 4.36,
+      "top4Rate": 54.2,
+      "winRate": 7.8,
+      "sampleGames": 171587,
+      "playstyle": "리롤",
+      "units": [
+        "올라프",
+        "타릭",
+        "요릭",
+        "자크",
+        "애니",
+        "카서스",
+        "브라움",
+        "그레이브즈",
+        "베인"
+      ],
+      "traits": [
+        "비전 마법사",
+        "전쟁기계",
+        "비치 팝",
+        "펜타킬"
+      ],
+      "coreBuilds": [
+        {
+          "champion": "올라프",
+          "items": [
+            "구인수의 격노검",
+            "무한의 대검",
+            "크라켄의 분노"
+          ],
+          "star": 3,
+          "role": "carry"
+        },
+        {
+          "champion": "타릭",
+          "items": [
+            "저녁갑주",
+            "수호자의 맹세",
+            "크라운가드"
+          ],
+          "star": 3,
+          "role": "tank"
+        },
+        {
+          "champion": "카서스",
+          "items": [
+            "보석 건틀릿",
+            "쇼진의 창",
+            "라바돈의 죽음모자"
+          ],
+          "star": 3,
+          "role": "carry"
+        }
+      ],
+      "augments": [],
+      "latestUpdatedAt": "2026-12-27",
+      "postPatchVerified": true
+    },
+    {
+      "id": "comp-16",
+      "name": "Ionic Spark 징크스",
+      "tier": "A",
+      "sources": [
+        "OP.GG",
+        "MetaTFT",
+        "LoLCHESS",
+        "TFTAcademy"
+      ],
+      "sourceCount": 4,
+      "avgPlacement": 4.29,
+      "top4Rate": 53.6,
+      "winRate": 12.7,
+      "sampleGames": 2340485,
+      "playstyle": "패스트 9렙",
+      "units": [
+        "징크스",
+        "쉬바나",
+        "그웬",
+        "티버",
+        "애니",
+        "오로라",
+        "미스 포츈",
+        "엘리스",
+        "레오나"
+      ],
+      "traits": [
+        "프론트맨",
+        "선율의 심장",
+        "Ionic Spark",
+        "비전 마법사",
+        "경호대"
+      ],
+      "coreBuilds": [
+        {
+          "champion": "징크스",
+          "items": [
+            "구인수의 격노검",
+            "무한의 대검",
+            "최후의 속삭임"
+          ],
+          "star": 2,
+          "role": "carry"
+        },
+        {
+          "champion": "쉬바나",
+          "items": [
+            "가고일 돌갑옷",
+            "정령의 형상",
+            "워모그의 갑옷"
+          ],
+          "star": 2,
+          "role": "tank"
+        },
+        {
+          "champion": "그웬",
+          "items": [
+            "보석 건틀릿",
+            "정의의 손길",
+            "모렐로노미콘"
+          ],
+          "star": 1,
+          "role": "cap"
+        }
+      ],
+      "augments": [],
+      "latestUpdatedAt": "2026-12-27",
+      "postPatchVerified": true
+    },
+    {
+      "id": "comp-28",
+      "name": "고풍 자야",
+      "tier": "A",
+      "sources": [
+        "OP.GG",
+        "MetaTFT",
+        "LoLCHESS",
+        "Tactics.tools"
+      ],
+      "sourceCount": 4,
+      "avgPlacement": 4.37,
+      "top4Rate": 50.4,
+      "winRate": 18.8,
+      "sampleGames": 1541552,
+      "playstyle": "패스트 9렙",
+      "units": [
+        "자야",
+        "오공",
+        "잔나",
+        "리 신",
+        "미스 포츈",
+        "레오나",
+        "알룬",
+        "크산테",
+        "문도 박사"
+      ],
+      "traits": [
+        "경호대",
+        "음반계 거물",
+        "HEARTSTEEL",
+        "고풍",
+        "스타 제조기"
+      ],
+      "coreBuilds": [
+        {
+          "champion": "자야",
+          "items": [
+            "무한의 대검",
+            "쇼진의 창",
+            "최후의 속삭임"
+          ],
+          "star": 2,
+          "role": "carry"
+        },
+        {
+          "champion": "오공",
+          "items": [
+            "가고일 돌갑옷",
+            "정령의 형상",
+            "워모그의 갑옷"
+          ],
+          "star": 2,
+          "role": "tank"
+        },
+        {
+          "champion": "리 신",
+          "items": [
+            "밤의 끝자락",
+            "스테락의 도전",
+            "야수의 두루마리"
+          ],
+          "star": 2
+        }
+      ],
+      "augments": [],
+      "latestUpdatedAt": "2026-12-27",
+      "postPatchVerified": true
+    },
+    {
+      "id": "comp-29",
+      "name": "안무가 아리",
+      "tier": "A",
+      "sources": [
+        "OP.GG",
+        "MetaTFT",
+        "LoLCHESS",
+        "TFTAcademy"
+      ],
+      "sourceCount": 4,
+      "avgPlacement": 4.36,
+      "top4Rate": 52.1,
+      "winRate": 13.6,
+      "sampleGames": 667930,
+      "playstyle": "8~9렙 운영",
+      "units": [
+        "아리",
+        "가렌",
+        "레오나",
+        "요네",
+        "크산테",
+        "비에고",
+        "문도 박사",
+        "니달리",
+        "Swordsmith"
+      ],
+      "traits": [
+        "경호대",
+        "안무가",
+        "신스웨이브",
+        "HEARTSTEEL",
+        "K/DA"
+      ],
+      "coreBuilds": [
+        {
+          "champion": "아리",
+          "items": [
+            "보석 건틀릿",
+            "쇼진의 창",
+            "타격대의 철퇴"
+          ],
+          "star": 2,
+          "role": "carry"
+        },
+        {
+          "champion": "가렌",
+          "items": [
+            "스테락의 도전",
+            "가고일 돌갑옷",
+            "크라운가드"
+          ],
+          "star": 2,
+          "role": "tank"
+        },
+        {
+          "champion": "알룬",
+          "items": [
+            "공허의 지팡이",
+            "모렐로노미콘",
+            "쇼진의 창"
+          ],
+          "star": 2,
+          "role": "other"
+        }
+      ],
+      "augments": [],
+      "latestUpdatedAt": "2026-12-27",
+      "postPatchVerified": true
+    },
+    {
+      "id": "comp-47",
+      "name": "비에고 드레이븐",
+      "tier": "A",
+      "sources": [
+        "MetaTFT",
+        "LoLCHESS",
+        "Tactics.tools",
+        "TFTAcademy"
+      ],
+      "sourceCount": 4,
+      "avgPlacement": 4.48,
+      "top4Rate": 50.1,
+      "winRate": 12.9,
+      "sampleGames": 299609,
+      "playstyle": "리롤",
+      "units": [
+        "브라움",
+        "나르",
+        "올라프",
+        "요릭",
+        "트위스티드 페이트",
+        "비에고",
+        "요네",
+        "스웨인",
+        "SwordSmith"
+      ],
+      "traits": [
+        "K/DA",
+        "일류 비트",
+        "전쟁기계",
+        "펜타킬",
+        "재주꾼"
+      ],
+      "coreBuilds": [
+        {
+          "champion": "브라움",
+          "items": [
+            "가고일 돌갑옷",
+            "워모그의 갑옷",
+            "크라운가드"
+          ],
+          "star": 3
+        },
+        {
+          "champion": "비에고",
+          "items": [
+            "무한의 대검",
+            "정의의 손길",
+            "밤의 끝자락"
+          ],
+          "star": 3
+        },
+        {
+          "champion": "트위스티드 페이트",
+          "items": [
+            "구인수의 격노검",
+            "라바돈의 죽음모자",
+            "공허의 지팡이"
+          ],
+          "star": 2
+        }
+      ],
+      "augments": [],
+      "latestUpdatedAt": "2026-12-27",
+      "postPatchVerified": true
+    },
+    {
+      "id": "comp-11",
+      "name": "신속타격대 케일",
+      "tier": "A",
+      "sources": [
+        "OP.GG",
+        "MetaTFT",
+        "LoLCHESS"
+      ],
+      "sourceCount": 3,
+      "avgPlacement": 4.21,
+      "top4Rate": 56.6,
+      "winRate": 10.7,
+      "sampleGames": 1607421,
+      "playstyle": "패스트 9렙",
+      "units": [
+        "케일",
+        "요릭",
+        "로크",
+        "멜",
+        "갈리오",
+        "바드",
+        "스웨인",
+        "올라프",
+        "스미치"
+      ],
+      "traits": [
+        "비전 마법사",
+        "락",
+        "프론트맨",
+        "재즈",
+        "전쟁기계"
+      ],
+      "coreBuilds": [
+        {
+          "champion": "케일",
+          "items": [
+            "보석 건틀릿",
+            "구인수의 격노검",
+            "타격대의 철퇴"
+          ],
+          "star": 2,
+          "role": "carry"
+        },
+        {
+          "champion": "요릭",
+          "items": [
+            "가고일 돌갑옷",
+            "정령의 형상",
+            "워모그의 갑옷"
+          ],
+          "star": 2,
+          "role": "tank"
+        },
+        {
+          "champion": "로크",
+          "items": [
+            "도적의 장갑"
+          ],
+          "star": 2
+        }
+      ],
+      "augments": [],
+      "latestUpdatedAt": "2026-12-27",
+      "postPatchVerified": true
+    },
+    {
+      "id": "comp-15",
+      "name": "신동 말자하",
+      "tier": "A",
+      "sources": [
+        "OP.GG",
+        "MetaTFT",
+        "LoLCHESS"
+      ],
+      "sourceCount": 3,
+      "avgPlacement": 4.22,
+      "top4Rate": 55.1,
+      "winRate": 13.7,
+      "sampleGames": 1119163,
+      "playstyle": "리롤",
+      "units": [
+        "말자하",
+        "아무무",
+        "알룬",
+        "에코",
+        "브라움",
+        "럭스",
+        "니코"
+      ],
+      "traits": [
+        "이모코어",
+        "HEARTSTEEL",
+        "전쟁기계",
+        "작곡가",
+        "신동"
+      ],
+      "coreBuilds": [
+        {
+          "champion": "말자하",
+          "items": [
+            "보석 건틀릿",
+            "타격대의 철퇴",
+            "라바돈의 죽음모자"
+          ],
+          "star": 3,
+          "role": "carry"
+        },
+        {
+          "champion": "아무무",
+          "items": [
+            "가고일 돌갑옷",
+            "정령의 형상",
+            "신동 상징"
+          ],
+          "star": 3,
+          "role": "tank"
+        },
+        {
+          "champion": "에코",
+          "items": [
+            "가고일 돌갑옷",
+            "정령의 형상",
+            "크라운가드"
+          ],
+          "star": 3
+        }
+      ],
+      "augments": [],
+      "latestUpdatedAt": "2026-12-27",
+      "postPatchVerified": true
+    },
+    {
+      "id": "comp-12",
+      "name": "재즈 징크스",
+      "tier": "A",
+      "sources": [
+        "OP.GG",
+        "MetaTFT",
+        "LoLCHESS"
+      ],
+      "sourceCount": 3,
+      "avgPlacement": 4.22,
+      "top4Rate": 55.8,
+      "winRate": 12,
+      "sampleGames": 1059051,
+      "playstyle": "패스트 9렙",
+      "units": [
+        "징크스",
+        "쉬바나",
+        "유미",
+        "스미치",
+        "멜",
+        "갈리오",
+        "브라움",
+        "루시안",
+        "애니"
+      ],
+      "traits": [
+        "비전 마법사",
+        "앙코르",
+        "프론트맨",
+        "스타 제조기",
+        "일류 비트"
+      ],
+      "coreBuilds": [
+        {
+          "champion": "징크스",
+          "items": [
+            "구인수의 격노검",
+            "무한의 대검",
+            "최후의 속삭임"
+          ],
+          "star": 2,
+          "role": "carry"
+        },
+        {
+          "champion": "쉬바나",
+          "items": [
+            "가고일 돌갑옷",
+            "정령의 형상",
+            "워모그의 갑옷"
+          ],
+          "star": 2,
+          "role": "tank"
+        },
+        {
+          "champion": "유미",
+          "items": [
+            "보석 건틀릿",
+            "쇼진의 창",
+            "모렐로노미콘"
+          ],
+          "star": 2,
+          "role": "other"
+        }
+      ],
+      "augments": [],
+      "latestUpdatedAt": "2026-12-27",
+      "postPatchVerified": true
+    },
+    {
+      "id": "comp-22",
+      "name": "비치 팝 탈리야/그레이브즈",
+      "tier": "A",
+      "sources": [
+        "OP.GG",
+        "MetaTFT",
+        "LoLCHESS"
+      ],
+      "sourceCount": 3,
+      "avgPlacement": 4.23,
+      "top4Rate": 55.5,
+      "winRate": 13,
+      "sampleGames": 409012,
+      "playstyle": "패스트 9렙",
+      "units": [
+        "탈리야",
+        "그레이브즈",
+        "자크",
+        "유미",
+        "파이크",
+        "신드라",
+        "레넥톤",
+        "일라오이",
+        "타릭"
+      ],
+      "traits": [
+        "앙코르",
+        "프론트맨",
+        "일류 비트",
+        "전쟁기계",
+        "비치 팝"
+      ],
+      "coreBuilds": [
+        {
+          "champion": "탈리야",
+          "items": [
+            "보석 건틀릿",
+            "쇼진의 창",
+            "라바돈의 죽음모자"
+          ],
+          "star": 1,
+          "role": "carry"
+        },
+        {
+          "champion": "그레이브즈",
+          "items": [
+            "정의의 손길",
+            "스테락의 도전",
+            "피바라기"
+          ],
+          "star": 2,
+          "role": "carry"
+        },
+        {
+          "champion": "자크",
+          "items": [
+            "가고일 돌갑옷",
+            "워모그의 갑옷",
+            "정령의 형상"
+          ],
+          "star": 2,
+          "role": "tank"
+        }
+      ],
+      "augments": [],
+      "latestUpdatedAt": "2026-12-27",
+      "postPatchVerified": true
+    },
+    {
+      "id": "comp-19",
+      "name": "경호대 아리",
+      "tier": "A",
+      "sources": [
+        "OP.GG",
+        "MetaTFT",
+        "LoLCHESS"
+      ],
+      "sourceCount": 3,
+      "avgPlacement": 4.31,
+      "top4Rate": 53.1,
+      "winRate": 16,
+      "sampleGames": 1813301,
+      "playstyle": "패스트 9렙",
+      "units": [
+        "아리",
+        "유미",
+        "가렌",
+        "레오나",
+        "갈리오",
+        "크산테",
+        "루시안",
+        "일라오이",
+        "스미치"
+      ],
+      "traits": [
+        "경호대",
+        "안무가",
+        "앙코르",
+        "프론트맨",
+        "신스웨이브"
+      ],
+      "coreBuilds": [
+        {
+          "champion": "아리",
+          "items": [
+            "보석 건틀릿",
+            "쇼진의 창",
+            "라바돈의 죽음모자"
+          ],
+          "star": 2,
+          "role": "carry"
+        },
+        {
+          "champion": "유미",
+          "items": [
+            "공허의 지팡이",
+            "모렐로노미콘",
+            "쇼진의 창"
+          ],
+          "star": 2,
+          "role": "other"
+        },
+        {
+          "champion": "가렌",
+          "items": [
+            "스테락의 도전",
+            "가고일 돌갑옷",
+            "크라운가드"
+          ],
+          "star": 2,
+          "role": "tank"
+        }
+      ],
+      "augments": [],
+      "latestUpdatedAt": "2026-12-27",
+      "postPatchVerified": true
+    },
+    {
+      "id": "comp-9",
+      "name": "펜타킬 모데카이저/케일",
+      "tier": "A",
+      "sources": [
+        "OP.GG",
+        "MetaTFT",
+        "LoLCHESS"
+      ],
+      "sourceCount": 3,
+      "avgPlacement": 4.33,
+      "top4Rate": 54,
+      "winRate": 10.7,
+      "sampleGames": 1555410,
+      "playstyle": "패스트 9렙",
+      "units": [
+        "케일",
+        "로크",
+        "요릭",
+        "모데카이저",
+        "비에고",
+        "스웨인",
+        "카서스",
+        "올라프",
+        "나르"
+      ],
+      "traits": [
+        "비전 마법사",
+        "락",
+        "전쟁기계",
+        "펜타킬",
+        "신속타격대"
+      ],
+      "coreBuilds": [
+        {
+          "champion": "모데카이저",
+          "items": [
+            "구인수의 격노검",
+            "밤의 끝자락",
+            "피바라기"
+          ],
+          "star": 1,
+          "role": "carry"
+        },
+        {
+          "champion": "케일",
+          "items": [
+            "구인수의 격노검",
+            "보석 건틀릿",
+            "공허의 지팡이"
+          ],
+          "star": 2,
+          "role": "carry"
+        },
+        {
+          "champion": "요릭",
+          "items": [
+            "가고일 돌갑옷",
+            "정령의 형상",
+            "워모그의 갑옷"
+          ],
+          "star": 2,
+          "role": "tank"
+        }
+      ],
+      "augments": [],
+      "latestUpdatedAt": "2026-12-27",
+      "postPatchVerified": true
+    },
+    {
+      "id": "comp-23",
+      "name": "Ionic Spark 애니",
+      "tier": "A",
+      "sources": [
+        "OP.GG",
+        "MetaTFT",
+        "LoLCHESS"
+      ],
+      "sourceCount": 3,
+      "avgPlacement": 4.31,
+      "top4Rate": 55.2,
+      "winRate": 7.1,
+      "sampleGames": 227234,
+      "playstyle": "리롤",
+      "units": [
+        "애니",
+        "티버",
+        "그웬",
+        "쉬바나",
+        "오로라",
+        "엘리스",
+        "크산테",
+        "럭스",
+        "스웨인"
+      ],
+      "traits": [
+        "경호대",
+        "프론트맨",
+        "선율의 심장",
+        "HEARTSTEEL",
+        "Ionic Spark"
+      ],
+      "coreBuilds": [
+        {
+          "champion": "애니",
+          "items": [
+            "보석 건틀릿",
+            "쇼진의 창",
+            "타격대의 철퇴"
+          ],
+          "star": 3,
+          "role": "carry"
+        },
+        {
+          "champion": "티버",
+          "items": [
+            "가고일 돌갑옷",
+            "워모그의 갑옷",
+            "정령의 형상"
+          ],
+          "star": 3,
+          "role": "tank"
+        },
+        {
+          "champion": "쉬바나",
+          "items": [
+            "가고일 돌갑옷",
+            "워모그의 갑옷",
+            "크라운가드"
+          ],
+          "star": 2
+        }
+      ],
+      "augments": [],
+      "latestUpdatedAt": "2026-12-27",
+      "postPatchVerified": true
+    },
+    {
+      "id": "comp-5",
+      "name": "재주꾼 드레이븐/카이사",
+      "tier": "A",
+      "sources": [
+        "OP.GG",
+        "MetaTFT",
+        "Tactics.tools"
+      ],
+      "sourceCount": 3,
+      "avgPlacement": 4.37,
+      "top4Rate": 51.8,
+      "winRate": 15.8,
+      "sampleGames": 192956,
+      "playstyle": "리롤",
+      "units": [
+        "드레이븐",
+        "카이사",
+        "브라움",
+        "베인",
+        "나르",
+        "아무무",
+        "그라가스",
+        "올라프",
+        "일라오이"
+      ],
+      "traits": [
+        "K/DA",
+        "이모코어",
+        "일류 비트",
+        "전쟁기계",
+        "재주꾼"
+      ],
+      "coreBuilds": [
+        {
+          "champion": "드레이븐",
+          "items": [
+            "무한의 대검",
+            "쇼진의 창",
+            "최후의 속삭임"
+          ],
+          "star": 3,
+          "role": "carry"
+        },
+        {
+          "champion": "카이사",
+          "items": [
+            "구인수의 격노검",
+            "크라켄의 분노",
+            "최후의 속삭임"
+          ],
+          "star": 3,
+          "role": "carry"
+        },
+        {
+          "champion": "아무무",
+          "items": [
+            "가고일 돌갑옷",
+            "정령의 형상",
+            "크라운가드"
+          ],
+          "star": 3,
+          "role": "tank"
+        }
+      ],
+      "augments": [],
+      "latestUpdatedAt": "2026-12-27",
+      "postPatchVerified": true
+    },
+    {
+      "id": "comp-24",
+      "name": "하이퍼팝 세라핀",
+      "tier": "A",
+      "sources": [
+        "OP.GG",
+        "MetaTFT",
+        "LoLCHESS"
+      ],
+      "sourceCount": 3,
+      "avgPlacement": 4.46,
+      "top4Rate": 50.5,
+      "winRate": 15.1,
+      "sampleGames": 1730402,
+      "playstyle": "리롤",
+      "units": [
+        "세라핀",
+        "직스",
+        "코부코",
+        "티모",
+        "룰루",
+        "트리스타나",
+        "가렌",
+        "스웨인"
+      ],
+      "traits": [
+        "비전 마법사",
+        "안무가",
+        "프론트맨",
+        "신스웨이브",
+        "하이퍼팝"
+      ],
+      "coreBuilds": [
+        {
+          "champion": "세라핀",
+          "items": [
+            "공허의 지팡이",
+            "모렐로노미콘",
+            "쇼진의 창"
+          ],
+          "star": 3,
+          "role": "carry"
+        },
+        {
+          "champion": "직스",
+          "items": [
+            "구인수의 격노검",
+            "보석 건틀릿",
+            "타격대의 철퇴"
+          ],
+          "star": 3,
+          "role": "other"
+        },
+        {
+          "champion": "코부코",
+          "items": [
+            "가고일 돌갑옷",
+            "정령의 형상",
+            "워모그의 갑옷"
+          ],
+          "star": 3,
+          "role": "tank"
+        }
+      ],
+      "augments": [],
+      "latestUpdatedAt": "2026-12-27",
+      "postPatchVerified": true
+    }
+  ],
+  "topUnits": [
+    {
+      "name": "라칸",
+      "apiName": "DA_Rakan19",
+      "cost": 7,
+      "games": 1278431,
+      "avgPlacement": 2.08,
+      "top4Rate": 94.9,
+      "winRate": 40
+    },
+    {
+      "name": "소나",
+      "apiName": "DA_Sona19",
+      "cost": 7,
+      "games": 845233,
+      "avgPlacement": 2.59,
+      "top4Rate": 81.6,
+      "winRate": 44.8
+    },
+    {
+      "name": "내셔 남작",
+      "apiName": "DA_BaronNashor19",
+      "cost": 7,
+      "games": 490440,
+      "avgPlacement": 2.65,
+      "top4Rate": 84.7,
+      "winRate": 32.4
+    },
+    {
+      "name": "스미치",
+      "apiName": "DA_Smeech19",
+      "cost": 7,
+      "games": 3330685,
+      "avgPlacement": 2.83,
+      "top4Rate": 82.2,
+      "winRate": 29.2
+    },
+    {
+      "name": "아칼리",
+      "apiName": "DA_Akali_TrueDamage19",
+      "cost": 5,
+      "games": 1135941,
+      "avgPlacement": 3.34,
+      "top4Rate": 72.4,
+      "winRate": 24.1
+    },
+    {
+      "name": "리 신",
+      "apiName": "DA_LeeSin19",
+      "cost": 5,
+      "games": 1584289,
+      "avgPlacement": 3.39,
+      "top4Rate": 69.5,
+      "winRate": 26
+    },
+    {
+      "name": "티모",
+      "apiName": "DA_Teemo19",
+      "cost": 5,
+      "games": 1309247,
+      "avgPlacement": 3.54,
+      "top4Rate": 67.5,
+      "winRate": 21
+    },
+    {
+      "name": "트위스티드 페이트",
+      "apiName": "DA_TwistedFate19",
+      "cost": 5,
+      "games": 5090822,
+      "avgPlacement": 3.56,
+      "top4Rate": 67.6,
+      "winRate": 22.1
+    },
+    {
+      "name": "니달리",
+      "apiName": "DA_Nidalee19",
+      "cost": 5,
+      "games": 3001261,
+      "avgPlacement": 3.58,
+      "top4Rate": 67,
+      "winRate": 22.3
+    },
+    {
+      "name": "바이",
+      "apiName": "DA_Vi19",
+      "cost": 5,
+      "games": 4046569,
+      "avgPlacement": 3.58,
+      "top4Rate": 66.9,
+      "winRate": 22.9
+    },
+    {
+      "name": "누누와 윌럼프",
+      "apiName": "DA_Nunu19",
+      "cost": 5,
+      "games": 3736917,
+      "avgPlacement": 3.74,
+      "top4Rate": 63.9,
+      "winRate": 20.8
+    },
+    {
+      "name": "탈리야",
+      "apiName": "DA_Taliyah19",
+      "cost": 5,
+      "games": 1062250,
+      "avgPlacement": 3.75,
+      "top4Rate": 65.7,
+      "winRate": 14.6
+    },
+    {
+      "name": "렐",
+      "apiName": "DA_Rell19",
+      "cost": 5,
+      "games": 4774686,
+      "avgPlacement": 3.76,
+      "top4Rate": 63.5,
+      "winRate": 20.5
+    },
+    {
+      "name": "미스 포츈",
+      "apiName": "DA_MissFortune19",
+      "cost": 5,
+      "games": 3589629,
+      "avgPlacement": 3.85,
+      "top4Rate": 61.2,
+      "winRate": 21.4
+    },
+    {
+      "name": "모데카이저",
+      "apiName": "DA_Mordekaiser19",
+      "cost": 5,
+      "games": 2967690,
+      "avgPlacement": 3.93,
+      "top4Rate": 61.2,
+      "winRate": 14.4
+    }
+  ],
+  "topItems": [
+    {
+      "name": "이온 충격기",
+      "apiName": "DA_IonicSpark",
+      "games": 4959358,
+      "avgPlacement": 3.75,
+      "top4Rate": 64.3,
+      "winRate": 18.1
+    },
+    {
+      "name": "도적의 장갑",
+      "apiName": "DA_ThiefsGloves",
+      "games": 15365714,
+      "avgPlacement": 3.75,
+      "top4Rate": 64.1,
+      "winRate": 19.1
+    },
+    {
+      "name": "수은",
+      "apiName": "DA_Quicksilver",
+      "games": 2676499,
+      "avgPlacement": 3.76,
+      "top4Rate": 64.6,
+      "winRate": 17.2
+    },
+    {
+      "name": "덤불 조끼",
+      "apiName": "DA_BrambleVest",
+      "games": 5126575,
+      "avgPlacement": 3.83,
+      "top4Rate": 63.6,
+      "winRate": 16.2
+    },
+    {
+      "name": "굳건한 심장",
+      "apiName": "DA_SteadfastHeart",
+      "games": 5691248,
+      "avgPlacement": 3.83,
+      "top4Rate": 63.4,
+      "winRate": 16.6
+    },
+    {
+      "name": "저녁갑주",
+      "apiName": "DA_Evenshroud",
+      "games": 7240146,
+      "avgPlacement": 3.86,
+      "top4Rate": 62.4,
+      "winRate": 17
+    },
+    {
+      "name": "스테락의 도전",
+      "apiName": "DA_SteraksGage",
+      "games": 8899244,
+      "avgPlacement": 3.87,
+      "top4Rate": 62.1,
+      "winRate": 17.6
+    },
+    {
+      "name": "밤의 끝자락",
+      "apiName": "DA_EdgeOfNight",
+      "games": 9309268,
+      "avgPlacement": 3.89,
+      "top4Rate": 62,
+      "winRate": 16.6
+    },
+    {
+      "name": "내셔의 이빨",
+      "apiName": "DA_NashorsTooth",
+      "games": 5484250,
+      "avgPlacement": 3.89,
+      "top4Rate": 62.1,
+      "winRate": 16.5
+    },
+    {
+      "name": "공허의 지팡이",
+      "apiName": "DA_VoidStaff",
+      "games": 12114903,
+      "avgPlacement": 3.9,
+      "top4Rate": 61.4,
+      "winRate": 17.9
+    },
+    {
+      "name": "적응형 투구",
+      "apiName": "DA_AdaptiveHelm",
+      "games": 8860222,
+      "avgPlacement": 3.91,
+      "top4Rate": 61.7,
+      "winRate": 17.3
+    },
+    {
+      "name": "모렐로노미콘",
+      "apiName": "DA_Morellonomicon",
+      "games": 12000128,
+      "avgPlacement": 3.92,
+      "top4Rate": 60.9,
+      "winRate": 18.1
+    },
+    {
+      "name": "거대한 히드라",
+      "apiName": "DA_Artifact_TitanicHydra",
+      "games": 263219,
+      "avgPlacement": 3.93,
+      "top4Rate": 60.3,
+      "winRate": 19.1
+    },
+    {
+      "name": "붉은 덩굴정령",
+      "apiName": "DA_RedBuff",
+      "games": 7902091,
+      "avgPlacement": 3.93,
+      "top4Rate": 60.9,
+      "winRate": 16.5
+    },
+    {
+      "name": "타격대의 철퇴",
+      "apiName": "DA_StrikersFlail",
+      "games": 9730432,
+      "avgPlacement": 3.93,
+      "top4Rate": 61,
+      "winRate": 16.7
+    }
+  ],
+  "topTraits": [
+    {
+      "name": "재주꾼 (3구간)",
+      "apiName": "DA_Trickshot19_3",
+      "games": 1980125,
+      "avgPlacement": 3.15,
+      "top4Rate": 75.3,
+      "winRate": 26.2
+    },
+    {
+      "name": "무법자 (4구간)",
+      "apiName": "DA_Renegade19_4",
+      "games": 655232,
+      "avgPlacement": 3.18,
+      "top4Rate": 74.8,
+      "winRate": 26.4
+    },
+    {
+      "name": "재즈 (2구간)",
+      "apiName": "DA_Jazz19_2",
+      "games": 3243529,
+      "avgPlacement": 3.22,
+      "top4Rate": 75.1,
+      "winRate": 25.2
+    },
+    {
+      "name": "안무가 (3구간)",
+      "apiName": "DA_Choreographer19_3",
+      "games": 518254,
+      "avgPlacement": 3.33,
+      "top4Rate": 71.3,
+      "winRate": 26.2
+    },
+    {
+      "name": "고풍 (3구간)",
+      "apiName": "DA_Heavenscale19_3",
+      "games": 1338445,
+      "avgPlacement": 3.38,
+      "top4Rate": 69.6,
+      "winRate": 26.9
+    },
+    {
+      "name": "K/DA (2구간)",
+      "apiName": "DA_KDA19_2",
+      "games": 2762322,
+      "avgPlacement": 3.44,
+      "top4Rate": 69.6,
+      "winRate": 24
+    },
+    {
+      "name": "안무가 (4구간)",
+      "apiName": "DA_Choreographer19_4",
+      "games": 209238,
+      "avgPlacement": 3.45,
+      "top4Rate": 69.1,
+      "winRate": 23.8
+    },
+    {
+      "name": "EDM (1구간)",
+      "apiName": "DA_EDM19_1",
+      "games": 2290833,
+      "avgPlacement": 3.48,
+      "top4Rate": 68.4,
+      "winRate": 25.4
+    },
+    {
+      "name": "경호대 (3구간)",
+      "apiName": "DA_Bodyguard19_3",
+      "games": 2147047,
+      "avgPlacement": 3.49,
+      "top4Rate": 68.7,
+      "winRate": 23.1
+    },
+    {
+      "name": "재즈 (3구간)",
+      "apiName": "DA_Jazz19_3",
+      "games": 316279,
+      "avgPlacement": 3.52,
+      "top4Rate": 68.5,
+      "winRate": 23.1
+    },
+    {
+      "name": "슈퍼스타 (1구간)",
+      "apiName": "DA_Seraphine19_SuperstarTrait_1",
+      "games": 3163827,
+      "avgPlacement": 3.53,
+      "top4Rate": 67.7,
+      "winRate": 23.7
+    },
+    {
+      "name": "하이퍼팝 (4구간)",
+      "apiName": "DA_GlitterBomb19_4",
+      "games": 1252221,
+      "avgPlacement": 3.54,
+      "top4Rate": 67.5,
+      "winRate": 21.3
+    }
+  ],
+  "coachPromptContext": "[최신 패치 및 실시간 통계 메타 브리핑 — 기준: 19.2b (2026-12-18 이후 데이터만 반영)]\n- 현재 시즌/패치: 세트 19 (프리즘 투어) · 본 패치 19.2(2026-12-15) / 최신 유효 패치 19.2b(2026-12-18)\n- 검증된 통계 출처 (5개): MetaTFT(최근 7일 랭크 (2026-12-18 이후), 채택 30건), OP.GG TFT(최근 72시간 플래티넘+ (2026-12-27), 채택 53건), LoLCHESS.GG(v19.2b (시즌 19), 채택 41건), Tactics.tools(최신 라이브 패치 랭크 통계, 채택 24건), TFTAcademy(패치 19.2b · 개별 가이드 날짜 검증 (2026-12-18 이후), 채택 57건)\n\n[최신 추가 패치(19.2b, 2026-12-18) 핵심 긴급 조정]\n- Annie Shield: 325/375/525 AP → 300/350/475 AP\n- Jax Ability Empowered Attack Damage: 200/300/480 AP → 190/285/450 AP\n- Smeech once again counts R&B towards his unlock condition. This was bugged for the first day of 19.2 but was fixed shortly after.\n- Fixed a server crash observed in some situations where Locke fought against Yuumi and Draven during combat.\n- Double Up - Invisible untargetable Beach Pop instrument prop spawns on player's board after reinforcing\n\n[19.2 본 패치 주요 밸런스 변경점]\n- 비전 마법사 (6) 구간 아군 주문력: 30% → 35%\n- (6) 구간 비전 마법사 주문력: 75% → 80%\n- 클래식 (4) 구간 클래식 체력 회복량: 10% → 8%\n- (6) 구간 피해 증폭: 35% → 38%\n- HEARTSTEEL (7) 구간 강화 효과: +120% → +140%\n- 릴리아 체력 회복량: 주문력 305/375/575/775 → 주문력 330/400/600/800\n- 니코 스킬 피해량: 주문력 70/105/155/275 → 주문력 74/110/165/285\n- 바루스 기본 마나: 30/70 → 30/65\n- 직스 적중 시 피해량: 주문력 37/56/84 → 주문력 33/50/75\n- 애쉬 적중 시 효과 계수: 60% → 45%\n- 카밀 스킬 피해량: 주문력 180/270/450/800 → 주문력 195/290/475/825\n- 그라가스 체력 회복량: 주문력 60/66/74/85 → 주문력 55/60/65/75\n- 잭스 EDM 레이저 피해량: 주문력 50/75/115 → 주문력 42/63/100\n- 레나타 글라스크 스킬 피해량: 주문력 160/240/580/985 → 주문력 175/260/600/1,000\n- 세라핀 스킬 피해량: 주문력 550/825/1,160 → 주문력 520/780/1,150\n- 신규 증강 무대를 장악할 확률 100% 카이사와 이블린을 획득합니다. 가장 강한 아군 카이사가 기본 공격 시 카이사와 가장 강한 아군 이블린이 치명타 확률을 3% 얻습니다. 치명타 확률 100%일 때, 이블린은 체력이 12% 아래인 적을 처형합니다.\n- 이제 문장과 왕관이 구를 거치지 않고 대기석에 직접 챔피언을 제공합니다. 대기석이 가득 차면 전장으로 넘어갑니다.\n- 프리즘 퀘스트 True Damage 프리즘 투어 4패 패턴 삭제\n- 증강 등장 최소 체력: 50 → 40\n- 팬 무리 피해량: 595 → 700\n\n[19.2b 이후 멀티 사이트 통합 추천 메타 조합 TOP 12]\n- [S티어 · 4개 사이트] 일류 비트 드레이븐/카이사 (리롤, 평균 4.11등 · 순방 56.5% · 승률 17%) — 주요 기물: 드레이븐, 카이사, 브라움, 스웨인, 베인, 일라오이, 올라프 | 핵심템: 드레이븐(무한의 대검/쇼진의 창/타격대의 철퇴), 카이사(구인수의 격노검/크라켄의 분노/최후의 속삭임)\n- [S티어 · 4개 사이트] 경호대 잭스 (리롤, 평균 4.17등 · 순방 55.7% · 승률 18.3%) — 주요 기물: 릴리아, 잭스, 세라핀, 나서스, 케넨, 레오나, 크산테 | 핵심템: 잭스(거인의 결의/쇼진의 창/피바라기), 세라핀(모렐로노미콘/공허의 지팡이/쇼진의 창)\n- [S티어 · 4개 사이트] 무법자 키아나 (리롤, 평균 4.14등 · 순방 57.5% · 승률 14.2%) — 주요 기물: 키아나, 그라가스, 이블린, 그레이브즈, 에코, 케넨, 크산테 | 핵심템: 키아나(정의의 손길/밤의 끝자락/죽음의 검), 그라가스(가고일 돌갑옷/저녁갑주/정령의 형상)\n- [S티어 · 3개 사이트] 클래식 진 (패스트 9렙, 평균 4.1등 · 순방 57.1% · 승률 17%) — 주요 기물: 진, 쓰레쉬, 블라디미르, 멜, 갈리오, 크산테, 나서스 | 핵심템: 진(무한의 대검/최후의 속삭임/죽음의 검), 쓰레쉬(가고일 돌갑옷/정령의 형상/크라운가드)\n- [S티어 · 3개 사이트] 안무가 모데카이저 (패스트 9렙, 평균 4.09등 · 순방 57.4% · 승률 15.9%) — 주요 기물: 모데카이저, 요릭, 멜, 가렌, 렐, 비에고, 카서스 | 핵심템: 모데카이저(구인수의 격노검/밤의 끝자락/피바라기), 요릭(가고일 돌갑옷/정령의 형상/워모그의 갑옷)\n- [S티어 · 3개 사이트] 전쟁기계 애쉬 (리롤, 평균 4.09등 · 순방 59.4% · 승률 10.7%) — 주요 기물: 애쉬, 애니, 룰루, 타릭, 자크, 신드라, 직스 | 핵심템: 애쉬(무한의 대검/최후의 속삭임/죽음의 검), 애니(가고일 돌갑옷/크라운가드/정령의 형상)\n- [S티어 · 3개 사이트] 학살자 비에고 (리롤, 평균 4.18등 · 순방 56.1% · 승률 12.7%) — 주요 기물: 비에고, 아무무, 브라이어, 야스오, 요네, 카밀, 케인 | 핵심템: 비에고(무한의 대검/정의의 손길/밤의 끝자락), 아무무(가고일 돌갑옷/정령의 형상/크라운가드)\n- [S티어 · 2개 사이트] 파이크 (8~9렙 운영, 평균 3.84등 · 순방 67% · 승률 7.6%) — 주요 기물: 올라프, 타릭, 그레이브즈, 요릭, 파이크, 베인, 유미\n- [A티어 · 5개 사이트] 재주꾼 베인 (패스트 9렙, 평균 4.19등 · 순방 57.1% · 승률 9.7%) — 주요 기물: 요릭, 올라프, 트위스티드 페이트, 나르, 자크, 브라움, 스웨인 | 핵심템: 베인(구인수의 격노검/크라켄의 분노/최후의 속삭임), 자크(가고일 돌갑옷/정령의 형상/워모그의 갑옷)\n- [A티어 · 5개 사이트] 전쟁기계 베인 (패스트 9렙, 평균 4.31등 · 순방 54.8% · 승률 11.5%) — 주요 기물: 베인, 자크, 트위스티드 페이트, 요릭, 올라프, 파이크, 나르 | 핵심템: 베인(구인수의 격노검/크라켄의 분노/최후의 속삭임), 그레이브즈(스테락의 도전/정의의 손길/타격대의 철퇴)\n- [A티어 · 5개 사이트] 전쟁기계 올라프 (리롤, 평균 4.36등 · 순방 54.2% · 승률 7.8%) — 주요 기물: 올라프, 타릭, 요릭, 자크, 애니, 카서스, 브라움 | 핵심템: 올라프(구인수의 격노검/무한의 대검/크라켄의 분노), 타릭(저녁갑주/수호자의 맹세/크라운가드)\n- [A티어 · 4개 사이트] Ionic Spark 징크스 (패스트 9렙, 평균 4.29등 · 순방 53.6% · 승률 12.7%) — 주요 기물: 징크스, 쉬바나, 그웬, 티버, 애니, 오로라, 미스 포츈 | 핵심템: 징크스(구인수의 격노검/무한의 대검/최후의 속삭임), 쉬바나(가고일 돌갑옷/정령의 형상/워모그의 갑옷)\n\n[19.2b 이후 고성능 핵심 기물 (평균 순위 상위)]\n- 라칸(7코 · 2.08등), 소나(7코 · 2.59등), 내셔 남작(7코 · 2.65등), 스미치(7코 · 2.83등), 아칼리(5코 · 3.34등), 리 신(5코 · 3.39등), 티모(5코 · 3.54등), 트위스티드 페이트(5코 · 3.56등), 니달리(5코 · 3.58등), 바이(5코 · 3.58등)\n\n[19.2b 이후 통계 상위 완성 아이템]\n- 이온 충격기(3.75등), 도적의 장갑(3.75등), 수은(3.76등), 덤불 조끼(3.83등), 굳건한 심장(3.83등), 저녁갑주(3.86등), 스테락의 도전(3.87등), 밤의 끝자락(3.89등), 내셔의 이빨(3.89등), 공허의 지팡이(3.9등)\n\n[19.2b 이후 통계 상위 특성]\n- 재주꾼 (3구간)(3.15등), 무법자 (4구간)(3.18등), 재즈 (2구간)(3.22등), 안무가 (3구간)(3.33등), 고풍 (3구간)(3.38등), K/DA (2구간)(3.44등), 안무가 (4구간)(3.45등), EDM (1구간)(3.48등)\n\n위 데이터는 모두 최신 패치 이후 통계이므로, 구버전 패치 메타나 과거 세트 지식으로 잘못 조언하지 말고 반드시 현재 세트 19 최신 메타와 버프/너프를 우선 반영해 훈수하라."
+}
