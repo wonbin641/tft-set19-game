@@ -3,14 +3,14 @@
 실제 **TFT 세트 19 (`19.2b`) 공식 데이터**를 반영하여 **8인 풀 게임 토너먼트**와 **자유 배치 & 메타 덱 교전 샌드박스**를 모두 플레이할 수 있는 독립 실행 프로그램입니다.  
 **Windows 무설치 포터블 `.exe`** 및 **로컬 웹 브라우저 앱** 두 가지 형태를 모두 지원합니다.
 
-## 📥 바로 다운로드 (Windows 실행 파일 — `v1.2.0` 실제 크립 몬스터 & 공식 증강 360종 완전체)
+## 📥 바로 다운로드 (Windows 실행 파일 — `v1.3.0` 패치 19.2b 94종 공식 스탯·치명타·와이드 스플래시·다성부 사운드 완전체)
 
 Node.js나 별도 설치 과정 없이 아래 파일을 다운로드해 즉시 실행할 수 있습니다.
 
 | 배포 형태 | 파일명 | 다운로드 링크 | 설명 |
 | --- | --- | --- | --- |
-| **단일 무설치 포터블 EXE (권장)** | `TFT-Set19-Game-1.2.0-Portable.exe` | [**바로 다운로드 (.exe)**](https://github.com/wonbin641/tft-set19-game/releases/download/v1.2.0/TFT-Set19-Game-1.2.0-Portable.exe) | 전용 PvE 몬스터 13종·공식 증강 360종·94종 초상화 탑재 |
-| **무설치 폴더 압축본 ZIP** | `TFT-Set19-Game-1.2.0-win-x64.zip` | [**바로 다운로드 (.zip)**](https://github.com/wonbin641/tft-set19-game/releases/download/v1.2.0/TFT-Set19-Game-1.2.0-win-x64.zip) | 압축 해제 후 `TFT Set 19 Prismatic Tour.exe` 실행 |
+| **단일 무설치 포터블 EXE (권장)** | `TFT-Set19-Game-1.3.0-Portable.exe` | [**바로 다운로드 (.exe)**](https://github.com/wonbin641/tft-set19-game/releases/download/v1.3.0/TFT-Set19-Game-1.3.0-Portable.exe) | 19.2b 94종 공식 스탯(HP/AD/치명 25%·140%)·스플래시·몬스터·증강 360종 탑재 |
+| **무설치 폴더 압축본 ZIP** | `TFT-Set19-Game-1.3.0-win-x64.zip` | [**바로 다운로드 (.zip)**](https://github.com/wonbin641/tft-set19-game/releases/download/v1.3.0/TFT-Set19-Game-1.3.0-win-x64.zip) | 압축 해제 후 `TFT Set 19 Prismatic Tour.exe` 실행 |
 | **전체 릴리스 페이지** | GitHub Releases | [**최신 릴리스 보기**](https://github.com/wonbin641/tft-set19-game/releases/latest) | 버전별 릴리스 노트 및 체크섬 확인 |
 
 ## 1. 주요 구현 시스템

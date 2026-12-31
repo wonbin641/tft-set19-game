@@ -1,5 +1,6 @@
 import snapshotJson from "@/data/snapshot.json";
 import koDictJson from "@/data/ko-dict.json";
+import exact192bJson from "@/data/exact-192b-stats.json";
 import type {
   ChampionDef,
   ChampionSkillSpec,
@@ -8,6 +9,36 @@ import type {
   UnitRole,
 } from "./types";
 import { getMonsterDef } from "./monsters";
+
+interface Exact192bChampionEntry {
+  officialRoleEn: string;
+  officialRoleKo: string;
+  role: UnitRole;
+  manaPerAttack: number;
+  passiveManaRegen: number;
+  isTankManaOnHit: boolean;
+  isFighterStageAs: boolean;
+  isAssassinOffTargetDr: boolean;
+  hp: number;
+  hpByStar: [number, number, number];
+  ad: number;
+  adByStar: [number, number, number];
+  ap: number;
+  armor: number;
+  mr: number;
+  attackSpeed: number;
+  critChance: number;
+  critDamage: number;
+  range: number;
+  startMana: number;
+  maxMana: number;
+  castSeconds: number;
+  abilityScalings: [number, number, number][];
+}
+
+const exactChamps = (exact192bJson as unknown as {
+  champions: Record<string, Exact192bChampionEntry>;
+}).champions;
 
 interface RawSnapshotUnit {
   id: string;
@@ -652,17 +683,37 @@ function defaultSkillForRole(nameKo: string, cost: UnitCost, role: UnitRole, col
 const CHAMPIONS_BY_ID = new Map<string, ChampionDef>();
 
 for (const u of raw.units) {
+  const exact = exactChamps[u.id];
   const cost = ([1, 2, 3, 4, 5, 7].includes(u.cost) ? u.cost : 1) as UnitCost;
   let nameKo = koDict.idToKo[u.id] ?? u.name;
   if (u.id === "DA_AkaliKDA19") nameKo = "아칼리 (K/DA)";
   if (u.id === "DA_Akali_TrueDamage19") nameKo = "아칼리 (TD)";
 
   const override = UNIT_OVERRIDES[u.id];
-  const role = override?.role ?? inferRole(u.traits);
+  const role: UnitRole = exact?.role ?? override?.role ?? inferRole(u.traits);
   const base = defaultBaseStats(cost, role);
-  const accentColor = TRAIT_ACCENT[u.traits[0]] ?? (cost === 7 ? "#fde047" : cost === 5 ? "#f59e0b" : cost === 4 ? "#c084fc" : cost === 3 ? "#38bdf8" : cost === 2 ? "#34d399" : "#94a3b8");
+  const accentColor =
+    TRAIT_ACCENT[u.traits[0]] ??
+    (cost === 7
+      ? "#fde047"
+      : cost === 5
+        ? "#f59e0b"
+        : cost === 4
+          ? "#c084fc"
+          : cost === 3
+            ? "#38bdf8"
+            : cost === 2
+              ? "#34d399"
+              : "#94a3b8");
 
   const defaultSkill = defaultSkillForRole(nameKo, cost, role, accentColor);
+  if (!override?.skill && exact?.abilityScalings?.length) {
+    defaultSkill.baseValue = exact.abilityScalings[0];
+    if (exact.abilityScalings[1]) {
+      defaultSkill.secondaryValue = exact.abilityScalings[1];
+    }
+  }
+
   const skill: ChampionSkillSpec = override?.skill
     ? {
         ...defaultSkill,
@@ -684,14 +735,25 @@ for (const u of raw.units) {
     traitsKo,
     iconUrl: u.icon,
     role,
-    hp: base.hp,
-    ad: base.ad,
-    armor: base.armor,
-    mr: base.mr,
-    attackSpeed: base.attackSpeed,
-    range: override?.range ?? base.range,
-    startMana: override?.startMana ?? base.startMana,
-    maxMana: override?.maxMana ?? base.maxMana,
+    officialRoleKo: exact?.officialRoleKo,
+    hp: exact?.hp ?? base.hp,
+    hpByStar: exact?.hpByStar,
+    ad: exact?.ad ?? base.ad,
+    adByStar: exact?.adByStar,
+    armor: exact?.armor ?? base.armor,
+    mr: exact?.mr ?? base.mr,
+    attackSpeed: exact?.attackSpeed ?? base.attackSpeed,
+    critChance: exact?.critChance ?? 25,
+    critDamage: exact?.critDamage ?? 140,
+    range: exact ? Math.min(10, Math.max(1, exact.range)) : (override?.range ?? base.range),
+    startMana: exact ? exact.startMana : (override?.startMana ?? base.startMana),
+    maxMana: exact ? exact.maxMana : (override?.maxMana ?? base.maxMana),
+    manaPerAttack: exact?.manaPerAttack ?? 10,
+    passiveManaRegen: exact?.passiveManaRegen ?? 0,
+    isTankManaOnHit: exact?.isTankManaOnHit ?? role === "tank",
+    isFighterStageAs: exact?.isFighterStageAs ?? role === "fighter",
+    isAssassinOffTargetDr: exact?.isAssassinOffTargetDr ?? role === "assassin",
+    castSeconds: exact?.castSeconds ?? 0.45,
     accentColor,
     skill,
   });
@@ -715,13 +777,20 @@ export function getChampionCollabBaseNameKo(def: ChampionDef): string {
   return def.nameKo.replace(/\s*\([^)]+\)$/, "").trim();
 }
 
-/** 별 등급(1★/2★/3★)에 따른 기본 체력·공격력 배율 */
+/** 별 등급(1★/2★/3★)에 따른 공식 19.2b 체력(1.8x / 3.24x) 및 공격력(floor 1.5x / 2.25x) 반환 */
 export function getStarScaledHpAd(def: ChampionDef, star: StarLevel): { hp: number; ad: number } {
+  const idx = Math.min(2, Math.max(0, star - 1));
+  if (def.hpByStar && def.adByStar) {
+    return {
+      hp: def.hpByStar[idx],
+      ad: def.adByStar[idx],
+    };
+  }
   const hpMult = star === 1 ? 1 : star === 2 ? 1.8 : 3.24;
   const adMult = star === 1 ? 1 : star === 2 ? 1.5 : 2.25;
   return {
     hp: Math.round(def.hp * hpMult),
-    ad: Math.round(def.ad * adMult),
+    ad: Math.floor(def.ad * adMult),
   };
 }
 

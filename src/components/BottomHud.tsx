@@ -12,7 +12,12 @@ import {
   SHOP_ODDS_BY_LEVEL,
 } from "@/game/champions";
 import { getCraftedItemForComponents, getItemDef } from "@/game/items";
-import { getItemImageUrl, getTraitImageUrl, getUnitImageUrl } from "@/game/assets";
+import {
+  getItemImageUrl,
+  getTraitImageUrl,
+  getUnitImageUrl,
+  getUnitSplashUrl,
+} from "@/game/assets";
 import { evaluateBoardTraits } from "@/game/traits";
 import { BENCH_SLOTS } from "@/game/hex";
 import type { UnitCost } from "@/game/types";
@@ -82,6 +87,9 @@ export const BottomHud: React.FC = () => {
               armor: cu.armor,
               mr: cu.mr,
               as: cu.attackSpeed,
+              critChance: cu.critChance,
+              critDamage: cu.critDamage,
+              roleKo: def.officialRoleKo ?? def.role,
               canSell: false,
             }
           : null;
@@ -94,18 +102,51 @@ export const BottomHud: React.FC = () => {
     const def = getChampionDef(ou.defId);
     if (!def) return null;
     const scaled = getStarScaledHpAd(def, ou.star);
+    let itemCrit = def.critChance ?? 25;
+    let itemCritDmg = def.critDamage ?? 140;
+    let itemAdPct = 0;
+    let itemAp = 100;
+    let itemArmor = def.armor;
+    let itemMr = def.mr;
+    let itemAsPct = 0;
+    let itemFlatHp = 0;
+    let itemHpPct = 0;
+    for (const iid of ou.items) {
+      const iDef = getItemDef(iid);
+      if (!iDef) continue;
+      itemCrit += iDef.stats.critChance ?? 0;
+      itemCritDmg += iDef.stats.critDamage ?? 0;
+      itemAdPct += iDef.stats.adPct ?? 0;
+      itemAp += iDef.stats.ap ?? 0;
+      itemArmor += iDef.stats.armor ?? 0;
+      itemMr += iDef.stats.mr ?? 0;
+      itemAsPct += iDef.stats.attackSpeedPct ?? 0;
+      itemFlatHp += iDef.stats.hp ?? 0;
+      itemHpPct += iDef.stats.hpPct ?? 0;
+    }
+    if (itemCrit > 100) {
+      itemCritDmg += Math.round((itemCrit - 100) * 0.5);
+      itemCrit = 100;
+    }
+    const finalHp = Math.round((scaled.hp + itemFlatHp) * (1 + itemHpPct / 100));
+    const finalAd = Math.round(scaled.ad * (1 + itemAdPct / 100));
+    const finalAs = Number((def.attackSpeed * (1 + itemAsPct / 100)).toFixed(2));
+
     return {
       uid: ou.uid,
       def,
       star: ou.star,
       items: ou.items,
-      hp: `${scaled.hp}`,
+      hp: `${finalHp}`,
       mana: `${def.startMana} / ${def.maxMana}`,
-      ad: scaled.ad,
-      ap: 100,
-      armor: def.armor,
-      mr: def.mr,
-      as: def.attackSpeed,
+      ad: finalAd,
+      ap: itemAp,
+      armor: itemArmor,
+      mr: itemMr,
+      as: finalAs,
+      critChance: itemCrit,
+      critDamage: itemCritDmg,
+      roleKo: def.officialRoleKo ?? def.role,
       canSell: mode === "tournament" && (phase === "planning" || ou.benchSlot !== null),
     };
   }, [selectedUnitUid, combat, mode, sandboxAllyUnits, sandboxEnemyUnits, human, phase]);
@@ -196,12 +237,16 @@ export const BottomHud: React.FC = () => {
                 </div>
               )}
             </div>
-            <div style={{ textAlign: "right", fontSize: 11, color: "#94a3b8", whiteSpace: "nowrap" }}>
+            <div style={{ textAlign: "right", fontSize: 10.5, color: "#94a3b8", whiteSpace: "nowrap" }}>
+              <div style={{ color: "#38bdf8", fontWeight: 700 }}>{inspectedUnit.roleKo}</div>
               <div>
-                체력 {inspectedUnit.hp} · 마나 {inspectedUnit.mana}
+                HP {inspectedUnit.hp} · 마나 {inspectedUnit.mana} · 공속 {inspectedUnit.as}
               </div>
               <div>
-                공격 {inspectedUnit.ad} · 방/마저 {inspectedUnit.armor}/{inspectedUnit.mr}
+                AD {inspectedUnit.ad} · 방/마저 {inspectedUnit.armor}/{inspectedUnit.mr} · 치명{" "}
+                <strong style={{ color: "#fde047" }}>
+                  {inspectedUnit.critChance}%/{inspectedUnit.critDamage}%
+                </strong>
               </div>
             </div>
           </div>
@@ -606,18 +651,17 @@ export const BottomHud: React.FC = () => {
                     padding: 0,
                   }}
                 >
-                  {/* 배경 실제 캐릭터 일러스트 초상화 */}
+                  {/* 배경 Riot 공식 16.24.1 세트 19 와이드 스플래시 카드 */}
                   <img
-                    src={getUnitImageUrl(def.id)}
+                    src={getUnitSplashUrl(def.id)}
                     alt={def.nameKo}
                     style={{
                       position: "absolute",
-                      right: 0,
-                      top: 0,
-                      width: "78%",
+                      inset: 0,
+                      width: "100%",
                       height: "100%",
                       objectFit: "cover",
-                      objectPosition: "center 20%",
+                      objectPosition: "center 18%",
                     }}
                   />
                   {/* 가독성 그라데이션 오버레이 */}
@@ -626,7 +670,7 @@ export const BottomHud: React.FC = () => {
                       position: "absolute",
                       inset: 0,
                       background:
-                        "linear-gradient(95deg, rgba(10,15,28,0.96) 0%, rgba(10,15,28,0.72) 48%, rgba(10,15,28,0.12) 100%), linear-gradient(180deg, rgba(8,12,22,0.05) 55%, rgba(6,10,18,0.94) 100%)",
+                        "linear-gradient(95deg, rgba(8,12,24,0.88) 0%, rgba(8,12,24,0.42) 52%, rgba(8,12,24,0.08) 100%), linear-gradient(180deg, rgba(8,12,22,0.04) 52%, rgba(5,8,16,0.92) 100%)",
                     }}
                   />
 
@@ -827,9 +871,18 @@ export const BottomHud: React.FC = () => {
                   )}
                 </div>
 
-                <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
-                  <span style={{ color: "#94a3b8", fontSize: 10 }}>
-                    HP {inspectedUnit.hp} · AD {inspectedUnit.ad} · 사거리 {inspectedUnit.def.range}
+                <div style={{ display: "flex", alignItems: "center", gap: 5, flexWrap: "wrap" }}>
+                  <span style={{ color: "#cbd5e1", fontSize: 9.8 }}>
+                    HP {inspectedUnit.hp} · AD {inspectedUnit.ad} · AP {inspectedUnit.ap} · 공속{" "}
+                    {inspectedUnit.as}
+                  </span>
+                </div>
+                <div style={{ display: "flex", alignItems: "center", gap: 5 }}>
+                  <span style={{ color: "#94a3b8", fontSize: 9.8 }}>
+                    방/마 {inspectedUnit.armor}/{inspectedUnit.mr} · 마나 {inspectedUnit.mana} · 치명{" "}
+                    <strong style={{ color: "#fde047" }}>
+                      {inspectedUnit.critChance}%/{inspectedUnit.critDamage}%
+                    </strong>
                   </span>
                   {inspectedUnit.items.length > 0 && (
                     <div style={{ display: "flex", gap: 2, marginLeft: "auto" }}>
@@ -840,8 +893,8 @@ export const BottomHud: React.FC = () => {
                           alt=""
                           title={getItemDef(iid)?.nameKo}
                           style={{
-                            width: 16,
-                            height: 16,
+                            width: 15,
+                            height: 15,
                             borderRadius: 3,
                             border: "1px solid rgba(255,255,255,0.45)",
                           }}

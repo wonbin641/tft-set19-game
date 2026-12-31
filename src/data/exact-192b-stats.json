@@ -1,0 +1,4857 @@
+{
+  "patch": "19.2b",
+  "ddragonVersion": "16.24.1",
+  "championsCount": 94,
+  "champions": {
+    "DA_Elise19": {
+      "id": "DA_Elise19",
+      "nameEn": "Elise",
+      "cost": 1,
+      "officialRoleEn": "Magic Tank",
+      "officialRoleKo": "마법 탱커",
+      "role": "tank",
+      "manaPerAttack": 5,
+      "passiveManaRegen": 0,
+      "isTankManaOnHit": true,
+      "isFighterStageAs": false,
+      "isAssassinOffTargetDr": false,
+      "hp": 700,
+      "hpByStar": [
+        700,
+        1260,
+        2268
+      ],
+      "ad": 50,
+      "adByStar": [
+        50,
+        75,
+        112
+      ],
+      "ap": 100,
+      "armor": 40,
+      "mr": 40,
+      "attackSpeed": 0.6,
+      "critChance": 25,
+      "critDamage": 140,
+      "range": 1,
+      "startMana": 60,
+      "maxMana": 120,
+      "castSeconds": 0.93,
+      "abilityScalings": [
+        [
+          280,
+          330,
+          400
+        ],
+        [
+          90,
+          135,
+          200
+        ],
+        [
+          230,
+          300,
+          350
+        ]
+      ]
+    },
+    "DA_Gnar19": {
+      "id": "DA_Gnar19",
+      "nameEn": "Gnar",
+      "cost": 1,
+      "officialRoleEn": "Attack Specialist",
+      "officialRoleKo": "물리 전문가",
+      "role": "marksman",
+      "manaPerAttack": 10,
+      "passiveManaRegen": 0,
+      "isTankManaOnHit": false,
+      "isFighterStageAs": false,
+      "isAssassinOffTargetDr": false,
+      "hp": 500,
+      "hpByStar": [
+        500,
+        900,
+        1620
+      ],
+      "ad": 40,
+      "adByStar": [
+        40,
+        60,
+        90
+      ],
+      "ap": 100,
+      "armor": 25,
+      "mr": 25,
+      "attackSpeed": 0.7,
+      "critChance": 25,
+      "critDamage": 140,
+      "range": 4,
+      "startMana": 0,
+      "maxMana": 3,
+      "castSeconds": 0,
+      "abilityScalings": [
+        [
+          120,
+          180,
+          270
+        ]
+      ]
+    },
+    "DA_Katarina19": {
+      "id": "DA_Katarina19",
+      "nameEn": "Katarina",
+      "cost": 1,
+      "officialRoleEn": "Magic Fighter",
+      "officialRoleKo": "마법 전사",
+      "role": "fighter",
+      "manaPerAttack": 10,
+      "passiveManaRegen": 0,
+      "isTankManaOnHit": false,
+      "isFighterStageAs": true,
+      "isAssassinOffTargetDr": false,
+      "hp": 650,
+      "hpByStar": [
+        650,
+        1170,
+        2106
+      ],
+      "ad": 30,
+      "adByStar": [
+        30,
+        45,
+        67
+      ],
+      "ap": 100,
+      "armor": 35,
+      "mr": 35,
+      "attackSpeed": 0.75,
+      "critChance": 25,
+      "critDamage": 140,
+      "range": 1,
+      "startMana": 0,
+      "maxMana": 40,
+      "castSeconds": 0.3,
+      "abilityScalings": [
+        [
+          120,
+          180,
+          285
+        ],
+        [
+          240,
+          360,
+          610
+        ]
+      ]
+    },
+    "DA_Kayn19": {
+      "id": "DA_Kayn19",
+      "nameEn": "Kayn",
+      "cost": 1,
+      "officialRoleEn": "Attack Fighter",
+      "officialRoleKo": "물리 전사",
+      "role": "fighter",
+      "manaPerAttack": 10,
+      "passiveManaRegen": 0,
+      "isTankManaOnHit": false,
+      "isFighterStageAs": true,
+      "isAssassinOffTargetDr": false,
+      "hp": 650,
+      "hpByStar": [
+        650,
+        1170,
+        2106
+      ],
+      "ad": 42,
+      "adByStar": [
+        42,
+        63,
+        94
+      ],
+      "ap": 100,
+      "armor": 35,
+      "mr": 35,
+      "attackSpeed": 0.75,
+      "critChance": 25,
+      "critDamage": 140,
+      "range": 1,
+      "startMana": 0,
+      "maxMana": 30,
+      "castSeconds": 0.73,
+      "abilityScalings": [
+        [
+          120,
+          185,
+          285
+        ]
+      ]
+    },
+    "DA_Kennen19": {
+      "id": "DA_Kennen19",
+      "nameEn": "Kennen",
+      "cost": 1,
+      "officialRoleEn": "Magic Tank",
+      "officialRoleKo": "마법 탱커",
+      "role": "tank",
+      "manaPerAttack": 5,
+      "passiveManaRegen": 0,
+      "isTankManaOnHit": true,
+      "isFighterStageAs": false,
+      "isAssassinOffTargetDr": false,
+      "hp": 700,
+      "hpByStar": [
+        700,
+        1260,
+        2268
+      ],
+      "ad": 45,
+      "adByStar": [
+        45,
+        67,
+        101
+      ],
+      "ap": 100,
+      "armor": 45,
+      "mr": 45,
+      "attackSpeed": 0.65,
+      "critChance": 25,
+      "critDamage": 140,
+      "range": 1,
+      "startMana": 0,
+      "maxMana": 0,
+      "castSeconds": 0,
+      "abilityScalings": [
+        [
+          13,
+          16,
+          21
+        ],
+        [
+          12,
+          18,
+          30
+        ]
+      ]
+    },
+    "DA_Kobuko19": {
+      "id": "DA_Kobuko19",
+      "nameEn": "Kobuko",
+      "cost": 1,
+      "officialRoleEn": "Magic Tank",
+      "officialRoleKo": "마법 탱커",
+      "role": "tank",
+      "manaPerAttack": 5,
+      "passiveManaRegen": 0,
+      "isTankManaOnHit": true,
+      "isFighterStageAs": false,
+      "isAssassinOffTargetDr": false,
+      "hp": 700,
+      "hpByStar": [
+        700,
+        1260,
+        2268
+      ],
+      "ad": 65,
+      "adByStar": [
+        65,
+        97,
+        146
+      ],
+      "ap": 100,
+      "armor": 40,
+      "mr": 40,
+      "attackSpeed": 0.6,
+      "critChance": 25,
+      "critDamage": 140,
+      "range": 1,
+      "startMana": 40,
+      "maxMana": 90,
+      "castSeconds": 1,
+      "abilityScalings": [
+        [
+          42,
+          52,
+          67
+        ]
+      ]
+    },
+    "DA_Lillia19": {
+      "id": "DA_Lillia19",
+      "nameEn": "Lillia",
+      "cost": 1,
+      "officialRoleEn": "Magic Tank",
+      "officialRoleKo": "마법 탱커",
+      "role": "tank",
+      "manaPerAttack": 5,
+      "passiveManaRegen": 0,
+      "isTankManaOnHit": true,
+      "isFighterStageAs": false,
+      "isAssassinOffTargetDr": false,
+      "hp": 700,
+      "hpByStar": [
+        700,
+        1260,
+        2268
+      ],
+      "ad": 45,
+      "adByStar": [
+        45,
+        67,
+        101
+      ],
+      "ap": 100,
+      "armor": 40,
+      "mr": 40,
+      "attackSpeed": 0.6,
+      "critChance": 25,
+      "critDamage": 140,
+      "range": 1,
+      "startMana": 40,
+      "maxMana": 100,
+      "castSeconds": 1.36,
+      "abilityScalings": [
+        [
+          305,
+          375,
+          575
+        ],
+        [
+          120,
+          180,
+          270
+        ]
+      ]
+    },
+    "DA_Neeko19": {
+      "id": "DA_Neeko19",
+      "nameEn": "Neeko",
+      "cost": 1,
+      "officialRoleEn": "Magic Caster",
+      "officialRoleKo": "마법 캐스터",
+      "role": "caster",
+      "manaPerAttack": 7,
+      "passiveManaRegen": 2,
+      "isTankManaOnHit": false,
+      "isFighterStageAs": false,
+      "isAssassinOffTargetDr": false,
+      "hp": 500,
+      "hpByStar": [
+        500,
+        900,
+        1620
+      ],
+      "ad": 30,
+      "adByStar": [
+        30,
+        45,
+        67
+      ],
+      "ap": 100,
+      "armor": 25,
+      "mr": 25,
+      "attackSpeed": 0.7,
+      "critChance": 25,
+      "critDamage": 140,
+      "range": 4,
+      "startMana": 0,
+      "maxMana": 40,
+      "castSeconds": 1.37,
+      "abilityScalings": [
+        [
+          70,
+          105,
+          155
+        ]
+      ]
+    },
+    "DA_Olaf19": {
+      "id": "DA_Olaf19",
+      "nameEn": "Olaf",
+      "cost": 1,
+      "officialRoleEn": "Attack Tank",
+      "officialRoleKo": "물리 탱커",
+      "role": "tank",
+      "manaPerAttack": 5,
+      "passiveManaRegen": 0,
+      "isTankManaOnHit": true,
+      "isFighterStageAs": false,
+      "isAssassinOffTargetDr": false,
+      "hp": 650,
+      "hpByStar": [
+        650,
+        1170,
+        2106
+      ],
+      "ad": 60,
+      "adByStar": [
+        60,
+        90,
+        135
+      ],
+      "ap": 100,
+      "armor": 40,
+      "mr": 40,
+      "attackSpeed": 0.6,
+      "critChance": 25,
+      "critDamage": 140,
+      "range": 1,
+      "startMana": 0,
+      "maxMana": 0,
+      "castSeconds": 0,
+      "abilityScalings": [
+        [
+          12,
+          16,
+          25
+        ]
+      ]
+    },
+    "DA_Sett19": {
+      "id": "DA_Sett19",
+      "nameEn": "Sett",
+      "cost": 1,
+      "officialRoleEn": "Attack Tank",
+      "officialRoleKo": "물리 탱커",
+      "role": "tank",
+      "manaPerAttack": 5,
+      "passiveManaRegen": 0,
+      "isTankManaOnHit": true,
+      "isFighterStageAs": false,
+      "isAssassinOffTargetDr": false,
+      "hp": 700,
+      "hpByStar": [
+        700,
+        1260,
+        2268
+      ],
+      "ad": 45,
+      "adByStar": [
+        45,
+        67,
+        101
+      ],
+      "ap": 100,
+      "armor": 30,
+      "mr": 30,
+      "attackSpeed": 0.6,
+      "critChance": 25,
+      "critDamage": 140,
+      "range": 1,
+      "startMana": 30,
+      "maxMana": 90,
+      "castSeconds": 0.45,
+      "abilityScalings": [
+        [
+          228,
+          238,
+          248
+        ]
+      ]
+    },
+    "DA_Taric19": {
+      "id": "DA_Taric19",
+      "nameEn": "Taric",
+      "cost": 1,
+      "officialRoleEn": "Magic Tank",
+      "officialRoleKo": "마법 탱커",
+      "role": "tank",
+      "manaPerAttack": 5,
+      "passiveManaRegen": 0,
+      "isTankManaOnHit": true,
+      "isFighterStageAs": false,
+      "isAssassinOffTargetDr": false,
+      "hp": 700,
+      "hpByStar": [
+        700,
+        1260,
+        2268
+      ],
+      "ad": 65,
+      "adByStar": [
+        65,
+        97,
+        146
+      ],
+      "ap": 100,
+      "armor": 40,
+      "mr": 40,
+      "attackSpeed": 0.65,
+      "critChance": 25,
+      "critDamage": 140,
+      "range": 1,
+      "startMana": 30,
+      "maxMana": 90,
+      "castSeconds": 0.77,
+      "abilityScalings": [
+        [
+          275,
+          350,
+          500
+        ]
+      ]
+    },
+    "DA_Varus19": {
+      "id": "DA_Varus19",
+      "nameEn": "Varus",
+      "cost": 1,
+      "officialRoleEn": "Attack Caster",
+      "officialRoleKo": "물리 캐스터",
+      "role": "caster",
+      "manaPerAttack": 7,
+      "passiveManaRegen": 2,
+      "isTankManaOnHit": false,
+      "isFighterStageAs": false,
+      "isAssassinOffTargetDr": false,
+      "hp": 500,
+      "hpByStar": [
+        500,
+        900,
+        1620
+      ],
+      "ad": 35,
+      "adByStar": [
+        35,
+        52,
+        78
+      ],
+      "ap": 100,
+      "armor": 25,
+      "mr": 25,
+      "attackSpeed": 0.7,
+      "critChance": 25,
+      "critDamage": 140,
+      "range": 4,
+      "startMana": 30,
+      "maxMana": 65,
+      "castSeconds": 1.02,
+      "abilityScalings": [
+        [
+          275,
+          415,
+          660
+        ]
+      ]
+    },
+    "DA_Yunara19": {
+      "id": "DA_Yunara19",
+      "nameEn": "Yunara",
+      "cost": 1,
+      "officialRoleEn": "Attack Marksman",
+      "officialRoleKo": "물리 원거리 딜러",
+      "role": "marksman",
+      "manaPerAttack": 10,
+      "passiveManaRegen": 0,
+      "isTankManaOnHit": false,
+      "isFighterStageAs": false,
+      "isAssassinOffTargetDr": false,
+      "hp": 500,
+      "hpByStar": [
+        500,
+        900,
+        1620
+      ],
+      "ad": 50,
+      "adByStar": [
+        50,
+        75,
+        112
+      ],
+      "ap": 100,
+      "armor": 25,
+      "mr": 25,
+      "attackSpeed": 0.7,
+      "critChance": 25,
+      "critDamage": 140,
+      "range": 4,
+      "startMana": 50,
+      "maxMana": 80,
+      "castSeconds": 1,
+      "abilityScalings": [
+        [
+          17,
+          26,
+          40
+        ]
+      ]
+    },
+    "DA_Ziggs19": {
+      "id": "DA_Ziggs19",
+      "nameEn": "Ziggs",
+      "cost": 1,
+      "officialRoleEn": "Magic Marksman",
+      "officialRoleKo": "마법 원거리 딜러",
+      "role": "marksman",
+      "manaPerAttack": 10,
+      "passiveManaRegen": 0,
+      "isTankManaOnHit": false,
+      "isFighterStageAs": false,
+      "isAssassinOffTargetDr": false,
+      "hp": 500,
+      "hpByStar": [
+        500,
+        900,
+        1620
+      ],
+      "ad": 10,
+      "adByStar": [
+        10,
+        15,
+        22
+      ],
+      "ap": 100,
+      "armor": 25,
+      "mr": 25,
+      "attackSpeed": 0.7,
+      "critChance": 25,
+      "critDamage": 140,
+      "range": 4,
+      "startMana": 0,
+      "maxMana": 50,
+      "castSeconds": 0.8,
+      "abilityScalings": [
+        [
+          37,
+          56,
+          84
+        ],
+        [
+          155,
+          235,
+          355
+        ],
+        [
+          70,
+          105,
+          160
+        ]
+      ]
+    },
+    "DA_Zoe19": {
+      "id": "DA_Zoe19",
+      "nameEn": "Zoe",
+      "cost": 1,
+      "officialRoleEn": "Magic Caster",
+      "officialRoleKo": "마법 캐스터",
+      "role": "caster",
+      "manaPerAttack": 7,
+      "passiveManaRegen": 2,
+      "isTankManaOnHit": false,
+      "isFighterStageAs": false,
+      "isAssassinOffTargetDr": false,
+      "hp": 500,
+      "hpByStar": [
+        500,
+        900,
+        1620
+      ],
+      "ad": 30,
+      "adByStar": [
+        30,
+        45,
+        67
+      ],
+      "ap": 100,
+      "armor": 25,
+      "mr": 25,
+      "attackSpeed": 0.7,
+      "critChance": 25,
+      "critDamage": 140,
+      "range": 4,
+      "startMana": 15,
+      "maxMana": 90,
+      "castSeconds": 1.85,
+      "abilityScalings": [
+        [
+          470,
+          705,
+          1200
+        ]
+      ]
+    },
+    "DA_Annie19": {
+      "id": "DA_Annie19",
+      "nameEn": "Annie",
+      "cost": 2,
+      "officialRoleEn": "Magic Tank",
+      "officialRoleKo": "마법 탱커",
+      "role": "tank",
+      "manaPerAttack": 5,
+      "passiveManaRegen": 0,
+      "isTankManaOnHit": true,
+      "isFighterStageAs": false,
+      "isAssassinOffTargetDr": false,
+      "hp": 900,
+      "hpByStar": [
+        900,
+        1620,
+        2916
+      ],
+      "ad": 50,
+      "adByStar": [
+        50,
+        75,
+        112
+      ],
+      "ap": 100,
+      "armor": 45,
+      "mr": 45,
+      "attackSpeed": 0.6,
+      "critChance": 25,
+      "critDamage": 140,
+      "range": 1,
+      "startMana": 20,
+      "maxMana": 80,
+      "castSeconds": 1.2,
+      "abilityScalings": [
+        [
+          325,
+          375,
+          525
+        ],
+        [
+          80,
+          120,
+          180
+        ]
+      ]
+    },
+    "DA_Ashe19": {
+      "id": "DA_Ashe19",
+      "nameEn": "Ashe",
+      "cost": 2,
+      "officialRoleEn": "Attack Marksman",
+      "officialRoleKo": "물리 원거리 딜러",
+      "role": "marksman",
+      "manaPerAttack": 10,
+      "passiveManaRegen": 0,
+      "isTankManaOnHit": false,
+      "isFighterStageAs": false,
+      "isAssassinOffTargetDr": false,
+      "hp": 550,
+      "hpByStar": [
+        550,
+        990,
+        1782
+      ],
+      "ad": 50,
+      "adByStar": [
+        50,
+        75,
+        112
+      ],
+      "ap": 100,
+      "armor": 30,
+      "mr": 30,
+      "attackSpeed": 0.75,
+      "critChance": 25,
+      "critDamage": 140,
+      "range": 5,
+      "startMana": 20,
+      "maxMana": 60,
+      "castSeconds": 0.33,
+      "abilityScalings": [
+        [
+          35,
+          53,
+          80
+        ]
+      ]
+    },
+    "DA_Camille19": {
+      "id": "DA_Camille19",
+      "nameEn": "Camille",
+      "cost": 2,
+      "officialRoleEn": "Attack Fighter",
+      "officialRoleKo": "물리 전사",
+      "role": "fighter",
+      "manaPerAttack": 10,
+      "passiveManaRegen": 0,
+      "isTankManaOnHit": false,
+      "isFighterStageAs": true,
+      "isAssassinOffTargetDr": false,
+      "hp": 750,
+      "hpByStar": [
+        750,
+        1350,
+        2430
+      ],
+      "ad": 45,
+      "adByStar": [
+        45,
+        67,
+        101
+      ],
+      "ap": 100,
+      "armor": 45,
+      "mr": 45,
+      "attackSpeed": 0.8,
+      "critChance": 25,
+      "critDamage": 140,
+      "range": 1,
+      "startMana": 0,
+      "maxMana": 40,
+      "castSeconds": 0.9,
+      "abilityScalings": [
+        [
+          90,
+          135,
+          210
+        ],
+        [
+          240,
+          360,
+          585
+        ]
+      ]
+    },
+    "DA_Ezreal19": {
+      "id": "DA_Ezreal19",
+      "nameEn": "Ezreal",
+      "cost": 2,
+      "officialRoleEn": "Attack Caster",
+      "officialRoleKo": "물리 캐스터",
+      "role": "caster",
+      "manaPerAttack": 7,
+      "passiveManaRegen": 2,
+      "isTankManaOnHit": false,
+      "isFighterStageAs": false,
+      "isAssassinOffTargetDr": false,
+      "hp": 550,
+      "hpByStar": [
+        550,
+        990,
+        1782
+      ],
+      "ad": 40,
+      "adByStar": [
+        40,
+        60,
+        90
+      ],
+      "ap": 100,
+      "armor": 30,
+      "mr": 30,
+      "attackSpeed": 0.75,
+      "critChance": 25,
+      "critDamage": 140,
+      "range": 4,
+      "startMana": 0,
+      "maxMana": 35,
+      "castSeconds": 0.67,
+      "abilityScalings": [
+        [
+          230,
+          345,
+          530
+        ]
+      ]
+    },
+    "DA_Gragas19": {
+      "id": "DA_Gragas19",
+      "nameEn": "Gragas",
+      "cost": 2,
+      "officialRoleEn": "Magic Tank",
+      "officialRoleKo": "마법 탱커",
+      "role": "tank",
+      "manaPerAttack": 5,
+      "passiveManaRegen": 0,
+      "isTankManaOnHit": true,
+      "isFighterStageAs": false,
+      "isAssassinOffTargetDr": false,
+      "hp": 950,
+      "hpByStar": [
+        950,
+        1710,
+        3078
+      ],
+      "ad": 50,
+      "adByStar": [
+        50,
+        75,
+        112
+      ],
+      "ap": 100,
+      "armor": 45,
+      "mr": 45,
+      "attackSpeed": 0.55,
+      "critChance": 25,
+      "critDamage": 140,
+      "range": 1,
+      "startMana": 30,
+      "maxMana": 80,
+      "castSeconds": 0.7,
+      "abilityScalings": [
+        [
+          79,
+          85,
+          93
+        ],
+        [
+          117,
+          137,
+          157
+        ]
+      ]
+    },
+    "DA_Illaoi19": {
+      "id": "DA_Illaoi19",
+      "nameEn": "Illaoi",
+      "cost": 2,
+      "officialRoleEn": "Magic Tank",
+      "officialRoleKo": "마법 탱커",
+      "role": "tank",
+      "manaPerAttack": 5,
+      "passiveManaRegen": 0,
+      "isTankManaOnHit": true,
+      "isFighterStageAs": false,
+      "isAssassinOffTargetDr": false,
+      "hp": 950,
+      "hpByStar": [
+        950,
+        1710,
+        3078
+      ],
+      "ad": 50,
+      "adByStar": [
+        50,
+        75,
+        112
+      ],
+      "ap": 100,
+      "armor": 45,
+      "mr": 45,
+      "attackSpeed": 0.65,
+      "critChance": 25,
+      "critDamage": 140,
+      "range": 1,
+      "startMana": 30,
+      "maxMana": 90,
+      "castSeconds": 1.22,
+      "abilityScalings": [
+        [
+          300,
+          350,
+          550
+        ],
+        [
+          120,
+          180,
+          270
+        ]
+      ]
+    },
+    "DA_Jax19": {
+      "id": "DA_Jax19",
+      "nameEn": "Jax",
+      "cost": 2,
+      "officialRoleEn": "Magic Fighter",
+      "officialRoleKo": "마법 전사",
+      "role": "fighter",
+      "manaPerAttack": 10,
+      "passiveManaRegen": 0,
+      "isTankManaOnHit": false,
+      "isFighterStageAs": true,
+      "isAssassinOffTargetDr": false,
+      "hp": 750,
+      "hpByStar": [
+        750,
+        1350,
+        2430
+      ],
+      "ad": 15,
+      "adByStar": [
+        15,
+        22,
+        33
+      ],
+      "ap": 100,
+      "armor": 50,
+      "mr": 50,
+      "attackSpeed": 0.75,
+      "critChance": 25,
+      "critDamage": 140,
+      "range": 1,
+      "startMana": 0,
+      "maxMana": 30,
+      "castSeconds": 0.58,
+      "abilityScalings": [
+        [
+          200,
+          300,
+          480
+        ],
+        [
+          50,
+          75,
+          115
+        ]
+      ]
+    },
+    "DA_Karthus19": {
+      "id": "DA_Karthus19",
+      "nameEn": "Karthus",
+      "cost": 2,
+      "officialRoleEn": "Magic Caster",
+      "officialRoleKo": "마법 캐스터",
+      "role": "caster",
+      "manaPerAttack": 7,
+      "passiveManaRegen": 2,
+      "isTankManaOnHit": false,
+      "isFighterStageAs": false,
+      "isAssassinOffTargetDr": false,
+      "hp": 550,
+      "hpByStar": [
+        550,
+        990,
+        1782
+      ],
+      "ad": 30,
+      "adByStar": [
+        30,
+        45,
+        67
+      ],
+      "ap": 100,
+      "armor": 30,
+      "mr": 30,
+      "attackSpeed": 0.75,
+      "critChance": 25,
+      "critDamage": 140,
+      "range": 4,
+      "startMana": 10,
+      "maxMana": 50,
+      "castSeconds": 1.88,
+      "abilityScalings": [
+        [
+          440,
+          660,
+          1000
+        ]
+      ]
+    },
+    "DA_Lucian19": {
+      "id": "DA_Lucian19",
+      "nameEn": "Lucian",
+      "cost": 2,
+      "officialRoleEn": "Attack Caster",
+      "officialRoleKo": "물리 캐스터",
+      "role": "caster",
+      "manaPerAttack": 7,
+      "passiveManaRegen": 2,
+      "isTankManaOnHit": false,
+      "isFighterStageAs": false,
+      "isAssassinOffTargetDr": false,
+      "hp": 550,
+      "hpByStar": [
+        550,
+        990,
+        1782
+      ],
+      "ad": 30,
+      "adByStar": [
+        30,
+        45,
+        67
+      ],
+      "ap": 100,
+      "armor": 30,
+      "mr": 30,
+      "attackSpeed": 0.75,
+      "critChance": 25,
+      "critDamage": 140,
+      "range": 4,
+      "startMana": 0,
+      "maxMana": 20,
+      "castSeconds": 0.01,
+      "abilityScalings": [
+        [
+          98,
+          147,
+          223
+        ]
+      ]
+    },
+    "DA_Lulu19": {
+      "id": "DA_Lulu19",
+      "nameEn": "Lulu",
+      "cost": 2,
+      "officialRoleEn": "Magic Caster",
+      "officialRoleKo": "마법 캐스터",
+      "role": "caster",
+      "manaPerAttack": 7,
+      "passiveManaRegen": 2,
+      "isTankManaOnHit": false,
+      "isFighterStageAs": false,
+      "isAssassinOffTargetDr": false,
+      "hp": 550,
+      "hpByStar": [
+        550,
+        990,
+        1782
+      ],
+      "ad": 35,
+      "adByStar": [
+        35,
+        52,
+        78
+      ],
+      "ap": 100,
+      "armor": 30,
+      "mr": 30,
+      "attackSpeed": 0.75,
+      "critChance": 25,
+      "critDamage": 140,
+      "range": 4,
+      "startMana": 0,
+      "maxMana": 40,
+      "castSeconds": 1,
+      "abilityScalings": [
+        [
+          20,
+          30,
+          45
+        ],
+        [
+          175,
+          260,
+          395
+        ],
+        [
+          20,
+          30,
+          45
+        ]
+      ]
+    },
+    "DA_Lux19": {
+      "id": "DA_Lux19",
+      "nameEn": "Lux",
+      "cost": 2,
+      "officialRoleEn": "Magic Caster",
+      "officialRoleKo": "마법 캐스터",
+      "role": "caster",
+      "manaPerAttack": 7,
+      "passiveManaRegen": 2,
+      "isTankManaOnHit": false,
+      "isFighterStageAs": false,
+      "isAssassinOffTargetDr": false,
+      "hp": 550,
+      "hpByStar": [
+        550,
+        990,
+        1782
+      ],
+      "ad": 30,
+      "adByStar": [
+        30,
+        45,
+        67
+      ],
+      "ap": 100,
+      "armor": 30,
+      "mr": 30,
+      "attackSpeed": 0.75,
+      "critChance": 25,
+      "critDamage": 140,
+      "range": 4,
+      "startMana": 0,
+      "maxMana": 40,
+      "castSeconds": 1.6,
+      "abilityScalings": [
+        [
+          300,
+          450,
+          675
+        ],
+        [
+          160,
+          240,
+          360
+        ]
+      ]
+    },
+    "DA_Nasus19": {
+      "id": "DA_Nasus19",
+      "nameEn": "Nasus",
+      "cost": 2,
+      "officialRoleEn": "Magic Tank",
+      "officialRoleKo": "마법 탱커",
+      "role": "tank",
+      "manaPerAttack": 5,
+      "passiveManaRegen": 0,
+      "isTankManaOnHit": true,
+      "isFighterStageAs": false,
+      "isAssassinOffTargetDr": false,
+      "hp": 950,
+      "hpByStar": [
+        950,
+        1710,
+        3078
+      ],
+      "ad": 50,
+      "adByStar": [
+        50,
+        75,
+        112
+      ],
+      "ap": 100,
+      "armor": 45,
+      "mr": 45,
+      "attackSpeed": 0.6,
+      "critChance": 25,
+      "critDamage": 140,
+      "range": 1,
+      "startMana": 25,
+      "maxMana": 75,
+      "castSeconds": 2.01,
+      "abilityScalings": [
+        [
+          100,
+          130,
+          225
+        ],
+        [
+          20,
+          30,
+          50
+        ],
+        [
+          30,
+          45,
+          70
+        ]
+      ]
+    },
+    "DA_Qiyana19": {
+      "id": "DA_Qiyana19",
+      "nameEn": "Qiyana",
+      "cost": 2,
+      "officialRoleEn": "Attack Fighter",
+      "officialRoleKo": "물리 전사",
+      "role": "fighter",
+      "manaPerAttack": 10,
+      "passiveManaRegen": 0,
+      "isTankManaOnHit": false,
+      "isFighterStageAs": true,
+      "isAssassinOffTargetDr": false,
+      "hp": 750,
+      "hpByStar": [
+        750,
+        1350,
+        2430
+      ],
+      "ad": 45,
+      "adByStar": [
+        45,
+        67,
+        101
+      ],
+      "ap": 100,
+      "armor": 40,
+      "mr": 40,
+      "attackSpeed": 0.8,
+      "critChance": 25,
+      "critDamage": 140,
+      "range": 1,
+      "startMana": 0,
+      "maxMana": 40,
+      "castSeconds": 1.5,
+      "abilityScalings": [
+        [
+          240,
+          360,
+          545
+        ]
+      ]
+    },
+    "DA_RenataGlasc19": {
+      "id": "DA_RenataGlasc19",
+      "nameEn": "Renata Glasc",
+      "cost": 2,
+      "officialRoleEn": "Magic Caster",
+      "officialRoleKo": "마법 캐스터",
+      "role": "caster",
+      "manaPerAttack": 7,
+      "passiveManaRegen": 2,
+      "isTankManaOnHit": false,
+      "isFighterStageAs": false,
+      "isAssassinOffTargetDr": false,
+      "hp": 550,
+      "hpByStar": [
+        550,
+        990,
+        1782
+      ],
+      "ad": 30,
+      "adByStar": [
+        30,
+        45,
+        67
+      ],
+      "ap": 100,
+      "armor": 30,
+      "mr": 30,
+      "attackSpeed": 0.75,
+      "critChance": 25,
+      "critDamage": 140,
+      "range": 4,
+      "startMana": 0,
+      "maxMana": 45,
+      "castSeconds": 0.93,
+      "abilityScalings": [
+        [
+          160,
+          240,
+          580
+        ]
+      ]
+    },
+    "DA_Renekton19": {
+      "id": "DA_Renekton19",
+      "nameEn": "Renekton",
+      "cost": 2,
+      "officialRoleEn": "Attack Tank",
+      "officialRoleKo": "물리 탱커",
+      "role": "tank",
+      "manaPerAttack": 5,
+      "passiveManaRegen": 0,
+      "isTankManaOnHit": true,
+      "isFighterStageAs": false,
+      "isAssassinOffTargetDr": false,
+      "hp": 950,
+      "hpByStar": [
+        950,
+        1710,
+        3078
+      ],
+      "ad": 50,
+      "adByStar": [
+        50,
+        75,
+        112
+      ],
+      "ap": 100,
+      "armor": 40,
+      "mr": 40,
+      "attackSpeed": 0.65,
+      "critChance": 25,
+      "critDamage": 140,
+      "range": 1,
+      "startMana": 60,
+      "maxMana": 110,
+      "castSeconds": 0.58,
+      "abilityScalings": [
+        [
+          180,
+          230,
+          325
+        ],
+        [
+          176,
+          221,
+          316
+        ]
+      ]
+    },
+    "DA_Samira19": {
+      "id": "DA_Samira19",
+      "nameEn": "Samira",
+      "cost": 2,
+      "officialRoleEn": "Attack Caster",
+      "officialRoleKo": "물리 캐스터",
+      "role": "caster",
+      "manaPerAttack": 7,
+      "passiveManaRegen": 2,
+      "isTankManaOnHit": false,
+      "isFighterStageAs": false,
+      "isAssassinOffTargetDr": false,
+      "hp": 550,
+      "hpByStar": [
+        550,
+        990,
+        1782
+      ],
+      "ad": 42,
+      "adByStar": [
+        42,
+        63,
+        94
+      ],
+      "ap": 100,
+      "armor": 30,
+      "mr": 30,
+      "attackSpeed": 0.75,
+      "critChance": 25,
+      "critDamage": 140,
+      "range": 4,
+      "startMana": 0,
+      "maxMana": 55,
+      "castSeconds": 1.34,
+      "abilityScalings": [
+        [
+          35,
+          53,
+          79
+        ]
+      ]
+    },
+    "DA_Seraphine19_Indie": {
+      "id": "DA_Seraphine19_Indie",
+      "nameEn": "Seraphine",
+      "cost": 2,
+      "officialRoleEn": "Magic Caster",
+      "officialRoleKo": "마법 캐스터",
+      "role": "caster",
+      "manaPerAttack": 7,
+      "passiveManaRegen": 2,
+      "isTankManaOnHit": false,
+      "isFighterStageAs": false,
+      "isAssassinOffTargetDr": false,
+      "hp": 700,
+      "hpByStar": [
+        700,
+        1260,
+        2268
+      ],
+      "ad": 30,
+      "adByStar": [
+        30,
+        45,
+        67
+      ],
+      "ap": 100,
+      "armor": 30,
+      "mr": 30,
+      "attackSpeed": 0.75,
+      "critChance": 25,
+      "critDamage": 140,
+      "range": 4,
+      "startMana": 0,
+      "maxMana": 50,
+      "castSeconds": 0.9,
+      "abilityScalings": [
+        [
+          550,
+          825,
+          1240
+        ],
+        [
+          20,
+          30,
+          45
+        ],
+        [
+          45,
+          68,
+          100
+        ]
+      ]
+    },
+    "DA_Tristana19": {
+      "id": "DA_Tristana19",
+      "nameEn": "Tristana",
+      "cost": 2,
+      "officialRoleEn": "Attack Caster",
+      "officialRoleKo": "물리 캐스터",
+      "role": "caster",
+      "manaPerAttack": 7,
+      "passiveManaRegen": 2,
+      "isTankManaOnHit": false,
+      "isFighterStageAs": false,
+      "isAssassinOffTargetDr": false,
+      "hp": 550,
+      "hpByStar": [
+        550,
+        990,
+        1782
+      ],
+      "ad": 45,
+      "adByStar": [
+        45,
+        67,
+        101
+      ],
+      "ap": 100,
+      "armor": 30,
+      "mr": 30,
+      "attackSpeed": 0.75,
+      "critChance": 25,
+      "critDamage": 140,
+      "range": 4,
+      "startMana": 0,
+      "maxMana": 55,
+      "castSeconds": 0.55,
+      "abilityScalings": [
+        [
+          150,
+          225,
+          340
+        ]
+      ]
+    },
+    "DA_Amumu19": {
+      "id": "DA_Amumu19",
+      "nameEn": "Amumu",
+      "cost": 3,
+      "officialRoleEn": "Magic Tank",
+      "officialRoleKo": "마법 탱커",
+      "role": "tank",
+      "manaPerAttack": 5,
+      "passiveManaRegen": 0,
+      "isTankManaOnHit": true,
+      "isFighterStageAs": false,
+      "isAssassinOffTargetDr": false,
+      "hp": 1200,
+      "hpByStar": [
+        1200,
+        2160,
+        3888
+      ],
+      "ad": 50,
+      "adByStar": [
+        50,
+        75,
+        112
+      ],
+      "ap": 100,
+      "armor": 60,
+      "mr": 60,
+      "attackSpeed": 0.65,
+      "critChance": 25,
+      "critDamage": 140,
+      "range": 1,
+      "startMana": 60,
+      "maxMana": 120,
+      "castSeconds": 1.17,
+      "abilityScalings": [
+        [
+          450,
+          575,
+          725
+        ],
+        [
+          100,
+          150,
+          240
+        ]
+      ]
+    },
+    "DA_Bard19": {
+      "id": "DA_Bard19",
+      "nameEn": "Bard",
+      "cost": 3,
+      "officialRoleEn": "Magic Marksman",
+      "officialRoleKo": "마법 원거리 딜러",
+      "role": "marksman",
+      "manaPerAttack": 10,
+      "passiveManaRegen": 0,
+      "isTankManaOnHit": false,
+      "isFighterStageAs": false,
+      "isAssassinOffTargetDr": false,
+      "hp": 650,
+      "hpByStar": [
+        650,
+        1170,
+        2106
+      ],
+      "ad": 30,
+      "adByStar": [
+        30,
+        45,
+        67
+      ],
+      "ap": 100,
+      "armor": 35,
+      "mr": 35,
+      "attackSpeed": 0.75,
+      "critChance": 25,
+      "critDamage": 140,
+      "range": 4,
+      "startMana": 20,
+      "maxMana": 80,
+      "castSeconds": 0.85,
+      "abilityScalings": [
+        [
+          265,
+          400,
+          690
+        ]
+      ]
+    },
+    "DA_Braum19": {
+      "id": "DA_Braum19",
+      "nameEn": "Braum",
+      "cost": 3,
+      "officialRoleEn": "Magic Tank",
+      "officialRoleKo": "마법 탱커",
+      "role": "tank",
+      "manaPerAttack": 5,
+      "passiveManaRegen": 0,
+      "isTankManaOnHit": true,
+      "isFighterStageAs": false,
+      "isAssassinOffTargetDr": false,
+      "hp": 1100,
+      "hpByStar": [
+        1100,
+        1980,
+        3564
+      ],
+      "ad": 55,
+      "adByStar": [
+        55,
+        82,
+        123
+      ],
+      "ap": 100,
+      "armor": 50,
+      "mr": 50,
+      "attackSpeed": 0.6,
+      "critChance": 25,
+      "critDamage": 140,
+      "range": 1,
+      "startMana": 75,
+      "maxMana": 135,
+      "castSeconds": 0.97,
+      "abilityScalings": [
+        [
+          385,
+          435,
+          485
+        ],
+        [
+          120,
+          180,
+          300
+        ]
+      ]
+    },
+    "DA_Briar19": {
+      "id": "DA_Briar19",
+      "nameEn": "Briar",
+      "cost": 3,
+      "officialRoleEn": "Attack Assassin",
+      "officialRoleKo": "물리 암살자",
+      "role": "assassin",
+      "manaPerAttack": 10,
+      "passiveManaRegen": 0,
+      "isTankManaOnHit": false,
+      "isFighterStageAs": false,
+      "isAssassinOffTargetDr": true,
+      "hp": 850,
+      "hpByStar": [
+        850,
+        1530,
+        2754
+      ],
+      "ad": 50,
+      "adByStar": [
+        50,
+        75,
+        112
+      ],
+      "ap": 100,
+      "armor": 45,
+      "mr": 45,
+      "attackSpeed": 0.8,
+      "critChance": 25,
+      "critDamage": 140,
+      "range": 1,
+      "startMana": 0,
+      "maxMana": 30,
+      "castSeconds": 1.41,
+      "abilityScalings": [
+        [
+          80,
+          120,
+          160
+        ],
+        [
+          95,
+          145,
+          230
+        ],
+        [
+          80,
+          120,
+          190
+        ]
+      ]
+    },
+    "DA_Draven19": {
+      "id": "DA_Draven19",
+      "nameEn": "Draven",
+      "cost": 3,
+      "officialRoleEn": "Attack Caster",
+      "officialRoleKo": "물리 캐스터",
+      "role": "caster",
+      "manaPerAttack": 7,
+      "passiveManaRegen": 2,
+      "isTankManaOnHit": false,
+      "isFighterStageAs": false,
+      "isAssassinOffTargetDr": false,
+      "hp": 650,
+      "hpByStar": [
+        650,
+        1170,
+        2106
+      ],
+      "ad": 45,
+      "adByStar": [
+        45,
+        67,
+        101
+      ],
+      "ap": 100,
+      "armor": 35,
+      "mr": 35,
+      "attackSpeed": 0.75,
+      "critChance": 25,
+      "critDamage": 140,
+      "range": 4,
+      "startMana": 0,
+      "maxMana": 60,
+      "castSeconds": 1.66,
+      "abilityScalings": [
+        [
+          155,
+          235,
+          370
+        ],
+        [
+          140,
+          215,
+          335
+        ]
+      ]
+    },
+    "DA_Ekko19": {
+      "id": "DA_Ekko19",
+      "nameEn": "Ekko",
+      "cost": 3,
+      "officialRoleEn": "Magic Tank",
+      "officialRoleKo": "마법 탱커",
+      "role": "tank",
+      "manaPerAttack": 5,
+      "passiveManaRegen": 0,
+      "isTankManaOnHit": true,
+      "isFighterStageAs": false,
+      "isAssassinOffTargetDr": false,
+      "hp": 1100,
+      "hpByStar": [
+        1100,
+        1980,
+        3564
+      ],
+      "ad": 50,
+      "adByStar": [
+        50,
+        75,
+        112
+      ],
+      "ap": 100,
+      "armor": 50,
+      "mr": 50,
+      "attackSpeed": 0.65,
+      "critChance": 25,
+      "critDamage": 140,
+      "range": 1,
+      "startMana": 30,
+      "maxMana": 120,
+      "castSeconds": 1.1,
+      "abilityScalings": [
+        [
+          125,
+          150,
+          200
+        ],
+        [
+          230,
+          345,
+          675
+        ]
+      ]
+    },
+    "DA_Evelynn19": {
+      "id": "DA_Evelynn19",
+      "nameEn": "Evelynn",
+      "cost": 3,
+      "officialRoleEn": "Magic Fighter",
+      "officialRoleKo": "마법 전사",
+      "role": "fighter",
+      "manaPerAttack": 10,
+      "passiveManaRegen": 0,
+      "isTankManaOnHit": false,
+      "isFighterStageAs": true,
+      "isAssassinOffTargetDr": false,
+      "hp": 850,
+      "hpByStar": [
+        850,
+        1530,
+        2754
+      ],
+      "ad": 30,
+      "adByStar": [
+        30,
+        45,
+        67
+      ],
+      "ap": 100,
+      "armor": 50,
+      "mr": 50,
+      "attackSpeed": 0.8,
+      "critChance": 25,
+      "critDamage": 140,
+      "range": 1,
+      "startMana": 0,
+      "maxMana": 40,
+      "castSeconds": 0.6,
+      "abilityScalings": [
+        [
+          230,
+          345,
+          550
+        ],
+        [
+          90,
+          135,
+          215
+        ]
+      ]
+    },
+    "DA_Galio19": {
+      "id": "DA_Galio19",
+      "nameEn": "Galio",
+      "cost": 3,
+      "officialRoleEn": "Magic Tank",
+      "officialRoleKo": "마법 탱커",
+      "role": "tank",
+      "manaPerAttack": 5,
+      "passiveManaRegen": 0,
+      "isTankManaOnHit": true,
+      "isFighterStageAs": false,
+      "isAssassinOffTargetDr": false,
+      "hp": 1100,
+      "hpByStar": [
+        1100,
+        1980,
+        3564
+      ],
+      "ad": 50,
+      "adByStar": [
+        50,
+        75,
+        112
+      ],
+      "ap": 100,
+      "armor": 50,
+      "mr": 50,
+      "attackSpeed": 0.65,
+      "critChance": 25,
+      "critDamage": 140,
+      "range": 1,
+      "startMana": 50,
+      "maxMana": 120,
+      "castSeconds": 0.95,
+      "abilityScalings": [
+        [
+          410,
+          460,
+          660
+        ],
+        [
+          120,
+          180,
+          300
+        ]
+      ]
+    },
+    "DA_KSante19": {
+      "id": "DA_KSante19",
+      "nameEn": "K'Sante",
+      "cost": 3,
+      "officialRoleEn": "Attack Tank",
+      "officialRoleKo": "물리 탱커",
+      "role": "tank",
+      "manaPerAttack": 5,
+      "passiveManaRegen": 0,
+      "isTankManaOnHit": true,
+      "isFighterStageAs": false,
+      "isAssassinOffTargetDr": false,
+      "hp": 1100,
+      "hpByStar": [
+        1100,
+        1980,
+        3564
+      ],
+      "ad": 50,
+      "adByStar": [
+        50,
+        75,
+        112
+      ],
+      "ap": 100,
+      "armor": 50,
+      "mr": 50,
+      "attackSpeed": 0.65,
+      "critChance": 25,
+      "critDamage": 140,
+      "range": 1,
+      "startMana": 70,
+      "maxMana": 140,
+      "castSeconds": 0.53,
+      "abilityScalings": [
+        [
+          550,
+          650,
+          800
+        ],
+        [
+          150,
+          225,
+          360
+        ],
+        [
+          50,
+          75,
+          120
+        ]
+      ]
+    },
+    "DA_KaiSa19": {
+      "id": "DA_KaiSa19",
+      "nameEn": "Kai'Sa",
+      "cost": 3,
+      "officialRoleEn": "Attack Marksman",
+      "officialRoleKo": "물리 원거리 딜러",
+      "role": "marksman",
+      "manaPerAttack": 10,
+      "passiveManaRegen": 0,
+      "isTankManaOnHit": false,
+      "isFighterStageAs": false,
+      "isAssassinOffTargetDr": false,
+      "hp": 650,
+      "hpByStar": [
+        650,
+        1170,
+        2106
+      ],
+      "ad": 30,
+      "adByStar": [
+        30,
+        45,
+        67
+      ],
+      "ap": 100,
+      "armor": 35,
+      "mr": 35,
+      "attackSpeed": 0.75,
+      "critChance": 25,
+      "critDamage": 140,
+      "range": 5,
+      "startMana": 0,
+      "maxMana": 30,
+      "castSeconds": 0,
+      "abilityScalings": [
+        [
+          39,
+          59,
+          95
+        ]
+      ]
+    },
+    "DA_Malzahar19": {
+      "id": "DA_Malzahar19",
+      "nameEn": "Malzahar",
+      "cost": 3,
+      "officialRoleEn": "Magic Caster",
+      "officialRoleKo": "마법 캐스터",
+      "role": "caster",
+      "manaPerAttack": 7,
+      "passiveManaRegen": 2,
+      "isTankManaOnHit": false,
+      "isFighterStageAs": false,
+      "isAssassinOffTargetDr": false,
+      "hp": 800,
+      "hpByStar": [
+        800,
+        1440,
+        2592
+      ],
+      "ad": 35,
+      "adByStar": [
+        35,
+        52,
+        78
+      ],
+      "ap": 100,
+      "armor": 35,
+      "mr": 35,
+      "attackSpeed": 0.8,
+      "critChance": 25,
+      "critDamage": 140,
+      "range": 4,
+      "startMana": 0,
+      "maxMana": 55,
+      "castSeconds": 2.5,
+      "abilityScalings": [
+        [
+          275,
+          415,
+          660
+        ],
+        [
+          36,
+          54,
+          86
+        ]
+      ]
+    },
+    "DA_Senna19": {
+      "id": "DA_Senna19",
+      "nameEn": "Senna",
+      "cost": 3,
+      "officialRoleEn": "Attack Caster",
+      "officialRoleKo": "물리 캐스터",
+      "role": "caster",
+      "manaPerAttack": 7,
+      "passiveManaRegen": 2,
+      "isTankManaOnHit": false,
+      "isFighterStageAs": false,
+      "isAssassinOffTargetDr": false,
+      "hp": 650,
+      "hpByStar": [
+        650,
+        1170,
+        2106
+      ],
+      "ad": 55,
+      "adByStar": [
+        55,
+        82,
+        123
+      ],
+      "ap": 100,
+      "armor": 35,
+      "mr": 35,
+      "attackSpeed": 0.75,
+      "critChance": 25,
+      "critDamage": 140,
+      "range": 4,
+      "startMana": 0,
+      "maxMana": 20,
+      "castSeconds": 1.2,
+      "abilityScalings": [
+        [
+          200,
+          300,
+          510
+        ]
+      ]
+    },
+    "DA_Swain19": {
+      "id": "DA_Swain19",
+      "nameEn": "Swain",
+      "cost": 3,
+      "officialRoleEn": "Magic Tank",
+      "officialRoleKo": "마법 탱커",
+      "role": "tank",
+      "manaPerAttack": 5,
+      "passiveManaRegen": 0,
+      "isTankManaOnHit": true,
+      "isFighterStageAs": false,
+      "isAssassinOffTargetDr": false,
+      "hp": 1100,
+      "hpByStar": [
+        1100,
+        1980,
+        3564
+      ],
+      "ad": 40,
+      "adByStar": [
+        40,
+        60,
+        90
+      ],
+      "ap": 100,
+      "armor": 50,
+      "mr": 50,
+      "attackSpeed": 0.6,
+      "critChance": 25,
+      "critDamage": 140,
+      "range": 1,
+      "startMana": 70,
+      "maxMana": 120,
+      "castSeconds": 0.65,
+      "abilityScalings": [
+        [
+          220,
+          275,
+          400
+        ],
+        [
+          20,
+          30,
+          48
+        ],
+        [
+          275,
+          350,
+          475
+        ],
+        [
+          5,
+          8,
+          12
+        ]
+      ]
+    },
+    "DA_Syndra19": {
+      "id": "DA_Syndra19",
+      "nameEn": "Syndra",
+      "cost": 3,
+      "officialRoleEn": "Magic Caster",
+      "officialRoleKo": "마법 캐스터",
+      "role": "caster",
+      "manaPerAttack": 7,
+      "passiveManaRegen": 2,
+      "isTankManaOnHit": false,
+      "isFighterStageAs": false,
+      "isAssassinOffTargetDr": false,
+      "hp": 650,
+      "hpByStar": [
+        650,
+        1170,
+        2106
+      ],
+      "ad": 30,
+      "adByStar": [
+        30,
+        45,
+        67
+      ],
+      "ap": 100,
+      "armor": 35,
+      "mr": 35,
+      "attackSpeed": 0.75,
+      "critChance": 25,
+      "critDamage": 140,
+      "range": 4,
+      "startMana": 0,
+      "maxMana": 30,
+      "castSeconds": 0.78,
+      "abilityScalings": [
+        [
+          350,
+          525,
+          850
+        ],
+        [
+          110,
+          165,
+          265
+        ]
+      ]
+    },
+    "DA_Tibbers19": {
+      "id": "DA_Tibbers19",
+      "nameEn": "Tibbers",
+      "cost": 3,
+      "officialRoleEn": "Attack Tank",
+      "officialRoleKo": "물리 탱커",
+      "role": "tank",
+      "manaPerAttack": 5,
+      "passiveManaRegen": 0,
+      "isTankManaOnHit": true,
+      "isFighterStageAs": false,
+      "isAssassinOffTargetDr": false,
+      "hp": 950,
+      "hpByStar": [
+        950,
+        1710,
+        3078
+      ],
+      "ad": 50,
+      "adByStar": [
+        50,
+        75,
+        112
+      ],
+      "ap": 100,
+      "armor": 50,
+      "mr": 50,
+      "attackSpeed": 0.65,
+      "critChance": 25,
+      "critDamage": 140,
+      "range": 1,
+      "startMana": 40,
+      "maxMana": 100,
+      "castSeconds": 0.7,
+      "abilityScalings": [
+        [
+          550,
+          650,
+          800
+        ]
+      ]
+    },
+    "DA_Viego19": {
+      "id": "DA_Viego19",
+      "nameEn": "Viego",
+      "cost": 3,
+      "officialRoleEn": "Attack Fighter",
+      "officialRoleKo": "물리 전사",
+      "role": "fighter",
+      "manaPerAttack": 10,
+      "passiveManaRegen": 0,
+      "isTankManaOnHit": false,
+      "isFighterStageAs": true,
+      "isAssassinOffTargetDr": false,
+      "hp": 850,
+      "hpByStar": [
+        850,
+        1530,
+        2754
+      ],
+      "ad": 55,
+      "adByStar": [
+        55,
+        82,
+        123
+      ],
+      "ap": 100,
+      "armor": 55,
+      "mr": 55,
+      "attackSpeed": 0.8,
+      "critChance": 25,
+      "critDamage": 140,
+      "range": 1,
+      "startMana": 0,
+      "maxMana": 40,
+      "castSeconds": 1.86,
+      "abilityScalings": [
+        [
+          29,
+          45,
+          70
+        ]
+      ]
+    },
+    "DA_19_Ahri": {
+      "id": "DA_19_Ahri",
+      "nameEn": "Ahri",
+      "cost": 4,
+      "officialRoleEn": "Magic Caster",
+      "officialRoleKo": "마법 캐스터",
+      "role": "caster",
+      "manaPerAttack": 7,
+      "passiveManaRegen": 2,
+      "isTankManaOnHit": false,
+      "isFighterStageAs": false,
+      "isAssassinOffTargetDr": false,
+      "hp": 850,
+      "hpByStar": [
+        850,
+        1530,
+        2754
+      ],
+      "ad": 30,
+      "adByStar": [
+        30,
+        45,
+        67
+      ],
+      "ap": 100,
+      "armor": 40,
+      "mr": 40,
+      "attackSpeed": 0.8,
+      "critChance": 25,
+      "critDamage": 140,
+      "range": 4,
+      "startMana": 0,
+      "maxMana": 30,
+      "castSeconds": 0.94,
+      "abilityScalings": [
+        [
+          28,
+          42,
+          400
+        ],
+        [
+          235,
+          350,
+          2000
+        ]
+      ]
+    },
+    "DA_Alistar19": {
+      "id": "DA_Alistar19",
+      "nameEn": "Alistar",
+      "cost": 4,
+      "officialRoleEn": "Magic Tank",
+      "officialRoleKo": "마법 탱커",
+      "role": "tank",
+      "manaPerAttack": 5,
+      "passiveManaRegen": 0,
+      "isTankManaOnHit": true,
+      "isFighterStageAs": false,
+      "isAssassinOffTargetDr": false,
+      "hp": 1400,
+      "hpByStar": [
+        1400,
+        2520,
+        4536
+      ],
+      "ad": 60,
+      "adByStar": [
+        60,
+        90,
+        135
+      ],
+      "ap": 100,
+      "armor": 60,
+      "mr": 60,
+      "attackSpeed": 0.65,
+      "critChance": 25,
+      "critDamage": 140,
+      "range": 1,
+      "startMana": 70,
+      "maxMana": 155,
+      "castSeconds": 1.15,
+      "abilityScalings": [
+        [
+          285,
+          320,
+          2000
+        ],
+        [
+          100,
+          150,
+          2500
+        ]
+      ]
+    },
+    "DA_Alune19": {
+      "id": "DA_Alune19",
+      "nameEn": "Alune",
+      "cost": 4,
+      "officialRoleEn": "Magic Caster",
+      "officialRoleKo": "마법 캐스터",
+      "role": "caster",
+      "manaPerAttack": 7,
+      "passiveManaRegen": 2,
+      "isTankManaOnHit": false,
+      "isFighterStageAs": false,
+      "isAssassinOffTargetDr": false,
+      "hp": 800,
+      "hpByStar": [
+        800,
+        1440,
+        2592
+      ],
+      "ad": 30,
+      "adByStar": [
+        30,
+        45,
+        67
+      ],
+      "ap": 100,
+      "armor": 40,
+      "mr": 40,
+      "attackSpeed": 0.75,
+      "critChance": 25,
+      "critDamage": 140,
+      "range": 4,
+      "startMana": 20,
+      "maxMana": 65,
+      "castSeconds": 1.31,
+      "abilityScalings": [
+        [
+          315,
+          475,
+          2250
+        ],
+        [
+          340,
+          510,
+          2750
+        ],
+        [
+          35,
+          52,
+          72
+        ]
+      ]
+    },
+    "DA_Aurora19": {
+      "id": "DA_Aurora19",
+      "nameEn": "Aurora",
+      "cost": 4,
+      "officialRoleEn": "Magic Caster",
+      "officialRoleKo": "마법 캐스터",
+      "role": "caster",
+      "manaPerAttack": 7,
+      "passiveManaRegen": 2,
+      "isTankManaOnHit": false,
+      "isFighterStageAs": false,
+      "isAssassinOffTargetDr": false,
+      "hp": 850,
+      "hpByStar": [
+        850,
+        1530,
+        2754
+      ],
+      "ad": 35,
+      "adByStar": [
+        35,
+        52,
+        78
+      ],
+      "ap": 100,
+      "armor": 40,
+      "mr": 40,
+      "attackSpeed": 0.75,
+      "critChance": 25,
+      "critDamage": 140,
+      "range": 4,
+      "startMana": 0,
+      "maxMana": 60,
+      "castSeconds": 0.5,
+      "abilityScalings": [
+        [
+          320,
+          480,
+          2000
+        ],
+        [
+          95,
+          145,
+          1500
+        ]
+      ]
+    },
+    "DA_Garen19": {
+      "id": "DA_Garen19",
+      "nameEn": "Garen",
+      "cost": 4,
+      "officialRoleEn": "Attack Tank",
+      "officialRoleKo": "물리 탱커",
+      "role": "tank",
+      "manaPerAttack": 5,
+      "passiveManaRegen": 0,
+      "isTankManaOnHit": true,
+      "isFighterStageAs": false,
+      "isAssassinOffTargetDr": false,
+      "hp": 1300,
+      "hpByStar": [
+        1300,
+        2340,
+        4212
+      ],
+      "ad": 60,
+      "adByStar": [
+        60,
+        90,
+        135
+      ],
+      "ap": 100,
+      "armor": 70,
+      "mr": 70,
+      "attackSpeed": 0.65,
+      "critChance": 25,
+      "critDamage": 140,
+      "range": 1,
+      "startMana": 30,
+      "maxMana": 100,
+      "castSeconds": 1.75,
+      "abilityScalings": [
+        [
+          531,
+          591,
+          2556
+        ],
+        [
+          70,
+          105,
+          2800
+        ]
+      ]
+    },
+    "DA_Graves19": {
+      "id": "DA_Graves19",
+      "nameEn": "Graves",
+      "cost": 4,
+      "officialRoleEn": "Attack Fighter",
+      "officialRoleKo": "물리 전사",
+      "role": "fighter",
+      "manaPerAttack": 10,
+      "passiveManaRegen": 0,
+      "isTankManaOnHit": false,
+      "isFighterStageAs": true,
+      "isAssassinOffTargetDr": false,
+      "hp": 1100,
+      "hpByStar": [
+        1100,
+        1980,
+        3564
+      ],
+      "ad": 85,
+      "adByStar": [
+        85,
+        127,
+        191
+      ],
+      "ap": 100,
+      "armor": 60,
+      "mr": 60,
+      "attackSpeed": 0.6,
+      "critChance": 25,
+      "critDamage": 140,
+      "range": 2,
+      "startMana": 0,
+      "maxMana": 30,
+      "castSeconds": 3.3,
+      "abilityScalings": [
+        [
+          47,
+          70,
+          360
+        ]
+      ]
+    },
+    "DA_Jhin19": {
+      "id": "DA_Jhin19",
+      "nameEn": "Jhin",
+      "cost": 4,
+      "officialRoleEn": "Attack Specialist",
+      "officialRoleKo": "물리 전문가",
+      "role": "marksman",
+      "manaPerAttack": 10,
+      "passiveManaRegen": 0,
+      "isTankManaOnHit": false,
+      "isFighterStageAs": false,
+      "isAssassinOffTargetDr": false,
+      "hp": 804,
+      "hpByStar": [
+        804,
+        1447,
+        2605
+      ],
+      "ad": 30,
+      "adByStar": [
+        30,
+        45,
+        67
+      ],
+      "ap": 100,
+      "armor": 44,
+      "mr": 44,
+      "attackSpeed": 0.84,
+      "critChance": 25,
+      "critDamage": 140,
+      "range": 5,
+      "startMana": 4,
+      "maxMana": 4,
+      "castSeconds": 0.84,
+      "abilityScalings": [
+        [
+          25,
+          38,
+          124
+        ],
+        [
+          94,
+          141,
+          848
+        ]
+      ]
+    },
+    "DA_Jinx19": {
+      "id": "DA_Jinx19",
+      "nameEn": "Jinx",
+      "cost": 4,
+      "officialRoleEn": "Attack Marksman",
+      "officialRoleKo": "물리 원거리 딜러",
+      "role": "marksman",
+      "manaPerAttack": 10,
+      "passiveManaRegen": 0,
+      "isTankManaOnHit": false,
+      "isFighterStageAs": false,
+      "isAssassinOffTargetDr": false,
+      "hp": 850,
+      "hpByStar": [
+        850,
+        1530,
+        2754
+      ],
+      "ad": 55,
+      "adByStar": [
+        55,
+        82,
+        123
+      ],
+      "ap": 100,
+      "armor": 40,
+      "mr": 40,
+      "attackSpeed": 0.8,
+      "critChance": 25,
+      "critDamage": 140,
+      "range": 4,
+      "startMana": 30,
+      "maxMana": 90,
+      "castSeconds": 2.24,
+      "abilityScalings": [
+        [
+          49,
+          74,
+          380
+        ]
+      ]
+    },
+    "DA_Kayle19": {
+      "id": "DA_Kayle19",
+      "nameEn": "Kayle",
+      "cost": 4,
+      "officialRoleEn": "Magic Marksman",
+      "officialRoleKo": "마법 원거리 딜러",
+      "role": "marksman",
+      "manaPerAttack": 10,
+      "passiveManaRegen": 0,
+      "isTankManaOnHit": false,
+      "isFighterStageAs": false,
+      "isAssassinOffTargetDr": false,
+      "hp": 850,
+      "hpByStar": [
+        850,
+        1530,
+        2754
+      ],
+      "ad": 10,
+      "adByStar": [
+        10,
+        15,
+        22
+      ],
+      "ap": 100,
+      "armor": 40,
+      "mr": 40,
+      "attackSpeed": 0.8,
+      "critChance": 25,
+      "critDamage": 140,
+      "range": 4,
+      "startMana": 0,
+      "maxMana": 50,
+      "castSeconds": 4.51,
+      "abilityScalings": [
+        [
+          45,
+          67,
+          500
+        ],
+        [
+          180,
+          270,
+          2000
+        ],
+        [
+          42,
+          63,
+          480
+        ]
+      ]
+    },
+    "DA_Leona19": {
+      "id": "DA_Leona19",
+      "nameEn": "Leona",
+      "cost": 4,
+      "officialRoleEn": "Magic Tank",
+      "officialRoleKo": "마법 탱커",
+      "role": "tank",
+      "manaPerAttack": 5,
+      "passiveManaRegen": 0,
+      "isTankManaOnHit": true,
+      "isFighterStageAs": false,
+      "isAssassinOffTargetDr": false,
+      "hp": 1300,
+      "hpByStar": [
+        1300,
+        2340,
+        4212
+      ],
+      "ad": 60,
+      "adByStar": [
+        60,
+        90,
+        135
+      ],
+      "ap": 100,
+      "armor": 60,
+      "mr": 60,
+      "attackSpeed": 0.65,
+      "critChance": 25,
+      "critDamage": 140,
+      "range": 1,
+      "startMana": 60,
+      "maxMana": 115,
+      "castSeconds": 1.65,
+      "abilityScalings": [
+        [
+          625,
+          775,
+          2000
+        ],
+        [
+          50,
+          75,
+          1500
+        ]
+      ]
+    },
+    "DA_Locke19": {
+      "id": "DA_Locke19",
+      "nameEn": "Locke",
+      "cost": 4,
+      "officialRoleEn": "Magic Assassin",
+      "officialRoleKo": "마법 암살자",
+      "role": "assassin",
+      "manaPerAttack": 10,
+      "passiveManaRegen": 0,
+      "isTankManaOnHit": false,
+      "isFighterStageAs": false,
+      "isAssassinOffTargetDr": true,
+      "hp": 1100,
+      "hpByStar": [
+        1100,
+        1980,
+        3564
+      ],
+      "ad": 10,
+      "adByStar": [
+        10,
+        15,
+        22
+      ],
+      "ap": 100,
+      "armor": 65,
+      "mr": 65,
+      "attackSpeed": 0.85,
+      "critChance": 25,
+      "critDamage": 140,
+      "range": 1,
+      "startMana": 0,
+      "maxMana": 25,
+      "castSeconds": 0.8,
+      "abilityScalings": [
+        [
+          50,
+          75,
+          500
+        ],
+        [
+          15,
+          22,
+          400
+        ],
+        [
+          125,
+          185,
+          2500
+        ]
+      ]
+    },
+    "DA_Mel19": {
+      "id": "DA_Mel19",
+      "nameEn": "Mel",
+      "cost": 4,
+      "officialRoleEn": "Magic Caster",
+      "officialRoleKo": "마법 캐스터",
+      "role": "caster",
+      "manaPerAttack": 7,
+      "passiveManaRegen": 2,
+      "isTankManaOnHit": false,
+      "isFighterStageAs": false,
+      "isAssassinOffTargetDr": false,
+      "hp": 850,
+      "hpByStar": [
+        850,
+        1530,
+        2754
+      ],
+      "ad": 30,
+      "adByStar": [
+        30,
+        45,
+        67
+      ],
+      "ap": 100,
+      "armor": 40,
+      "mr": 40,
+      "attackSpeed": 0.8,
+      "critChance": 25,
+      "critDamage": 140,
+      "range": 4,
+      "startMana": 0,
+      "maxMana": 40,
+      "castSeconds": 2.18,
+      "abilityScalings": [
+        [
+          19,
+          29,
+          200
+        ]
+      ]
+    },
+    "DA_Shyvana19": {
+      "id": "DA_Shyvana19",
+      "nameEn": "Shyvana",
+      "cost": 4,
+      "officialRoleEn": "Magic Tank",
+      "officialRoleKo": "마법 탱커",
+      "role": "tank",
+      "manaPerAttack": 5,
+      "passiveManaRegen": 0,
+      "isTankManaOnHit": true,
+      "isFighterStageAs": false,
+      "isAssassinOffTargetDr": false,
+      "hp": 1100,
+      "hpByStar": [
+        1100,
+        1980,
+        3564
+      ],
+      "ad": 55,
+      "adByStar": [
+        55,
+        82,
+        123
+      ],
+      "ap": 100,
+      "armor": 60,
+      "mr": 60,
+      "attackSpeed": 0.65,
+      "critChance": 25,
+      "critDamage": 140,
+      "range": 1,
+      "startMana": 40,
+      "maxMana": 100,
+      "castSeconds": 0.5,
+      "abilityScalings": [
+        [
+          100,
+          150,
+          3000
+        ],
+        [
+          350,
+          400,
+          1000
+        ]
+      ]
+    },
+    "DA_Thresh19": {
+      "id": "DA_Thresh19",
+      "nameEn": "Thresh",
+      "cost": 4,
+      "officialRoleEn": "Magic Tank",
+      "officialRoleKo": "마법 탱커",
+      "role": "tank",
+      "manaPerAttack": 5,
+      "passiveManaRegen": 0,
+      "isTankManaOnHit": true,
+      "isFighterStageAs": false,
+      "isAssassinOffTargetDr": false,
+      "hp": 1200,
+      "hpByStar": [
+        1200,
+        2160,
+        3888
+      ],
+      "ad": 50,
+      "adByStar": [
+        50,
+        75,
+        112
+      ],
+      "ap": 100,
+      "armor": 60,
+      "mr": 60,
+      "attackSpeed": 0.6,
+      "critChance": 25,
+      "critDamage": 140,
+      "range": 1,
+      "startMana": 40,
+      "maxMana": 100,
+      "castSeconds": 0.5,
+      "abilityScalings": [
+        [
+          320,
+          440,
+          2000
+        ],
+        [
+          50,
+          75,
+          1000
+        ]
+      ]
+    },
+    "DA_Vayne19": {
+      "id": "DA_Vayne19",
+      "nameEn": "Vayne",
+      "cost": 4,
+      "officialRoleEn": "Attack Marksman",
+      "officialRoleKo": "물리 원거리 딜러",
+      "role": "marksman",
+      "manaPerAttack": 10,
+      "passiveManaRegen": 0,
+      "isTankManaOnHit": false,
+      "isFighterStageAs": false,
+      "isAssassinOffTargetDr": false,
+      "hp": 850,
+      "hpByStar": [
+        850,
+        1530,
+        2754
+      ],
+      "ad": 62,
+      "adByStar": [
+        62,
+        93,
+        139
+      ],
+      "ap": 100,
+      "armor": 40,
+      "mr": 40,
+      "attackSpeed": 0.8,
+      "critChance": 25,
+      "critDamage": 140,
+      "range": 5,
+      "startMana": 0,
+      "maxMana": 50,
+      "castSeconds": 0.51,
+      "abilityScalings": [
+        [
+          175,
+          265,
+          2400
+        ]
+      ]
+    },
+    "DA_Wukong19": {
+      "id": "DA_Wukong19",
+      "nameEn": "Wukong",
+      "cost": 4,
+      "officialRoleEn": "Attack Tank",
+      "officialRoleKo": "물리 탱커",
+      "role": "tank",
+      "manaPerAttack": 5,
+      "passiveManaRegen": 0,
+      "isTankManaOnHit": true,
+      "isFighterStageAs": false,
+      "isAssassinOffTargetDr": false,
+      "hp": 1350,
+      "hpByStar": [
+        1350,
+        2430,
+        4374
+      ],
+      "ad": 60,
+      "adByStar": [
+        60,
+        90,
+        135
+      ],
+      "ap": 100,
+      "armor": 65,
+      "mr": 65,
+      "attackSpeed": 0.65,
+      "critChance": 25,
+      "critDamage": 140,
+      "range": 1,
+      "startMana": 40,
+      "maxMana": 100,
+      "castSeconds": 0.13,
+      "abilityScalings": [
+        [
+          483,
+          558,
+          2108
+        ],
+        [
+          30,
+          45,
+          2500
+        ]
+      ]
+    },
+    "DA_Xayah19": {
+      "id": "DA_Xayah19",
+      "nameEn": "Xayah",
+      "cost": 4,
+      "officialRoleEn": "Attack Caster",
+      "officialRoleKo": "물리 캐스터",
+      "role": "caster",
+      "manaPerAttack": 7,
+      "passiveManaRegen": 2,
+      "isTankManaOnHit": false,
+      "isFighterStageAs": false,
+      "isAssassinOffTargetDr": false,
+      "hp": 850,
+      "hpByStar": [
+        850,
+        1530,
+        2754
+      ],
+      "ad": 55,
+      "adByStar": [
+        55,
+        82,
+        123
+      ],
+      "ap": 100,
+      "armor": 40,
+      "mr": 40,
+      "attackSpeed": 0.8,
+      "critChance": 25,
+      "critDamage": 140,
+      "range": 4,
+      "startMana": 0,
+      "maxMana": 60,
+      "castSeconds": 2.13,
+      "abilityScalings": [
+        [
+          26,
+          40,
+          166
+        ]
+      ]
+    },
+    "DA_Yasuo19": {
+      "id": "DA_Yasuo19",
+      "nameEn": "Yasuo",
+      "cost": 4,
+      "officialRoleEn": "Attack Fighter",
+      "officialRoleKo": "물리 전사",
+      "role": "fighter",
+      "manaPerAttack": 10,
+      "passiveManaRegen": 0,
+      "isTankManaOnHit": false,
+      "isFighterStageAs": true,
+      "isAssassinOffTargetDr": false,
+      "hp": 1100,
+      "hpByStar": [
+        1100,
+        1980,
+        3564
+      ],
+      "ad": 60,
+      "adByStar": [
+        60,
+        90,
+        135
+      ],
+      "ap": 100,
+      "armor": 65,
+      "mr": 65,
+      "attackSpeed": 0.85,
+      "critChance": 25,
+      "critDamage": 140,
+      "range": 1,
+      "startMana": 0,
+      "maxMana": 30,
+      "castSeconds": 0.78,
+      "abilityScalings": [
+        [
+          180,
+          270,
+          1400
+        ],
+        [
+          400,
+          600,
+          2500
+        ],
+        [
+          210,
+          315,
+          2200
+        ]
+      ]
+    },
+    "DA_Yone19": {
+      "id": "DA_Yone19",
+      "nameEn": "Yone",
+      "cost": 4,
+      "officialRoleEn": "Attack Fighter",
+      "officialRoleKo": "물리 전사",
+      "role": "fighter",
+      "manaPerAttack": 10,
+      "passiveManaRegen": 0,
+      "isTankManaOnHit": false,
+      "isFighterStageAs": true,
+      "isAssassinOffTargetDr": false,
+      "hp": 1150,
+      "hpByStar": [
+        1150,
+        2070,
+        3726
+      ],
+      "ad": 58,
+      "adByStar": [
+        58,
+        87,
+        130
+      ],
+      "ap": 100,
+      "armor": 70,
+      "mr": 70,
+      "attackSpeed": 0.85,
+      "critChance": 25,
+      "critDamage": 140,
+      "range": 1,
+      "startMana": 0,
+      "maxMana": 50,
+      "castSeconds": 0.67,
+      "abilityScalings": [
+        [
+          58,
+          87,
+          130
+        ],
+        [
+          40,
+          60,
+          350
+        ],
+        [
+          185,
+          280,
+          1500
+        ]
+      ]
+    },
+    "DA_Yorick19": {
+      "id": "DA_Yorick19",
+      "nameEn": "Yorick",
+      "cost": 4,
+      "officialRoleEn": "Magic Tank",
+      "officialRoleKo": "마법 탱커",
+      "role": "tank",
+      "manaPerAttack": 5,
+      "passiveManaRegen": 0,
+      "isTankManaOnHit": true,
+      "isFighterStageAs": false,
+      "isAssassinOffTargetDr": false,
+      "hp": 1300,
+      "hpByStar": [
+        1300,
+        2340,
+        4212
+      ],
+      "ad": 65,
+      "adByStar": [
+        65,
+        97,
+        146
+      ],
+      "ap": 100,
+      "armor": 60,
+      "mr": 60,
+      "attackSpeed": 0.6,
+      "critChance": 25,
+      "critDamage": 140,
+      "range": 1,
+      "startMana": 50,
+      "maxMana": 100,
+      "castSeconds": 2.71,
+      "abilityScalings": [
+        [
+          579,
+          669,
+          2104
+        ],
+        [
+          25,
+          40,
+          1250
+        ],
+        [
+          100,
+          150,
+          2400
+        ]
+      ]
+    },
+    "DA_Yuumi19": {
+      "id": "DA_Yuumi19",
+      "nameEn": "Yuumi",
+      "cost": 4,
+      "officialRoleEn": "Magic Caster",
+      "officialRoleKo": "마법 캐스터",
+      "role": "caster",
+      "manaPerAttack": 7,
+      "passiveManaRegen": 2,
+      "isTankManaOnHit": false,
+      "isFighterStageAs": false,
+      "isAssassinOffTargetDr": false,
+      "hp": 850,
+      "hpByStar": [
+        850,
+        1530,
+        2754
+      ],
+      "ad": 30,
+      "adByStar": [
+        30,
+        45,
+        67
+      ],
+      "ap": 100,
+      "armor": 40,
+      "mr": 40,
+      "attackSpeed": 0.8,
+      "critChance": 25,
+      "critDamage": 140,
+      "range": 4,
+      "startMana": 0,
+      "maxMana": 20,
+      "castSeconds": 1,
+      "abilityScalings": [
+        [
+          195,
+          295,
+          1500
+        ]
+      ]
+    },
+    "DA_Zac19": {
+      "id": "DA_Zac19",
+      "nameEn": "Zac",
+      "cost": 4,
+      "officialRoleEn": "Magic Tank",
+      "officialRoleKo": "마법 탱커",
+      "role": "tank",
+      "manaPerAttack": 5,
+      "passiveManaRegen": 0,
+      "isTankManaOnHit": true,
+      "isFighterStageAs": false,
+      "isAssassinOffTargetDr": false,
+      "hp": 1300,
+      "hpByStar": [
+        1300,
+        2340,
+        4212
+      ],
+      "ad": 65,
+      "adByStar": [
+        65,
+        97,
+        146
+      ],
+      "ap": 100,
+      "armor": 60,
+      "mr": 60,
+      "attackSpeed": 0.6,
+      "critChance": 25,
+      "critDamage": 140,
+      "range": 1,
+      "startMana": 60,
+      "maxMana": 110,
+      "castSeconds": 0.65,
+      "abilityScalings": [
+        [
+          631,
+          681,
+          2656
+        ],
+        [
+          250,
+          375,
+          3500
+        ]
+      ]
+    },
+    "DA_AkaliKDA19": {
+      "id": "DA_AkaliKDA19",
+      "nameEn": "Akali (K/DA)",
+      "cost": 5,
+      "officialRoleEn": "Attack Assassin",
+      "officialRoleKo": "물리 암살자",
+      "role": "assassin",
+      "manaPerAttack": 10,
+      "passiveManaRegen": 0,
+      "isTankManaOnHit": false,
+      "isFighterStageAs": false,
+      "isAssassinOffTargetDr": true,
+      "hp": 1200,
+      "hpByStar": [
+        1200,
+        2160,
+        3888
+      ],
+      "ad": 60,
+      "adByStar": [
+        60,
+        90,
+        135
+      ],
+      "ap": 100,
+      "armor": 60,
+      "mr": 60,
+      "attackSpeed": 0.85,
+      "critChance": 25,
+      "critDamage": 140,
+      "range": 1,
+      "startMana": 0,
+      "maxMana": 45,
+      "castSeconds": 0.37,
+      "abilityScalings": [
+        [
+          80,
+          120,
+          5999
+        ]
+      ]
+    },
+    "DA_Akali_TrueDamage19": {
+      "id": "DA_Akali_TrueDamage19",
+      "nameEn": "Akali (True Damage)",
+      "cost": 5,
+      "officialRoleEn": "Magic Fighter",
+      "officialRoleKo": "마법 전사",
+      "role": "fighter",
+      "manaPerAttack": 10,
+      "passiveManaRegen": 0,
+      "isTankManaOnHit": false,
+      "isFighterStageAs": true,
+      "isAssassinOffTargetDr": false,
+      "hp": 1200,
+      "hpByStar": [
+        1200,
+        2160,
+        3888
+      ],
+      "ad": 50,
+      "adByStar": [
+        50,
+        75,
+        112
+      ],
+      "ap": 100,
+      "armor": 65,
+      "mr": 65,
+      "attackSpeed": 0.9,
+      "critChance": 25,
+      "critDamage": 140,
+      "range": 1,
+      "startMana": 0,
+      "maxMana": 50,
+      "castSeconds": 1,
+      "abilityScalings": [
+        [
+          520,
+          780,
+          9999
+        ],
+        [
+          560,
+          875,
+          9999
+        ]
+      ]
+    },
+    "DA_Aphelios19": {
+      "id": "DA_Aphelios19",
+      "nameEn": "Aphelios",
+      "cost": 5,
+      "officialRoleEn": "Attack Marksman",
+      "officialRoleKo": "물리 원거리 딜러",
+      "role": "marksman",
+      "manaPerAttack": 10,
+      "passiveManaRegen": 0,
+      "isTankManaOnHit": false,
+      "isFighterStageAs": false,
+      "isAssassinOffTargetDr": false,
+      "hp": 900,
+      "hpByStar": [
+        900,
+        1620,
+        2916
+      ],
+      "ad": 65,
+      "adByStar": [
+        65,
+        97,
+        146
+      ],
+      "ap": 100,
+      "armor": 45,
+      "mr": 45,
+      "attackSpeed": 0.8,
+      "critChance": 25,
+      "critDamage": 140,
+      "range": 5,
+      "startMana": 50,
+      "maxMana": 180,
+      "castSeconds": 2.2,
+      "abilityScalings": [
+        [
+          8,
+          12,
+          200
+        ],
+        [
+          375,
+          565,
+          3300
+        ]
+      ]
+    },
+    "DA_DrMundo19": {
+      "id": "DA_DrMundo19",
+      "nameEn": "Dr. Mundo",
+      "cost": 5,
+      "officialRoleEn": "Magic Tank",
+      "officialRoleKo": "마법 탱커",
+      "role": "tank",
+      "manaPerAttack": 5,
+      "passiveManaRegen": 0,
+      "isTankManaOnHit": true,
+      "isFighterStageAs": false,
+      "isAssassinOffTargetDr": false,
+      "hp": 1300,
+      "hpByStar": [
+        1300,
+        2340,
+        4212
+      ],
+      "ad": 80,
+      "adByStar": [
+        80,
+        120,
+        180
+      ],
+      "ap": 100,
+      "armor": 65,
+      "mr": 65,
+      "attackSpeed": 0.6,
+      "critChance": 25,
+      "critDamage": 140,
+      "range": 1,
+      "startMana": 20,
+      "maxMana": 80,
+      "castSeconds": 0.86,
+      "abilityScalings": [
+        [
+          89,
+          114,
+          2300
+        ],
+        [
+          555,
+          605,
+          4300
+        ],
+        [
+          25,
+          29,
+          102
+        ]
+      ]
+    },
+    "DA_Gwen19": {
+      "id": "DA_Gwen19",
+      "nameEn": "Gwen",
+      "cost": 5,
+      "officialRoleEn": "Magic Fighter",
+      "officialRoleKo": "마법 전사",
+      "role": "fighter",
+      "manaPerAttack": 10,
+      "passiveManaRegen": 0,
+      "isTankManaOnHit": false,
+      "isFighterStageAs": true,
+      "isAssassinOffTargetDr": false,
+      "hp": 1200,
+      "hpByStar": [
+        1200,
+        2160,
+        3888
+      ],
+      "ad": 10,
+      "adByStar": [
+        10,
+        15,
+        22
+      ],
+      "ap": 100,
+      "armor": 60,
+      "mr": 60,
+      "attackSpeed": 0.8,
+      "critChance": 25,
+      "critDamage": 140,
+      "range": 2,
+      "startMana": 0,
+      "maxMana": 100,
+      "castSeconds": 1.95,
+      "abilityScalings": [
+        [
+          60,
+          90,
+          1000
+        ],
+        [
+          22,
+          35,
+          500
+        ],
+        [
+          90,
+          135,
+          4000
+        ],
+        [
+          830,
+          1300,
+          8000
+        ]
+      ]
+    },
+    "DA_Janna19": {
+      "id": "DA_Janna19",
+      "nameEn": "Janna",
+      "cost": 5,
+      "officialRoleEn": "Magic Caster",
+      "officialRoleKo": "마법 캐스터",
+      "role": "caster",
+      "manaPerAttack": 7,
+      "passiveManaRegen": 2,
+      "isTankManaOnHit": false,
+      "isFighterStageAs": false,
+      "isAssassinOffTargetDr": false,
+      "hp": 900,
+      "hpByStar": [
+        900,
+        1620,
+        2916
+      ],
+      "ad": 35,
+      "adByStar": [
+        35,
+        52,
+        78
+      ],
+      "ap": 100,
+      "armor": 45,
+      "mr": 45,
+      "attackSpeed": 0.85,
+      "critChance": 25,
+      "critDamage": 140,
+      "range": 4,
+      "startMana": 0,
+      "maxMana": 45,
+      "castSeconds": 1.51,
+      "abilityScalings": [
+        [
+          155,
+          250,
+          9999
+        ],
+        [
+          1950,
+          3000,
+          9000
+        ]
+      ]
+    },
+    "DA_LeeSin19": {
+      "id": "DA_LeeSin19",
+      "nameEn": "Lee Sin",
+      "cost": 5,
+      "officialRoleEn": "Attack Fighter",
+      "officialRoleKo": "물리 전사",
+      "role": "fighter",
+      "manaPerAttack": 10,
+      "passiveManaRegen": 0,
+      "isTankManaOnHit": false,
+      "isFighterStageAs": true,
+      "isAssassinOffTargetDr": false,
+      "hp": 1300,
+      "hpByStar": [
+        1300,
+        2340,
+        4212
+      ],
+      "ad": 60,
+      "adByStar": [
+        60,
+        90,
+        135
+      ],
+      "ap": 100,
+      "armor": 70,
+      "mr": 70,
+      "attackSpeed": 0.85,
+      "critChance": 25,
+      "critDamage": 140,
+      "range": 1,
+      "startMana": 0,
+      "maxMana": 50,
+      "castSeconds": 1,
+      "abilityScalings": [
+        [
+          190,
+          300,
+          10560
+        ]
+      ]
+    },
+    "DA_MissFortune19": {
+      "id": "DA_MissFortune19",
+      "nameEn": "Miss Fortune",
+      "cost": 5,
+      "officialRoleEn": "Attack Caster",
+      "officialRoleKo": "물리 캐스터",
+      "role": "caster",
+      "manaPerAttack": 7,
+      "passiveManaRegen": 2,
+      "isTankManaOnHit": false,
+      "isFighterStageAs": false,
+      "isAssassinOffTargetDr": false,
+      "hp": 900,
+      "hpByStar": [
+        900,
+        1620,
+        2916
+      ],
+      "ad": 85,
+      "adByStar": [
+        85,
+        127,
+        191
+      ],
+      "ap": 100,
+      "armor": 45,
+      "mr": 45,
+      "attackSpeed": 0.85,
+      "critChance": 25,
+      "critDamage": 140,
+      "range": 4,
+      "startMana": 0,
+      "maxMana": 50,
+      "castSeconds": 1.07,
+      "abilityScalings": [
+        [
+          165,
+          250,
+          2245
+        ]
+      ]
+    },
+    "DA_Mordekaiser19": {
+      "id": "DA_Mordekaiser19",
+      "nameEn": "Mordekaiser",
+      "cost": 5,
+      "officialRoleEn": "Magic Fighter",
+      "officialRoleKo": "마법 전사",
+      "role": "fighter",
+      "manaPerAttack": 10,
+      "passiveManaRegen": 0,
+      "isTankManaOnHit": false,
+      "isFighterStageAs": true,
+      "isAssassinOffTargetDr": false,
+      "hp": 1250,
+      "hpByStar": [
+        1250,
+        2250,
+        4050
+      ],
+      "ad": 75,
+      "adByStar": [
+        75,
+        112,
+        168
+      ],
+      "ap": 100,
+      "armor": 65,
+      "mr": 65,
+      "attackSpeed": 0.5,
+      "critChance": 25,
+      "critDamage": 140,
+      "range": 1,
+      "startMana": 0,
+      "maxMana": 60,
+      "castSeconds": 1.58,
+      "abilityScalings": [
+        [
+          100,
+          150,
+          800
+        ],
+        [
+          300,
+          480,
+          3000
+        ],
+        [
+          70,
+          105,
+          1500
+        ]
+      ]
+    },
+    "DA_Nidalee19": {
+      "id": "DA_Nidalee19",
+      "nameEn": "Nidalee",
+      "cost": 5,
+      "officialRoleEn": "Magic Fighter",
+      "officialRoleKo": "마법 전사",
+      "role": "fighter",
+      "manaPerAttack": 10,
+      "passiveManaRegen": 0,
+      "isTankManaOnHit": false,
+      "isFighterStageAs": true,
+      "isAssassinOffTargetDr": false,
+      "hp": 1200,
+      "hpByStar": [
+        1200,
+        2160,
+        3888
+      ],
+      "ad": 50,
+      "adByStar": [
+        50,
+        75,
+        112
+      ],
+      "ap": 100,
+      "armor": 65,
+      "mr": 65,
+      "attackSpeed": 0.8,
+      "critChance": 25,
+      "critDamage": 140,
+      "range": 6,
+      "startMana": 20,
+      "maxMana": 45,
+      "castSeconds": 1.49,
+      "abilityScalings": [
+        [
+          350,
+          525,
+          2000
+        ],
+        [
+          360,
+          540,
+          3000
+        ],
+        [
+          80,
+          120,
+          500
+        ],
+        [
+          150,
+          225,
+          2000
+        ]
+      ]
+    },
+    "DA_Nunu19": {
+      "id": "DA_Nunu19",
+      "nameEn": "Nunu & Willump",
+      "cost": 5,
+      "officialRoleEn": "Magic Specialist",
+      "officialRoleKo": "마법 전문가",
+      "role": "caster",
+      "manaPerAttack": 10,
+      "passiveManaRegen": 1,
+      "isTankManaOnHit": false,
+      "isFighterStageAs": false,
+      "isAssassinOffTargetDr": false,
+      "hp": 1200,
+      "hpByStar": [
+        1200,
+        2160,
+        3888
+      ],
+      "ad": 15,
+      "adByStar": [
+        15,
+        22,
+        33
+      ],
+      "ap": 100,
+      "armor": 60,
+      "mr": 60,
+      "attackSpeed": 0.5,
+      "critChance": 25,
+      "critDamage": 140,
+      "range": 1,
+      "startMana": 20,
+      "maxMana": 75,
+      "castSeconds": 1,
+      "abilityScalings": []
+    },
+    "DA_Pyke19": {
+      "id": "DA_Pyke19",
+      "nameEn": "Pyke",
+      "cost": 5,
+      "officialRoleEn": "Attack Fighter",
+      "officialRoleKo": "물리 전사",
+      "role": "fighter",
+      "manaPerAttack": 10,
+      "passiveManaRegen": 0,
+      "isTankManaOnHit": false,
+      "isFighterStageAs": true,
+      "isAssassinOffTargetDr": false,
+      "hp": 1200,
+      "hpByStar": [
+        1200,
+        2160,
+        3888
+      ],
+      "ad": 70,
+      "adByStar": [
+        70,
+        105,
+        157
+      ],
+      "ap": 100,
+      "armor": 65,
+      "mr": 65,
+      "attackSpeed": 0.85,
+      "critChance": 25,
+      "critDamage": 140,
+      "range": 1,
+      "startMana": 0,
+      "maxMana": 30,
+      "castSeconds": 0.01,
+      "abilityScalings": [
+        [
+          300,
+          470,
+          4000
+        ],
+        [
+          90,
+          135,
+          800
+        ]
+      ]
+    },
+    "DA_Rell19": {
+      "id": "DA_Rell19",
+      "nameEn": "Rell",
+      "cost": 5,
+      "officialRoleEn": "Magic Tank",
+      "officialRoleKo": "마법 탱커",
+      "role": "tank",
+      "manaPerAttack": 5,
+      "passiveManaRegen": 0,
+      "isTankManaOnHit": true,
+      "isFighterStageAs": false,
+      "isAssassinOffTargetDr": false,
+      "hp": 1400,
+      "hpByStar": [
+        1400,
+        2520,
+        4536
+      ],
+      "ad": 50,
+      "adByStar": [
+        50,
+        75,
+        112
+      ],
+      "ap": 100,
+      "armor": 65,
+      "mr": 65,
+      "attackSpeed": 0.7,
+      "critChance": 25,
+      "critDamage": 140,
+      "range": 1,
+      "startMana": 40,
+      "maxMana": 100,
+      "castSeconds": 2.44,
+      "abilityScalings": [
+        [
+          650,
+          800,
+          2000
+        ],
+        [
+          104,
+          156,
+          1950
+        ]
+      ]
+    },
+    "DA_Taliyah19": {
+      "id": "DA_Taliyah19",
+      "nameEn": "Taliyah",
+      "cost": 5,
+      "officialRoleEn": "Magic Caster",
+      "officialRoleKo": "마법 캐스터",
+      "role": "caster",
+      "manaPerAttack": 7,
+      "passiveManaRegen": 2,
+      "isTankManaOnHit": false,
+      "isFighterStageAs": false,
+      "isAssassinOffTargetDr": false,
+      "hp": 950,
+      "hpByStar": [
+        950,
+        1710,
+        3078
+      ],
+      "ad": 30,
+      "adByStar": [
+        30,
+        45,
+        67
+      ],
+      "ap": 100,
+      "armor": 50,
+      "mr": 50,
+      "attackSpeed": 0.8,
+      "critChance": 25,
+      "critDamage": 140,
+      "range": 4,
+      "startMana": 0,
+      "maxMana": 40,
+      "castSeconds": 1.93,
+      "abilityScalings": [
+        [
+          200,
+          300,
+          2000
+        ],
+        [
+          160,
+          240,
+          2000
+        ]
+      ]
+    },
+    "DA_Teemo19": {
+      "id": "DA_Teemo19",
+      "nameEn": "Teemo",
+      "cost": 5,
+      "officialRoleEn": "Magic Caster",
+      "officialRoleKo": "마법 캐스터",
+      "role": "caster",
+      "manaPerAttack": 7,
+      "passiveManaRegen": 2,
+      "isTankManaOnHit": false,
+      "isFighterStageAs": false,
+      "isAssassinOffTargetDr": false,
+      "hp": 900,
+      "hpByStar": [
+        900,
+        1620,
+        2916
+      ],
+      "ad": 55,
+      "adByStar": [
+        55,
+        82,
+        123
+      ],
+      "ap": 100,
+      "armor": 45,
+      "mr": 45,
+      "attackSpeed": 0.8,
+      "critChance": 25,
+      "critDamage": 140,
+      "range": 4,
+      "startMana": 0,
+      "maxMana": 100,
+      "castSeconds": 2,
+      "abilityScalings": [
+        [
+          85,
+          130,
+          1337
+        ],
+        [
+          70,
+          105,
+          800
+        ],
+        [
+          460,
+          725,
+          13337
+        ]
+      ]
+    },
+    "DA_TwistedFate19": {
+      "id": "DA_TwistedFate19",
+      "nameEn": "Twisted Fate",
+      "cost": 5,
+      "officialRoleEn": "Magic Marksman",
+      "officialRoleKo": "마법 원거리 딜러",
+      "role": "marksman",
+      "manaPerAttack": 10,
+      "passiveManaRegen": 0,
+      "isTankManaOnHit": false,
+      "isFighterStageAs": false,
+      "isAssassinOffTargetDr": false,
+      "hp": 900,
+      "hpByStar": [
+        900,
+        1620,
+        2916
+      ],
+      "ad": 30,
+      "adByStar": [
+        30,
+        45,
+        67
+      ],
+      "ap": 100,
+      "armor": 45,
+      "mr": 45,
+      "attackSpeed": 0.8,
+      "critChance": 25,
+      "critDamage": 140,
+      "range": 4,
+      "startMana": 0,
+      "maxMana": 50,
+      "castSeconds": 2.3,
+      "abilityScalings": [
+        [
+          110,
+          165,
+          2000
+        ],
+        [
+          30,
+          45,
+          1000
+        ]
+      ]
+    },
+    "DA_Vi19": {
+      "id": "DA_Vi19",
+      "nameEn": "Vi",
+      "cost": 5,
+      "officialRoleEn": "Attack Fighter",
+      "officialRoleKo": "물리 전사",
+      "role": "fighter",
+      "manaPerAttack": 10,
+      "passiveManaRegen": 0,
+      "isTankManaOnHit": false,
+      "isFighterStageAs": true,
+      "isAssassinOffTargetDr": false,
+      "hp": 1200,
+      "hpByStar": [
+        1200,
+        2160,
+        3888
+      ],
+      "ad": 80,
+      "adByStar": [
+        80,
+        120,
+        180
+      ],
+      "ap": 100,
+      "armor": 65,
+      "mr": 65,
+      "attackSpeed": 0.9,
+      "critChance": 25,
+      "critDamage": 140,
+      "range": 1,
+      "startMana": 0,
+      "maxMana": 50,
+      "castSeconds": 0.65,
+      "abilityScalings": [
+        [
+          300,
+          400,
+          2500
+        ],
+        [
+          125,
+          165,
+          215
+        ],
+        [
+          130,
+          200,
+          1500
+        ],
+        [
+          35,
+          55,
+          500
+        ]
+      ]
+    },
+    "DA_Vladimir19": {
+      "id": "DA_Vladimir19",
+      "nameEn": "Vladimir",
+      "cost": 5,
+      "officialRoleEn": "Magic Fighter",
+      "officialRoleKo": "마법 전사",
+      "role": "fighter",
+      "manaPerAttack": 10,
+      "passiveManaRegen": 0,
+      "isTankManaOnHit": false,
+      "isFighterStageAs": true,
+      "isAssassinOffTargetDr": false,
+      "hp": 1150,
+      "hpByStar": [
+        1150,
+        2070,
+        3726
+      ],
+      "ad": 40,
+      "adByStar": [
+        40,
+        60,
+        90
+      ],
+      "ap": 100,
+      "armor": 60,
+      "mr": 60,
+      "attackSpeed": 0.75,
+      "critChance": 25,
+      "critDamage": 140,
+      "range": 2,
+      "startMana": 0,
+      "maxMana": 40,
+      "castSeconds": 0.96,
+      "abilityScalings": [
+        [
+          110,
+          165,
+          999
+        ],
+        [
+          400,
+          640,
+          9999
+        ]
+      ]
+    },
+    "DA_Zeri19": {
+      "id": "DA_Zeri19",
+      "nameEn": "Zeri",
+      "cost": 5,
+      "officialRoleEn": "Attack Caster",
+      "officialRoleKo": "물리 캐스터",
+      "role": "caster",
+      "manaPerAttack": 7,
+      "passiveManaRegen": 2,
+      "isTankManaOnHit": false,
+      "isFighterStageAs": false,
+      "isAssassinOffTargetDr": false,
+      "hp": 900,
+      "hpByStar": [
+        900,
+        1620,
+        2916
+      ],
+      "ad": 60,
+      "adByStar": [
+        60,
+        90,
+        135
+      ],
+      "ap": 100,
+      "armor": 45,
+      "mr": 45,
+      "attackSpeed": 0.8,
+      "critChance": 25,
+      "critDamage": 140,
+      "range": 4,
+      "startMana": 0,
+      "maxMana": 150,
+      "castSeconds": 1,
+      "abilityScalings": [
+        [
+          155,
+          235,
+          1500
+        ]
+      ]
+    },
+    "DA_BaronNashor19": {
+      "id": "DA_BaronNashor19",
+      "nameEn": "Baron Nashor",
+      "cost": 7,
+      "officialRoleEn": "Attack Fighter",
+      "officialRoleKo": "물리 전사",
+      "role": "fighter",
+      "manaPerAttack": 10,
+      "passiveManaRegen": 0,
+      "isTankManaOnHit": false,
+      "isFighterStageAs": true,
+      "isAssassinOffTargetDr": false,
+      "hp": 2500,
+      "hpByStar": [
+        2500,
+        4500,
+        8100
+      ],
+      "ad": 140,
+      "adByStar": [
+        140,
+        210,
+        315
+      ],
+      "ap": 100,
+      "armor": 80,
+      "mr": 80,
+      "attackSpeed": 0.55,
+      "critChance": 25,
+      "critDamage": 140,
+      "range": 2,
+      "startMana": 80,
+      "maxMana": 120,
+      "castSeconds": 1.92,
+      "abilityScalings": [
+        [
+          550,
+          825,
+          2475
+        ],
+        [
+          650,
+          1000,
+          3000
+        ],
+        [
+          35,
+          55,
+          250
+        ]
+      ]
+    },
+    "DA_Rakan19": {
+      "id": "DA_Rakan19",
+      "nameEn": "Rakan",
+      "cost": 7,
+      "officialRoleEn": "Magic Assassin",
+      "officialRoleKo": "마법 암살자",
+      "role": "assassin",
+      "manaPerAttack": 10,
+      "passiveManaRegen": 0,
+      "isTankManaOnHit": false,
+      "isFighterStageAs": false,
+      "isAssassinOffTargetDr": true,
+      "hp": 1450,
+      "hpByStar": [
+        1450,
+        2610,
+        4698
+      ],
+      "ad": 65,
+      "adByStar": [
+        65,
+        97,
+        146
+      ],
+      "ap": 100,
+      "armor": 80,
+      "mr": 80,
+      "attackSpeed": 0.9,
+      "critChance": 25,
+      "critDamage": 140,
+      "range": 2,
+      "startMana": 0,
+      "maxMana": 55,
+      "castSeconds": 1.16,
+      "abilityScalings": [
+        [
+          125,
+          210,
+          2400
+        ]
+      ]
+    },
+    "DA_Smeech19": {
+      "id": "DA_Smeech19",
+      "nameEn": "Smeech",
+      "cost": 7,
+      "officialRoleEn": "Attack Specialist",
+      "officialRoleKo": "물리 전문가",
+      "role": "marksman",
+      "manaPerAttack": 10,
+      "passiveManaRegen": 0,
+      "isTankManaOnHit": false,
+      "isFighterStageAs": false,
+      "isAssassinOffTargetDr": false,
+      "hp": 1300,
+      "hpByStar": [
+        1300,
+        2340,
+        4212
+      ],
+      "ad": 70,
+      "adByStar": [
+        70,
+        105,
+        157
+      ],
+      "ap": 100,
+      "armor": 65,
+      "mr": 65,
+      "attackSpeed": 0.9,
+      "critChance": 25,
+      "critDamage": 140,
+      "range": 1,
+      "startMana": 0,
+      "maxMana": 4,
+      "castSeconds": 1.09,
+      "abilityScalings": [
+        [
+          200,
+          300,
+          40000
+        ],
+        [
+          100,
+          150,
+          4000
+        ],
+        [
+          215,
+          325,
+          2600
+        ],
+        [
+          10,
+          15,
+          350
+        ]
+      ]
+    },
+    "DA_Sona19": {
+      "id": "DA_Sona19",
+      "nameEn": "Sona",
+      "cost": 7,
+      "officialRoleEn": "Magic Specialist",
+      "officialRoleKo": "마법 전문가",
+      "role": "caster",
+      "manaPerAttack": 10,
+      "passiveManaRegen": 1,
+      "isTankManaOnHit": false,
+      "isFighterStageAs": false,
+      "isAssassinOffTargetDr": false,
+      "hp": 1500,
+      "hpByStar": [
+        1500,
+        2700,
+        4860
+      ],
+      "ad": 45,
+      "adByStar": [
+        45,
+        67,
+        101
+      ],
+      "ap": 100,
+      "armor": 50,
+      "mr": 50,
+      "attackSpeed": 0.8,
+      "critChance": 25,
+      "critDamage": 140,
+      "range": 10,
+      "startMana": 0,
+      "maxMana": 240,
+      "castSeconds": 2.6,
+      "abilityScalings": [
+        [
+          40,
+          65,
+          9999
+        ],
+        [
+          120,
+          180,
+          1000
+        ],
+        [
+          300,
+          650,
+          99999
+        ],
+        [
+          1750,
+          2750,
+          9999999
+        ]
+      ]
+    }
+  },
+  "calculatorItems": {
+    "No item": {
+      "AD": 0,
+      "AP": 0,
+      "Attack Speed": 0,
+      "Crit Chance": 0,
+      "Damage Amp": 0,
+      "Mana Regen": 0,
+      "Armor": 0,
+      "MR": 0,
+      "HP": 0,
+      "Durability": 0,
+      "Mana / auto": 0,
+      "Precision": 0,
+      "Bonus HP %": 0,
+      "Resists / attacker": 0,
+      "Heal % HP / 2 s": 0,
+      "Missing HP regen / s": 0
+    },
+    "B.F. Sword": {
+      "AD": 0.1,
+      "AP": 0,
+      "Attack Speed": 0,
+      "Crit Chance": 0,
+      "Damage Amp": 0,
+      "Mana Regen": 0,
+      "Armor": 0,
+      "MR": 0,
+      "HP": 0,
+      "Durability": 0,
+      "Mana / auto": 0,
+      "Precision": 0,
+      "Bonus HP %": 0,
+      "Resists / attacker": 0,
+      "Heal % HP / 2 s": 0,
+      "Missing HP regen / s": 0
+    },
+    "Recurve Bow": {
+      "AD": 0,
+      "AP": 0,
+      "Attack Speed": 0.1,
+      "Crit Chance": 0,
+      "Damage Amp": 0,
+      "Mana Regen": 0,
+      "Armor": 0,
+      "MR": 0,
+      "HP": 0,
+      "Durability": 0,
+      "Mana / auto": 0,
+      "Precision": 0,
+      "Bonus HP %": 0,
+      "Resists / attacker": 0,
+      "Heal % HP / 2 s": 0,
+      "Missing HP regen / s": 0
+    },
+    "Needlessly Large Rod": {
+      "AD": 0,
+      "AP": 10,
+      "Attack Speed": 0,
+      "Crit Chance": 0,
+      "Damage Amp": 0,
+      "Mana Regen": 0,
+      "Armor": 0,
+      "MR": 0,
+      "HP": 0,
+      "Durability": 0,
+      "Mana / auto": 0,
+      "Precision": 0,
+      "Bonus HP %": 0,
+      "Resists / attacker": 0,
+      "Heal % HP / 2 s": 0,
+      "Missing HP regen / s": 0
+    },
+    "Sparring Gloves": {
+      "AD": 0,
+      "AP": 0,
+      "Attack Speed": 0,
+      "Crit Chance": 0.2,
+      "Damage Amp": 0,
+      "Mana Regen": 0,
+      "Armor": 0,
+      "MR": 0,
+      "HP": 0,
+      "Durability": 0,
+      "Mana / auto": 0,
+      "Precision": 0,
+      "Bonus HP %": 0,
+      "Resists / attacker": 0,
+      "Heal % HP / 2 s": 0,
+      "Missing HP regen / s": 0
+    },
+    "Tear of the Goddess": {
+      "AD": 0,
+      "AP": 0,
+      "Attack Speed": 0,
+      "Crit Chance": 0,
+      "Damage Amp": 0,
+      "Mana Regen": 1,
+      "Armor": 0,
+      "MR": 0,
+      "HP": 0,
+      "Durability": 0,
+      "Mana / auto": 0,
+      "Precision": 0,
+      "Bonus HP %": 0,
+      "Resists / attacker": 0,
+      "Heal % HP / 2 s": 0,
+      "Missing HP regen / s": 0
+    },
+    "Chain Vest": {
+      "AD": 0,
+      "AP": 0,
+      "Attack Speed": 0,
+      "Crit Chance": 0,
+      "Damage Amp": 0,
+      "Mana Regen": 0,
+      "Armor": 20,
+      "MR": 0,
+      "HP": 0,
+      "Durability": 0,
+      "Mana / auto": 0,
+      "Precision": 0,
+      "Bonus HP %": 0,
+      "Resists / attacker": 0,
+      "Heal % HP / 2 s": 0,
+      "Missing HP regen / s": 0
+    },
+    "Negatron Cloak": {
+      "AD": 0,
+      "AP": 0,
+      "Attack Speed": 0,
+      "Crit Chance": 0,
+      "Damage Amp": 0,
+      "Mana Regen": 0,
+      "Armor": 0,
+      "MR": 20,
+      "HP": 0,
+      "Durability": 0,
+      "Mana / auto": 0,
+      "Precision": 0,
+      "Bonus HP %": 0,
+      "Resists / attacker": 0,
+      "Heal % HP / 2 s": 0,
+      "Missing HP regen / s": 0
+    },
+    "Giant's Belt": {
+      "AD": 0,
+      "AP": 0,
+      "Attack Speed": 0,
+      "Crit Chance": 0,
+      "Damage Amp": 0,
+      "Mana Regen": 0,
+      "Armor": 0,
+      "MR": 0,
+      "HP": 150,
+      "Durability": 0,
+      "Mana / auto": 0,
+      "Precision": 0,
+      "Bonus HP %": 0,
+      "Resists / attacker": 0,
+      "Heal % HP / 2 s": 0,
+      "Missing HP regen / s": 0
+    },
+    "Spear of Shojin": {
+      "AD": 0.15,
+      "AP": 15,
+      "Attack Speed": 0,
+      "Crit Chance": 0,
+      "Damage Amp": 0,
+      "Mana Regen": 1,
+      "Armor": 0,
+      "MR": 0,
+      "HP": 0,
+      "Durability": 0,
+      "Mana / auto": 5,
+      "Precision": 0,
+      "Bonus HP %": 0,
+      "Resists / attacker": 0,
+      "Heal % HP / 2 s": 0,
+      "Missing HP regen / s": 0
+    },
+    "Jeweled Gauntlet": {
+      "AD": 0,
+      "AP": 35,
+      "Attack Speed": 0,
+      "Crit Chance": 0.35,
+      "Damage Amp": 0,
+      "Mana Regen": 0,
+      "Armor": 0,
+      "MR": 0,
+      "HP": 0,
+      "Durability": 0,
+      "Mana / auto": 0,
+      "Precision": 1,
+      "Bonus HP %": 0,
+      "Resists / attacker": 0,
+      "Heal % HP / 2 s": 0,
+      "Missing HP regen / s": 0
+    },
+    "Infinity Edge": {
+      "AD": 0.35,
+      "AP": 0,
+      "Attack Speed": 0,
+      "Crit Chance": 0.35,
+      "Damage Amp": 0,
+      "Mana Regen": 0,
+      "Armor": 0,
+      "MR": 0,
+      "HP": 0,
+      "Durability": 0,
+      "Mana / auto": 0,
+      "Precision": 1,
+      "Bonus HP %": 0,
+      "Resists / attacker": 0,
+      "Heal % HP / 2 s": 0,
+      "Missing HP regen / s": 0
+    },
+    "Rabadon's Deathcap": {
+      "AD": 0,
+      "AP": 55,
+      "Attack Speed": 0,
+      "Crit Chance": 0,
+      "Damage Amp": 0.15,
+      "Mana Regen": 0,
+      "Armor": 0,
+      "MR": 0,
+      "HP": 0,
+      "Durability": 0,
+      "Mana / auto": 0,
+      "Precision": 0,
+      "Bonus HP %": 0,
+      "Resists / attacker": 0,
+      "Heal % HP / 2 s": 0,
+      "Missing HP regen / s": 0
+    },
+    "Deathblade": {
+      "AD": 0.55,
+      "AP": 0,
+      "Attack Speed": 0,
+      "Crit Chance": 0,
+      "Damage Amp": 0.1,
+      "Mana Regen": 0,
+      "Armor": 0,
+      "MR": 0,
+      "HP": 0,
+      "Durability": 0,
+      "Mana / auto": 0,
+      "Precision": 0,
+      "Bonus HP %": 0,
+      "Resists / attacker": 0,
+      "Heal % HP / 2 s": 0,
+      "Missing HP regen / s": 0
+    },
+    "Warmog's Armor": {
+      "AD": 0,
+      "AP": 0,
+      "Attack Speed": 0,
+      "Crit Chance": 0,
+      "Damage Amp": 0,
+      "Mana Regen": 0,
+      "Armor": 0,
+      "MR": 0,
+      "HP": 500,
+      "Durability": 0,
+      "Mana / auto": 0,
+      "Precision": 0,
+      "Bonus HP %": 0.18,
+      "Resists / attacker": 0,
+      "Heal % HP / 2 s": 0,
+      "Missing HP regen / s": 0
+    },
+    "Gargoyle Stoneplate": {
+      "AD": 0,
+      "AP": 0,
+      "Attack Speed": 0,
+      "Crit Chance": 0,
+      "Damage Amp": 0,
+      "Mana Regen": 0,
+      "Armor": 25,
+      "MR": 25,
+      "HP": 100,
+      "Durability": 0,
+      "Mana / auto": 0,
+      "Precision": 0,
+      "Bonus HP %": 0,
+      "Resists / attacker": 10,
+      "Heal % HP / 2 s": 0,
+      "Missing HP regen / s": 0
+    },
+    "Dragon's Claw": {
+      "AD": 0,
+      "AP": 0,
+      "Attack Speed": 0,
+      "Crit Chance": 0,
+      "Damage Amp": 0,
+      "Mana Regen": 0,
+      "Armor": 0,
+      "MR": 60,
+      "HP": 0,
+      "Durability": 0,
+      "Mana / auto": 0,
+      "Precision": 0,
+      "Bonus HP %": 0.06,
+      "Resists / attacker": 0,
+      "Heal % HP / 2 s": 0.025,
+      "Missing HP regen / s": 0
+    },
+    "Spirit Visage": {
+      "AD": 0,
+      "AP": 0,
+      "Attack Speed": 0,
+      "Crit Chance": 0,
+      "Damage Amp": 0,
+      "Mana Regen": 2,
+      "Armor": 0,
+      "MR": 0,
+      "HP": 300,
+      "Durability": 0.1,
+      "Mana / auto": 0,
+      "Precision": 0,
+      "Bonus HP %": 0,
+      "Resists / attacker": 0,
+      "Heal % HP / 2 s": 0,
+      "Missing HP regen / s": 0.02
+    },
+    "Guinsoo's Rageblade": {
+      "AD": 0,
+      "AP": 10,
+      "Attack Speed": 0.1,
+      "Crit Chance": 0,
+      "Damage Amp": 0,
+      "Mana Regen": 0,
+      "Armor": 0,
+      "MR": 0,
+      "HP": 0,
+      "Durability": 0,
+      "Mana / auto": 0,
+      "Precision": 0,
+      "Bonus HP %": 0,
+      "Resists / attacker": 0,
+      "Heal % HP / 2 s": 0,
+      "Missing HP regen / s": 0
+    }
+  },
+  "items192b": {
+    "Adaptive Helm": {
+      "regen": 3
+    },
+    "Archangel's Staff": {
+      "ap": 30,
+      "regen": 1
+    },
+    "Bloodthirster": {
+      "ad": 0.15,
+      "ap": 15
+    },
+    "Blue Buff": {
+      "ad": 0.15,
+      "ap": 15,
+      "regen": 6
+    },
+    "Bramble Vest": {},
+    "Crownguard": {
+      "ap": 10
+    },
+    "Deathblade": {
+      "ad": 0.6
+    },
+    "Dragon's Claw": {},
+    "Edge of Night": {
+      "ad": 0.1,
+      "ap": 10,
+      "speed": 0.15
+    },
+    "Evenshroud": {},
+    "Gargoyle Stoneplate": {},
+    "Giant Slayer": {
+      "ad": 0.15,
+      "amp": 0.15,
+      "ap": 15,
+      "speed": 0.15
+    },
+    "Guinsoo's Rageblade": {
+      "ap": 10,
+      "speed": 0.1
+    },
+    "Hand Of Justice": {
+      "crit": 0.2,
+      "regen": 1
+    },
+    "Hextech Gunblade": {
+      "ad": 0.2,
+      "ap": 20,
+      "regen": 1
+    },
+    "Infinity Edge": {
+      "ad": 0.35,
+      "crit": 0.35
+    },
+    "Ionic Spark": {
+      "ap": 15
+    },
+    "Jeweled Gauntlet": {
+      "ap": 35,
+      "crit": 0.35
+    },
+    "Kraken's Fury": {
+      "ad": 0.1,
+      "speed": 0.1
+    },
+    "Last Whisper": {
+      "ad": 0.15,
+      "crit": 0.2,
+      "speed": 0.2
+    },
+    "Morellonomicon": {
+      "ap": 20,
+      "regen": 1
+    },
+    "Nashor's Tooth": {
+      "ap": 15,
+      "crit": 0.2,
+      "speed": 0.15
+    },
+    "Protector's Vow": {
+      "regen": 1
+    },
+    "Quicksilver": {
+      "crit": 0.2,
+      "speed": 0.15
+    },
+    "Rabadon's Deathcap": {
+      "ap": 60
+    },
+    "Red Buff": {
+      "amp": 0.03,
+      "speed": 0.45
+    },
+    "Spear of Shojin": {
+      "ad": 0.18,
+      "ap": 18,
+      "regen": 1
+    },
+    "Spirit Visage": {
+      "regen": 2
+    },
+    "Steadfast Heart": {
+      "crit": 0.2
+    },
+    "Sterak's Gage": {
+      "ad": 0.45
+    },
+    "Striker's Flail": {
+      "amp": 0.1,
+      "crit": 0.2,
+      "speed": 0.1
+    },
+    "Sunfire Cape": {},
+    "Titan's Resolve": {
+      "speed": 0.1
+    },
+    "Void Staff": {
+      "ap": 35,
+      "regen": 1,
+      "speed": 0.15
+    },
+    "Warmog's Armor": {}
+  }
+}

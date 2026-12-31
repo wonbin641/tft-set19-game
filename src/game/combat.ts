@@ -50,6 +50,10 @@ interface RuntimeUnit extends CombatUnitSnapshot {
   nashorTimer: number;
   manazaneTimer: number;
   manaPerSec: number;
+  manaPerAttack: number;
+  isTankManaOnHit: boolean;
+  isAssassinOffTargetDr: boolean;
+  castSeconds: number;
   skillCanCrit: boolean;
   hasBlueBuff: boolean;
   hasShojin: boolean;
@@ -101,6 +105,7 @@ function buildRuntimeUnit(
   owned: OwnedUnit,
   team: "ally" | "enemy",
   arenaPos: ArenaHex,
+  stage: number,
   mods: TeamTraitCombatModifiers,
   augRules: AugmentCombatRules,
   activeTraitCount: number,
@@ -163,19 +168,22 @@ function buildRuntimeUnit(
     (hasAdjacentAlly ? augRules.unitedArmorMr : 0) +
     (isFrontTwoRows ? augRules.frontRowArmorMr : 0);
 
+  const fighterStageAsBonus = def.isFighterStageAs ? Math.min(30, Math.max(1, stage) * 5) : 0;
+
   let bonusAsPct =
     mods.teamAttackSpeedPct +
+    fighterStageAsBonus +
     augRules.asPct +
     (!isFrontTwoRows ? augRules.backRowAsPct : 0) +
     (def.cost <= 2 ? augRules.lowCostAsPct : 0) +
     (def.cost === 3 ? augRules.threeCostAsPct : 0);
 
   let critChance =
-    25 +
+    (def.critChance ?? 25) +
     augRules.critChance +
     (traitsEn.has("Renegade") ? mods.renegadeCrit : 0);
 
-  let critDamage = 140;
+  let critDamage = def.critDamage ?? 140;
   let startMana = def.startMana;
   let maxMana = def.maxMana;
   let range = def.range + (!isFrontTwoRows ? augRules.backRowRangeBonus : 0);
@@ -293,6 +301,8 @@ function buildRuntimeUnit(
   }
 
   let manaPerSec =
+    (def.passiveManaRegen ?? 0) +
+    (hasBlueBuff ? 6 : 0) +
     mods.teamManaPerSec * (traitsEn.has("Prodigy") ? 2 : 1) +
     augRules.manaPerSec +
     (hasAnyItem ? augRules.cyberManaPerSec : 0);
@@ -389,6 +399,10 @@ function buildRuntimeUnit(
     nashorTimer: 0,
     manazaneTimer: 0,
     manaPerSec,
+    manaPerAttack: def.manaPerAttack ?? 10,
+    isTankManaOnHit: def.isTankManaOnHit ?? def.role === "tank",
+    isAssassinOffTargetDr: def.isAssassinOffTargetDr ?? def.role === "assassin",
+    castSeconds: def.castSeconds ?? 0.45,
     skillCanCrit,
     hasBlueBuff,
     hasShojin,
@@ -452,6 +466,7 @@ export function createCombatRuntime(params: {
       u,
       "ally",
       arenaPos,
+      params.stage,
       allyMods,
       allyAugRules,
       allyActiveTraitCount,
@@ -468,6 +483,7 @@ export function createCombatRuntime(params: {
       u,
       "enemy",
       arenaPos,
+      params.stage,
       enemyMods,
       enemyAugRules,
       enemyActiveTraitCount,
@@ -661,6 +677,14 @@ function dealDamage(
   if (canCrit && Math.random() * 100 < attacker.critChance) {
     isCrit = true;
     dmg *= attacker.critDamage / 100;
+    if (!rt.silent && Math.random() < 0.45) {
+      sfx.hit(true);
+    }
+  }
+
+  // 세트 19 암살자 공식 역할군 패시브: 현재 공격 대상 외의 적에게 받는 피해 15% 감소
+  if (defender.isAssassinOffTargetDr && defender.targetUid && defender.targetUid !== attacker.uid) {
+    dmg *= 0.85;
   }
 
   let attackerCountBonus = 0;
@@ -754,8 +778,9 @@ function applyHpAndShieldLoss(
   defender.damageTaken += dmg;
   addTitanStack(defender, rt.overtime);
 
-  if (defender.maxMana > 0) {
-    const manaGain = Math.min(25, Math.max(2, Math.round(dmg * 0.05)));
+  // 세트 19 탱커 공식 역할군 패시브: 탱커 역할군만 피격 시 마나 회복!
+  if (defender.maxMana > 0 && defender.isTankManaOnHit) {
+    const manaGain = Math.min(28, Math.max(3, Math.round(dmg * 0.06)));
     defender.mana = Math.min(defender.maxMana, defender.mana + manaGain);
   }
 
@@ -871,6 +896,11 @@ function selectTarget(unit: RuntimeUnit, allUnits: RuntimeUnit[]): RuntimeUnit |
       bestDist = d;
       best = other;
     } else if (d === bestDist && best) {
+      // 동일 거리에서는 세트 19 공식 탱커 어그로 우선순위 반영!
+      if (other.isTankManaOnHit !== best.isTankManaOnHit) {
+        if (other.isTankManaOnHit) best = other;
+        continue;
+      }
       const lUnit = hexToLogical(unit.row, unit.col);
       const lOther = hexToLogical(other.row, other.col);
       const lBest = hexToLogical(best.row, best.col);
@@ -1551,7 +1581,7 @@ export function stepCombat(rt: CombatRuntime, dt: number): void {
     if (u.maxMana > 0 && u.mana >= u.maxMana) {
       u.mana = u.hasBlueBuff ? 10 : 0;
       executeSkill(rt, u, target, 1.0);
-      u.attackCooldown = Math.max(u.attackCooldown, 0.35);
+      u.attackCooldown = Math.max(u.attackCooldown, Math.min(1.4, Math.max(0.35, u.castSeconds)));
       continue;
     }
 
@@ -1562,7 +1592,7 @@ export function stepCombat(rt: CombatRuntime, dt: number): void {
       u.attackAnimProgress = 1.0;
 
       if (u.maxMana > 0) {
-        u.mana = Math.min(u.maxMana, u.mana + 10 + (u.hasShojin ? 5 : 0));
+        u.mana = Math.min(u.maxMana, u.mana + u.manaPerAttack + (u.hasShojin ? 5 : 0));
       }
 
       const mods = u.team === "ally" ? rt.allyMods : rt.enemyMods;

@@ -1,6 +1,7 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import { getRoundKind, useGameStore } from "@/store/gameStore";
 import { getGalaxyDef } from "@/game/augmentsAndGalaxies";
+import { sfx } from "@/game/sound";
 import { ArenaCanvas } from "@/components/ArenaCanvas";
 import { TraitSidebar } from "@/components/TraitSidebar";
 import { ScoreboardSidebar } from "@/components/ScoreboardSidebar";
@@ -19,6 +20,7 @@ declare global {
 }
 
 export const App: React.FC = () => {
+  const [bgmOn, setBgmOn] = useState(false);
   const mode = useGameStore((s) => s.mode);
   const phase = useGameStore((s) => s.phase);
   const galaxyId = useGameStore((s) => s.galaxyId);
@@ -180,6 +182,14 @@ export const App: React.FC = () => {
               </button>
             ))}
           </div>
+
+          <button
+            className={`hex-btn ${bgmOn ? "hex-btn-active" : ""}`}
+            onClick={() => setBgmOn(sfx.toggleBgm())}
+            title="세트 19 프리즘 투어 신스웨이브 무대 배경음악 켜기/끄기"
+          >
+            {bgmOn ? "🎵 BGM ON" : "🎵 BGM"}
+          </button>
 
           <button className="hex-btn" onClick={toggleMute} title="효과음 켜기/끄기">
             {muted ? "🔇 음소거" : "🔊 사운드"}

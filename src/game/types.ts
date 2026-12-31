@@ -50,15 +50,28 @@ export interface ChampionDef {
   traitsKo: string[];
   iconUrl: string;
   role: UnitRole;
-  /** 1성 기준 기본 능력치 */
+  /** 세트 19 공식 역할군 명칭 (예: 마법 캐스터, 물리 원거리 딜러, 마법 탱커) */
+  officialRoleKo?: string;
+  /** 1성 기준 기본 능력치 및 [1★, 2★, 3★] 공식 수치 배열 */
   hp: number;
+  hpByStar?: [number, number, number];
   ad: number;
+  adByStar?: [number, number, number];
   armor: number;
   mr: number;
   attackSpeed: number;
+  critChance: number;
+  critDamage: number;
   range: number;
   startMana: number;
   maxMana: number;
+  /** 세트 19 역할군 공식 마나·패시브 규칙 */
+  manaPerAttack?: number;
+  passiveManaRegen?: number;
+  isTankManaOnHit?: boolean;
+  isFighterStageAs?: boolean;
+  isAssassinOffTargetDr?: boolean;
+  castSeconds?: number;
   accentColor: string;
   skill: ChampionSkillSpec;
 }

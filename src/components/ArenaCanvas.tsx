@@ -368,11 +368,56 @@ export const ArenaCanvas: React.FC = () => {
       height * 0.48,
       Math.max(width, height) * 0.62,
     );
-    stageGrad.addColorStop(0, "rgba(30, 46, 86, 0.55)");
-    stageGrad.addColorStop(0.55, "rgba(12, 19, 38, 0.72)");
-    stageGrad.addColorStop(1, "rgba(5, 8, 16, 0.95)");
+    stageGrad.addColorStop(0, "rgba(34, 54, 98, 0.62)");
+    stageGrad.addColorStop(0.55, "rgba(13, 21, 42, 0.78)");
+    stageGrad.addColorStop(1, "rgba(5, 8, 16, 0.96)");
     ctx.fillStyle = stageGrad;
     ctx.fillRect(0, 0, width, height);
+
+    // 세트 19: 프리즘 투어 콘서트 무대 상단 스포트라이트 빔 & 라이브 이퀄라이저 연출
+    ctx.save();
+    const beamAnchors = [0.2, 0.5, 0.8];
+    const beamColors = [
+      "rgba(56, 189, 248, 0.08)",
+      "rgba(192, 132, 252, 0.1)",
+      "rgba(250, 204, 21, 0.07)",
+    ];
+    beamAnchors.forEach((ax, idx) => {
+      const bx = width * ax;
+      const g = ctx.createLinearGradient(bx, 0, width * 0.5, height * 0.55);
+      g.addColorStop(0, beamColors[idx]);
+      g.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.moveTo(bx - 28, 0);
+      ctx.lineTo(bx + 28, 0);
+      ctx.lineTo(bx + 170, height * 0.55);
+      ctx.lineTo(bx - 170, height * 0.55);
+      ctx.closePath();
+      ctx.fill();
+    });
+
+    // 상단 미니 오디오 스펙트럼 바 (전투 중 리듬 반응)
+    const eqCount = 26;
+    const eqTotalW = Math.min(340, width * 0.42);
+    const eqStartX = (width - eqTotalW) * 0.5;
+    const eqBarW = eqTotalW / eqCount - 3;
+    const pulseTime = combat ? combat.elapsed * 7.5 : stage * 1.7;
+    for (let i = 0; i < eqCount; i++) {
+      const wave =
+        combat && !combat.finished
+          ? 0.35 + 0.65 * Math.abs(Math.sin(pulseTime + i * 0.55) * Math.cos(pulseTime * 0.6 - i * 0.3))
+          : 0.22 + 0.15 * Math.sin(i * 0.5);
+      const bh = 4 + wave * 15;
+      ctx.fillStyle =
+        i % 3 === 0
+          ? "rgba(56, 189, 248, 0.38)"
+          : i % 3 === 1
+            ? "rgba(232, 121, 249, 0.38)"
+            : "rgba(250, 204, 21, 0.38)";
+      ctx.fillRect(eqStartX + i * (eqBarW + 3), 6 + (19 - bh), eqBarW, bh);
+    }
+    ctx.restore();
 
     const riverLeft = projectLogicalToScreen(-0.3, 3.5 * 0.866, width, height);
     const riverRight = projectLogicalToScreen(6.8, 3.5 * 0.866, width, height);

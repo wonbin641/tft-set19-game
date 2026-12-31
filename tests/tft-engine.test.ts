@@ -1,7 +1,11 @@
 import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { getAllChampions, getChampionDef } from "@/game/champions";
+import {
+  getAllChampions,
+  getChampionDef,
+  getStarScaledHpAd,
+} from "@/game/champions";
 import {
   getAllItems,
   getArtifactItems,
@@ -16,6 +20,7 @@ import {
   getItemImageUrl,
   getTraitImageUrl,
   getUnitImageUrl,
+  getUnitSplashUrl,
 } from "@/game/assets";
 import { computeTeamTraitModifiers, evaluateBoardTraits } from "@/game/traits";
 import {
@@ -248,5 +253,42 @@ describe("TFT 세트 19 (19.2b) 데이터베이스 및 게임 엔진 검증", ()
     const ascRules = evaluateAugmentCombatRules(["da_ascension"]);
     expect(ascRules.ascensionTime).toBe(12);
     expect(ascRules.ascensionAmp).toBe(35);
+  });
+
+  it("패치 19.2b 공식 정밀 스탯(HP 1/2/3성, AD 1/2/3성, 치명타 25%/140%, 마나, 역할군, 와이드 스플래시)이 94종 전원에 1:1 적용된다", () => {
+    const publicDir = path.resolve(__dirname, "..", "public");
+    for (const c of getAllChampions()) {
+      expect(c.critChance).toBe(25);
+      expect(c.critDamage).toBe(140);
+      expect(c.officialRoleKo?.length).toBeGreaterThan(0);
+      const splashRel = getUnitSplashUrl(c.id).replace(/^\.\//, "");
+      expect(fs.existsSync(path.join(publicDir, splashRel)), `스플래시 누락: ${c.id}`).toBe(true);
+    }
+
+    // 아리 (19.2b 공식: 체력 850/1530/2754, 공격력 30/45/67, 마나 0/30, 공속 0.8, 방마저 40, 마법 캐스터 평타 7마나 + 초당 2마나)
+    const ahri = getChampionDef("DA_19_Ahri")!;
+    expect(getStarScaledHpAd(ahri, 1)).toEqual({ hp: 850, ad: 30 });
+    expect(getStarScaledHpAd(ahri, 2)).toEqual({ hp: 1530, ad: 45 });
+    expect(getStarScaledHpAd(ahri, 3)).toEqual({ hp: 2754, ad: 67 });
+    expect(ahri.startMana).toBe(0);
+    expect(ahri.maxMana).toBe(30);
+    expect(ahri.attackSpeed).toBe(0.8);
+    expect(ahri.manaPerAttack).toBe(7);
+    expect(ahri.passiveManaRegen).toBe(2);
+
+    // 엘리스 (19.2b 공식: 체력 700/1260/2268, 공격력 50/75/112, 마나 60/120, 마법 탱커 평타 5마나 + 피격 시 마나 회복)
+    const elise = getChampionDef("DA_Elise19")!;
+    expect(getStarScaledHpAd(elise, 1)).toEqual({ hp: 700, ad: 50 });
+    expect(getStarScaledHpAd(elise, 2)).toEqual({ hp: 1260, ad: 75 });
+    expect(getStarScaledHpAd(elise, 3)).toEqual({ hp: 2268, ad: 112 });
+    expect(elise.manaPerAttack).toBe(5);
+    expect(elise.isTankManaOnHit).toBe(true);
+
+    // 징크스 (19.2b 공식: 체력 850, 공격력 55, 마나 30/90, 물리 원거리 딜러 평타 10마나)
+    const jinx = getChampionDef("DA_Jinx19")!;
+    expect(getStarScaledHpAd(jinx, 1)).toEqual({ hp: 850, ad: 55 });
+    expect(jinx.startMana).toBe(30);
+    expect(jinx.maxMana).toBe(90);
+    expect(jinx.manaPerAttack).toBe(10);
   });
 });

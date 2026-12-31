@@ -38,18 +38,18 @@ const CRAFTED_ITEM_META: Record<string, { stats: ItemStatsBonus; descKo: string;
     color: "#2dd4bf",
   },
   DA_ArchangelsStaff: {
-    stats: { ap: 20, startingMana: 15 },
-    descKo: "전투 중 5초마다 주문력 +30 영구 증가",
+    stats: { ap: 30, startingMana: 15 },
+    descKo: "주문력 +30, 마나 재생 +1. 전투 중 5초마다 주문력 +30 영구 증가 (19.2b)",
     color: "#38bdf8",
   },
   DA_Bloodthirster: {
-    stats: { adPct: 20, ap: 15, mr: 20, omnivamp: 20 },
-    descKo: "모든 피해 흡혈 +20%. 체력 40% 이하 시 최대 체력 25% 보호막 획득",
+    stats: { adPct: 15, ap: 15, mr: 20, omnivamp: 20 },
+    descKo: "공격력 +15%, 주문력 +15, 모든 피해 흡혈 +20%. 체력 40% 이하 시 최대 체력 25% 보호막 획득",
     color: "#ef4444",
   },
   DA_BlueBuff: {
     stats: { startingMana: 20, adPct: 15, ap: 15, damageAmp: 8 },
-    descKo: "최대 마나 10 감소. 스킬 사용 시 마나 10 회복, 처치 관여 시 피해 증폭 +8%",
+    descKo: "공격력 +15%, 주문력 +15, 초당 마나 재생 +6, 최대 마나 10 감소 및 처치 관여 시 피해 증폭 +8%",
     color: "#0ea5e9",
   },
   DA_BrambleVest: {
@@ -63,8 +63,8 @@ const CRAFTED_ITEM_META: Record<string, { stats: ItemStatsBonus; descKo: string;
     color: "#c084fc",
   },
   DA_Deathblade: {
-    stats: { adPct: 55, damageAmp: 8 },
-    descKo: "공격력 +55% 및 피해 증폭 +8%",
+    stats: { adPct: 60, damageAmp: 8 },
+    descKo: "공격력 +60% 및 피해 증폭 +8% (19.2b 공식 수치)",
     color: "#f97316",
   },
   DA_DragonsClaw: {
@@ -88,13 +88,13 @@ const CRAFTED_ITEM_META: Record<string, { stats: ItemStatsBonus; descKo: string;
     color: "#94a3b8",
   },
   DA_GiantSlayer: {
-    stats: { adPct: 25, ap: 25, attackSpeedPct: 10, damageAmp: 5 },
-    descKo: "최대 체력 1750 이상인 적에게 입히는 피해 +25% 증폭",
+    stats: { adPct: 15, ap: 15, attackSpeedPct: 15, damageAmp: 15 },
+    descKo: "공격력 +15%, 주문력 +15, 공속 +15%, 기본 피해 증폭 +15% (1750+ 체력 적에게 추가 증폭, 19.2b)",
     color: "#f59e0b",
   },
   DA_GuinsoosRageblade: {
-    stats: { ap: 10, attackSpeedPct: 15 },
-    descKo: "기본 공격 시마다 공격 속도 +5% 무한 중첩",
+    stats: { ap: 10, attackSpeedPct: 10 },
+    descKo: "주문력 +10, 공속 +10%. 기본 공격 시마다 공격 속도 +5% 무한 중첩 (19.2b)",
     color: "#fb923c",
   },
   DA_HandOfJustice: {
@@ -138,8 +138,8 @@ const CRAFTED_ITEM_META: Record<string, { stats: ItemStatsBonus; descKo: string;
     color: "#22c55e",
   },
   DA_NashorsTooth: {
-    stats: { ap: 15, attackSpeedPct: 10, hp: 150 },
-    descKo: "스킬 사용 후 5초 동안 공격 속도 +60%",
+    stats: { ap: 15, attackSpeedPct: 15, critChance: 20, hp: 150 },
+    descKo: "주문력 +15, 공속 +15%, 치명타 확률 +20%. 스킬 사용 후 5초 동안 공격 속도 +60% (19.2b)",
     color: "#a3e635",
   },
   DA_ProtectorsVow: {
