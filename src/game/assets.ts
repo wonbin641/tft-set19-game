@@ -4,12 +4,14 @@ interface AssetManifest {
   units: Record<string, string>;
   items: Record<string, string>;
   traits: Record<string, string>;
+  augments?: Record<string, string>;
+  monsters?: Record<string, string>;
 }
 
 const manifest = manifestJson as unknown as AssetManifest;
 
 export function getUnitImageUrl(unitId: string): string {
-  return manifest.units[unitId] ?? "";
+  return manifest.units[unitId] ?? manifest.monsters?.[unitId] ?? "";
 }
 
 export function getItemImageUrl(itemId: string): string {
@@ -18,6 +20,14 @@ export function getItemImageUrl(itemId: string): string {
 
 export function getTraitImageUrl(traitIdOrEn: string): string {
   return manifest.traits[traitIdOrEn] ?? "";
+}
+
+export function getAugmentImageUrl(augId: string): string {
+  return (
+    manifest.augments?.[augId] ??
+    manifest.augments?.[augId.toLowerCase()] ??
+    ""
+  );
 }
 
 const IMAGE_CACHE = new Map<string, HTMLImageElement>();

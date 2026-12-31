@@ -1,5 +1,10 @@
 import React, { useMemo } from "react";
-import { getMaxTeamSize, getXpRequired, useGameStore } from "@/store/gameStore";
+import {
+  getMaxTeamSize,
+  getPlayerMaxInterest,
+  getXpRequired,
+  useGameStore,
+} from "@/store/gameStore";
 import {
   getChampionDef,
   getStarScaledHpAd,
@@ -211,7 +216,7 @@ export const BottomHud: React.FC = () => {
   const xpCost = galaxyId === "galaxy-cheaper-levels" ? 3 : 4;
   const maxTeam = getMaxTeamSize(human);
   const boardCount = human.units.filter((u) => u.boardPos !== null).length;
-  const interest = Math.min(5, Math.floor(Math.max(0, human.gold) / 10));
+  const interest = Math.min(getPlayerMaxInterest(human), Math.floor(Math.max(0, human.gold) / 10));
   const odds = SHOP_ODDS_BY_LEVEL[human.level] ?? SHOP_ODDS_BY_LEVEL[1];
   const selectedBenchItemId =
     selectedItemBenchIndex !== null ? human.itemBench[selectedItemBenchIndex] : null;

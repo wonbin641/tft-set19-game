@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from "react";
-import { useGameStore } from "@/store/gameStore";
+import { getPlayerMaxInterest, useGameStore } from "@/store/gameStore";
 import { getChampionDef } from "@/game/champions";
 import { getUnitImageUrl } from "@/game/assets";
 
@@ -82,7 +82,7 @@ export const ScoreboardSidebar: React.FC = () => {
             const isDead = p.eliminatedRank !== null;
             const isScouting = scoutingPlayerId === p.id;
             const isFightingNow = phase === "combat" && currentOpponentId === p.id;
-            const interest = Math.min(5, Math.floor(Math.max(0, p.gold) / 10));
+            const interest = Math.min(getPlayerMaxInterest(p), Math.floor(Math.max(0, p.gold) / 10));
             const topUnits = p.units.filter((u) => u.boardPos !== null).slice(0, 5);
 
             return (

@@ -11,9 +11,22 @@ import {
   getEmblemItems,
   getRadiantItems,
 } from "@/game/items";
-import { getItemImageUrl, getTraitImageUrl, getUnitImageUrl } from "@/game/assets";
+import {
+  getAugmentImageUrl,
+  getItemImageUrl,
+  getTraitImageUrl,
+  getUnitImageUrl,
+} from "@/game/assets";
 import { computeTeamTraitModifiers, evaluateBoardTraits } from "@/game/traits";
-import { ALL_GALAXIES, getAllAugments, rollAugmentChoices } from "@/game/augmentsAndGalaxies";
+import {
+  ALL_GALAXIES,
+  evaluateAugmentCombatRules,
+  getAllAugments,
+  getAugmentDef,
+  parseAugmentGrantFromDesc,
+  rollAugmentChoices,
+} from "@/game/augmentsAndGalaxies";
+import { getAllMonsters, isMonsterId, spawnAuthenticPveWave } from "@/game/monsters";
 import {
   findNextHexStep,
   hexDistance,
@@ -179,5 +192,61 @@ describe("TFT 세트 19 (19.2b) 데이터베이스 및 게임 엔진 검증", ()
       expect(fs.existsSync(path.join(publicDir, rel)), `아이템 이미지 누락: ${it.id}`).toBe(true);
     }
     expect(fs.existsSync(path.join(publicDir, getTraitImageUrl("K/DA").replace(/^\.\//, "")))).toBe(true);
+  });
+
+  it("모든 크립(PvE) 라운드에는 챔피언이 아닌 실제 정글/협곡 몬스터만 등장하며 초상화가 존재한다", () => {
+    const publicDir = path.resolve(__dirname, "..", "public");
+    expect(getAllChampions().length).toBe(94);
+
+    for (const m of getAllMonsters()) {
+      const rel = getUnitImageUrl(m.id).replace(/^\.\//, "");
+      expect(fs.existsSync(path.join(publicDir, rel)), `몬스터 이미지 누락: ${m.id}`).toBe(true);
+    }
+
+    const stagesToCheck: [number, number, boolean][] = [
+      [1, 2, false],
+      [1, 3, false],
+      [1, 4, false],
+      [2, 7, false],
+      [3, 7, false],
+      [4, 7, false],
+      [5, 7, false],
+      [6, 7, false],
+      [2, 7, true],
+    ];
+    for (const [st, rd, scuttle] of stagesToCheck) {
+      const wave = spawnAuthenticPveWave(st, rd, scuttle);
+      expect(wave.units.length).toBeGreaterThan(0);
+      for (const u of wave.units) {
+        expect(isMonsterId(u.defId), `${st}-${rd}에 몬스터가 아닌 기물 등장: ${u.defId}`).toBe(true);
+      }
+    }
+  });
+
+  it("세트 19 증강 전체가 고유한 실제 한국어 설명·아이콘을 가지며 실제 아이템·챔피언·전투 효과를 정확히 파싱한다", () => {
+    const publicDir = path.resolve(__dirname, "..", "public");
+    const allAugs = getAllAugments();
+    const uniqueDescs = new Set(allAugs.map((a) => a.descKo));
+    expect(uniqueDescs.size).toBeGreaterThan(280);
+
+    for (const aug of allAugs) {
+      const rel = getAugmentImageUrl(aug.id).replace(/^\.\//, "");
+      expect(rel.length).toBeGreaterThan(0);
+      expect(fs.existsSync(path.join(publicDir, rel)), `증강 아이콘 누락: ${aug.id}`).toBe(true);
+    }
+
+    const arcCrown = getAugmentDef("da_19_arcanistcrown")!;
+    const grant = parseAugmentGrantFromDesc(arcCrown);
+    expect(grant.specificItemIds).toContain("DA_Arcanist19_Emblem");
+    expect(grant.specificItemIds).toContain("DA_JeweledGauntlet");
+    expect(grant.specificUnitIds).toContain("DA_Swain19");
+    expect(grant.specificUnitIds).toContain("DA_Ziggs19");
+
+    const loan = getAugmentDef("da_advancedloan")!;
+    expect(parseAugmentGrantFromDesc(loan).gold).toBe(24);
+
+    const ascRules = evaluateAugmentCombatRules(["da_ascension"]);
+    expect(ascRules.ascensionTime).toBe(12);
+    expect(ascRules.ascensionAmp).toBe(35);
   });
 });

@@ -7,6 +7,7 @@ import type {
   UnitCost,
   UnitRole,
 } from "./types";
+import { getMonsterDef } from "./monsters";
 
 interface RawSnapshotUnit {
   id: string;
@@ -697,9 +698,10 @@ for (const u of raw.units) {
 }
 
 export function getChampionDef(id: string): ChampionDef | undefined {
-  return CHAMPIONS_BY_ID.get(id);
+  return CHAMPIONS_BY_ID.get(id) ?? getMonsterDef(id);
 }
 
+/** 상점·풀·초밥집·챔피언 도감 전용: 몬스터를 제외한 순수 세트 19 플레이어블 챔피언 94종만 반환 */
 export function getAllChampions(): ChampionDef[] {
   return Array.from(CHAMPIONS_BY_ID.values());
 }

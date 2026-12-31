@@ -1,15 +1,13 @@
 import type {
   ArenaHex,
-  CombatProjectile,
   CombatState,
   CombatUnitSnapshot,
   CombatVfx,
   DamageType,
-  FloatingText,
   OwnedUnit,
-  StarLevel,
 } from "./types";
 import { getChampionDef, getStarScaledHpAd } from "./champions";
+import { getMonsterDef } from "./monsters";
 import { getItemDef } from "./items";
 import {
   computeTeamTraitModifiers,
@@ -18,8 +16,6 @@ import {
   type TeamTraitCombatModifiers,
 } from "./traits";
 import {
-  ARENA_COLS,
-  ARENA_ROWS,
   findEmptyHexNear,
   findNextHexStep,
   hexDistance,
@@ -28,7 +24,10 @@ import {
   playerBoardToAllyArena,
   playerBoardToEnemyArena,
 } from "./hex";
-import { getAugmentDef } from "./augmentsAndGalaxies";
+import {
+  type AugmentCombatRules,
+  evaluateAugmentCombatRules,
+} from "./augmentsAndGalaxies";
 import { sfx } from "./sound";
 
 interface RuntimeUnit extends CombatUnitSnapshot {
@@ -79,6 +78,15 @@ export interface CombatRuntime extends CombatState {
   internalUnits: RuntimeUnit[];
   allyMods: TeamTraitCombatModifiers;
   enemyMods: TeamTraitCombatModifiers;
+  allyAugRules: AugmentCombatRules;
+  enemyAugRules: AugmentCombatRules;
+  allyAscended: boolean;
+  enemyAscended: boolean;
+  allyStun8Triggered: boolean;
+  allyStun18Triggered: boolean;
+  enemyStun8Triggered: boolean;
+  enemyStun18Triggered: boolean;
+  wolfAmbushTriggered: boolean;
   periodicTimer: number;
   seq: number;
   silent: boolean;
@@ -89,29 +97,14 @@ function nextId(rt: CombatRuntime, prefix: string): string {
   return `${prefix}_${rt.seq}`;
 }
 
-function computeAugmentCombatBonus(augIds: string[]): { hp: number; asPct: number; amp: number } {
-  let hp = 0;
-  let asPct = 0;
-  let amp = 0;
-  for (const id of augIds) {
-    const def = getAugmentDef(id);
-    if (!def) continue;
-    if (def.effectKind === "combat_stats" || def.effectKind === "prismatic_tour") {
-      const p = def.tier === "prismatic" ? 22 : def.tier === "gold" ? 14 : 9;
-      hp += p * 12;
-      asPct += p;
-      amp += Math.round(p * 0.8);
-    }
-  }
-  return { hp, asPct, amp };
-}
-
 function buildRuntimeUnit(
   owned: OwnedUnit,
   team: "ally" | "enemy",
   arenaPos: ArenaHex,
   mods: TeamTraitCombatModifiers,
-  augBonus: { hp: number; asPct: number; amp: number },
+  augRules: AugmentCombatRules,
+  activeTraitCount: number,
+  allTeamPositions: ArenaHex[],
   spotlights: ArenaHex[],
 ): RuntimeUnit | null {
   const def = getChampionDef(owned.defId);
@@ -124,26 +117,88 @@ function buildRuntimeUnit(
     if (itemDef?.grantedTraitEn) traitsEn.add(itemDef.grantedTraitEn);
   }
 
-  let flatHp = augBonus.hp;
-  let hpPct = mods.teamHpPct + (traitsEn.has("Frontman") ? mods.frontmanHpPct : 0);
+  const hasAdjacentAlly = allTeamPositions.some(
+    (p) => (p.row !== arenaPos.row || p.col !== arenaPos.col) && hexDistance(p, arenaPos) === 1,
+  );
+  const isFrontTwoRows = team === "ally" ? arenaPos.row <= 5 : arenaPos.row >= 2;
+  const hasAnyItem = owned.items.length > 0;
+
+  let flatHp =
+    augRules.flatHp +
+    augRules.perTraitHp * activeTraitCount +
+    (hasAnyItem ? augRules.cyberHp : 0) +
+    (isFrontTwoRows ? augRules.frontRowHp : 0) +
+    (def.cost === 3 ? augRules.threeCostHp : 0) +
+    (def.cost === 4 ? augRules.fourCostHp : 0);
+
+  let hpPct =
+    mods.teamHpPct +
+    augRules.hpPct +
+    (traitsEn.has("Frontman") ? mods.frontmanHpPct : 0);
+
   let adPct =
+    augRules.adPct +
+    (hasAnyItem ? augRules.cyberAdPct : 0) +
     (traitsEn.has("Slayer") ? mods.slayerAdPct : 0) +
     (traitsEn.has("Hitmaker") ? mods.hitmakerAdPct : 0);
-  let ap = 100 + mods.teamApBonus + (traitsEn.has("Arcanist") ? mods.arcanistExtraAp : 0);
-  let armor = def.armor + mods.teamArmor + (traitsEn.has("Bodyguard") ? mods.bodyguardArmor : 0);
-  let mr = def.mr + mods.teamMr;
-  let bonusAsPct = mods.teamAttackSpeedPct + augBonus.asPct;
-  let critChance = 25 + (traitsEn.has("Renegade") ? mods.renegadeCrit : 0);
+
+  let ap =
+    100 +
+    mods.teamApBonus +
+    augRules.ap +
+    (traitsEn.has("Arcanist") ? mods.arcanistExtraAp : 0);
+
+  let armor =
+    def.armor +
+    mods.teamArmor +
+    augRules.armor +
+    (hasAdjacentAlly ? augRules.unitedArmorMr : 0) +
+    (isFrontTwoRows ? augRules.frontRowArmorMr : 0) +
+    (traitsEn.has("Bodyguard") ? mods.bodyguardArmor : 0);
+
+  let mr =
+    def.mr +
+    mods.teamMr +
+    augRules.mr +
+    (hasAdjacentAlly ? augRules.unitedArmorMr : 0) +
+    (isFrontTwoRows ? augRules.frontRowArmorMr : 0);
+
+  let bonusAsPct =
+    mods.teamAttackSpeedPct +
+    augRules.asPct +
+    (!isFrontTwoRows ? augRules.backRowAsPct : 0) +
+    (def.cost <= 2 ? augRules.lowCostAsPct : 0) +
+    (def.cost === 3 ? augRules.threeCostAsPct : 0);
+
+  let critChance =
+    25 +
+    augRules.critChance +
+    (traitsEn.has("Renegade") ? mods.renegadeCrit : 0);
+
   let critDamage = 140;
   let startMana = def.startMana;
   let maxMana = def.maxMana;
-  let range = def.range;
-  let omnivamp = mods.teamOmnivamp + (traitsEn.has("Slayer") ? mods.slayerOmnivamp : 0);
-  let damageAmp = mods.teamDamageAmp + augBonus.amp + (traitsEn.has("Pentakill") ? mods.pentakillAmp : 0);
+  let range = def.range + (!isFrontTwoRows ? augRules.backRowRangeBonus : 0);
+  let omnivamp =
+    mods.teamOmnivamp +
+    augRules.omnivamp +
+    (hasAnyItem ? augRules.cyberOmnivamp : 0) +
+    (traitsEn.has("Slayer") ? mods.slayerOmnivamp : 0);
+
+  let damageAmp =
+    mods.teamDamageAmp +
+    augRules.damageAmp +
+    augRules.perTraitAmp * activeTraitCount +
+    (hasAdjacentAlly ? augRules.unitedAmp : 0) +
+    (traitsEn.has("Pentakill") ? mods.pentakillAmp : 0);
+
   let damageReduction =
+    augRules.damageReduction +
     (traitsEn.has("Juggernaut") ? mods.juggernautReduction : 0) +
     (traitsEn.has("Pentakill") ? mods.pentakillReduction : 0);
-  let skillCanCrit = traitsEn.has("Renegade") && mods.renegadeSkillCrit;
+
+  let skillCanCrit =
+    augRules.teamSkillCrit || (traitsEn.has("Renegade") && mods.renegadeSkillCrit);
 
   let hasBlueBuff = false;
   let hasShojin = false;
@@ -151,7 +206,7 @@ function buildRuntimeUnit(
   let hasGiantSlayer = false;
   let hasLastWhisper = false;
   let hasVoidStaff = false;
-  let hasMorelloOrRed = false;
+  let hasMorelloOrRed = augRules.attacksBurn;
   let hasBramble = false;
   let hasGargoyle = false;
   let hasGunblade = false;
@@ -191,13 +246,19 @@ function buildRuntimeUnit(
     const baseCheck = (itemDef.radiantBaseId ?? itemDef.id).toLowerCase();
     if (baseCheck.includes("bluebuff")) {
       hasBlueBuff = true;
-      maxMana = Math.max(20, maxMana - 10);
+      maxMana = maxMana > 0 ? Math.max(20, maxMana - 10) : 0;
     }
     if (baseCheck.includes("shojin")) hasShojin = true;
     if (baseCheck.includes("guinsoo") || baseCheck.includes("flicker")) hasGuinsoo = true;
     if (baseCheck.includes("giantslayer")) hasGiantSlayer = true;
     if (baseCheck.includes("lastwhisper")) hasLastWhisper = true;
-    if (baseCheck.includes("voidstaff") || baseCheck.includes("statikk") || baseCheck.includes("blighting")) hasVoidStaff = true;
+    if (
+      baseCheck.includes("voidstaff") ||
+      baseCheck.includes("statikk") ||
+      baseCheck.includes("blighting")
+    ) {
+      hasVoidStaff = true;
+    }
     if (baseCheck.includes("morello") || baseCheck.includes("redbuff")) hasMorelloOrRed = true;
     if (baseCheck.includes("bramble")) hasBramble = true;
     if (baseCheck.includes("gargoyle")) hasGargoyle = true;
@@ -221,7 +282,6 @@ function buildRuntimeUnit(
     }
   }
 
-  // K/DA 스포트라이트 보너스
   const onSpotlight = spotlights.some((h) => h.row === arenaPos.row && h.col === arenaPos.col);
   if (onSpotlight && mods.kdaLevel > 0) {
     const mult = traitsEn.has("K/DA") ? 2 : 1;
@@ -232,10 +292,12 @@ function buildRuntimeUnit(
     ap += baseOffBonus * mult;
   }
 
-  // 적응형 투구 전열/후열 보너스
-  let manaPerSec = mods.teamManaPerSec * (traitsEn.has("Prodigy") ? 2 : 1);
+  let manaPerSec =
+    mods.teamManaPerSec * (traitsEn.has("Prodigy") ? 2 : 1) +
+    augRules.manaPerSec +
+    (hasAnyItem ? augRules.cyberManaPerSec : 0);
+
   if (hasAdaptiveHelm) {
-    const isFrontTwoRows = team === "ally" ? arenaPos.row <= 5 : arenaPos.row >= 2;
     if (isFrontTwoRows) {
       armor += 35;
       mr += 35;
@@ -245,17 +307,22 @@ function buildRuntimeUnit(
     }
   }
 
-  // 치명타 100% 초과분은 치명타 피해량 전환 (TFT 공식 규칙)
   if (critChance > 100) {
     critDamage += Math.round((critChance - 100) * 0.5);
     critChance = 100;
   }
 
-  const maxHp = Math.max(200, Math.round((starScaled.hp + flatHp) * (1 + hpPct / 100)));
+  const maxHp = Math.max(180, Math.round((starScaled.hp + flatHp) * (1 + hpPct / 100)));
   const ad = Math.max(15, Math.round(starScaled.ad * (1 + adPct / 100)));
-  const effectiveAs = Math.min(5.0, Number((def.attackSpeed * (1 + bonusAsPct / 100)).toFixed(3)));
+  const effectiveAs = Math.min(
+    5.0,
+    Number((def.attackSpeed * (1 + bonusAsPct / 100)).toFixed(3)),
+  );
   let shield = traitsEn.has("Bodyguard") ? mods.bodyguardShield : 0;
   if (hasCrownguard) shield += Math.round(maxHp * 0.3);
+  if (!hasAdjacentAlly && augRules.exilesShieldPct > 0) {
+    shield += Math.round((maxHp * augRules.exilesShieldPct) / 100);
+  }
 
   const logPos = hexToLogical(arenaPos.row, arenaPos.col);
 
@@ -272,7 +339,7 @@ function buildRuntimeUnit(
     hp: maxHp,
     maxHp,
     shield,
-    mana: Math.min(maxMana, startMana),
+    mana: maxMana > 0 ? Math.min(maxMana, startMana) : 0,
     maxMana,
     ad,
     ap,
@@ -347,80 +414,6 @@ function buildRuntimeUnit(
   };
 }
 
-/** PvE 크립 몬스터 팀 생성 */
-export function buildPveEnemyUnits(stage: number, round: number, scuttleParty = false): OwnedUnit[] {
-  const mk = (idx: number, defId: string, star: StarLevel, row: number, col: number, items: string[] = []): OwnedUnit => ({
-    uid: `pve_${stage}_${round}_${idx}`,
-    defId,
-    star,
-    items,
-    boardPos: { row, col },
-    benchSlot: null,
-  });
-
-  if (scuttleParty) {
-    const star: StarLevel = stage >= 4 ? 3 : stage >= 2 ? 2 : 1;
-    return [
-      mk(1, "DA_Kobuko19", star, 0, 2),
-      mk(2, "DA_Kobuko19", star, 0, 4),
-      mk(3, "DA_Zac19", stage >= 4 ? 2 : 1, 1, 3),
-    ];
-  }
-
-  if (stage === 1) {
-    if (round <= 2) {
-      return [mk(1, "DA_Kobuko19", 1, 0, 2), mk(2, "DA_Kobuko19", 1, 0, 4)];
-    }
-    if (round === 3) {
-      return [mk(1, "DA_Sett19", 1, 0, 2), mk(2, "DA_Sett19", 1, 0, 4), mk(3, "DA_Ziggs19", 1, 2, 3)];
-    }
-    return [
-      mk(1, "DA_Taric19", 1, 0, 1),
-      mk(2, "DA_Olaf19", 1, 0, 5),
-      mk(3, "DA_Ziggs19", 1, 2, 2),
-      mk(4, "DA_Varus19", 1, 2, 4),
-    ];
-  }
-  if (stage === 2) {
-    // 2-7 바위거북(크루그) 3마리
-    return [
-      mk(1, "DA_Nasus19", 2, 0, 1, ["DA_GargoyleStoneplate"]),
-      mk(2, "DA_Gragas19", 2, 0, 5),
-      mk(3, "DA_Tibbers19", 2, 1, 3),
-    ];
-  }
-  if (stage === 3) {
-    // 3-7 어스름 늑대 무리
-    return [
-      mk(1, "DA_Briar19", 2, 0, 3, ["DA_Bloodthirster"]),
-      mk(2, "DA_Kayn19", 2, 1, 1),
-      mk(3, "DA_Kayn19", 2, 1, 2),
-      mk(4, "DA_Katarina19", 2, 1, 4),
-      mk(5, "DA_Katarina19", 2, 1, 5),
-    ];
-  }
-  if (stage === 4) {
-    // 4-7 칼날부리 무리
-    return [
-      mk(1, "DA_Shyvana19", 2, 0, 3, ["DA_TitansResolve", "DA_Bloodthirster"]),
-      mk(2, "DA_Xayah19", 2, 2, 1),
-      mk(3, "DA_Xayah19", 2, 2, 5),
-      mk(4, "DA_Briar19", 2, 0, 1),
-      mk(5, "DA_Briar19", 2, 0, 5),
-    ];
-  }
-  // 5-7+ 장로 드래곤 / 내셔 남작 보스전
-  return [
-    mk(1, "DA_BaronNashor19", stage >= 6 ? 2 : 1, 0, 3, [
-      "DA_WarmogsArmor",
-      "DA_DragonsClaw",
-      "DA_TitansResolve",
-    ]),
-    mk(2, "DA_Shyvana19", 2, 1, 1, ["DA_SunfireCape"]),
-    mk(3, "DA_Mordekaiser19", 2, 1, 5, ["DA_Crownguard"]),
-  ];
-}
-
 export function createCombatRuntime(params: {
   allyBoardUnits: OwnedUnit[];
   enemyBoardUnits: OwnedUnit[];
@@ -437,22 +430,50 @@ export function createCombatRuntime(params: {
   const enemyTraits = evaluateBoardTraits(params.enemyBoardUnits);
   const allyMods = computeTeamTraitModifiers(allyTraits);
   const enemyMods = computeTeamTraitModifiers(enemyTraits);
-  const allyAugBonus = computeAugmentCombatBonus(params.allyAugments ?? []);
-  const enemyAugBonus = computeAugmentCombatBonus(params.enemyAugments ?? []);
+  const allyAugRules = evaluateAugmentCombatRules(params.allyAugments ?? []);
+  const enemyAugRules = evaluateAugmentCombatRules(params.enemyAugments ?? []);
+
+  const allyActiveTraitCount = allyTraits.filter((t) => t.activeBreakpoint > 0).length;
+  const enemyActiveTraitCount = enemyTraits.filter((t) => t.activeBreakpoint > 0).length;
+
+  const allyPositions = params.allyBoardUnits
+    .filter((u) => u.boardPos !== null)
+    .map((u) => playerBoardToAllyArena(u.boardPos!));
+  const enemyPositions = params.enemyBoardUnits
+    .filter((u) => u.boardPos !== null)
+    .map((u) => playerBoardToEnemyArena(u.boardPos!));
 
   const internalUnits: RuntimeUnit[] = [];
 
   for (const u of params.allyBoardUnits) {
     if (!u.boardPos) continue;
     const arenaPos = playerBoardToAllyArena(u.boardPos);
-    const built = buildRuntimeUnit(u, "ally", arenaPos, allyMods, allyAugBonus, spotlights);
+    const built = buildRuntimeUnit(
+      u,
+      "ally",
+      arenaPos,
+      allyMods,
+      allyAugRules,
+      allyActiveTraitCount,
+      allyPositions,
+      spotlights,
+    );
     if (built) internalUnits.push(built);
   }
 
   for (const u of params.enemyBoardUnits) {
     if (!u.boardPos) continue;
     const arenaPos = playerBoardToEnemyArena(u.boardPos);
-    const built = buildRuntimeUnit(u, "enemy", arenaPos, enemyMods, enemyAugBonus, spotlights);
+    const built = buildRuntimeUnit(
+      u,
+      "enemy",
+      arenaPos,
+      enemyMods,
+      enemyAugRules,
+      enemyActiveTraitCount,
+      enemyPositions,
+      spotlights,
+    );
     if (built) internalUnits.push(built);
   }
 
@@ -476,6 +497,15 @@ export function createCombatRuntime(params: {
     spotlightHexes: spotlights,
     allyMods,
     enemyMods,
+    allyAugRules,
+    enemyAugRules,
+    allyAscended: false,
+    enemyAscended: false,
+    allyStun8Triggered: false,
+    allyStun18Triggered: false,
+    enemyStun8Triggered: false,
+    enemyStun18Triggered: false,
+    wolfAmbushTriggered: false,
     periodicTimer: 0,
     seq: 0,
     silent: Boolean(params.silent),
@@ -530,7 +560,12 @@ function addVfx(
   });
 }
 
-function healUnit(rt: CombatRuntime, unit: RuntimeUnit, rawAmount: number, sourceUnit?: RuntimeUnit) {
+function healUnit(
+  rt: CombatRuntime,
+  unit: RuntimeUnit,
+  rawAmount: number,
+  sourceUnit?: RuntimeUnit,
+) {
   if (!unit.alive || rawAmount <= 0) return;
   let mult = unit.woundTimer > 0 ? 0.67 : 1.0;
   if (rt.overtime) mult *= 0.35;
@@ -551,7 +586,10 @@ function recomputeAttackSpeed(unit: RuntimeUnit, overtime: boolean) {
   let pct = unit.bonusAsPct;
   if (unit.nashorTimer > 0) pct += 60;
   if (overtime) pct += 180;
-  unit.attackSpeed = Math.min(5.0, Math.max(0.35, Number((unit.baseAttackSpeed * (1 + pct / 100)).toFixed(3))));
+  unit.attackSpeed = Math.min(
+    5.0,
+    Math.max(0.35, Number((unit.baseAttackSpeed * (1 + pct / 100)).toFixed(3))),
+  );
 }
 
 function addTitanStack(unit: RuntimeUnit, overtime: boolean) {
@@ -565,6 +603,41 @@ function addTitanStack(unit: RuntimeUnit, overtime: boolean) {
     unit.mr += 20;
   }
   recomputeAttackSpeed(unit, overtime);
+}
+
+/** PvE 몬스터 사망 시 실제 TFT 크립 고유 기믹 발동 (2-7 돌거북 결속 회복 / 4-7 칼날부리 광폭화!) */
+function triggerMonsterDeathGimmicks(rt: CombatRuntime, deadUnit: RuntimeUnit) {
+  const monDef = getMonsterDef(deadUnit.defId);
+  if (!monDef) return;
+
+  if (monDef.monsterGimmick === "krug_brotherhood") {
+    for (const mate of rt.internalUnits) {
+      if (
+        mate.alive &&
+        mate.team === deadUnit.team &&
+        getMonsterDef(mate.defId)?.monsterGimmick === "krug_brotherhood"
+      ) {
+        healUnit(rt, mate, 650, mate);
+        addVfx(rt, "heal", mate.renderX, mate.renderY, 0.85, "#4ade80", 0.55);
+        addFloatingText(rt, mate, "돌거북 결속!", "#4ade80", true);
+      }
+    }
+  } else if (monDef.monsterGimmick === "raptor_enrage") {
+    for (const mate of rt.internalUnits) {
+      if (
+        mate.alive &&
+        mate.team === deadUnit.team &&
+        getMonsterDef(mate.defId)?.monsterGimmick === "raptor_enrage"
+      ) {
+        mate.bonusAsPct += 25;
+        mate.ad = Math.round(mate.ad * 1.2);
+        recomputeAttackSpeed(mate, rt.overtime);
+        healUnit(rt, mate, 220, mate);
+        addVfx(rt, "ring", mate.renderX, mate.renderY, 0.9, "#fb923c", 0.5);
+        addFloatingText(rt, mate, "광폭화!", "#fb923c", true);
+      }
+    }
+  }
 }
 
 function dealDamage(
@@ -590,7 +663,6 @@ function dealDamage(
     dmg *= attacker.critDamage / 100;
   }
 
-  // 가고일 돌갑옷: 공격자 수 비례 방/마저
   let attackerCountBonus = 0;
   if (defender.hasGargoyle) {
     for (const u of rt.internalUnits) {
@@ -618,23 +690,31 @@ function dealDamage(
   dmg *= 1 - defender.damageReduction / 100;
   const finalDmg = Math.max(1, Math.round(dmg));
 
-  // 파쇄/파열/상처 적용
   if (attacker.hasLastWhisper && damageType === "physical") {
     defender.sunderTimer = Math.max(defender.sunderTimer, 3.0);
   }
   if (attacker.hasVoidStaff) {
     defender.shredTimer = Math.max(defender.shredTimer, 4.0);
   }
-  if (attacker.hasMorelloOrRed) {
+  if (
+    attacker.hasMorelloOrRed ||
+    (isSkill && getMonsterDef(attacker.defId)?.monsterGimmick === "dragon_breath")
+  ) {
     defender.burnTimer = Math.max(defender.burnTimer, 8.0);
     defender.woundTimer = Math.max(defender.woundTimer, 8.0);
   }
 
-  // True Damage 시너지 추가 고정 피해 (아이템 보유 시 블링 보너스 +15%)
   const attackerMods = attacker.team === "ally" ? rt.allyMods : rt.enemyMods;
-  if (damageType !== "true" && attacker.traitsEn.has("True Damage") && attackerMods.trueDamageBonusPct > 0) {
+  if (
+    damageType !== "true" &&
+    attacker.traitsEn.has("True Damage") &&
+    attackerMods.trueDamageBonusPct > 0
+  ) {
     const bling = attacker.items.length > 0 ? 15 : 0;
-    const bonusTrue = Math.max(1, Math.round((finalDmg * (attackerMods.trueDamageBonusPct + bling)) / 100));
+    const bonusTrue = Math.max(
+      1,
+      Math.round((finalDmg * (attackerMods.trueDamageBonusPct + bling)) / 100),
+    );
     attacker.damageDealtTrue += bonusTrue;
     applyHpAndShieldLoss(rt, attacker, defender, bonusTrue, "true", false);
   }
@@ -645,7 +725,6 @@ function dealDamage(
   else if (damageType === "magic") attacker.damageDealtMagic += finalDmg;
   else attacker.damageDealtTrue += finalDmg;
 
-  // 흡혈 & 총검 아군 치유
   if (attacker.omnivamp > 0) {
     healUnit(rt, attacker, (finalDmg * attacker.omnivamp) / 100, attacker);
   }
@@ -675,7 +754,6 @@ function applyHpAndShieldLoss(
   defender.damageTaken += dmg;
   addTitanStack(defender, rt.overtime);
 
-  // 피격 시 마나 획득 (최대 42 상한)
   if (defender.maxMana > 0) {
     const manaGain = Math.min(25, Math.max(2, Math.round(dmg * 0.05)));
     defender.mana = Math.min(defender.maxMana, defender.mana + manaGain);
@@ -697,7 +775,6 @@ function applyHpAndShieldLoss(
     addFloatingText(rt, defender, `${dmg}${isCrit ? "!" : ""}`, isCrit ? "#fde047" : color, isCrit);
   }
 
-  // 체력 임계점 방어 아이템 발동
   const hpRatio = defender.hp / defender.maxHp;
   if (defender.hp > 0) {
     if (!defender.edgeOfNightTriggered && hpRatio <= 0.6) {
@@ -707,7 +784,6 @@ function applyHpAndShieldLoss(
       defender.stunTimer = 0;
       defender.bonusAsPct += 15;
       recomputeAttackSpeed(defender, rt.overtime);
-      // 자신을 노리던 적들의 타겟 초기화
       for (const u of rt.internalUnits) {
         if (u.targetUid === defender.uid) u.targetUid = null;
       }
@@ -747,10 +823,18 @@ function applyHpAndShieldLoss(
       }
       addVfx(rt, "shield", defender.renderX, defender.renderY, 0.9, "#fde047", 0.8);
     }
-    // 황금 징수의 총 / 스타 제조기 처형
+
+    const attackerAugRules = attacker.team === "ally" ? rt.allyAugRules : rt.enemyAugRules;
+    const evelynnSlayExecute =
+      attackerAugRules.kaisaEvelynnSlay &&
+      attacker.defId === "DA_Evelynn19" &&
+      attacker.critChance >= 100 &&
+      defender.hp / defender.maxHp <= 0.12;
+
     if (
-      (attacker.hasGoldCollector || attacker.traitsEn.has("Hitmaker")) &&
-      defender.hp / defender.maxHp <= 0.1
+      evelynnSlayExecute ||
+      ((attacker.hasGoldCollector || attacker.traitsEn.has("Hitmaker")) &&
+        defender.hp / defender.maxHp <= 0.1)
     ) {
       defender.hp = 0;
       addFloatingText(rt, defender, "처형!", "#fde047", true);
@@ -763,6 +847,7 @@ function applyHpAndShieldLoss(
     attacker.kills += 1;
     if (attacker.hasBlueBuff) attacker.damageAmp += 8;
     addVfx(rt, "blast", defender.renderX, defender.renderY, 0.75, "#f43f5e", 0.38);
+    triggerMonsterDeathGimmicks(rt, defender);
     return true;
   }
   return false;
@@ -794,7 +879,6 @@ function selectTarget(unit: RuntimeUnit, allUnits: RuntimeUnit[]): RuntimeUnit |
       if (euOther < euBest) best = other;
     }
   }
-  // 모두 은신 중이면 은신 적이라도 선택
   if (!best) {
     for (const other of allUnits) {
       if (other.alive && other.team !== unit.team) return other;
@@ -822,7 +906,9 @@ function executeSkill(
   const baseVal = spec.baseValue[starIdx] * apRatio * powerScale;
   const adBonus = (spec.adRatio ?? 0) * caster.ad * powerScale;
   const mainDamage = Math.round(baseVal + adBonus);
-  const secVal = spec.secondaryValue ? Math.round(spec.secondaryValue[starIdx] * apRatio * powerScale) : 0;
+  const secVal = spec.secondaryValue
+    ? Math.round(spec.secondaryValue[starIdx] * apRatio * powerScale)
+    : 0;
 
   caster.castAnimProgress = 1.0;
   if (!rt.silent && powerScale >= 0.99) {
@@ -844,7 +930,9 @@ function executeSkill(
         addVfx(rt, "shield", caster.renderX, caster.renderY, 0.95, spec.color, 0.55);
       }
       const rad = spec.radius ?? 1;
-      const victims = enemies.filter((e) => hexDistance(caster, e) <= Math.max(rad, hexDistance(caster, primaryTarget)));
+      const victims = enemies.filter(
+        (e) => hexDistance(caster, e) <= Math.max(rad, hexDistance(caster, primaryTarget)),
+      );
       const hitList = victims.length > 0 ? victims.slice(0, 5) : [primaryTarget];
       addVfx(rt, "ring", caster.renderX, caster.renderY, rad + 0.6, spec.color, 0.5);
       for (const v of hitList) {
@@ -870,7 +958,6 @@ function executeSkill(
 
     case "assassin_leap":
     case "execute_reset": {
-      // 가장 멀거나 체력이 가장 낮은 취약 적에게 도약!
       const sorted = [...enemies].sort((a, b) =>
         spec.pattern === "execute_reset"
           ? a.hp - b.hp
@@ -878,11 +965,23 @@ function executeSkill(
       );
       const victim = sorted[0] ?? primaryTarget;
       const occupied = new Set(
-        rt.internalUnits.filter((u) => u.alive && u.uid !== caster.uid).map((u) => hexKey(u.row, u.col)),
+        rt.internalUnits
+          .filter((u) => u.alive && u.uid !== caster.uid)
+          .map((u) => hexKey(u.row, u.col)),
       );
       const dest = findEmptyHexNear(victim, occupied, 2);
       if (dest && hexDistance(caster, victim) > 1) {
-        addVfx(rt, "beam", caster.renderX, caster.renderY, 0.4, spec.color, 0.35, victim.renderX, victim.renderY);
+        addVfx(
+          rt,
+          "beam",
+          caster.renderX,
+          caster.renderY,
+          0.4,
+          spec.color,
+          0.35,
+          victim.renderX,
+          victim.renderY,
+        );
         caster.row = dest.row;
         caster.col = dest.col;
         const lp = hexToLogical(dest.row, dest.col);
@@ -892,16 +991,31 @@ function executeSkill(
         caster.targetUid = victim.uid;
       }
       addVfx(rt, "slash", victim.renderX, victim.renderY, 0.9, spec.color, 0.42);
-      const killed = dealDamage(rt, caster, victim, mainDamage, spec.damageType, caster.skillCanCrit, true);
+      const killed = dealDamage(
+        rt,
+        caster,
+        victim,
+        mainDamage,
+        spec.damageType,
+        caster.skillCanCrit,
+        true,
+      );
       if (spec.ccDuration && victim.alive) applyStun(victim, spec.ccDuration);
       if (spec.radius && spec.radius >= 1) {
         for (const e of enemies) {
           if (e.uid !== victim.uid && hexDistance(victim, e) <= spec.radius) {
-            dealDamage(rt, caster, e, Math.round(mainDamage * 0.65), spec.damageType, caster.skillCanCrit, true);
+            dealDamage(
+              rt,
+              caster,
+              e,
+              Math.round(mainDamage * 0.65),
+              spec.damageType,
+              caster.skillCanCrit,
+              true,
+            );
           }
         }
       }
-      // 처형 리셋 패턴: 킬 성공 시 마나 55% 즉시 페이백 & 체력 회복!
       if (killed && spec.pattern === "execute_reset") {
         healUnit(rt, caster, Math.round(caster.maxHp * 0.18), caster);
         caster.mana = Math.min(caster.maxMana, Math.round(caster.maxMana * 0.6));
@@ -924,8 +1038,14 @@ function executeSkill(
         if (!rt.silent) {
           rt.projectiles.push({
             id: nextId(rt, "prj"),
-            fromX: i === 0 || spec.pattern === "multi_missile" ? caster.renderX : targets[i - 1].renderX,
-            fromY: i === 0 || spec.pattern === "multi_missile" ? caster.renderY : targets[i - 1].renderY,
+            fromX:
+              i === 0 || spec.pattern === "multi_missile"
+                ? caster.renderX
+                : targets[i - 1].renderX,
+            fromY:
+              i === 0 || spec.pattern === "multi_missile"
+                ? caster.renderY
+                : targets[i - 1].renderY,
             toX: t.renderX,
             toY: t.renderY,
             progress: 0,
@@ -948,14 +1068,31 @@ function executeSkill(
             t.renderY,
           );
         }
-        dealDamage(rt, caster, t, Math.round(mainDamage * falloff), spec.damageType, caster.skillCanCrit, true);
+        dealDamage(
+          rt,
+          caster,
+          t,
+          Math.round(mainDamage * falloff),
+          spec.damageType,
+          caster.skillCanCrit,
+          true,
+        );
       }
       break;
     }
 
     case "line_wave": {
-      addVfx(rt, "beam", caster.renderX, caster.renderY, 0.7, spec.color, 0.48, primaryTarget.renderX, primaryTarget.renderY);
-      // 대상 및 대상과 인접한 일직선상 적 최대 4명 관통
+      addVfx(
+        rt,
+        "beam",
+        caster.renderX,
+        caster.renderY,
+        0.7,
+        spec.color,
+        0.48,
+        primaryTarget.renderX,
+        primaryTarget.renderY,
+      );
       const victims = [...enemies]
         .sort((a, b) => hexDistance(primaryTarget, a) - hexDistance(primaryTarget, b))
         .slice(0, 3);
@@ -978,7 +1115,9 @@ function executeSkill(
         if (spec.ccDuration) applyStun(e, spec.ccDuration);
       }
       if (secVal > 0) {
-        const woundedAllies = [...allies].sort((a, b) => a.hp / a.maxHp - b.hp / b.maxHp).slice(0, 4);
+        const woundedAllies = [...allies]
+          .sort((a, b) => a.hp / a.maxHp - b.hp / b.maxHp)
+          .slice(0, 4);
         for (const a of woundedAllies) {
           healUnit(rt, a, Math.round(secVal * 0.65), caster);
           a.shield += Math.round(secVal * 0.45);
@@ -993,7 +1132,17 @@ function executeSkill(
       const lowestEnemies = [...enemies].sort((a, b) => a.hp - b.hp).slice(0, count);
       if (secVal > 0) caster.shield += secVal;
       for (const e of lowestEnemies) {
-        addVfx(rt, "lightning", e.renderX, Math.max(0, e.renderY - 1.6), 0.85, spec.color, 0.55, e.renderX, e.renderY);
+        addVfx(
+          rt,
+          "lightning",
+          e.renderX,
+          Math.max(0, e.renderY - 1.6),
+          0.85,
+          spec.color,
+          0.55,
+          e.renderX,
+          e.renderY,
+        );
         dealDamage(rt, caster, e, mainDamage, spec.damageType, caster.skillCanCrit, true);
         if (spec.ccDuration) applyStun(e, spec.ccDuration);
       }
@@ -1033,7 +1182,6 @@ function executeSkill(
     }
   }
 
-  // 하이퍼팝 시너지: 스킬 시전 시 가장 가까운 아군 마나 +8 & 공속 +8%
   if (caster.traitsEn.has("Hyperpop")) {
     for (const a of allies) {
       if (a.uid !== caster.uid && hexDistance(caster, a) <= 2) {
@@ -1044,39 +1192,54 @@ function executeSkill(
     }
   }
 
-  // 내셔의 이빨 & 마나자네 발동
   if (caster.items.some((i) => i.toLowerCase().includes("nashor"))) {
     caster.nashorTimer = 5.0;
     recomputeAttackSpeed(caster, rt.overtime);
   }
-  if (caster.items.some((i) => i.toLowerCase().includes("manazane")) && caster.manazaneTimer === 0) {
+  if (
+    caster.items.some((i) => i.toLowerCase().includes("manazane")) &&
+    caster.manazaneTimer === 0
+  ) {
     caster.manazaneTimer = 5.0;
   }
 
-  // 이온 충격기 피격 반응: 적 진영에 이온 충격기 보유자가 있으면 시전자에게 마법 피해
   for (const e of enemies) {
-    if (e.items.some((i) => i.toLowerCase().includes("ionicspark")) && hexDistance(caster, e) <= 2) {
+    if (
+      e.items.some((i) => i.toLowerCase().includes("ionicspark")) &&
+      hexDistance(caster, e) <= 2
+    ) {
       e.shredTimer = Math.max(e.shredTimer, 3.0);
       dealDamage(rt, e, caster, Math.round(caster.maxMana * 1.6), "magic", false, true);
-      addVfx(rt, "lightning", e.renderX, e.renderY, 0.4, "#e879f9", 0.3, caster.renderX, caster.renderY);
+      addVfx(
+        rt,
+        "lightning",
+        e.renderX,
+        e.renderY,
+        0.4,
+        "#e879f9",
+        0.3,
+        caster.renderX,
+        caster.renderY,
+      );
       break;
     }
   }
 
-  // 앙코르(Encore) 시너지: 확률/확정 55% 위력 2연속 시전!
   const mods = caster.team === "ally" ? rt.allyMods : rt.enemyMods;
-  if (powerScale >= 0.99 && caster.traitsEn.has("Encore") && mods.encoreDoubleCastChance > 0) {
-    if (Math.random() < mods.encoreDoubleCastChance) {
-      const nextTarget = selectTarget(caster, rt.internalUnits);
-      if (nextTarget) {
-        addFloatingText(rt, caster, "앙코르!", "#f472b6");
-        executeSkill(rt, caster, nextTarget, 0.55);
-      }
+  if (
+    powerScale >= 0.99 &&
+    caster.traitsEn.has("Encore") &&
+    mods.encoreDoubleCastChance > 0 &&
+    Math.random() < mods.encoreDoubleCastChance
+  ) {
+    const nextTarget = selectTarget(caster, rt.internalUnits);
+    if (nextTarget) {
+      addFloatingText(rt, caster, "앙코르!", "#f472b6");
+      executeSkill(rt, caster, nextTarget, 0.55);
     }
   }
 }
 
-/** 실시간 전투 시뮬레이션 1틱(dt 초) 진행 */
 export function stepCombat(rt: CombatRuntime, dt: number): void {
   if (rt.finished) return;
 
@@ -1088,7 +1251,109 @@ export function stepCombat(rt: CombatRuntime, dt: number): void {
     }
   }
 
-  // 투사체·VFX·플로팅 텍스트 수명 갱신
+  // 3-7 어스름늑대 전투 시작 후열 기습 도약 기믹!
+  if (!rt.wolfAmbushTriggered && rt.elapsed >= 0.15) {
+    rt.wolfAmbushTriggered = true;
+    const wolves = rt.internalUnits.filter(
+      (u) => u.alive && getMonsterDef(u.defId)?.monsterGimmick === "wolf_ambush",
+    );
+    if (wolves.length > 0) {
+      const allyBackline = rt.internalUnits
+        .filter((u) => u.alive && u.team === "ally")
+        .sort((a, b) => b.row - a.row);
+      const occupied = new Set(
+        rt.internalUnits.filter((u) => u.alive).map((u) => hexKey(u.row, u.col)),
+      );
+      wolves.forEach((wolf, idx) => {
+        const prey = allyBackline[idx % Math.max(1, allyBackline.length)];
+        if (!prey) return;
+        occupied.delete(hexKey(wolf.row, wolf.col));
+        const dest = findEmptyHexNear(prey, occupied, 2);
+        if (dest) {
+          addVfx(
+            rt,
+            "beam",
+            wolf.renderX,
+            wolf.renderY,
+            0.4,
+            "#818cf8",
+            0.45,
+            prey.renderX,
+            prey.renderY,
+          );
+          wolf.row = dest.row;
+          wolf.col = dest.col;
+          const lp = hexToLogical(dest.row, dest.col);
+          wolf.renderX = lp.x;
+          wolf.renderY = lp.y;
+          wolf.targetUid = prey.uid;
+        }
+        occupied.add(hexKey(wolf.row, wolf.col));
+      });
+    }
+  }
+
+  // 초월(Ascension) 시간차 증강 발동!
+  if (
+    !rt.allyAscended &&
+    rt.allyAugRules.ascensionTime > 0 &&
+    rt.elapsed >= rt.allyAugRules.ascensionTime
+  ) {
+    rt.allyAscended = true;
+    for (const u of rt.internalUnits) {
+      if (u.alive && u.team === "ally") {
+        u.damageAmp += rt.allyAugRules.ascensionAmp;
+        addVfx(rt, "ring", u.renderX, u.renderY, 0.9, "#fde047", 0.55);
+        addFloatingText(rt, u, "초월!", "#fde047", true);
+      }
+    }
+  }
+  if (
+    !rt.enemyAscended &&
+    rt.enemyAugRules.ascensionTime > 0 &&
+    rt.elapsed >= rt.enemyAugRules.ascensionTime
+  ) {
+    rt.enemyAscended = true;
+    for (const u of rt.internalUnits) {
+      if (u.alive && u.team === "enemy") {
+        u.damageAmp += rt.enemyAugRules.ascensionAmp;
+      }
+    }
+  }
+
+  // 아케인 빅토르이! (8초, 18초 적 전체 1.5초 기절)
+  if (rt.allyAugRules.globalStunWaves) {
+    if (!rt.allyStun8Triggered && rt.elapsed >= 8) {
+      rt.allyStun8Triggered = true;
+      for (const e of rt.internalUnits) {
+        if (e.alive && e.team === "enemy") {
+          applyStun(e, 1.5);
+          addVfx(rt, "lightning", e.renderX, Math.max(0, e.renderY - 1.2), 0.7, "#38bdf8", 0.45, e.renderX, e.renderY);
+        }
+      }
+    }
+    if (!rt.allyStun18Triggered && rt.elapsed >= 18) {
+      rt.allyStun18Triggered = true;
+      for (const e of rt.internalUnits) {
+        if (e.alive && e.team === "enemy") applyStun(e, 1.5);
+      }
+    }
+  }
+  if (rt.enemyAugRules.globalStunWaves) {
+    if (!rt.enemyStun8Triggered && rt.elapsed >= 8) {
+      rt.enemyStun8Triggered = true;
+      for (const a of rt.internalUnits) {
+        if (a.alive && a.team === "ally") applyStun(a, 1.5);
+      }
+    }
+    if (!rt.enemyStun18Triggered && rt.elapsed >= 18) {
+      rt.enemyStun18Triggered = true;
+      for (const a of rt.internalUnits) {
+        if (a.alive && a.team === "ally") applyStun(a, 1.5);
+      }
+    }
+  }
+
   if (!rt.silent) {
     for (let i = rt.projectiles.length - 1; i >= 0; i--) {
       const p = rt.projectiles[i];
@@ -1108,7 +1373,6 @@ export function stepCombat(rt: CombatRuntime, dt: number): void {
     }
   }
 
-  // 주기적 특성 효과 (Ionic Spark 번개 / 비치 팝 파도 치유 — 3.5초마다)
   rt.periodicTimer += dt;
   if (rt.periodicTimer >= 3.5) {
     rt.periodicTimer -= 3.5;
@@ -1123,7 +1387,17 @@ export function stepCombat(rt: CombatRuntime, dt: number): void {
         for (const victim of teamEnemies.slice(0, 3)) {
           victim.shredTimer = Math.max(victim.shredTimer, 4.0);
           dealDamage(rt, sparkSource, victim, mods.ionicSparkLightningDmg, "magic", false, true);
-          addVfx(rt, "lightning", sparkSource.renderX, sparkSource.renderY, 0.45, "#e879f9", 0.35, victim.renderX, victim.renderY);
+          addVfx(
+            rt,
+            "lightning",
+            sparkSource.renderX,
+            sparkSource.renderY,
+            0.45,
+            "#e879f9",
+            0.35,
+            victim.renderX,
+            victim.renderY,
+          );
         }
       }
       if (mods.beachPopHeal > 0) {
@@ -1134,7 +1408,6 @@ export function stepCombat(rt: CombatRuntime, dt: number): void {
     }
   }
 
-  // 생존 확인
   let allyAlive = 0;
   let enemyAlive = 0;
   for (const u of rt.internalUnits) {
@@ -1156,18 +1429,17 @@ export function stepCombat(rt: CombatRuntime, dt: number): void {
     if (u.alive) occupied.add(hexKey(u.row, u.col));
   }
 
-  // 각 유닛 상태·이동·공격·스킬 처리
   for (const u of rt.internalUnits) {
     if (!u.alive) continue;
 
-    // 타이머 및 상태이상 감소
     if (u.stunTimer > 0) u.stunTimer = Math.max(0, u.stunTimer - dt);
     if (u.woundTimer > 0) u.woundTimer = Math.max(0, u.woundTimer - dt);
     if (u.sunderTimer > 0) u.sunderTimer = Math.max(0, u.sunderTimer - dt);
     if (u.shredTimer > 0) u.shredTimer = Math.max(0, u.shredTimer - dt);
     if (u.stealthTimer > 0) u.stealthTimer = Math.max(0, u.stealthTimer - dt);
     if (u.quicksilverTimer > 0) u.quicksilverTimer = Math.max(0, u.quicksilverTimer - dt);
-    if (u.attackAnimProgress > 0) u.attackAnimProgress = Math.max(0, u.attackAnimProgress - dt * 4.2);
+    if (u.attackAnimProgress > 0)
+      u.attackAnimProgress = Math.max(0, u.attackAnimProgress - dt * 4.2);
     if (u.castAnimProgress > 0) u.castAnimProgress = Math.max(0, u.castAnimProgress - dt * 2.5);
 
     if (u.nashorTimer > 0) {
@@ -1179,11 +1451,10 @@ export function stepCombat(rt: CombatRuntime, dt: number): void {
       u.mana = Math.min(u.maxMana, u.mana + 24 * dt);
       if (u.manazaneTimer === 0) u.manazaneTimer = -1;
     }
-    if (u.manaPerSec > 0) {
+    if (u.manaPerSec > 0 && u.maxMana > 0) {
       u.mana = Math.min(u.maxMana, u.mana + u.manaPerSec * dt);
     }
 
-    // 크라운가드 8초 만료 시 주문력 +35
     if (!u.crownguardExpired && u.crownguardTimer > 0) {
       u.crownguardTimer -= dt;
       if (u.crownguardTimer <= 0) {
@@ -1192,17 +1463,15 @@ export function stepCombat(rt: CombatRuntime, dt: number): void {
       }
     }
 
-    // 대천사의 지팡이: 5초마다 주문력 +30
     if (u.archangelTimer >= 0) {
       u.archangelTimer += dt;
       if (u.archangelTimer >= 5.0) {
         u.archangelTimer -= 5.0;
         u.ap += 30;
-        addFloatingText(u.ap >= 160 ? rt : rt, u, "AP+30", "#38bdf8");
+        addFloatingText(rt, u, "AP+30", "#38bdf8");
       }
     }
 
-    // 태양불꽃 망토: 2초마다 2칸 내 적 불태우기
     if (u.sunfireTimer >= 0) {
       u.sunfireTimer += dt;
       if (u.sunfireTimer >= 2.0) {
@@ -1217,7 +1486,6 @@ export function stepCombat(rt: CombatRuntime, dt: number): void {
       }
     }
 
-    // 용의 발톱: 2초마다 최대 체력 5% 회복
     if (u.dragonClawTimer >= 0) {
       u.dragonClawTimer += dt;
       if (u.dragonClawTimer >= 2.0) {
@@ -1226,7 +1494,6 @@ export function stepCombat(rt: CombatRuntime, dt: number): void {
       }
     }
 
-    // 정령의 형상: 매초 잃은 체력 2.5% 회복
     if (u.spiritVisageTimer >= 0) {
       u.spiritVisageTimer += dt;
       if (u.spiritVisageTimer >= 1.0) {
@@ -1235,7 +1502,6 @@ export function stepCombat(rt: CombatRuntime, dt: number): void {
       }
     }
 
-    // 불태우기 지속 고정 피해 (초당 최대 체력 1%)
     if (u.burnTimer > 0) {
       u.burnTimer = Math.max(0, u.burnTimer - dt);
       const burnLoss = Math.max(1, Math.round(u.maxHp * 0.01 * dt));
@@ -1243,11 +1509,11 @@ export function stepCombat(rt: CombatRuntime, dt: number): void {
       if (u.hp <= 0) {
         u.alive = false;
         occupied.delete(hexKey(u.row, u.col));
+        triggerMonsterDeathGimmicks(rt, u);
         continue;
       }
     }
 
-    // 이동 보간 애니메이션 진행 중
     if (u.moveTimer > 0) {
       u.moveTimer = Math.max(0, u.moveTimer - dt);
       const t = 1 - u.moveTimer / Math.max(0.01, u.moveDuration);
@@ -1265,7 +1531,6 @@ export function stepCombat(rt: CombatRuntime, dt: number): void {
 
     const dist = hexDistance(u, target);
     if (dist > u.range) {
-      // 다음 육각형 칸으로 전진
       occupied.delete(hexKey(u.row, u.col));
       const step = findNextHexStep(u, target, u.range, occupied);
       if (step) {
@@ -1283,7 +1548,6 @@ export function stepCombat(rt: CombatRuntime, dt: number): void {
       continue;
     }
 
-    // 사거리 내: 마나가 가득 찼으면 즉시 스킬 시전!
     if (u.maxMana > 0 && u.mana >= u.maxMana) {
       u.mana = u.hasBlueBuff ? 10 : 0;
       executeSkill(rt, u, target, 1.0);
@@ -1291,20 +1555,29 @@ export function stepCombat(rt: CombatRuntime, dt: number): void {
       continue;
     }
 
-    // 기본 공격 쿨다운
     u.attackCooldown -= dt;
     if (u.attackCooldown <= 0) {
       u.attackCooldown = 1 / Math.max(0.35, u.attackSpeed);
       u.attackCount += 1;
       u.attackAnimProgress = 1.0;
 
-      // 공격 시 마나 획득 (기본 +10, 쇼진의 창 +5)
       if (u.maxMana > 0) {
         u.mana = Math.min(u.maxMana, u.mana + 10 + (u.hasShojin ? 5 : 0));
       }
 
-      // 구인수 & 신속타격대 공속 중첩
       const mods = u.team === "ally" ? rt.allyMods : rt.enemyMods;
+      const augRules = u.team === "ally" ? rt.allyAugRules : rt.enemyAugRules;
+
+      // 무대를 장악할 확률 100%: 카이사 공격 시 카이사 & 이블린 치명타 확률 +3% 중첩!
+      if (augRules.kaisaEvelynnSlay && u.defId === "DA_KaiSa19") {
+        u.critChance = Math.min(100, u.critChance + 3);
+        for (const mate of rt.internalUnits) {
+          if (mate.alive && mate.team === u.team && mate.defId === "DA_Evelynn19") {
+            mate.critChance = Math.min(100, mate.critChance + 3);
+          }
+        }
+      }
+
       let asChanged = false;
       if (u.hasGuinsoo) {
         u.bonusAsPct += 5;
@@ -1317,7 +1590,6 @@ export function stepCombat(rt: CombatRuntime, dt: number): void {
       if (asChanged) recomputeAttackSpeed(u, rt.overtime);
       addTitanStack(u, rt.overtime);
 
-      // 원거리 투사체 연출
       if (!rt.silent && u.range >= 2) {
         const def = getChampionDef(u.defId);
         rt.projectiles.push({
@@ -1340,17 +1612,14 @@ export function stepCombat(rt: CombatRuntime, dt: number): void {
 
       dealDamage(rt, u, target, u.ad, "physical", true, false);
 
-      // 크라켄의 분노: 3타마다 심해 파동 추가 마법 피해
       if (u.hasKrakens && u.attackCount % 3 === 0 && target.alive) {
         dealDamage(rt, u, target, 95 + Math.round(u.ap * 0.45), "magic", false, true);
       }
 
-      // 덤불 조끼 반사 피해
       if (target.alive && target.hasBramble && hexDistance(u, target) <= 1) {
         dealDamage(rt, target, u, 85, "magic", false, true);
       }
 
-      // 재주꾼(Trickshot) 시너지 기본 공격 도탄
       if (u.traitsEn.has("Trickshot") && mods.trickshotBounces > 0) {
         const bounceTargets = rt.internalUnits
           .filter((e) => e.alive && e.team !== u.team && e.uid !== target.uid)
@@ -1363,7 +1632,6 @@ export function stepCombat(rt: CombatRuntime, dt: number): void {
   }
 }
 
-/** AI 대 AI 백그라운드 전투를 동일 물리/시너지 엔진으로 초고속(2ms 내) 시뮬레이션 */
 export function simulateHeadlessCombat(
   teamAUnits: OwnedUnit[],
   teamBUnits: OwnedUnit[],

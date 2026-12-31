@@ -3,7 +3,7 @@ import { useGameStore } from "@/store/gameStore";
 import { ALL_GALAXIES, getGalaxyDef } from "@/game/augmentsAndGalaxies";
 import { getChampionDef } from "@/game/champions";
 import { getItemDef } from "@/game/items";
-import { getItemImageUrl, getUnitImageUrl } from "@/game/assets";
+import { getAugmentImageUrl, getItemImageUrl, getUnitImageUrl } from "@/game/assets";
 import type { UnitCost } from "@/game/types";
 
 const COST_COLOR: Record<UnitCost, string> = {
@@ -276,37 +276,58 @@ export const Overlays: React.FC = () => {
                   <div
                     style={{
                       display: "flex",
-                      justifyContent: "space-between",
                       alignItems: "center",
-                      marginBottom: 8,
+                      gap: 12,
+                      marginBottom: 10,
                     }}
                   >
-                    <span
+                    <img
+                      src={getAugmentImageUrl(aug.id)}
+                      alt={aug.nameKo}
                       style={{
-                        fontSize: 11,
-                        fontWeight: 800,
-                        color:
+                        width: 52,
+                        height: 52,
+                        minWidth: 52,
+                        borderRadius: 10,
+                        objectFit: "cover",
+                        background: "#090d16",
+                        border: `2px solid ${
                           aug.tier === "prismatic"
                             ? "#f0abfc"
                             : aug.tier === "gold"
                               ? "#fde047"
-                              : "#cbd5e1",
+                              : "#cbd5e1"
+                        }`,
                       }}
-                    >
-                      {aug.tier.toUpperCase()} AUGMENT
-                    </span>
+                    />
+                    <div style={{ flex: 1, minWidth: 0 }}>
+                      <div
+                        style={{
+                          fontSize: 10.5,
+                          fontWeight: 800,
+                          color:
+                            aug.tier === "prismatic"
+                              ? "#f0abfc"
+                              : aug.tier === "gold"
+                                ? "#fde047"
+                                : "#cbd5e1",
+                        }}
+                      >
+                        {aug.tier.toUpperCase()} AUGMENT
+                      </div>
+                      <div style={{ fontSize: 16.5, fontWeight: 900, color: "#ffffff", marginTop: 2 }}>
+                        {aug.nameKo}
+                      </div>
+                    </div>
                     {aug.grantedEmblemId && (
                       <img
                         src={getItemImageUrl(aug.grantedEmblemId)}
                         alt=""
-                        style={{ width: 28, height: 28, borderRadius: 6 }}
+                        style={{ width: 26, height: 26, borderRadius: 6 }}
                       />
                     )}
                   </div>
-                  <div style={{ fontSize: 17, fontWeight: 900, color: "#ffffff", marginBottom: 8 }}>
-                    {aug.nameKo}
-                  </div>
-                  <div style={{ fontSize: 12.5, color: "#cbd5e1", lineHeight: 1.5 }}>
+                  <div style={{ fontSize: 12.5, color: "#cbd5e1", lineHeight: 1.55 }}>
                     {aug.descKo}
                   </div>
                 </div>

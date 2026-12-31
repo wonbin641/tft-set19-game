@@ -2,7 +2,7 @@ import React, { useMemo, useState } from "react";
 import { useGameStore } from "@/store/gameStore";
 import { evaluateBoardTraits } from "@/game/traits";
 import { getAugmentDef } from "@/game/augmentsAndGalaxies";
-import { getTraitImageUrl } from "@/game/assets";
+import { getAugmentImageUrl, getTraitImageUrl } from "@/game/assets";
 import type { ActiveTraitSummary } from "@/game/types";
 
 export const TraitSidebar: React.FC = () => {
@@ -68,6 +68,9 @@ export const TraitSidebar: React.FC = () => {
                 key={augId}
                 title={def?.descKo}
                 style={{
+                  display: "flex",
+                  alignItems: "center",
+                  gap: 6,
                   fontSize: 11,
                   padding: "3px 6px",
                   borderRadius: 5,
@@ -77,7 +80,14 @@ export const TraitSidebar: React.FC = () => {
                   fontWeight: 700,
                 }}
               >
-                ✦ {def?.nameKo ?? augId}
+                <img
+                  src={getAugmentImageUrl(augId)}
+                  alt=""
+                  style={{ width: 18, height: 18, borderRadius: 4, objectFit: "cover" }}
+                />
+                <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+                  {def?.nameKo ?? augId}
+                </span>
               </div>
             );
           })}

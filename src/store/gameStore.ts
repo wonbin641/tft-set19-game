@@ -35,10 +35,13 @@ import {
 } from "@/game/items";
 import {
   ALL_GALAXIES,
+  evaluateAugmentCombatRules,
   getAugmentDef,
   getGalaxyDef,
+  parseAugmentGrantFromDesc,
   rollAugmentChoices,
 } from "@/game/augmentsAndGalaxies";
+import { spawnAuthenticPveWave } from "@/game/monsters";
 import {
   autoPositionBoardUnits,
   getMetaCompBySlug,
@@ -46,7 +49,6 @@ import {
   META_COMPS,
 } from "@/game/metaComps";
 import {
-  buildPveEnemyUnits,
   type CombatRuntime,
   createCombatRuntime,
   simulateHeadlessCombat,
@@ -98,6 +100,17 @@ export function getXpRequired(level: number): number {
   return XP_TO_NEXT_LEVEL[level] ?? 999;
 }
 
+export function getPlayerMaxInterest(player: PlayerState): number {
+  let cap = 5;
+  for (const augId of player.augments) {
+    const aug = getAugmentDef(augId);
+    if (aug) {
+      cap += parseAugmentGrantFromDesc(aug).maxInterestCapBonus;
+    }
+  }
+  return cap;
+}
+
 export function getMaxTeamSize(player: PlayerState): number {
   let bonus = 0;
   for (const itemId of player.itemBench) {
@@ -112,8 +125,10 @@ export function getMaxTeamSize(player: PlayerState): number {
   }
   for (const augId of player.augments) {
     const aug = getAugmentDef(augId);
-    if (aug?.effectKind === "team_size" || aug?.effectKind === "trait_crown") {
-      if (aug.nameKo.includes("왕관") || aug.effectKind === "team_size") {
+    if (aug) {
+      const parsed = parseAugmentGrantFromDesc(aug);
+      bonus += parsed.teamSizeDelta;
+      if (parsed.teamSizeDelta === 0 && aug.effectKind === "trait_crown" && aug.nameKo.includes("왕관")) {
         bonus += 1;
       }
     }
@@ -408,7 +423,7 @@ function addXpToPlayer(player: PlayerState, amount: number, playSound = false) {
   if (player.level >= 10) player.xp = 0;
 }
 
-/** 증강 선택 즉시 보상 지급 */
+/** 증강 선택 즉시: 공식 한국어 설명문에서 파싱한 정확한 아이템·챔피언·골드·XP·리롤·체력 지급! */
 function applyAugmentImmediateReward(
   player: PlayerState,
   aug: AugmentDef,
@@ -416,75 +431,57 @@ function applyAugmentImmediateReward(
   playSound: boolean,
 ) {
   player.augments.push(aug.id);
+  const parsed = parseAugmentGrantFromDesc(aug);
 
-  switch (aug.effectKind) {
-    case "econ_gold": {
-      const g = aug.tier === "prismatic" ? 28 : aug.tier === "gold" ? 18 : 10;
-      player.gold += g;
-      break;
-    }
-    case "econ_xp": {
-      const xp = aug.tier === "prismatic" ? 24 : aug.tier === "gold" ? 14 : 8;
-      player.gold += 4;
-      addXpToPlayer(player, xp, playSound);
-      break;
-    }
-    case "free_rerolls": {
-      const r = aug.tier === "prismatic" ? 14 : aug.tier === "gold" ? 9 : 5;
-      player.freeRerolls += r;
-      player.gold += 3;
-      break;
-    }
-    case "trait_crown":
-    case "prismatic_tour": {
-      if (aug.grantedEmblemId) pushItemToBench(player, aug.grantedEmblemId);
-      player.gold += aug.tier === "prismatic" ? 6 : 4;
-      if (aug.grantedTraitEn) {
-        const matchChamp = getAllChampions().find(
-          (c) => c.traitsEn.includes(aug.grantedTraitEn!) && c.cost <= 3 && (pool[c.id] ?? 0) > 0,
-        );
-        if (matchChamp) {
-          pool[matchChamp.id] -= 1;
-          grantUnitToPlayer(player, matchChamp.id, 1, playSound);
-        }
-      }
-      break;
-    }
-    case "radiant_grant": {
-      const rad = randomPick(getRadiantItems());
-      if (rad) pushItemToBench(player, rad.id);
-      pushItemToBench(player, MAGNETIC_REMOVER_ID);
-      break;
-    }
-    case "artifact_grant": {
-      const art = randomPick(getArtifactItems());
-      if (art) pushItemToBench(player, art.id);
-      player.gold += 4;
-      break;
-    }
-    case "item_grant": {
-      const cnt = aug.tier === "prismatic" ? 3 : aug.tier === "gold" ? 2 : 1;
-      const comps = getComponentItems(false);
-      for (let i = 0; i < cnt; i++) {
-        pushItemToBench(player, randomPick(comps).id);
-      }
-      pushItemToBench(player, REFORGER_ID);
-      break;
-    }
-    case "team_size": {
-      player.gold += 5;
-      break;
-    }
-    case "tactician_heal": {
-      player.hp = Math.min(130, player.hp + 20);
-      player.maxHp = Math.max(player.maxHp, player.hp);
-      player.gold += 6;
-      break;
-    }
-    case "combat_stats":
-    default: {
-      player.gold += aug.tier === "prismatic" ? 4 : 2;
-      break;
+  if (parsed.gold > 0) player.gold += parsed.gold;
+  if (parsed.freeRerolls > 0) player.freeRerolls += parsed.freeRerolls;
+  if (parsed.xp > 0) addXpToPlayer(player, parsed.xp, playSound);
+  if (parsed.tacticianHeal > 0) {
+    player.hp = Math.min(135, player.hp + parsed.tacticianHeal);
+    player.maxHp = Math.max(player.maxHp, player.hp);
+  }
+
+  // 명시된 특정 아이템 지급 (예: 비전 마법사 상징, 보석 건틀릿, 마법공학 총검 등)
+  for (const itemId of parsed.specificItemIds) {
+    pushItemToBench(player, itemId);
+  }
+  if (aug.grantedEmblemId && !parsed.specificItemIds.includes(aug.grantedEmblemId)) {
+    pushItemToBench(player, aug.grantedEmblemId);
+  }
+
+  // 무작위 아이템 지급
+  const comps = getComponentItems(false);
+  for (let i = 0; i < parsed.randomComponentCount; i++) {
+    pushItemToBench(player, randomPick(comps).id);
+  }
+  for (let i = 0; i < parsed.randomCompletedCount; i++) {
+    pushItemToBench(player, randomPick(getCompletedCraftableItems()).id);
+  }
+  for (let i = 0; i < parsed.randomArtifactCount; i++) {
+    pushItemToBench(player, randomPick(getArtifactItems()).id);
+  }
+  for (let i = 0; i < parsed.randomRadiantCount; i++) {
+    pushItemToBench(player, randomPick(getRadiantItems()).id);
+  }
+  for (let i = 0; i < parsed.randomEmblemCount; i++) {
+    pushItemToBench(player, randomPick(getEmblemItems()).id);
+  }
+
+  // 명시된 특정 챔피언 지급 (예: 스웨인, 직스, 카이사, 이블린 등)
+  for (const unitId of parsed.specificUnitIds) {
+    if ((pool[unitId] ?? 0) > 0) pool[unitId] -= 1;
+    grantUnitToPlayer(player, unitId, 1, playSound);
+  }
+
+  // 무작위 코스트별 챔피언 지급
+  for (const req of parsed.randomUnitByCost) {
+    const candidates = getChampionsByCost(req.cost);
+    if (candidates.length === 0) continue;
+    for (let k = 0; k < req.count; k++) {
+      const ch = randomPick(candidates);
+      const dec = req.star === 2 ? 3 : 1;
+      pool[ch.id] = Math.max(0, (pool[ch.id] ?? dec) - dec);
+      grantUnitToPlayer(player, ch.id, req.star, playSound);
     }
   }
 }
@@ -750,23 +747,68 @@ function runAiBotPlanningTurn(
   bot.itemBench = [...consumables, ...componentsOnly].slice(0, MAX_ITEM_BENCH);
 }
 
-/** 라운드 종료 후 이자 + 기본 골드 + 연승/연패 골드 + 패시브 XP 정산 */
+/** 라운드 종료 후 이자(부익부/헤지펀드 반영) + 기본 골드 + 연승/연패 골드 + 증강 라운드 효과 정산 */
 function grantEndOfRoundEconomy(
   player: PlayerState,
   stage: number,
   round: number,
   isFirstRoundOfStage: boolean,
   galaxyId: string,
+  pool?: Record<string, number>,
 ) {
   if (player.eliminatedRank !== null) return;
 
-  const interest = Math.min(5, Math.floor(Math.max(0, player.gold) / 10));
+  const maxInterest = getPlayerMaxInterest(player);
+  const interest = Math.min(maxInterest, Math.floor(Math.max(0, player.gold) / 10));
   const baseGold = stage === 1 ? (round === 2 ? 2 : round === 3 ? 3 : 4) : stage === 2 && round === 1 ? 4 : 5;
   const absStreak = Math.abs(player.streak);
   const streakGold = absStreak >= 6 ? 3 : absStreak >= 5 ? 2 : absStreak >= 2 ? 1 : 0;
 
   player.gold += baseGold + interest + streakGold;
   addXpToPlayer(player, 2, player.isHuman);
+
+  // 보유 증강의 라운드 종료 고유 효과 적용 (교환의 장, 작은 거인, 맑은 정신, 판도라의 아이템/대기석)
+  const benchUnitsCount = player.units.filter((u) => u.benchSlot !== null).length;
+  for (const augId of player.augments) {
+    const aug = getAugmentDef(augId);
+    if (!aug) continue;
+    const parsed = parseAugmentGrantFromDesc(aug);
+    if (parsed.roundFreeRerolls > 0) player.freeRerolls += parsed.roundFreeRerolls;
+    if (parsed.roundGold > 0) player.gold += parsed.roundGold;
+    if (parsed.roundHeal > 0) {
+      player.hp = Math.min(135, player.hp + parsed.roundHeal);
+      player.maxHp = Math.max(player.maxHp, player.hp);
+    }
+    if (parsed.roundXpIfEmptyBench > 0 && benchUnitsCount === 0) {
+      addXpToPlayer(player, parsed.roundXpIfEmptyBench, player.isHuman);
+    }
+    if (parsed.pandoraItems) {
+      player.itemBench = player.itemBench.map((oldId) => {
+        if (oldId === MAGNETIC_REMOVER_ID || oldId === REFORGER_ID) return oldId;
+        const def = getItemDef(oldId);
+        if (def?.category === "component") return randomPick(getComponentItems(false)).id;
+        if (def?.category === "emblem") return randomPick(getEmblemItems()).id;
+        if (def?.category === "artifact") return randomPick(getArtifactItems()).id;
+        if (def?.category === "radiant") return randomPick(getRadiantItems()).id;
+        if (def?.category === "item") return randomPick(getCompletedCraftableItems()).id;
+        return oldId;
+      });
+    }
+    if (parsed.pandoraBench && pool) {
+      for (const u of player.units) {
+        if (u.benchSlot !== null && u.benchSlot >= 6) {
+          const oldDef = getChampionDef(u.defId);
+          if (oldDef) {
+            const candidates = getChampionsByCost(oldDef.cost);
+            if (candidates.length > 0) {
+              u.defId = randomPick(candidates).id;
+            }
+          }
+        }
+      }
+      resolveStarUpsForPlayer(player, player.isHuman);
+    }
+  }
 
   if (isFirstRoundOfStage) {
     if (galaxyId === "galaxy-gold-subscription") {
@@ -1152,6 +1194,17 @@ export const useGameStore = create<GameStoreState>((set, get) => {
         return;
       }
 
+      // 황금/프리즘 티켓 증강: 확률적 무료 새로고침 환급!
+      let ticketChance = 0;
+      for (const augId of human.augments) {
+        const aug = getAugmentDef(augId);
+        if (aug) ticketChance = Math.max(ticketChance, parseAugmentGrantFromDesc(aug).ticketFreeRollChance);
+      }
+      if (ticketChance > 0 && Math.random() < ticketChance) {
+        human.freeRerolls += 1;
+        pushToast("🎟️ 티켓 증강 발동! 무료 새로고침 +1 획득!", "purple");
+      }
+
       const pool = { ...s.pool };
       const shop = rollHumanShop(human.level, pool, s.shop);
       sfx.reroll();
@@ -1179,7 +1232,12 @@ export const useGameStore = create<GameStoreState>((set, get) => {
       }
       const prevLevel = human.level;
       human.gold -= cost;
-      addXpToPlayer(human, 4, true);
+      let bonusXp = 0;
+      for (const augId of human.augments) {
+        const aug = getAugmentDef(augId);
+        if (aug) bonusXp += parseAugmentGrantFromDesc(aug).xpPerBuyBonus;
+      }
+      addXpToPlayer(human, 4 + bonusXp, true);
       set({ players });
       if (human.level > prevLevel) {
         pushToast(`레벨 ${human.level} 달성! 최대 배치 인원이 증가했습니다.`, "cyan");
@@ -1664,30 +1722,18 @@ export const useGameStore = create<GameStoreState>((set, get) => {
       const allyBoard = human.units.filter((u) => u.boardPos !== null);
 
       if (rk === "pve") {
-        const pveEnemies = buildPveEnemyUnits(
+        const wave = spawnAuthenticPveWave(
           s.stage,
           s.round,
           s.galaxyId === "galaxy-scuttle-party",
         );
-        const enemyTitle =
-          s.galaxyId === "galaxy-scuttle-party"
-            ? "보물 바위 게 파티"
-            : s.stage === 1
-              ? `미니언 웨이브 (1-${s.round})`
-              : s.stage === 2
-                ? "고대 바위거북 (2-7)"
-                : s.stage === 3
-                  ? "어스름 늑대 무리 (3-7)"
-                  : s.stage === 4
-                    ? "칼날부리 무리 (4-7)"
-                    : "공허의 내셔 남작 보스";
 
         const rt = createCombatRuntime({
           allyBoardUnits: allyBoard,
-          enemyBoardUnits: pveEnemies,
+          enemyBoardUnits: wave.units,
           allyAugments: human.augments,
           opponentId: "pve",
-          opponentName: enemyTitle,
+          opponentName: wave.titleKo,
           stage: s.stage,
           isPve: true,
         });
@@ -1876,18 +1922,21 @@ export const useGameStore = create<GameStoreState>((set, get) => {
             if (opp) opp.hp = Math.max(0, opp.hp - baseStageDmg);
           }
 
-          // 일류 비트 골드 드롭 & HEARTSTEEL 하트 적립
+          // 일류 비트 골드 드롭, 전리품 증강 & HEARTSTEEL 하트 적립
           const allyKills = rt.internalUnits
             .filter((u) => u.team === "ally")
             .reduce((acc, u) => acc + u.kills, 0);
-          if (rt.allyMods.illbeatsGoldChance > 0 && allyKills > 0) {
+          const totalKillGoldChance =
+            rt.allyMods.illbeatsGoldChance +
+            evaluateAugmentCombatRules(human.augments).killGoldChance;
+          if (totalKillGoldChance > 0 && allyKills > 0) {
             let bonusG = 0;
             for (let k = 0; k < allyKills; k++) {
-              if (Math.random() < rt.allyMods.illbeatsGoldChance) bonusG++;
+              if (Math.random() < totalKillGoldChance) bonusG++;
             }
             if (bonusG > 0) {
-              human.gold += Math.min(3, bonusG);
-              pushToast(`일류 비트 처치 보너스 +${Math.min(3, bonusG)} 골드!`, "gold");
+              human.gold += Math.min(4, bonusG);
+              pushToast(`전투 전리품 처치 보너스 +${Math.min(4, bonusG)} 골드!`, "gold");
             }
           }
           if (rt.allyMods.heartsteelMultiplier > 0) {
@@ -2033,7 +2082,7 @@ export const useGameStore = create<GameStoreState>((set, get) => {
 
         // 라운드 종료 이자·골드·XP 정산
         for (const p of players) {
-          grantEndOfRoundEconomy(p, s.stage, s.round, isFirstOfStage, s.galaxyId);
+          grantEndOfRoundEconomy(p, s.stage, s.round, isFirstOfStage, s.galaxyId, pool);
         }
 
         // AI 봇 다음 라운드 준비 운영

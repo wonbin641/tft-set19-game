@@ -1,0 +1,4114 @@
+{
+  "da_19_aimhigh": {
+    "id": "da_19_aimhigh",
+    "nameEn": "Aim High",
+    "nameKo": "높은 곳을 향해",
+    "descKo": "고유 5단계 해금 챔피언을 최초 2회 구매할 때, 해당 챔피언의 추천 아이템 1개와 7골드를 획득합니다.",
+    "effects": {
+      "Gold": 7,
+      "NumTimes": 2
+    },
+    "icon": "./assets/augments/da_19_aimhigh.png"
+  },
+  "da_armorstand": {
+    "id": "da_armorstand",
+    "nameEn": "Armor Stand",
+    "nameKo": "갑옷 받침대",
+    "descKo": "도적의 장갑을 장착한 훈련 봇을 획득합니다. 항상 탱커 아이템이 나옵니다.",
+    "effects": {},
+    "icon": "./assets/augments/da_armorstand.png"
+  },
+  "da_armedandgenerous": {
+    "id": "da_armedandgenerous",
+    "nameEn": "Armed and Generous",
+    "nameKo": "무장한 관대함",
+    "descKo": "마법공학 총검 1개를 획득합니다. 이제 마법공학 총검의 아군 체력 회복 효과가 두 번째 대상에게 75% 효율로 적용됩니다.",
+    "effects": {
+      "EffectivenessMultiplier": 0.75,
+      "LowestHealthAllies": 2
+    },
+    "icon": "./assets/augments/da_armedandgenerous.png"
+  },
+  "da_arcaneviktory": {
+    "id": "da_arcaneviktory",
+    "nameEn": "Arcane Viktor-y",
+    "nameKo": "아케인 빅토르이!",
+    "descKo": "전투 시작 8초 후, 적 팀을 1.5초 동안 기절시킵니다. 전투 시작 18초 후 이 효과를 반복합니다. 2024 전략적 팀 전투 마카오 오픈",
+    "effects": {
+      "InitialStunDelayInSeconds": 8,
+      "RepeatStunDelayInSeconds": 18,
+      "StunDuration": 1.5
+    },
+    "icon": "./assets/augments/da_arcaneviktory.png"
+  },
+  "da_advancedloan": {
+    "id": "da_advancedloan",
+    "nameEn": "Advanced Loan",
+    "nameKo": "대출 선지급",
+    "descKo": "24골드를 획득합니다. 다음 증강이 한 등급 낮아집니다.",
+    "effects": {
+      "GoldInstantBasic": 24,
+      "GoldInstantPlus": 33
+    },
+    "icon": "./assets/augments/da_advancedloan.png"
+  },
+  "da_allthatshimmers": {
+    "id": "da_allthatshimmers",
+    "nameEn": "All That Shimmers",
+    "nameKo": "반짝이는 것들",
+    "descKo": "골드를 생성하는 유물 아이템 중 1개를 선택합니다. 자석 제거기 1개를 획득합니다.",
+    "effects": {},
+    "icon": "./assets/augments/da_allthatshimmers.png"
+  },
+  "da_fourfourtime": {
+    "id": "da_fourfourtime",
+    "nameEn": "4/4 Time",
+    "nameKo": "4/4박자",
+    "descKo": "즉시 4골드, 플레이어 체력 4, 새로고침 4회를 얻고 4라운드 후 무작위 4단계 챔피언 1명을 획득합니다.",
+    "effects": {
+      "ChampionCost": 4,
+      "Delay": 4,
+      "Gold": 4,
+      "Health": 4,
+      "Rerolls": 4
+    },
+    "icon": "./assets/augments/da_fourfourtime.png"
+  },
+  "da_19_arcanistcrown": {
+    "id": "da_19_arcanistcrown",
+    "nameEn": "Arcanist Crown",
+    "nameKo": "비전 마법사 왕관",
+    "descKo": "비전 마법사 상징, 보석 건틀릿, 스웨인, 직스를 획득합니다.",
+    "effects": {},
+    "icon": "./assets/augments/da_19_arcanistcrown.png"
+  },
+  "da_threefourtime": {
+    "id": "da_threefourtime",
+    "nameEn": "3/4 Time",
+    "nameKo": "3/4박자",
+    "descKo": "즉시 3골드, 플레이어 체력 3, 새로고침 3회를 얻고 4라운드 후 무작위 3단계 챔피언 1명을 획득합니다.",
+    "effects": {
+      "ChampionCost": 3,
+      "Delay": 4,
+      "Gold": 3,
+      "Health": 3,
+      "Rerolls": 3
+    },
+    "icon": "./assets/augments/da_threefourtime.png"
+  },
+  "da_ascension": {
+    "id": "da_ascension",
+    "nameEn": "Ascension",
+    "nameKo": "초월",
+    "descKo": "전투 시작 12초 후, 아군이 피해 증폭을 35% 얻습니다.",
+    "effects": {
+      "ActivationDelay": 12,
+      "DamageAmp": 0.35
+    },
+    "icon": "./assets/augments/da_ascension.png"
+  },
+  "da_19_hundredpercentchanceofslay": {
+    "id": "da_19_hundredpercentchanceofslay",
+    "nameEn": "100% Chance of Slay",
+    "nameKo": "무대를 장악할 확률 100%",
+    "descKo": "카이사와 이블린을 획득합니다. 가장 강한 아군 카이사가 기본 공격 시 카이사와 가장 강한 아군 이블린이 치명타 확률을 3% 얻습니다. 100%일 때, 이블린은 체력이 12% 아래인 적을 처형합니다.",
+    "effects": {
+      "CritPerAttack": 0.03,
+      "ExecuteThreshold": 0.12
+    },
+    "icon": "./assets/augments/da_19_hundredpercentchanceofslay.png"
+  },
+  "da_19_arcanistcirclet": {
+    "id": "da_19_arcanistcirclet",
+    "nameEn": "Arcanist Circlet",
+    "nameKo": "비전 마법사 머리띠",
+    "descKo": "비전 마법사 상징, 여신의 눈물, 스웨인, 카서스를 획득합니다.",
+    "effects": {},
+    "icon": "./assets/augments/da_19_arcanistcirclet.png"
+  },
+  "da_allthatshimmers+": {
+    "id": "da_allthatshimmers+",
+    "nameEn": "All That Shimmers+",
+    "nameKo": "반짝이는 것들+",
+    "descKo": "골드를 생성하는 유물 아이템 중 1개를 선택합니다. 자석 제거기 1개와 4골드를 획득합니다.",
+    "effects": {
+      "NumCoins": 4
+    },
+    "icon": "./assets/augments/da_allthatshimmers_.png"
+  },
+  "da_advancedloanplus": {
+    "id": "da_advancedloanplus",
+    "nameEn": "Advanced Loan+",
+    "nameKo": "대출 선지급+",
+    "descKo": "33골드를 획득합니다. 다음 증강이 한 등급 낮아집니다.",
+    "effects": {
+      "GoldInstantBasic": 24,
+      "GoldInstantPlus": 33
+    },
+    "icon": "./assets/augments/da_advancedloanplus.png"
+  },
+  "da_backupbows": {
+    "id": "da_backupbows",
+    "nameEn": "Backup Bows",
+    "nameKo": "예비 활",
+    "descKo": "곡궁 1개를 획득합니다. 아군 챔피언이 1000회 기본 공격한 후 2개 더 획득합니다.",
+    "effects": {
+      "AttackCount": 1000,
+      "GenericCalc1": 1000,
+      "NumBows": 2
+    },
+    "icon": "./assets/augments/da_backupbows.png"
+  },
+  "da_olaf19_heroaugment": {
+    "id": "da_olaf19_heroaugment",
+    "nameEn": "Axe Crescendo",
+    "nameKo": "도끼 크레센도",
+    "descKo": "올라프를 획득합니다. 가장 강한 아군 올라프가 공격력 원거리 딜러로 변하며 사용할 때마다 강화되는 단일 대상 스킬을 얻습니다.",
+    "effects": {},
+    "icon": "./assets/augments/da_olaf19_heroaugment.png"
+  },
+  "da_bandofthievesii": {
+    "id": "da_bandofthievesii",
+    "nameEn": "Band of Thieves II",
+    "nameKo": "도둑 무리 II",
+    "descKo": "도적의 장갑 2개를 획득합니다. 플레이어 대상 전투 5회 후 1개 더 획득합니다.",
+    "effects": {
+      "AmountOfGlovesAtStart": 1,
+      "AmountOfGlovesAtStartII": 2,
+      "AmountOfGlovesAtStartII+": 2,
+      "AmountOfGlovesAtStartII++": 2,
+      "CombatsUntilNextReward": 0,
+      "CombatsUntilNextRewardII": 5,
+      "CombatsUntilNextRewardII+": 5,
+      "CombatsUntilNextRewardII++": 3
+    },
+    "icon": "./assets/augments/da_bandofthievesii.png"
+  },
+  "da_bandofthievesiiplus": {
+    "id": "da_bandofthievesiiplus",
+    "nameEn": "Band of Thieves II+",
+    "nameKo": "도둑 무리 II+",
+    "descKo": "도적의 장갑 2개를 획득합니다. 플레이어 대상 전투 5회 후 1개 더 획득합니다.",
+    "effects": {
+      "AmountOfGlovesAtStart": 1,
+      "AmountOfGlovesAtStartII": 2,
+      "AmountOfGlovesAtStartII+": 2,
+      "AmountOfGlovesAtStartII++": 2,
+      "CombatsUntilNextReward": 0,
+      "CombatsUntilNextRewardII": 5,
+      "CombatsUntilNextRewardII+": 5,
+      "CombatsUntilNextRewardII++": 3
+    },
+    "icon": "./assets/augments/da_bandofthievesiiplus.png"
+  },
+  "da_backlineblueprint": {
+    "id": "da_backlineblueprint",
+    "nameEn": "Backline Blueprint",
+    "nameKo": "후방 설계도",
+    "descKo": "3단계 비탱커 챔피언 및 해당 챔피언의 직업 특성과 동일한 상징을 획득합니다.",
+    "effects": {},
+    "icon": "./assets/augments/da_backlineblueprint.png"
+  },
+  "da_bandofthieves": {
+    "id": "da_bandofthieves",
+    "nameEn": "Band of Thieves",
+    "nameKo": "도둑 무리",
+    "descKo": "도적의 장갑 1개를 획득합니다.",
+    "effects": {
+      "AmountOfGlovesAtStart": 1,
+      "AmountOfGlovesAtStartII": 2,
+      "AmountOfGlovesAtStartII+": 2,
+      "AmountOfGlovesAtStartII++": 2,
+      "CombatsUntilNextReward": 0,
+      "CombatsUntilNextRewardII": 5,
+      "CombatsUntilNextRewardII+": 5,
+      "CombatsUntilNextRewardII++": 3
+    },
+    "icon": "./assets/augments/da_bandofthieves.png"
+  },
+  "da_battleofthebands": {
+    "id": "da_battleofthebands",
+    "nameEn": "Battle of the Bands",
+    "nameKo": "밴드 배틀",
+    "descKo": "활성화된 밴드가 2개 이상일 경우 아군이 공격력 및 주문력을 18% 얻습니다.",
+    "effects": {
+      "AttackDamageAndAbilityPower": 0.18,
+      "GenericCalc1": null,
+      "GenericCalc2": null,
+      "RequiredOrigins": 2
+    },
+    "icon": "./assets/augments/da_battleofthebands.png"
+  },
+  "da_baronslair": {
+    "id": "da_baronslair",
+    "nameEn": "Baron's Lair",
+    "nameKo": "남작의 소굴",
+    "descKo": "무작위 탱커 아이템 1개를 획득합니다. 전투 시작 8초 후, 아군이 전투가 끝날 때까지 매초 추가 공격력 및 주문력을 4% 얻습니다. 2025 전략적 팀 전투 파리 오픈",
+    "effects": {
+      "IntervalSeconds": 1,
+      "MagicDamageCalc1": 0,
+      "MagicDamageCalc2": 0,
+      "PhysicalDamageCalc1": 0,
+      "PhysicalDamageCalc2": 0,
+      "StartSeconds": 8,
+      "Stats": 0.04
+    },
+    "icon": "./assets/augments/da_baronslair.png"
+  },
+  "da_augmentedpower": {
+    "id": "da_augmentedpower",
+    "nameEn": "Augmented Power",
+    "nameKo": "증강된 힘",
+    "descKo": "다음 증강이 한 등급 높아집니다.",
+    "effects": {},
+    "icon": "./assets/augments/da_augmentedpower.png"
+  },
+  "da_beltoverflow": {
+    "id": "da_beltoverflow",
+    "nameEn": "Belt Overflow",
+    "nameKo": "넘치는 허리띠",
+    "descKo": "거인의 허리띠 4개를 획득합니다. 거인의 허리띠가 추가 체력을 +85 제공합니다.",
+    "effects": {
+      "BonusHealthPerBelt": 85,
+      "NumBelts": 4
+    },
+    "icon": "./assets/augments/da_beltoverflow.png"
+  },
+  "da_19_oceansongcirclet": {
+    "id": "da_19_oceansongcirclet",
+    "nameEn": "Beach Pop Circlet",
+    "nameKo": "비치 팝 머리띠",
+    "descKo": "비치 팝 상징, 연습용 장갑, 레넥톤을 획득합니다.",
+    "effects": {},
+    "icon": "./assets/augments/da_19_oceansongcirclet.png"
+  },
+  "da_19_oceansongcrown": {
+    "id": "da_19_oceansongcrown",
+    "nameEn": "Beach Pop Crown",
+    "nameKo": "비치 팝 왕관",
+    "descKo": "비치 팝 상징, 여신의 눈물, 신드라를 획득합니다.",
+    "effects": {},
+    "icon": "./assets/augments/da_19_oceansongcrown.png"
+  },
+  "da_bandofthievesiiplusplus": {
+    "id": "da_bandofthievesiiplusplus",
+    "nameEn": "Band of Thieves II++",
+    "nameKo": "도둑 무리 II++",
+    "descKo": "도적의 장갑 2개를 획득합니다. 플레이어 대상 전투 3회 후 1개 더 획득합니다.",
+    "effects": {
+      "AmountOfGlovesAtStart": 1,
+      "AmountOfGlovesAtStartII": 2,
+      "AmountOfGlovesAtStartII+": 2,
+      "AmountOfGlovesAtStartII++": 2,
+      "CombatsUntilNextReward": 0,
+      "CombatsUntilNextRewardII": 5,
+      "CombatsUntilNextRewardII+": 5,
+      "CombatsUntilNextRewardII++": 3
+    },
+    "icon": "./assets/augments/da_bandofthievesiiplusplus.png"
+  },
+  "da_beltsmith1": {
+    "id": "da_beltsmith1",
+    "nameEn": "Beltsmith",
+    "nameKo": "허리띠 제작자",
+    "descKo": "거인의 허리띠로 제작되는 무작위 완성 아이템 1개를 획득합니다.",
+    "effects": {
+      "ItemQuantity": 1
+    },
+    "icon": "./assets/augments/da_beltsmith1.png"
+  },
+  "da_beltsmith2": {
+    "id": "da_beltsmith2",
+    "nameEn": "Beltsmith II",
+    "nameKo": "허리띠 제작자 II",
+    "descKo": "즉시 거인의 허리띠로 제작되는 무작위 완성 아이템 1개를 획득하고 1라운드 후 1개 더 획득합니다.",
+    "effects": {
+      "Delay": 1,
+      "ItemQuantity": 1
+    },
+    "icon": "./assets/augments/da_beltsmith2.png"
+  },
+  "da_biggrabbag": {
+    "id": "da_biggrabbag",
+    "nameEn": "Big Grab Bag",
+    "nameKo": "큰 꾸러미",
+    "descKo": "무작위 조합 아이템 3개, 2골드, 재조합기 1개를 획득합니다.",
+    "effects": {
+      "Gold": 2
+    },
+    "icon": "./assets/augments/da_biggrabbag.png"
+  },
+  "da_elise19_heroaugment": {
+    "id": "da_elise19_heroaugment",
+    "nameEn": "Bite Marks",
+    "nameKo": "물린 자국",
+    "descKo": "엘리스를 획득합니다. 가장 강한 아군 엘리스가 주문력 암살자로 변하며 적 처치 시 체력이 낮은 적에게 다시 사용하는 깨물기 스킬을 얻습니다.",
+    "effects": {},
+    "icon": "./assets/augments/da_elise19_heroaugment.png"
+  },
+  "da_birthdaypresent": {
+    "id": "da_birthdaypresent",
+    "nameEn": "Birthday Present",
+    "nameKo": "생일 선물",
+    "descKo": "레벨 업할 때마다 2성 챔피언 1명과 1골드를 획득합니다. 획득하는 챔피언의 단계는 상점 레벨보다 4 낮습니다. (최대 5단계)",
+    "effects": {
+      "Gold": 1,
+      "LevelDiff": 4,
+      "MaxTier": 5
+    },
+    "icon": "./assets/augments/da_birthdaypresent.png"
+  },
+  "da_augment19_heartsteel_bigsolo": {
+    "id": "da_augment19_heartsteel_bigsolo",
+    "nameEn": "Big Solo",
+    "nameKo": "위대한 솔로",
+    "descKo": "아군 HEARTSTEEL 최애가 활성화된 모든 HEARTSTEEL 추가 효과를 150% 더 얻습니다. 세트, 케인, 이즈리얼을 획득합니다.",
+    "effects": {
+      "ActiveBonusPercentIncrease": 1.5,
+      "NumChampsToGive": 3
+    },
+    "icon": "./assets/augments/da_augment19_heartsteel_bigsolo.png"
+  },
+  "da_birthdayreunion": {
+    "id": "da_birthdayreunion",
+    "nameEn": "Birthday Reunion",
+    "nameKo": "생일 모임",
+    "descKo": "무작위 2단계 2성 챔피언 1명을 획득합니다. 6레벨에서 무작위 조합 아이템 1개를 획득합니다. 9레벨에서 무작위 5단계 2성 챔피언 1명을 획득합니다. 2024 먹물 우화 전략가의 왕관",
+    "effects": {
+      "ChampLevel": 2,
+      "FirstRewardShopTier": 2,
+      "LastRewardLevel": 9,
+      "LastRewardShopTier": 5,
+      "LowRewardLevel": 5,
+      "MiddleRewardLevel": 6
+    },
+    "icon": "./assets/augments/da_birthdayreunion.png"
+  },
+  "da_blindboxiiplus": {
+    "id": "da_blindboxiiplus",
+    "nameEn": "Blind Box II",
+    "nameKo": "무작위 상자 II",
+    "descKo": "무작위 프리즘 증강을 얻고 12골드를 잃습니다.",
+    "effects": {
+      "Gold_UpdateFilterIfThisChanges": 12
+    },
+    "icon": "./assets/augments/da_blindboxiiplus.png"
+  },
+  "da_blindboxii": {
+    "id": "da_blindboxii",
+    "nameEn": "Blind Box II",
+    "nameKo": "무작위 상자 II",
+    "descKo": "무작위 프리즘 증강을 얻고 12골드를 잃습니다.",
+    "effects": {
+      "Gold_UpdateFilterIfThisChanges": 12
+    },
+    "icon": "./assets/augments/da_blindboxii.png"
+  },
+  "da_bodyguardtraining": {
+    "id": "da_bodyguardtraining",
+    "nameEn": "Bodyguard Training",
+    "nameKo": "경호대 훈련",
+    "descKo": "아군이 방어력 및 마법 저항력을 15 얻습니다. 이 수치는 플레이어 레벨당 2 증가합니다. 2022 기계와 장치 챔피언십",
+    "effects": {
+      "ArmorBonus": 15,
+      "MRBonus": 15,
+      "PlayerLevelBonus": 2
+    },
+    "icon": "./assets/augments/da_bodyguardtraining.png"
+  },
+  "da_bonusgift": {
+    "id": "da_bonusgift",
+    "nameEn": "Bonus Gifts",
+    "nameKo": "추가 선물",
+    "descKo": "전리품 구를 열 때마다 35% 확률로 회색 전리품 구를 획득합니다. 회색 전리품 구 1개를 획득합니다. 몬스터가 떨어뜨리지 않은 전리품 구는 확률이 낮아집니다.",
+    "effects": {
+      "Chance": 0.35,
+      "MaxConsecutiveSuccessStage2": 2,
+      "MaxFails": 3,
+      "NonPVEChance": 0.18,
+      "StartingOrbs": 1
+    },
+    "icon": "./assets/augments/da_bonusgift.png"
+  },
+  "da_bonusgiftplus": {
+    "id": "da_bonusgiftplus",
+    "nameEn": "Bonus Gifts+",
+    "nameKo": "추가 선물+",
+    "descKo": "전리품 구를 열 때마다 35% 확률로 회색 전리품 구를 획득합니다. 회색 전리품 구 2개를 획득합니다. 몬스터가 떨어뜨리지 않은 전리품 구는 확률이 낮아집니다.",
+    "effects": {
+      "Chance": 0.35,
+      "MaxFails": 3,
+      "StartingOrbs": 2
+    },
+    "icon": "./assets/augments/da_bonusgiftplus.png"
+  },
+  "da_blindbox": {
+    "id": "da_blindbox",
+    "nameEn": "Blind Box",
+    "nameKo": "무작위 상자",
+    "descKo": "무작위 골드 증강을 얻고 14골드를 잃습니다.",
+    "effects": {
+      "Gold_UpdateFilterIfThisChanges": 14
+    },
+    "icon": "./assets/augments/da_blindbox.png"
+  },
+  "da_blindboxplusplus": {
+    "id": "da_blindboxplusplus",
+    "nameEn": "Blind Box",
+    "nameKo": "무작위 상자",
+    "descKo": "무작위 골드 증강을 얻고 14골드를 잃습니다.",
+    "effects": {
+      "Gold_UpdateFilterIfThisChanges": 14
+    },
+    "icon": "./assets/augments/da_blindboxplusplus.png"
+  },
+  "da_blindboxplus": {
+    "id": "da_blindboxplus",
+    "nameEn": "Blind Box",
+    "nameKo": "무작위 상자",
+    "descKo": "무작위 골드 증강을 얻고 14골드를 잃습니다.",
+    "effects": {
+      "Gold_UpdateFilterIfThisChanges": 14
+    },
+    "icon": "./assets/augments/da_blindboxplus.png"
+  },
+  "da_boosterpackplus": {
+    "id": "da_boosterpackplus",
+    "nameEn": "Booster Pack+",
+    "nameKo": "부스터 팩+",
+    "descKo": "총 18골드 가치의 무작위 챔피언을 획득합니다. (4단계 유닛 최소 1명 보장!)",
+    "effects": {
+      "CombinedChampsValueNormal": 12,
+      "CombinedChampsValuePlus": 18,
+      "CombinedChampsValuePlusPlus": 26,
+      "DelayBetweenCoinSpawns": 0.15,
+      "GodPackChance": 0.001,
+      "GuaranteedChampValueNormal": 3,
+      "GuaranteedChampValuePlus": 4,
+      "GuaranteedChampValuePlusPlus": 5,
+      "HolographicChanceNormal": 0.05,
+      "HolographicChancePlus": 0.05,
+      "HolographicChancePlusPlus": 0.05
+    },
+    "icon": "./assets/augments/da_boosterpackplus.png"
+  },
+  "da_boosterbox": {
+    "id": "da_boosterbox",
+    "nameEn": "Booster Box",
+    "nameKo": "부스터 박스",
+    "descKo": "즉시 및 다음 2번의 스테이지 시작 시 챔피언 팩을 획득합니다. (홀로그램 버전 최소 1개 보장!)",
+    "effects": {
+      "NumAdditionalStages": 2
+    },
+    "icon": "./assets/augments/da_boosterbox.png"
+  },
+  "da_boosterpackplusplus": {
+    "id": "da_boosterpackplusplus",
+    "nameEn": "Booster Pack++",
+    "nameKo": "부스터 팩++",
+    "descKo": "총 26골드 가치의 무작위 챔피언을 획득합니다. (5단계 유닛 최소 1명 보장!)",
+    "effects": {
+      "CombinedChampsValueNormal": 12,
+      "CombinedChampsValuePlus": 18,
+      "CombinedChampsValuePlusPlus": 26,
+      "DelayBetweenCoinSpawns": 0.15,
+      "GodPackChance": 0.001,
+      "GuaranteedChampValueNormal": 3,
+      "GuaranteedChampValuePlus": 4,
+      "GuaranteedChampValuePlusPlus": 5,
+      "HolographicChanceNormal": 0.05,
+      "HolographicChancePlus": 0.05,
+      "HolographicChancePlusPlus": 0.05
+    },
+    "icon": "./assets/augments/da_boosterpackplusplus.png"
+  },
+  "da_boxinglessons": {
+    "id": "da_boxinglessons",
+    "nameEn": "Boxing Lessons",
+    "nameKo": "권투 교습",
+    "descKo": "아군이 전방에서 전투를 시작하는 아군 하나당 체력을 30 얻습니다.",
+    "effects": {
+      "HealthIncreasePerFrontLiner": 30
+    },
+    "icon": "./assets/augments/da_boxinglessons.png"
+  },
+  "da_bulkshipping_i": {
+    "id": "da_bulkshipping_i",
+    "nameEn": "Bulk Shipping",
+    "nameKo": "Bulk Shipping",
+    "descKo": "",
+    "effects": {},
+    "icon": "./assets/augments/da_bulkshipping_i.svg"
+  },
+  "da_boosterpack": {
+    "id": "da_boosterpack",
+    "nameEn": "Booster Pack",
+    "nameKo": "부스터 팩",
+    "descKo": "총 12골드 가치의 무작위 챔피언을 획득합니다. (3단계 유닛 최소 1명 보장!)",
+    "effects": {
+      "CombinedChampsValueNormal": 12,
+      "CombinedChampsValuePlus": 18,
+      "CombinedChampsValuePlusPlus": 26,
+      "DelayBetweenCoinSpawns": 0.15,
+      "GodPackChance": 0.001,
+      "GuaranteedChampValueNormal": 3,
+      "GuaranteedChampValuePlus": 4,
+      "GuaranteedChampValuePlusPlus": 5,
+      "HolographicChanceNormal": 0.05,
+      "HolographicChancePlus": 0.05,
+      "HolographicChancePlusPlus": 0.05
+    },
+    "icon": "./assets/augments/da_boosterpack.png"
+  },
+  "da_bulkshipping_ii": {
+    "id": "da_bulkshipping_ii",
+    "nameEn": "Bulk Shipping II",
+    "nameKo": "Bulk Shipping II",
+    "descKo": "",
+    "effects": {},
+    "icon": "./assets/augments/da_bulkshipping_ii.svg"
+  },
+  "da_branchingout": {
+    "id": "da_branchingout",
+    "nameEn": "Branching Out",
+    "nameKo": "가지 뻗기",
+    "descKo": "무작위 상징 1개를 획득합니다.",
+    "effects": {},
+    "icon": "./assets/augments/da_branchingout.png"
+  },
+  "da_bulkshipping_iii": {
+    "id": "da_bulkshipping_iii",
+    "nameEn": "Bulk Shipping III",
+    "nameKo": "Bulk Shipping III",
+    "descKo": "",
+    "effects": {},
+    "icon": "./assets/augments/da_bulkshipping_iii.svg"
+  },
+  "da_branchingoutplus": {
+    "id": "da_branchingoutplus",
+    "nameEn": "Branching Out+",
+    "nameKo": "가지 뻗기+",
+    "descKo": "무작위 상징과 재조합기를 획득합니다.",
+    "effects": {},
+    "icon": "./assets/augments/da_branchingoutplus.png"
+  },
+  "da_bundleoshroomssilver": {
+    "id": "da_bundleoshroomssilver",
+    "nameEn": "Bundle o' Shrooms",
+    "nameKo": "Bundle o' Shrooms",
+    "descKo": "",
+    "effects": {},
+    "icon": "./assets/augments/da_bundleoshroomssilver.svg"
+  },
+  "da_buildabud": {
+    "id": "da_buildabud",
+    "nameEn": "Build A Bud",
+    "nameKo": "친구 만들기",
+    "descKo": "무작위 1단계 3성 챔피언 1명을 획득합니다. 9골드를 획득합니다.",
+    "effects": {
+      "ActorLevel": 3,
+      "NumGold": 9,
+      "UnitCost": 1
+    },
+    "icon": "./assets/augments/da_buildabud.png"
+  },
+  "da_buriedtreasuresiii": {
+    "id": "da_buriedtreasuresiii",
+    "nameEn": "Buried Treasures III",
+    "nameKo": "파묻힌 보물 III",
+    "descKo": "즉시 및 다음 6번의 라운드 시작 시 무작위 조합 아이템 1개를 획득합니다.",
+    "effects": {
+      "RoundsDuration": 6
+    },
+    "icon": "./assets/augments/da_buriedtreasuresiii.png"
+  },
+  "da_calltochaos": {
+    "id": "da_calltochaos",
+    "nameEn": "Call To Chaos",
+    "nameKo": "혼돈의 부름",
+    "descKo": "강력한 무작위 보상을 획득합니다.",
+    "effects": {
+      "Golem_AD": 0.2,
+      "Golem_AP": 0.5,
+      "Golem_AS": 0.2,
+      "Golem_Armor": 40,
+      "Golem_Range": 2,
+      "Golem_Resists": 40,
+      "NumGoldCoins": 58,
+      "NumRerollsReward": 40,
+      "NumXPReward": 64
+    },
+    "icon": "./assets/augments/da_calltochaos.png"
+  },
+  "da_capitalgainsi": {
+    "id": "da_capitalgainsi",
+    "nameEn": "Capital Gains",
+    "nameKo": "자본 이익",
+    "descKo": "획득하는 이자만큼 골드를 저장합니다. 3-3라운드에 저장된 골드의 100%를 획득합니다. 즉시 1골드를 획득합니다.",
+    "effects": {
+      "InterestRatio": 1,
+      "Round": 3,
+      "Stage": 3,
+      "StartingGold": 1
+    },
+    "icon": "./assets/augments/da_capitalgainsi.png"
+  },
+  "da_calculatedloss": {
+    "id": "da_calculatedloss",
+    "nameEn": "Calculated Loss",
+    "nameKo": "계산된 패배",
+    "descKo": "전투에서 패배한 후 2골드와 무료 상점 새로고침 1회를 획득합니다.",
+    "effects": {
+      "Gold": 2,
+      "NumFreeRerolls": 1
+    },
+    "icon": "./assets/augments/da_calculatedloss.png"
+  },
+  "da_calledshot": {
+    "id": "da_calledshot",
+    "nameEn": "Called Shot",
+    "nameKo": "결과 예측",
+    "descKo": "연승을 +4연승으로 설정합니다. 4골드를 획득합니다.",
+    "effects": {
+      "Gold": 4,
+      "WinStreakCount": 4
+    },
+    "icon": "./assets/augments/da_calledshot.png"
+  },
+  "da_capitalgainsii": {
+    "id": "da_capitalgainsii",
+    "nameEn": "Capital Gains II",
+    "nameKo": "자본 이익 II",
+    "descKo": "획득하는 이자만큼 골드를 저장합니다. 3-3라운드에 저장된 골드의 125%를 획득합니다. 즉시 3골드를 획득합니다.",
+    "effects": {
+      "InterestRatio": 1.25,
+      "Round": 3,
+      "Stage": 3,
+      "StartingGold": 3
+    },
+    "icon": "./assets/augments/da_capitalgainsii.png"
+  },
+  "da_caretakersally": {
+    "id": "da_caretakersally",
+    "nameEn": "Caretaker's Ally",
+    "nameKo": "수호자의 친구",
+    "descKo": "즉시 무작위 2단계 챔피언 1명을 획득합니다. 레벨 업할 때마다 동일한 챔피언을 1명 획득합니다.",
+    "effects": {},
+    "icon": "./assets/augments/da_caretakersally.png"
+  },
+  "da_caretakersfavor": {
+    "id": "da_caretakersfavor",
+    "nameEn": "Caretaker's Favor",
+    "nameKo": "수호자의 호의",
+    "descKo": "5, 6, 7, 8레벨에 도달하면 조합 아이템 모루를 획득합니다. 조합 아이템 모루는 4개의 선택지를 제시합니다.",
+    "effects": {},
+    "icon": "./assets/augments/da_caretakersfavor.png"
+  },
+  "da_bundleoshroomsgold": {
+    "id": "da_bundleoshroomsgold",
+    "nameEn": "Bundle o' Shrooms II",
+    "nameKo": "버섯 한 다발 II",
+    "descKo": "버섯 11개를 획득합니다. 각 버섯은 새로고침 1회, 경험치 2 또는 3의 전략가 체력을 제공합니다. 버섯은 낮은 확률로 거대해지며 두 배의 전리품을 제공합니다.",
+    "effects": {},
+    "icon": "./assets/augments/da_bundleoshroomsgold.png"
+  },
+  "da_carveapath": {
+    "id": "da_carveapath",
+    "nameEn": "Carve a Path",
+    "nameKo": "길을 내라",
+    "descKo": "B.F. 대검 1개를 획득합니다. 아군 챔피언이 65000의 물리 피해를 입히면 2개 더 획득합니다.",
+    "effects": {
+      "NumCompletionRewards": 2,
+      "NumInitialRewards": 1,
+      "PhysicalDamageCalc3": 0,
+      "PhysicalDamageUntilCompletion": 65000
+    },
+    "icon": "./assets/augments/da_carveapath.png"
+  },
+  "da_casterapprentice": {
+    "id": "da_casterapprentice",
+    "nameEn": "Caster Apprentice",
+    "nameKo": "마법사 수습생",
+    "descKo": "여신의 눈물을 획득합니다. 플레이어 대상 전투 3회 후 쓸데없이 큰 지팡이를 획득합니다.",
+    "effects": {
+      "NumberOfRoundsToWait": 3
+    },
+    "icon": "./assets/augments/da_casterapprentice.png"
+  },
+  "da_celestialblessingii": {
+    "id": "da_celestialblessingii",
+    "nameEn": "Celestial Blessing II",
+    "nameKo": "천상의 축복 II",
+    "descKo": "아군이 모든 피해 흡혈을 18% 얻습니다. 초과 회복량은 최대 400의 피해를 흡수하는 보호막으로 전환됩니다.",
+    "effects": {
+      "OmnivampI": 0.12,
+      "OmnivampII": 0.18,
+      "OmnivampIII": 0.25,
+      "ShieldMaxI": 200,
+      "ShieldMaxII": 400,
+      "ShieldMaxIII": 1000
+    },
+    "icon": "./assets/augments/da_celestialblessingii.png"
+  },
+  "da_celestialblessingi": {
+    "id": "da_celestialblessingi",
+    "nameEn": "Celestial Blessing",
+    "nameKo": "천상의 축복",
+    "descKo": "아군이 모든 피해 흡혈을 12% 얻습니다. 초과 회복량은 최대 200의 피해를 흡수하는 보호막으로 전환됩니다.",
+    "effects": {
+      "OmnivampI": 0.12,
+      "OmnivampII": 0.18,
+      "OmnivampIII": 0.25,
+      "ShieldMaxI": 200,
+      "ShieldMaxII": 400,
+      "ShieldMaxIII": 1000
+    },
+    "icon": "./assets/augments/da_celestialblessingi.png"
+  },
+  "da_celestialblessingiii": {
+    "id": "da_celestialblessingiii",
+    "nameEn": "Celestial Blessing III",
+    "nameKo": "천상의 축복 III",
+    "descKo": "아군이 모든 피해 흡혈을 25% 얻습니다. 초과 회복량은 최대 1000의 피해를 흡수하는 보호막으로 전환됩니다.",
+    "effects": {
+      "OmnivampI": 0.12,
+      "OmnivampII": 0.18,
+      "OmnivampIII": 0.25,
+      "ShieldMaxI": 200,
+      "ShieldMaxII": 400,
+      "ShieldMaxIII": 1000
+    },
+    "icon": "./assets/augments/da_celestialblessingiii.png"
+  },
+  "da_champdeliveryplus": {
+    "id": "da_champdeliveryplus",
+    "nameEn": "Champ Delivery+",
+    "nameKo": "챔피언 배달+",
+    "descKo": "3단계 챔피언 3명을 획득합니다. 6라운드 후 3명 더 획득합니다.",
+    "effects": {
+      "ChampCost": 3,
+      "Delay": 6,
+      "NumDelayedChamps": 3,
+      "NumInitialChamps": 3
+    },
+    "icon": "./assets/augments/da_champdeliveryplus.png"
+  },
+  "da_champdelivery": {
+    "id": "da_champdelivery",
+    "nameEn": "Champ Delivery",
+    "nameKo": "챔피언 배달",
+    "descKo": "2단계 챔피언 3명을 획득합니다. 6라운드 후 3명 더 획득합니다.",
+    "effects": {
+      "ChampCost": 2,
+      "Delay": 6,
+      "NumDelayedChamps": 3,
+      "NumInitialChamps": 3
+    },
+    "icon": "./assets/augments/da_champdelivery.png"
+  },
+  "da_champdeliveryplusplus": {
+    "id": "da_champdeliveryplusplus",
+    "nameEn": "Champ Delivery++",
+    "nameKo": "챔피언 배달++",
+    "descKo": "4단계 챔피언 3명을 획득합니다. 6라운드 후 3명 더 획득합니다.",
+    "effects": {
+      "ChampCost": 4,
+      "Delay": 6,
+      "NumDelayedChamps": 3,
+      "NumInitialChamps": 3
+    },
+    "icon": "./assets/augments/da_champdeliveryplusplus.png"
+  },
+  "da_championairdrop": {
+    "id": "da_championairdrop",
+    "nameEn": "Champion Airdrop",
+    "nameKo": "챔피언 공중 보급",
+    "descKo": "즉시 2단계 챔피언 3명을 획득하고 5라운드 후 3명 더 획득합니다. 각 공중 보급 이후 지연 라운드 및 챔피언 수가 1 증가합니다.",
+    "effects": {
+      "ChampionCost_TOOLTIPONLY": 2,
+      "ChampionsPerOrb": 1,
+      "Champions_0": 3,
+      "Champions_1": 3,
+      "Champions_2": 4,
+      "Champions_3": 5,
+      "Champions_4": 6,
+      "Champions_5": 7,
+      "Champions_6": 8,
+      "Delay_1": 5,
+      "Delay_2": 6,
+      "Delay_3": 7,
+      "Delay_4": 8,
+      "Delay_5": 9,
+      "Delay_6": 10,
+      "Increase_TOOLTIPONLY": 1
+    },
+    "icon": "./assets/augments/da_championairdrop.png"
+  },
+  "da_cheatcodegold": {
+    "id": "da_cheatcodegold",
+    "nameEn": "Cheat Code II",
+    "nameKo": "치트 코드 II",
+    "descKo": "즉시 및 각 스테이지 시작 시 새로운 치트 코드를 얻습니다. 정확히 동일한 순서로 행동을 처음 수행하면 보상을 획득합니다.",
+    "effects": {},
+    "icon": "./assets/augments/da_cheatcodegold.png"
+  },
+  "da_chaliceofpoweraugment": {
+    "id": "da_chaliceofpoweraugment",
+    "nameEn": "Chalice of Power",
+    "nameKo": "힘의 성배",
+    "descKo": "힘의 성배 1개를 획득합니다. 장착 유닛과 2칸 내에 있는 같은 열의 아군에게 25%의 주문력과 1의 마나 재생을 부여합니다.",
+    "effects": {
+      "BonusInitialMana": 10,
+      "ChaliceAP": 25,
+      "Health": 150,
+      "HexRange": 2,
+      "{9fd37c1c}": 60
+    },
+    "icon": "./assets/augments/da_chaliceofpoweraugment.png"
+  },
+  "da_cloning": {
+    "id": "da_cloning",
+    "nameEn": "Cloning",
+    "nameKo": "복제 생성",
+    "descKo": "각 플레이어 대상 전투 후 전장의 무작위 아군 챔피언 복사본 1개를 획득합니다. 서로 다른 챔피언이 3명 미만일 경우, 대신 골드를 획득합니다.",
+    "effects": {
+      "MinUniqueChampsGoldOdds": 1,
+      "MinUniqueChampsToPrint": 3,
+      "OddsToPrintHighestCost": 0.2,
+      "OddsToPrintNonLeBlancPerNonLeBlancIfTooMany3Stars": 0.33,
+      "OddsToPrintRandom": 0.1
+    },
+    "icon": "./assets/augments/da_cloning.png"
+  },
+  "da_cheatcodeprismatic": {
+    "id": "da_cheatcodeprismatic",
+    "nameEn": "Cheat Code III",
+    "nameKo": "치트 코드 III",
+    "descKo": "즉시 및 각 스테이지 시작 시 새로운 치트 코드를 얻습니다. 정확히 동일한 순서로 행동을 처음 수행하면 보상을 획득합니다.",
+    "effects": {},
+    "icon": "./assets/augments/da_cheatcodeprismatic.png"
+  },
+  "da_clearmind": {
+    "id": "da_clearmind",
+    "nameEn": "Clear Mind",
+    "nameKo": "맑은 정신",
+    "descKo": "플레이어 대상 전투 종료 시 대기석에 챔피언이 없다면 3의 경험치를 획득합니다.",
+    "effects": {
+      "XPGain": 3
+    },
+    "icon": "./assets/augments/da_clearmind.png"
+  },
+  "da_19_choreographercirclet": {
+    "id": "da_19_choreographercirclet",
+    "nameEn": "Choreographer Circlet",
+    "nameKo": "안무가 머리띠",
+    "descKo": "안무가 상징, 거인의 허리띠, 가렌을 획득합니다.",
+    "effects": {},
+    "icon": "./assets/augments/da_19_choreographercirclet.png"
+  },
+  "da_cheatcode": {
+    "id": "da_cheatcode",
+    "nameEn": "Cheat Code",
+    "nameKo": "치트 코드",
+    "descKo": "즉시 및 각 스테이지 시작 시 새로운 치트 코드를 얻습니다. 정확히 동일한 순서로 행동을 처음 수행하면 보상을 획득합니다.",
+    "effects": {},
+    "icon": "./assets/augments/da_cheatcode.png"
+  },
+  "da_19_choreographercrown": {
+    "id": "da_19_choreographercrown",
+    "nameEn": "Choreographer Crown",
+    "nameKo": "안무가 왕관",
+    "descKo": "안무가 상징, 적응형 투구, 신드라를 획득합니다.",
+    "effects": {},
+    "icon": "./assets/augments/da_19_choreographercrown.png"
+  },
+  "da_19_virtuososcrown": {
+    "id": "da_19_virtuososcrown",
+    "nameEn": "Classical Crown",
+    "nameKo": "클래식 왕관",
+    "descKo": "클래식 상징, 가고일 돌갑옷, 나서스를 획득합니다.",
+    "effects": {},
+    "icon": "./assets/augments/da_19_virtuososcrown.png"
+  },
+  "da_19_virtuososcirclet": {
+    "id": "da_19_virtuososcirclet",
+    "nameEn": "Classical Circlet",
+    "nameKo": "클래식 머리띠",
+    "descKo": "클래식 상징, 여신의 눈물, 2성 레나타를 획득합니다.",
+    "effects": {},
+    "icon": "./assets/augments/da_19_virtuososcirclet.png"
+  },
+  "da_clutteredmind": {
+    "id": "da_clutteredmind",
+    "nameEn": "Cluttered Mind",
+    "nameKo": "어수선한 마음",
+    "descKo": "즉시 1단계 챔피언 4명을 획득합니다. 플레이어 대상 전투 종료 시 대기석에 챔피언이 가득 찼다면 3의 경험치를 획득합니다.",
+    "effects": {
+      "BenchLimit": 9,
+      "CostChamps": 1,
+      "NumChamps": 4,
+      "XPGain": 3
+    },
+    "icon": "./assets/augments/da_clutteredmind.png"
+  },
+  "da_cognitiveoverload": {
+    "id": "da_cognitiveoverload",
+    "nameEn": "Cognitive Overload",
+    "nameKo": "인지 과부하",
+    "descKo": "11골드, 1단계 2성 챔피언 1명, 2단계 챔피언 1명, 3단계 챔피언 2명을 획득하고 경험치 1, 상점 새로고침 1회를 얻습니다.",
+    "effects": {
+      "ChampCost": 1,
+      "ChampCost2": 2,
+      "ChampCost3": 3,
+      "ChampLevel": 2,
+      "Num1Cost": 3,
+      "Num2Cost": 1,
+      "Num3Cost": 2,
+      "NumChamp": 1,
+      "NumChamp2": 1,
+      "NumChamp3": 2,
+      "NumGold": 11,
+      "NumRerolls": 1,
+      "NumXP": 1
+    },
+    "icon": "./assets/augments/da_cognitiveoverload.png"
+  },
+  "da_componentquest": {
+    "id": "da_componentquest",
+    "nameEn": "Component Quest",
+    "nameKo": "조합 아이템 퀘스트",
+    "descKo": "무작위 조합 아이템 1개 및 1골드를 획득합니다. 다음 플레이어 대상 전투에서 7번 승리하는 동안 각각 다른 무작위 조합 아이템을 획득합니다. 이후 1골드를 획득합니다.",
+    "effects": {
+      "CompletionGold": 1,
+      "NumGold": 1
+    },
+    "icon": "./assets/augments/da_componentquest.png"
+  },
+  "da_commercecore": {
+    "id": "da_commercecore",
+    "nameEn": "Commerce Core",
+    "nameKo": "거래 중심지",
+    "descKo": "즉시 무료 상점 새로고침 16회를 얻고 게임이 끝날 때까지 라운드마다 3회를 얻습니다.",
+    "effects": {
+      "InitRerolls": 16,
+      "PerTurnRerolls": 3
+    },
+    "icon": "./assets/augments/da_commercecore.png"
+  },
+  "da_constructacompanion": {
+    "id": "da_constructacompanion",
+    "nameEn": "Construct a Companion",
+    "nameKo": "동료 제작",
+    "descKo": "다음에 구매하는 1단계 챔피언이 3성으로 변합니다. 2골드를 획득합니다.",
+    "effects": {
+      "ActorLevel": 3,
+      "NumGold": 2,
+      "UnitCost": 1
+    },
+    "icon": "./assets/augments/da_constructacompanion.png"
+  },
+  "da_cookingpot": {
+    "id": "da_cookingpot",
+    "nameEn": "Cooking Pot",
+    "nameKo": "요리용 냄비",
+    "descKo": "각 라운드 시작 시, 프라이팬 또는 뒤집개를 장착한 모든 아군이 가장 가까운 챔피언에게 영구적으로 체력을 70 부여합니다. 프라이팬 1개를 획득합니다.",
+    "effects": {
+      "HealthIncrease": 70
+    },
+    "icon": "./assets/augments/da_cookingpot.png"
+  },
+  "da_craftedcrafting": {
+    "id": "da_craftedcrafting",
+    "nameEn": "Crafted Crafting",
+    "nameKo": "정교한 공예",
+    "descKo": "완성 아이템을 만들 때마다 새로고침을 2회 얻습니다.",
+    "effects": {
+      "NumFreeRerolls": 2
+    },
+    "icon": "./assets/augments/da_craftedcrafting.png"
+  },
+  "da_corrosion": {
+    "id": "da_corrosion",
+    "nameEn": "Corrosion",
+    "nameKo": "부식",
+    "descKo": "전방 가로 2열에 있는 적의 방어력 및 마법 저항력이 2초마다 3 감소합니다.",
+    "effects": {
+      "ResistLoss": 3,
+      "Time": 2
+    },
+    "icon": "./assets/augments/da_corrosion.png"
+  },
+  "da_critquintessenceplus": {
+    "id": "da_critquintessenceplus",
+    "nameEn": "Crit Rune+",
+    "nameKo": "치명타 룬+",
+    "descKo": "14골드를 획득합니다. 아군이 치명타 확률을 1% 얻습니다.",
+    "effects": {},
+    "icon": "./assets/augments/da_critquintessenceplus.png"
+  },
+  "da_comebackstory": {
+    "id": "da_comebackstory",
+    "nameEn": "Comeback Story",
+    "nameKo": "역전의 서막",
+    "descKo": "잃은 플레이어 체력당 아군이 체력을 4, 공격 속도를 0.4% 얻습니다.",
+    "effects": {
+      "ASMultiplyPerMissingHP": 0.004,
+      "HPPerMissingHP": 4
+    },
+    "icon": "./assets/augments/da_comebackstory.png"
+  },
+  "da_cursedcrown": {
+    "id": "da_cursedcrown",
+    "nameEn": "Cursed Crown",
+    "nameKo": "저주받은 왕관",
+    "descKo": "최대 팀 규모가 +2 증가하지만, 플레이어 대상 전투 패배 시 플레이어가 받는 피해량이 두 배 증가합니다.",
+    "effects": {
+      "DurabilityBonus": 0.96,
+      "MaxArmySizeIncrease": 2,
+      "PlayerDamageMultiplier": 2
+    },
+    "icon": "./assets/augments/da_cursedcrown.png"
+  },
+  "da_critquintessence": {
+    "id": "da_critquintessence",
+    "nameEn": "Crit Rune",
+    "nameKo": "치명타 룬+",
+    "descKo": "14골드를 획득합니다. 아군이 치명타 확률을 1% 얻습니다.",
+    "effects": {
+      "Chance": 0.01,
+      "Gold": 8
+    },
+    "icon": "./assets/augments/da_critquintessence.png"
+  },
+  "da_crymeariver": {
+    "id": "da_crymeariver",
+    "nameEn": "Cry Me A River",
+    "nameKo": "실컷 울어봐라",
+    "descKo": "여신의 눈물 1개를 획득합니다. 아군이 마나 재생을 1 얻습니다. 전투 시작 12초 후에는 마나 재생을 3만큼 얻습니다.",
+    "effects": {
+      "RegenBonus": 1,
+      "UpgradeDelay": 12,
+      "UpgradedRegenBonus": 3
+    },
+    "icon": "./assets/augments/da_crymeariver.png"
+  },
+  "da_cyberneticimplants_gold": {
+    "id": "da_cyberneticimplants_gold",
+    "nameEn": "Cybernetic Implants",
+    "nameKo": "사이버네틱 이식술",
+    "descKo": "아이템을 장착한 아군 챔피언이 체력을 100, 공격력을 15% 얻습니다. B.F. 대검 1개를 획득합니다.",
+    "effects": {
+      "ADFromGold": 0.15,
+      "ADFromPrismatic": 0.3,
+      "ADFromSilver": 0.1,
+      "HPFromPrismatic": 200,
+      "HPFromSilver": 80,
+      "HPfromGold": 100
+    },
+    "icon": "./assets/augments/da_cyberneticimplants_gold.png"
+  },
+  "da_cyberneticuplink_gold": {
+    "id": "da_cyberneticuplink_gold",
+    "nameEn": "Cybernetic Uplink",
+    "nameKo": "사이버네틱 통신",
+    "descKo": "아이템을 장착한 아군 챔피언이 체력을 100, 마나 재생을 2 얻습니다. 여신의 눈물 1개를 획득합니다.",
+    "effects": {
+      "HPFromGold": 100,
+      "HPFromPrismatic": 275,
+      "HPfromSilver": 80,
+      "ManaRegenFromGold": 2,
+      "ManaRegenFromPrismatic": 3,
+      "ManaRegenFromSilver": 2
+    },
+    "icon": "./assets/augments/da_cyberneticuplink_gold.png"
+  },
+  "da_deadlierblades": {
+    "id": "da_deadlierblades",
+    "nameEn": "Deadlier Blades",
+    "nameKo": "치명적인 칼날",
+    "descKo": "죽음의 검 1개를 획득합니다. 장착 유닛이 처치 관여를 달성할 때마다 죽음의 검이 영구히 공격력을 1% 얻습니다.",
+    "effects": {
+      "AttackDamagePercent": 0.01,
+      "NumItemsToGrant": 1
+    },
+    "icon": "./assets/augments/da_deadlierblades.png"
+  },
+  "da_diversification": {
+    "id": "da_diversification",
+    "nameEn": "Diversification",
+    "nameKo": "Diversification",
+    "descKo": "",
+    "effects": {},
+    "icon": "./assets/augments/da_diversification.svg"
+  },
+  "da_lillia19_heroaugment": {
+    "id": "da_lillia19_heroaugment",
+    "nameEn": "Dancin' n' Prancin'",
+    "nameKo": "춤추고 뛰놀기",
+    "descKo": "릴리아를 획득합니다. 가장 강한 아군 릴리아가 주문력 전사로 변하고 전장을 가로지르며 시간에 따라 중첩되는 마법 피해를 입힙니다.",
+    "effects": {},
+    "icon": "./assets/augments/da_lillia19_heroaugment.png"
+  },
+  "da_choreographer19_danceparty": {
+    "id": "da_choreographer19_danceparty",
+    "nameEn": "Dance Party",
+    "nameKo": "댄스 파티",
+    "descKo": "전투에서 승리하면 생존한 챔피언 1명당 5% 확률로 1골드를 획득합니다. 배치한 안무가 1명당 확률이 15% 증가합니다. 안무가 2명을 획득합니다.",
+    "effects": {
+      "BaseChance": 0.05,
+      "ChancePerChoreographer": 0.15,
+      "GoldPerDrop": 1,
+      "MaxChance": 1
+    },
+    "icon": "./assets/augments/da_choreographer19_danceparty.png"
+  },
+  "da_deadliercaps": {
+    "id": "da_deadliercaps",
+    "nameEn": "Deadlier Caps",
+    "nameKo": "더욱 치명적인 모자",
+    "descKo": "라바돈의 죽음모자 1개를 획득합니다. 라바돈의 죽음모자가 마나 재생을 1 얻고 장착 유닛이 처치 관여를 달성할 때마다 주문력을 1% 얻습니다.",
+    "effects": {
+      "AbilityPowerPercent": 0.01,
+      "ManaGen": 1,
+      "NumItemsToGrant": 1
+    },
+    "icon": "./assets/augments/da_deadliercaps.png"
+  },
+  "da_swiftstriker19_deathbyathousandcuts": {
+    "id": "da_swiftstriker19_deathbyathousandcuts",
+    "nameEn": "Death by a Thousand Cuts",
+    "nameKo": "난도질",
+    "descKo": "신속타격대 기본 공격 250회 및 1000회 이후 완성 아이템 모루 1개와 7골드를 획득합니다. 직스와 유나라를 획득합니다.",
+    "effects": {
+      "GoldPerCashout": 7,
+      "NumThresholds": 2,
+      "Threshold1": 250,
+      "Threshold2": 1000,
+      "Threshold3": 2000
+    },
+    "icon": "./assets/augments/da_swiftstriker19_deathbyathousandcuts.png"
+  },
+  "da_demonvision19_deathbringer": {
+    "id": "da_demonvision19_deathbringer",
+    "nameEn": "Deathbringer",
+    "nameKo": "사신",
+    "descKo": "락 챔피언 또는 지옥의 우상 처치 관여 2회마다 영구히 체력을 15, 공격력 및 주문력을 2% 얻습니다. 바루스, 올라프, 카밀을 획득합니다.",
+    "effects": {
+      "AttackDamagePerStack": 2,
+      "HealthPerStack": 15,
+      "TakedownsPerStack": 2
+    },
+    "icon": "./assets/augments/da_demonvision19_deathbringer.png"
+  },
+  "da_jazz19_digonthis": {
+    "id": "da_jazz19_digonthis",
+    "nameEn": "Dig on This",
+    "nameKo": "이거나 들어봐",
+    "descKo": "아군 재즈 챔피언이 재즈 특성으로부터 체력 및 피해 증폭을 220% 더 얻습니다. 루시안과 갈리오를 획득합니다.",
+    "effects": {
+      "BonusPercent": 2.2
+    },
+    "icon": "./assets/augments/da_jazz19_digonthis.png"
+  },
+  "da_duoqueue": {
+    "id": "da_duoqueue",
+    "nameEn": "Duo Queue",
+    "nameKo": "2인조",
+    "descKo": "무작위 5단계 2명과 무작위 조합 아이템 복사본 2개를 획득합니다.",
+    "effects": {},
+    "icon": "./assets/augments/da_duoqueue.png"
+  },
+  "da_doubletrouble": {
+    "id": "da_doubletrouble",
+    "nameEn": "Double Trouble",
+    "nameKo": "문제가 두 배",
+    "descKo": "전장에 똑같은 챔피언이 정확히 2명 있다면 각각 공격력 및 주문력을 30%, 방어력 및 마법 저항력을 30 얻습니다. 챔피언을 3성으로 업그레이드하면 동일한 2성 챔피언을 1명 획득합니다.",
+    "effects": {
+      "DamageStatAdd": 0.3,
+      "DefenseStatAdd": 30
+    },
+    "icon": "./assets/augments/da_doubletrouble.png"
+  },
+  "da_dummify": {
+    "id": "da_dummify",
+    "nameEn": "Dummify",
+    "nameKo": "훈련 봇 변환",
+    "descKo": "전장 및 대기석에 있는 모든 챔피언을 잃습니다. 잃은 챔피언 체력 총합의 75%를 지닌 훈련 봇을 획득합니다. 훈련 봇은 스테이지마다 체력을 1150 얻습니다. 무작위 2단계 2성 비탱커 챔피언 1명을 획득합니다.",
+    "effects": {
+      "AnimationDelayPerChampion": 0.3,
+      "CombinedHealthPercentage": 0.75,
+      "HealthGainPerStage": 1150,
+      "ScaleIncreasePerConsumedChampion": 0.1,
+      "StartingHealth": 1500
+    },
+    "icon": "./assets/augments/da_dummify.png"
+  },
+  "da_duplicatordeal": {
+    "id": "da_duplicatordeal",
+    "nameEn": "Duplicator Deal",
+    "nameKo": "복제기 거래",
+    "descKo": "챔피언 복제기 3개를 획득합니다. 더 이상 챔피언을 3성으로 만들 수 없습니다.",
+    "effects": {
+      "NumDupes": 3
+    },
+    "icon": "./assets/augments/da_duplicatordeal.png"
+  },
+  "da_earlylearnings": {
+    "id": "da_earlylearnings",
+    "nameEn": "Early Learnings",
+    "nameKo": "조기 교육",
+    "descKo": "아군이 공격력 및 주문력을 3% 얻습니다. 이 수치는 각 플레이어 대상 전투 후 1% 증가합니다. 1단계 챔피언은 두 배로 얻습니다.",
+    "effects": {
+      "1CostMultiplier": 2,
+      "Buff": 0.01,
+      "GenericCalc1": 0.01,
+      "GenericCalc2": null,
+      "InitialStacks": 3,
+      "StacksPerCombat": 1
+    },
+    "icon": "./assets/augments/da_earlylearnings.png"
+  },
+  "da_electrochargei": {
+    "id": "da_electrochargei",
+    "nameEn": "Electrocharge",
+    "nameKo": "전기 충전",
+    "descKo": "아군이 4번 공격당할 때마다 주변 적에게 25~80(현재 스테이지 비례)의 마법 피해를 입힙니다. (재사용 대기시간 1초)",
+    "effects": {
+      "Cooldown": 1,
+      "DamageI": 25,
+      "DamageII": 55,
+      "DamageI_4": 80,
+      "ProcAttackCount": 4
+    },
+    "icon": "./assets/augments/da_electrochargei.png"
+  },
+  "da_electrochargeii": {
+    "id": "da_electrochargeii",
+    "nameEn": "Electrocharge II",
+    "nameKo": "전기 충전 II",
+    "descKo": "아군이 4번 공격당할 때마다 주변 적에게 55~110(현재 스테이지 비례)의 마법 피해를 입힙니다. (재사용 대기시간 1초)",
+    "effects": {
+      "Cooldown": 1,
+      "DamageI": 25,
+      "DamageII": 55,
+      "DamageII_4": 110,
+      "ProcAttackCount": 4
+    },
+    "icon": "./assets/augments/da_electrochargeii.png"
+  },
+  "da_epicrolldown": {
+    "id": "da_epicrolldown",
+    "nameEn": "Epic Rolldown",
+    "nameKo": "서사적 새로고침",
+    "descKo": "8레벨에 도달하면 상점 새로고침을 20회 얻습니다. 2023 룬테라 리포지드 챔피언십",
+    "effects": {
+      "Level": 8,
+      "Rerolls": 20
+    },
+    "icon": "./assets/augments/da_epicrolldown.png"
+  },
+  "da_thatsthatespresso": {
+    "id": "da_thatsthatespresso",
+    "nameEn": "Espresso",
+    "nameKo": "에스프레소",
+    "descKo": "곡궁 1개를 획득합니다. 아군이 공격 속도를 10% 얻습니다. 전투 시작 12초 후에는 공격 속도를 30%만큼 얻습니다.",
+    "effects": {
+      "Delay": 12,
+      "FinalAttackSpeed": 1.3,
+      "FinalAttackSpeedMinusOne": 0.3,
+      "InitialAttackSpeed": 1.1,
+      "InitialAttackSpeedMinusOne": 0.1
+    },
+    "icon": "./assets/augments/da_thatsthatespresso.png"
+  },
+  "da_epochplus": {
+    "id": "da_epochplus",
+    "nameEn": "Epoch+",
+    "nameKo": "새로운 시대+",
+    "descKo": "즉시 및 이후 매 스테이지 시작 시 경험치를 8 획득하고 무료 새로고침을 3회 얻습니다.",
+    "effects": {
+      "EpochPlusRerolls": 3,
+      "EpochPlusXP": 8,
+      "EpochRerolls": 3,
+      "EpochXP": 4
+    },
+    "icon": "./assets/augments/da_epochplus.png"
+  },
+  "da_exclusivecustomization": {
+    "id": "da_exclusivecustomization",
+    "nameEn": "Exclusive Customization",
+    "nameKo": "특별 맞춤 설정",
+    "descKo": "행운의 아이템 상자, 자석 제거기, 7골드를 획득합니다.",
+    "effects": {
+      "Gold": 7,
+      "ItemCount": 1,
+      "NumRemovers": 1
+    },
+    "icon": "./assets/augments/da_exclusivecustomization.png"
+  },
+  "da_epoch": {
+    "id": "da_epoch",
+    "nameEn": "Epoch",
+    "nameKo": "새로운 시대",
+    "descKo": "즉시 및 이후 매 스테이지 시작 시 경험치를 4 획득하고 무료 새로고침을 3회 얻습니다.",
+    "effects": {
+      "EpochPlusRerolls": 3,
+      "EpochPlusXP": 8,
+      "EpochRerolls": 3,
+      "EpochXP": 4
+    },
+    "icon": "./assets/augments/da_epoch.png"
+  },
+  "da_expedition": {
+    "id": "da_expedition",
+    "nameEn": "Expedition",
+    "nameKo": "탐사",
+    "descKo": "라운드가 시작될 때마다 대기석 가장 오른쪽에 있는 챔피언을 잃습니다. 이 방식으로 33골드 가치에 해당하는 챔피언을 잃으면 강력한 보상을 획득합니다. 즉시 3단계 챔피언 1명을 획득합니다.",
+    "effects": {
+      "5CostsToGive": 2,
+      "BenchSlots": 1,
+      "CashoutCost": 33,
+      "GenericCalc1": null
+    },
+    "icon": "./assets/augments/da_expedition.png"
+  },
+  "da_fastcannon_ii": {
+    "id": "da_fastcannon_ii",
+    "nameEn": "Fast Cannon II",
+    "nameKo": "Fast Cannon II",
+    "descKo": "",
+    "effects": {},
+    "icon": "./assets/augments/da_fastcannon_ii.svg"
+  },
+  "da_experiencedshopper": {
+    "id": "da_experiencedshopper",
+    "nameEn": "Experienced Shopper",
+    "nameKo": "Experienced Shopper",
+    "descKo": "",
+    "effects": {},
+    "icon": "./assets/augments/da_experiencedshopper.svg"
+  },
+  "da_fastcannon_i": {
+    "id": "da_fastcannon_i",
+    "nameEn": "Fast Cannon",
+    "nameKo": "Fast Cannon",
+    "descKo": "",
+    "effects": {},
+    "icon": "./assets/augments/da_fastcannon_i.svg"
+  },
+  "da_feelinglucky": {
+    "id": "da_feelinglucky",
+    "nameEn": "Feeling Lucky",
+    "nameKo": "행운의 기운+",
+    "descKo": "18골드를 획득하고 동전을 던집니다. 앞면이 나오면 6골드를 추가로 획득합니다.",
+    "effects": {
+      "GoldIfHeads": 4,
+      "GoldUpFront": 12,
+      "HeadsChance": 0.5
+    },
+    "icon": "./assets/augments/da_feelinglucky.png"
+  },
+  "da_feelingluckyplus": {
+    "id": "da_feelingluckyplus",
+    "nameEn": "Feeling Lucky+",
+    "nameKo": "행운의 기운+",
+    "descKo": "18골드를 획득하고 동전을 던집니다. 앞면이 나오면 6골드를 추가로 획득합니다.",
+    "effects": {},
+    "icon": "./assets/augments/da_feelingluckyplus.png"
+  },
+  "da_extrabuckles": {
+    "id": "da_extrabuckles",
+    "nameEn": "Extra Buckles",
+    "nameKo": "추가 버클",
+    "descKo": "거인의 허리띠 1개를 획득합니다. 아군 챔피언이 75000의 피해를 입으면 2개 더 획득합니다.",
+    "effects": {
+      "DamageTakenReq": 75000,
+      "NumCashoutLoot": 2,
+      "NumInitialLoot": 1
+    },
+    "icon": "./assets/augments/da_extrabuckles.png"
+  },
+  "da_expectedunexpectedness": {
+    "id": "da_expectedunexpectedness",
+    "nameEn": "Expected Unexpectedness",
+    "nameKo": "예상된 예상 밖의 결과",
+    "descKo": "즉시 및 다음 2번의 스테이지 시작 시 주사위를 3개 굴립니다. 주사위 눈의 총합에 따라 다양한 보상을 획득합니다.",
+    "effects": {
+      "RewardHP": 250,
+      "RewardScale": 0.15
+    },
+    "icon": "./assets/augments/da_expectedunexpectedness.png"
+  },
+  "da_fighterflight": {
+    "id": "da_fighterflight",
+    "nameEn": "Fighter Flight",
+    "nameKo": "전사 출격",
+    "descKo": "아군 전사와 암살자가 공격 속도를 10% 얻고 이동 속도가 증가합니다. 이 효과는 체력이 50% 아래일 때 두 배가 됩니다.",
+    "effects": {
+      "AttackSpeed": 0.1,
+      "EmpowerHealthThreshold": 0.5,
+      "EmpoweredAmp": 1,
+      "MovementSpeed": 300
+    },
+    "icon": "./assets/augments/da_fighterflight.png"
+  },
+  "da_fighterapprentice": {
+    "id": "da_fighterapprentice",
+    "nameEn": "Fighter Apprentice",
+    "nameKo": "전사 수습생",
+    "descKo": "연습용 장갑을 획득합니다. 플레이어 대상 전투 3회 후 쇠사슬 조끼를 획득합니다.",
+    "effects": {
+      "NumberOfRoundsToWait": 3
+    },
+    "icon": "./assets/augments/da_fighterapprentice.png"
+  },
+  "da_fighterflightii": {
+    "id": "da_fighterflightii",
+    "nameEn": "Fighter Flight II",
+    "nameKo": "전사 출격 II",
+    "descKo": "아군 전사와 암살자가 공격 속도를 18% 얻고 이동 속도가 증가합니다. 이 효과는 체력이 50% 아래일 때 두 배가 됩니다.",
+    "effects": {
+      "AttackSpeed": 0.18,
+      "EmpowerHealthThreshold": 0.5,
+      "EmpoweredAmp": 1,
+      "MovementSpeed": 300
+    },
+    "icon": "./assets/augments/da_fighterflightii.png"
+  },
+  "da_findyourcenter": {
+    "id": "da_findyourcenter",
+    "nameEn": "Find Your Center",
+    "nameKo": "중심 잡기",
+    "descKo": "전방 가로 1열 중앙에서 전투를 시작하는 아군 챔피언이 피해 증폭을 15%, 최대 체력을 25% 얻습니다.",
+    "effects": {
+      "DamageAmpPercent": 0.15,
+      "MaxHealthMultiplier": 1.25,
+      "MaxHealthMultiplierMinusOne": 0.25
+    },
+    "icon": "./assets/augments/da_findyourcenter.png"
+  },
+  "da_flowingtears": {
+    "id": "da_flowingtears",
+    "nameEn": "Flowing Tears",
+    "nameKo": "흐르는 눈물",
+    "descKo": "여신의 눈물 1개를 획득합니다. 아군 챔피언이 마나를 7000 사용하면 2개 더 획득합니다.",
+    "effects": {
+      "CompletionManaRequired": 7000,
+      "CompletionNumRewards": 2,
+      "NumRewardsUpFront": 1
+    },
+    "icon": "./assets/augments/da_flowingtears.png"
+  },
+  "da_flexible": {
+    "id": "da_flexible",
+    "nameEn": "Flexible",
+    "nameKo": "유연함",
+    "descKo": "무작위 상징 1개를 획득합니다. 매 스테이지 시작 시 무작위 상징 1개를 획득합니다. 아군이 장착한 상징 하나당 18의 체력을 얻습니다.",
+    "effects": {
+      "Health": 18
+    },
+    "icon": "./assets/augments/da_flexible.png"
+  },
+  "da_focusedfire": {
+    "id": "da_focusedfire",
+    "nameEn": "Focused Fire",
+    "nameKo": "화력 집중",
+    "descKo": "아군이 공격력을 10% 얻습니다. ⁠5초마다⁠ 4% 더 얻습니다.",
+    "effects": {
+      "AD": 0.1,
+      "StackAD": 0.04,
+      "Timer": 5
+    },
+    "icon": "./assets/augments/da_focusedfire.png"
+  },
+  "da_forgedinstrength": {
+    "id": "da_forgedinstrength",
+    "nameEn": "Forged In Strength",
+    "nameKo": "힘을 실은 제련",
+    "descKo": "무작위 유물 아이템을 1개 획득합니다. 체력이 35 아래로 떨어지면 추가로 무작위 유물 아이템 1개, 무작위 완성 아이템 1개, 무작위 조합 아이템 3개를 획득합니다. 2023 리믹스 럼블 챔피언십",
+    "effects": {
+      "Health": 35,
+      "InitialArtifacts": 1,
+      "MoreArtifacts": 1,
+      "MoreCompletedItems": 1,
+      "MoreComponents": 3
+    },
+    "icon": "./assets/augments/da_forgedinstrength.png"
+  },
+  "da_forgeafriend": {
+    "id": "da_forgeafriend",
+    "nameEn": "Forge A Friend",
+    "nameKo": "친구 사귀기",
+    "descKo": "다음에 구매하는 1단계 챔피언이 3성으로 변합니다. 5골드를 획득합니다.",
+    "effects": {
+      "ActorLevel": 3,
+      "NumGold": 5,
+      "UnitCost": 1
+    },
+    "icon": "./assets/augments/da_forgeafriend.png"
+  },
+  "da_ionicspark19_foreverburningbrighter": {
+    "id": "da_ionicspark19_foreverburningbrighter",
+    "nameEn": "Forever Burning Brighter",
+    "nameKo": "영원히 불타는 빛",
+    "descKo": "아군 Ionic Spark 챔피언이 공격력 및 주문력을 5% 얻습니다. 이 효과는 팬의 선물 50개마다 1%씩 영구히 증가합니다. 엘리스, 유나라, 애니를 획득합니다.",
+    "effects": {
+      "BaseBonusPercent": 5,
+      "BonusPercentPerStep": 1,
+      "GiftsPerStep": 50
+    },
+    "icon": "./assets/augments/da_ionicspark19_foreverburningbrighter.png"
+  },
+  "da_gaingoldplus": {
+    "id": "da_gaingoldplus",
+    "nameEn": "Gain 28 Gold",
+    "nameKo": "Gain 28 Gold",
+    "descKo": "",
+    "effects": {},
+    "icon": "./assets/augments/da_gaingoldplus.svg"
+  },
+  "da_futurefocused": {
+    "id": "da_futurefocused",
+    "nameEn": "Future Focused",
+    "nameKo": "미래 집중",
+    "descKo": "전략가 체력을 20 잃지만, 플레이어 대상 전투 5회 후 4단계 챔피언 3명과 5골드를 획득합니다.",
+    "effects": {
+      "HealthLoss": 20,
+      "NumChampions": 3,
+      "NumRounds": 5,
+      "RewardGold": 5
+    },
+    "icon": "./assets/augments/da_futurefocused.png"
+  },
+  "da_frontlinefoundation": {
+    "id": "da_frontlinefoundation",
+    "nameEn": "Frontline Foundation",
+    "nameKo": "전방의 토대",
+    "descKo": "1단계 2성 탱커 챔피언 및 해당 챔피언의 직업 특성과 동일한 상징을 획득합니다.",
+    "effects": {},
+    "icon": "./assets/augments/da_frontlinefoundation.png"
+  },
+  "da_gaingold": {
+    "id": "da_gaingold",
+    "nameEn": "Gain 21 Gold",
+    "nameKo": "지식 다운로드 II",
+    "descKo": "경험치를 30 얻습니다.",
+    "effects": {
+      "NumGold": 21
+    },
+    "icon": "./assets/augments/da_gaingold.png"
+  },
+  "da_18_fourcing": {
+    "id": "da_18_fourcing",
+    "nameEn": "FOURcing",
+    "nameKo": "4단계 집중",
+    "descKo": "무작위 4단계 챔피언 1명을 획득합니다. 해당 챔피언이 장착한 아이템 하나당 아군이 체력을 120 얻습니다.",
+    "effects": {
+      "Health": 120
+    },
+    "icon": "./assets/augments/da_18_fourcing.png"
+  },
+  "da_gildedsteel": {
+    "id": "da_gildedsteel",
+    "nameEn": "Gilded Steel",
+    "nameKo": "도금 강철",
+    "descKo": "5단계 챔피언 2명을 획득합니다. 5단계 챔피언을 1명 이상 배치하면 아군 1~4단계 챔피언이 내구력을 8% 얻습니다. 2025 K.O. 콜로세움 전략가의 왕관",
+    "effects": {
+      "Durability": 0.08,
+      "DurabilityCalc1": 0.92,
+      "NumRandom5Costs": 2
+    },
+    "icon": "./assets/augments/da_gildedsteel.png"
+  },
+  "da_pentakill19_gatheringstorm": {
+    "id": "da_pentakill19_gatheringstorm",
+    "nameEn": "Gathering Storm",
+    "nameKo": "폭풍의 결집",
+    "descKo": "펜타킬 특성으로 적을 처형할 때마다 아군 펜타킬 챔피언이 체력을 영구히 6 얻습니다. 올라프, 나르, 카서스를 획득합니다.",
+    "effects": {
+      "HealthPerSummon": 6,
+      "StartingHealth": 0
+    },
+    "icon": "./assets/augments/da_pentakill19_gatheringstorm.png"
+  },
+  "da_giantandmighty": {
+    "id": "da_giantandmighty",
+    "nameEn": "Giant and Mighty",
+    "nameKo": "거대하고 강력한",
+    "descKo": "아군의 크기가 커져 체력을 225, 최대 체력을 10% 얻습니다.",
+    "effects": {
+      "FlatHealth": 225,
+      "HealthMultiplier": 1.1,
+      "HealthMultiplierMinusOne": 0.1,
+      "SizeScaleIncrease": 0.12
+    },
+    "icon": "./assets/augments/da_giantandmighty.png"
+  },
+  "da_glasscannon_silver": {
+    "id": "da_glasscannon_silver",
+    "nameEn": "Glass Cannon",
+    "nameKo": "유리 대포",
+    "descKo": "후방 가로 1열에서 전투를 시작한 아군이 전투 시작 시 체력이 80%로 조정되지만 피해 증폭을 16% 얻습니다.",
+    "effects": {
+      "DamageAmp": 0.16,
+      "DamageAmp_Gold": 0.25,
+      "StartingHP": 0.8,
+      "StartingHP_Gold": 0.8
+    },
+    "icon": "./assets/augments/da_glasscannon_silver.png"
+  },
+  "da_glasscannon_gold": {
+    "id": "da_glasscannon_gold",
+    "nameEn": "Glass Cannon II",
+    "nameKo": "유리 대포 II",
+    "descKo": "후방 가로 1열에서 전투를 시작한 아군이 전투 시작 시 체력이 80%로 조정되지만 피해 증폭을 25% 얻습니다.",
+    "effects": {
+      "DamageAmp": 0.16,
+      "DamageAmp_Gold": 0.25,
+      "StartingHP": 0.8,
+      "StartingHP_Gold": 0.8
+    },
+    "icon": "./assets/augments/da_glasscannon_gold.png"
+  },
+  "da_golddestiny": {
+    "id": "da_golddestiny",
+    "nameEn": "Gold Destiny",
+    "nameKo": "금빛 운명",
+    "descKo": "무작위 골드 증강을 얻고 3골드를 획득합니다.",
+    "effects": {
+      "Gold": 3
+    },
+    "icon": "./assets/augments/da_golddestiny.png"
+  },
+  "da_golddestinyplus": {
+    "id": "da_golddestinyplus",
+    "nameEn": "Gold Destiny+",
+    "nameKo": "금빛 운명+",
+    "descKo": "무작위 골드 증강을 얻고 5골드를 획득합니다.",
+    "effects": {
+      "Gold": 5
+    },
+    "icon": "./assets/augments/da_golddestinyplus.png"
+  },
+  "da_goldengamble": {
+    "id": "da_goldengamble",
+    "nameEn": "Golden Gamble",
+    "nameKo": "경품 추첨",
+    "descKo": "2골드를 획득하고 동전을 던집니다. 앞면이 나오면 찬란한 행운의 아이템 상자를 획득합니다. 뒷면이 나오면 완성 아이템 모루 2개를 획득합니다.",
+    "effects": {
+      "Gold": 2,
+      "NumAnvils": 2
+    },
+    "icon": "./assets/augments/da_goldengamble.png"
+  },
+  "da_goldengambleplus": {
+    "id": "da_goldengambleplus",
+    "nameEn": "Golden Gamble+",
+    "nameKo": "경품 추첨+",
+    "descKo": "3골드를 획득하고 동전을 던집니다. 앞면이 나오면 찬란한 행운의 아이템 상자를 획득합니다. 뒷면이 나오면 완성 아이템 모루 2개를 획득합니다.",
+    "effects": {
+      "Gold": 3,
+      "NumAnvils": 2
+    },
+    "icon": "./assets/augments/da_goldengambleplus.png"
+  },
+  "da_goldengambleplusplus": {
+    "id": "da_goldengambleplusplus",
+    "nameEn": "Golden Gamble++",
+    "nameKo": "경품 추첨++",
+    "descKo": "6골드를 획득하고 동전을 던집니다. 앞면이 나오면 찬란한 행운의 아이템 상자를 획득합니다. 뒷면이 나오면 완성 아이템 모루 2개를 획득합니다.",
+    "effects": {
+      "Gold": 6,
+      "NumAnvils": 2
+    },
+    "icon": "./assets/augments/da_goldengambleplusplus.png"
+  },
+  "da_grouphugi": {
+    "id": "da_grouphugi",
+    "nameEn": "Group Hug",
+    "nameKo": "단체 포옹",
+    "descKo": "전투 시작: 아군이 다른 인접한 아군에게 방어력 및 마법 저항력을 7 부여합니다. 이 효과는 중첩됩니다.",
+    "effects": {
+      "Armor_Gold": 10,
+      "Armor_Silver": 7,
+      "MR_Gold": 10,
+      "MR_Silver": 7
+    },
+    "icon": "./assets/augments/da_grouphugi.png"
+  },
+  "da_goodforsomethingi": {
+    "id": "da_goodforsomethingi",
+    "nameEn": "Good For Something",
+    "nameKo": "다 쓸 데가 있다니까",
+    "descKo": "아이템을 장착하지 않은 챔피언이 사망하면 45% 확률로 1골드를 떨어뜨립니다.",
+    "effects": {
+      "ChangeDrop": 0.45,
+      "GoldReward": 1
+    },
+    "icon": "./assets/augments/da_goodforsomethingi.png"
+  },
+  "da_goodfourtune": {
+    "id": "da_goodfourtune",
+    "nameEn": "Good FOURtune",
+    "nameKo": "행운의 4단계",
+    "descKo": "4단계 2성 챔피언으로 구성된 상점을 엽니다. 하나만 구매할 수 있습니다. 16골드를 획득합니다.",
+    "effects": {
+      "Gold": 16
+    },
+    "icon": "./assets/augments/da_goodfourtune.png"
+  },
+  "da_grouphugii": {
+    "id": "da_grouphugii",
+    "nameEn": "Group Hug II",
+    "nameKo": "단체 포옹 II",
+    "descKo": "전투 시작: 아군이 다른 인접한 아군에게 방어력 및 마법 저항력을 10 부여합니다. 이 효과는 중첩됩니다.",
+    "effects": {
+      "Armor_Gold": 10,
+      "Armor_Silver": 7,
+      "MR_Gold": 10,
+      "MR_Silver": 7
+    },
+    "icon": "./assets/augments/da_grouphugii.png"
+  },
+  "da_healingorbsi": {
+    "id": "da_healingorbsi",
+    "nameEn": "Healing Orbs",
+    "nameKo": "회복의 구",
+    "descKo": "적이 사망하면 주변 아군 1명이 체력을 250 회복합니다.",
+    "effects": {
+      "HealthFromHealingOrbGold": 575,
+      "HealthFromHealingOrbSilver": 250,
+      "HexRange": 3
+    },
+    "icon": "./assets/augments/da_healingorbsi.png"
+  },
+  "da_kennen19_heroaugment": {
+    "id": "da_kennen19_heroaugment",
+    "nameEn": "He's Electric",
+    "nameKo": "짜릿한 사나이",
+    "descKo": "케넨을 획득합니다. 가장 강한 아군 케넨이 주문력 암살자로 변하고 적을 처치할 때마다 스킬에 영구히 고정 피해가 추가됩니다.",
+    "effects": {},
+    "icon": "./assets/augments/da_kennen19_heroaugment.png"
+  },
+  "da_hardbargain": {
+    "id": "da_hardbargain",
+    "nameEn": "Hard Bargain",
+    "nameKo": "유리한 조건",
+    "descKo": "공동 선택 보상을 선택할 수 없습니다. 공동 선택 라운드마다 추가로 플레이어 체력을 6 얻고 8골드를 획득합니다. 공동 선택 보상을 선택하지 않으면 선택되지 않은 챔피언과 해당 챔피언의 아이템을 획득합니다.",
+    "effects": {
+      "Gold": 8,
+      "PlayerHealth": 6
+    },
+    "icon": "./assets/augments/da_hardbargain.png"
+  },
+  "da_healingorbsii": {
+    "id": "da_healingorbsii",
+    "nameEn": "Healing Orbs II",
+    "nameKo": "회복의 구 II",
+    "descKo": "적이 사망하면 주변 아군 1명이 체력을 575 회복합니다.",
+    "effects": {
+      "HealthFromHealingOrbGold": 575,
+      "HealthFromHealingOrbSilver": 250,
+      "HexRange": 3
+    },
+    "icon": "./assets/augments/da_healingorbsii.png"
+  },
+  "da_heartofsteel": {
+    "id": "da_heartofsteel",
+    "nameEn": "Heart of Steel",
+    "nameKo": "강철의 심장",
+    "descKo": "굳건한 심장 1개를 획득합니다. 장착 유닛이 전투에서 10초 생존할 때마다 굳건한 심장이 영구히 최대 체력을 18 추가로 제공합니다.",
+    "effects": {
+      "MaxHealthGain": 18,
+      "SurvivePeriodInSeconds": 10
+    },
+    "icon": "./assets/augments/da_heartofsteel.png"
+  },
+  "da_19_heartsteelcirclet": {
+    "id": "da_19_heartsteelcirclet",
+    "nameEn": "Heartsteel Circlet",
+    "nameKo": "HEARTSTEEL 머리띠",
+    "descKo": "HEARTSTEEL 상징, 연습용 장갑, 크산테, 이즈리얼을 획득합니다.",
+    "effects": {},
+    "icon": "./assets/augments/da_19_heartsteelcirclet.png"
+  },
+  "da_19_heartsteelcrown": {
+    "id": "da_19_heartsteelcrown",
+    "nameEn": "Heartsteel Crown",
+    "nameKo": "HEARTSTEEL 왕관",
+    "descKo": "HEARTSTEEL 상징, 굳건한 심장, 크산테, 케인을 획득합니다.",
+    "effects": {},
+    "icon": "./assets/augments/da_19_heartsteelcrown.png"
+  },
+  "da_19_heartsteelprismatictour": {
+    "id": "da_19_heartsteelprismatictour",
+    "nameEn": "Heartsteel Prismatic Tour",
+    "nameKo": "HEARTSTEEL 프리즘 투어",
+    "descKo": "HEARTSTEEL 프리즘 퀘스트, HEARTSTEEL 챔피언 3명, 행운의 아이템 상자 1개, 7골드를 획득합니다. (7) HEARTSTEEL을 활성화한 상태에서 HEARTSTEEL 아군으로 피해를 입히고, 피해를 막고, 체력을 회복하세요!",
+    "effects": {
+      "ChampionsCount": 3,
+      "GoldCount": 7
+    },
+    "icon": "./assets/augments/da_19_heartsteelprismatictour.png"
+  },
+  "da_19_heartsteelprismatictourplus": {
+    "id": "da_19_heartsteelprismatictourplus",
+    "nameEn": "Heartsteel Prismatic Tour+",
+    "nameKo": "HEARTSTEEL 프리즘 투어+",
+    "descKo": "HEARTSTEEL 프리즘 퀘스트, HEARTSTEEL 챔피언 3명, 조합 아이템 3개, 2골드를 획득합니다. (7) HEARTSTEEL을 활성화한 상태에서 HEARTSTEEL 아군으로 피해를 입히고, 피해를 막고, 체력을 회복하세요!",
+    "effects": {
+      "ChampionsCount": 3,
+      "ComponentCount": 3,
+      "GoldCount": 2
+    },
+    "icon": "./assets/augments/da_19_heartsteelprismatictourplus.png"
+  },
+  "da_hedgefund": {
+    "id": "da_hedgefund",
+    "nameEn": "Hedge Fund",
+    "nameKo": "헤지 펀드",
+    "descKo": "22골드를 획득합니다. 최대 이자가 10골드로 증가했습니다.",
+    "effects": {
+      "GenericCalc1": 10,
+      "IncMaxInterest": 5,
+      "InstantGold": 22
+    },
+    "icon": "./assets/augments/da_hedgefund.png"
+  },
+  "da_heroicgrabbag": {
+    "id": "da_heroicgrabbag",
+    "nameEn": "Heroic Grab Bag",
+    "nameKo": "영웅 꾸러미",
+    "descKo": "하급 챔피언 복제기 2개를 획득합니다. 6골드를 획득합니다.",
+    "effects": {
+      "Gold": 6
+    },
+    "icon": "./assets/augments/da_heroicgrabbag.png"
+  },
+  "da_heroicgrabbagplus": {
+    "id": "da_heroicgrabbagplus",
+    "nameEn": "Heroic Grab Bag+",
+    "nameKo": "영웅 꾸러미+",
+    "descKo": "하급 챔피언 복제기 2개를 획득합니다. 8골드를 획득합니다.",
+    "effects": {
+      "Gold": 8
+    },
+    "icon": "./assets/augments/da_heroicgrabbagplus.png"
+  },
+  "da_heroicgrabbagplusplus": {
+    "id": "da_heroicgrabbagplusplus",
+    "nameEn": "Heroic Grab Bag++",
+    "nameKo": "영웅 꾸러미++",
+    "descKo": "하급 챔피언 복제기 2개를 획득합니다. 14골드를 획득합니다.",
+    "effects": {
+      "Gold": 14
+    },
+    "icon": "./assets/augments/da_heroicgrabbagplusplus.png"
+  },
+  "da_renegade19_highrolling": {
+    "id": "da_renegade19_highrolling",
+    "nameEn": "High Rolling",
+    "nameKo": "간 큰 도박",
+    "descKo": "무법자가 적을 처치할 때마다 치명타 확률에 비례해 일정 확률로 전리품을 떨어뜨립니다. 전리품의 가치에도 치명타가 적용되어 더 많은 전리품을 제공할 수 있습니다. 키아나를 획득합니다.",
+    "effects": {
+      "AverageDropProbability": 0.15,
+      "CoinThreshold": 2,
+      "ComponentCooldown": 3,
+      "ComponentGoldCost": 8,
+      "ComponentMinValue": 7,
+      "FirstRewardMaxA": 3,
+      "FirstRewardMaxB": 3,
+      "FirstRewardMinA": 1,
+      "FirstRewardMinB": 0,
+      "MaxComponentsPerGame": 2,
+      "MaxStage": 6,
+      "MaxTolerance": 1.75,
+      "MaxUnitTier": 5,
+      "MinStage": 2,
+      "ReplaceWithComponentIfPossibleOdds": 0.5,
+      "ReplaceWithUnit": 0.5,
+      "TakedownCreditWindow": 0.25
+    },
+    "icon": "./assets/augments/da_renegade19_highrolling.png"
+  },
+  "da_19_hitmakercrown": {
+    "id": "da_19_hitmakercrown",
+    "nameEn": "Hitmaker Crown",
+    "nameKo": "스타 제조기 왕관",
+    "descKo": "스타 제조기 상징, 무한의 대검, 세나, 루시안을 획득합니다.",
+    "effects": {},
+    "icon": "./assets/augments/da_19_hitmakercrown.png"
+  },
+  "da_hustler": {
+    "id": "da_hustler",
+    "nameEn": "Hustler",
+    "nameKo": "수완가",
+    "descKo": "이자가 없는 대신 플레이어 대상 전투 라운드를 시작할 때마다 3골드를 획득합니다. 즉시 3골드를 획득합니다. 이자는 저축한 10골드당 추가로 획득하는 골드입니다.",
+    "effects": {
+      "DelayBetweenCoinSpawns": 0.15,
+      "GoldInstant": 3,
+      "OldInterestThreshold": 10,
+      "ReplacementInterest": 0,
+      "RoundStartBonusGold": 3
+    },
+    "icon": "./assets/augments/da_hustler.png"
+  },
+  "da_holdtheline": {
+    "id": "da_holdtheline",
+    "nameEn": "Hold the Line",
+    "nameKo": "진형 유지",
+    "descKo": "후방 가로 2열에 있는 아군이 전방에서 전투를 시작하는 아군 한 명당 주문력을 11%, 공격력을 11% 얻습니다.",
+    "effects": {
+      "AbilityPowerPcntPerFrontLiner": 0.11,
+      "AttackDamagePcntPerFrontLiner": 0.11
+    },
+    "icon": "./assets/augments/da_holdtheline.png"
+  },
+  "da_19_hitmakercirclet": {
+    "id": "da_19_hitmakercirclet",
+    "nameEn": "Hitmaker Circlet",
+    "nameKo": "스타 제조기 머리띠",
+    "descKo": "스타 제조기 상징, B.F. 대검, 세나, 루시안을 획득합니다.",
+    "effects": {},
+    "icon": "./assets/augments/da_19_hitmakercirclet.png"
+  },
+  "da_19_illbeatscrown": {
+    "id": "da_19_illbeatscrown",
+    "nameEn": "Illbeats Crown",
+    "nameKo": "일류 비트 왕관",
+    "descKo": "일류 비트 상징, B.F. 대검, 드레이븐을 획득합니다.",
+    "effects": {},
+    "icon": "./assets/augments/da_19_illbeatscrown.png"
+  },
+  "da_19_illbeatscirclet": {
+    "id": "da_19_illbeatscirclet",
+    "nameEn": "Illbeats Circlet",
+    "nameKo": "일류 비트 머리띠",
+    "descKo": "일류 비트 상징, 여신의 눈물, 드레이븐을 획득합니다.",
+    "effects": {},
+    "icon": "./assets/augments/da_19_illbeatscirclet.png"
+  },
+  "da_classical19_combataugment": {
+    "id": "da_classical19_combataugment",
+    "nameEn": "Immortalized in Theater",
+    "nameKo": "불멸로 남을 무대",
+    "descKo": "처음으로 사망하는 아군 3명이 조각상으로 변합니다. 조각상이 사망하면 인접한 적을 4초 동안 매료시킵니다. 카타리나와 레나타 글라스크를 획득합니다.",
+    "effects": {
+      "CaptivateDuration": 4,
+      "NumAlliesToStatue": 3
+    },
+    "icon": "./assets/augments/da_classical19_combataugment.png"
+  },
+  "da_infinityprotection": {
+    "id": "da_infinityprotection",
+    "nameEn": "Infinity Protection",
+    "nameKo": "무한한 보호",
+    "descKo": "즉시 5골드를 획득합니다. 스테이지 3-7에서 무한한 삼위일체 1개를 획득합니다. 무한한 삼위일체가 같은 가로 열에 있는 아군에게 체력의 15%에 해당하는 보호막을 부여합니다. 2023 괴물 습격! 챔피언십",
+    "effects": {
+      "GoldAmount": 5,
+      "HealthPercent": 0.15,
+      "UnlockRound": 7,
+      "UnlockStage": 3
+    },
+    "icon": "./assets/augments/da_infinityprotection.png"
+  },
+  "da_investedplus": {
+    "id": "da_investedplus",
+    "nameEn": "Invested+",
+    "nameKo": "투자+",
+    "descKo": "26골드를 획득합니다. 각 라운드 시작 시, 50골드를 모은 상태에서 초과 10골드마다 상점 새로고침을 1회 획득합니다. (최대 80골드)",
+    "effects": {},
+    "icon": "./assets/augments/da_investedplus.png"
+  },
+  "da_investedplusplus": {
+    "id": "da_investedplusplus",
+    "nameEn": "Invested++",
+    "nameKo": "투자++",
+    "descKo": "45골드를 획득합니다. 각 라운드 시작 시, 50골드를 모은 상태에서 초과 10골드마다 상점 새로고침을 1회 획득합니다. (최대 80골드)",
+    "effects": {},
+    "icon": "./assets/augments/da_investedplusplus.png"
+  },
+  "da_investmentstrategy": {
+    "id": "da_investmentstrategy",
+    "nameEn": "Investment Strategy II",
+    "nameKo": "투자 전략 II",
+    "descKo": "이자로 획득한 골드당 아군 챔피언이 영구적으로 최대 체력을 10 얻습니다. 최대 이자가 2 증가했습니다. 즉시 6골드를 획득합니다.",
+    "effects": {
+      "InstantGold": 6,
+      "MaxHealthPerInterest": 10,
+      "MaxInterestInc": 2
+    },
+    "icon": "./assets/augments/da_investmentstrategy.png"
+  },
+  "da_investmentstrategyi": {
+    "id": "da_investmentstrategyi",
+    "nameEn": "Investment Strategy",
+    "nameKo": "투자 전략",
+    "descKo": "이자로 획득한 골드당 아군 챔피언이 영구적으로 최대 체력을 8 얻습니다. 즉시 3골드를 획득합니다.",
+    "effects": {
+      "InstantGold": 3,
+      "MaxHealthPerInterest": 8,
+      "MaxInterestInc": 0
+    },
+    "icon": "./assets/augments/da_investmentstrategyi.png"
+  },
+  "da_19_ionicsparkcrown": {
+    "id": "da_19_ionicsparkcrown",
+    "nameEn": "Ionic Spark Crown",
+    "nameKo": "Ionic Spark 왕관",
+    "descKo": "Ionic Spark 상징, 음전자 망토, 엘리스, 애니를 획득합니다.",
+    "effects": {},
+    "icon": "./assets/augments/da_19_ionicsparkcrown.png"
+  },
+  "da_19_ionicsparkcirclet": {
+    "id": "da_19_ionicsparkcirclet",
+    "nameEn": "Ionic Spark Circlet",
+    "nameKo": "Ionic Spark 머리띠",
+    "descKo": "Ionic Spark 상징, 쓸데없이 큰 지팡이, 브라이어를 획득합니다.",
+    "effects": {},
+    "icon": "./assets/augments/da_19_ionicsparkcirclet.png"
+  },
+  "da_ironassets": {
+    "id": "da_ironassets",
+    "nameEn": "Iron Assets",
+    "nameKo": "유용한 금속",
+    "descKo": "조합 아이템 모루 1개와 3골드를 획득합니다.",
+    "effects": {
+      "NumCoins": 3
+    },
+    "icon": "./assets/augments/da_ironassets.png"
+  },
+  "da_itsmebaby": {
+    "id": "da_itsmebaby",
+    "nameEn": "It's Me, Baby",
+    "nameKo": "이 몸 등장",
+    "descKo": "우측 하단 모서리에 챔피언십 칸을 획득합니다. 해당 칸에 있는 챔피언은 피해 증폭을 15%, 공격 속도를 15% 얻고 처치 관여 5회마다 1골드를 떨어뜨립니다. 2026 신화와 전설 전략가의 왕관",
+    "effects": {
+      "AttackSpeed": 1.15,
+      "AttackSpeedMinusOne": 0.15,
+      "DamageAmpPercent": 0.15,
+      "GoldToGrant": 1,
+      "TakedownsPerGold": 5
+    },
+    "icon": "./assets/augments/da_itsmebaby.png"
+  },
+  "da_19_ionicsparkprismatictour": {
+    "id": "da_19_ionicsparkprismatictour",
+    "nameEn": "Ionic Spark Prismatic Tour",
+    "nameKo": "Ionic Spark 프리즘 투어",
+    "descKo": "Ionic Spark 프리즘 퀘스트, Ionic Spark 챔피언 3명, 행운의 아이템 상자, 7골드를 획득합니다. (7) Ionic Spark를 활성화하고 10라운드 동안 앨범 사인을 수집한 후 (10) Ionic Spark를 배치하세요!",
+    "effects": {
+      "ChampionsCount": 3,
+      "FieldReq": 10,
+      "GoldCOunt": 7,
+      "SignaturesReq": 10
+    },
+    "icon": "./assets/augments/da_19_ionicsparkprismatictour.png"
+  },
+  "da_19_jazzcirclet": {
+    "id": "da_19_jazzcirclet",
+    "nameEn": "Jazz Circlet",
+    "nameKo": "재즈 머리띠",
+    "descKo": "재즈 상징, 곡궁, 바드, 2성 루시안을 획득합니다.",
+    "effects": {},
+    "icon": "./assets/augments/da_19_jazzcirclet.png"
+  },
+  "da_19_ionicsparkprismatictourplus": {
+    "id": "da_19_ionicsparkprismatictourplus",
+    "nameEn": "Ionic Spark Prismatic Tour+",
+    "nameKo": "Ionic Spark 프리즘 투어+",
+    "descKo": "Ionic Spark 프리즘 퀘스트, Ionic Spark 챔피언 3명, 조합 아이템 2개, 10골드를 획득합니다. (7) Ionic Spark를 활성화하고 10라운드 동안 앨범 사인을 수집한 후 (10) Ionic Spark를 배치하세요!",
+    "effects": {
+      "ChampionsCount": 3,
+      "ComponentCount": 2,
+      "FieldReq": 10,
+      "GoldCOunt": 10,
+      "SignaturesReq": 10
+    },
+    "icon": "./assets/augments/da_19_ionicsparkprismatictourplus.png"
+  },
+  "da_itemgrabbag": {
+    "id": "da_itemgrabbag",
+    "nameEn": "Item Grab Bag",
+    "nameKo": "아이템 꾸러미",
+    "descKo": "무작위 완성 아이템 1개를 획득합니다.",
+    "effects": {},
+    "icon": "./assets/augments/da_itemgrabbag.png"
+  },
+  "da_jeweledlotus_i": {
+    "id": "da_jeweledlotus_i",
+    "nameEn": "Jeweled Lotus",
+    "nameKo": "보석 연꽃",
+    "descKo": "아군이 치명타 확률 15%, 정밀을 얻습니다. 정밀: 스킬 피해에 치명타가 적용될 수 있습니다. 추가 정밀 획득 시 치명타 피해량이 10% 증가합니다.",
+    "effects": {
+      "CritChance_I": 15,
+      "CritChance_II": 25,
+      "CritDamage_II": 10
+    },
+    "icon": "./assets/augments/da_jeweledlotus_i.png"
+  },
+  "da_19_jazzcrown": {
+    "id": "da_19_jazzcrown",
+    "nameEn": "Jazz Crown",
+    "nameKo": "재즈 왕관",
+    "descKo": "재즈 상징, 정령의 형상, 갈리오, 루시안을 획득합니다.",
+    "effects": {},
+    "icon": "./assets/augments/da_19_jazzcrown.png"
+  },
+  "da_jeweledlotus_ii": {
+    "id": "da_jeweledlotus_ii",
+    "nameEn": "Jeweled Lotus II",
+    "nameKo": "보석 연꽃 II",
+    "descKo": "아군이 치명타 확률 25%, 치명타 피해량 10%, 정밀을 얻습니다. 정밀: 스킬 피해에 치명타가 적용될 수 있습니다. 추가 정밀 획득 시 치명타 피해량이 10% 증가합니다.",
+    "effects": {
+      "CritChance_I": 15,
+      "CritChance_II": 25,
+      "CritDamage_II": 10
+    },
+    "icon": "./assets/augments/da_jeweledlotus_ii.png"
+  },
+  "da_19_kdacirclet": {
+    "id": "da_19_kdacirclet",
+    "nameEn": "K/DA Circlet",
+    "nameKo": "K/DA 머리띠",
+    "descKo": "K/DA 상징, 쓸데없이 큰 지팡이, 카이사를 획득합니다.",
+    "effects": {},
+    "icon": "./assets/augments/da_19_kdacirclet.png"
+  },
+  "da_19_kdacrown": {
+    "id": "da_19_kdacrown",
+    "nameEn": "K/DA Crown",
+    "nameKo": "K/DA 왕관",
+    "descKo": "K/DA 상징, 쓸데없이 큰 지팡이, 니코, 그라가스를 획득합니다.",
+    "effects": {},
+    "icon": "./assets/augments/da_19_kdacrown.png"
+  },
+  "da_19_kdaprismatictour": {
+    "id": "da_19_kdaprismatictour",
+    "nameEn": "K/DA Prismatic Tour",
+    "nameKo": "K/DA 프리즘 투어",
+    "descKo": "K/DA 프리즘 퀘스트, K/DA 챔피언 3명, 소형 챔피언 복제기 2개, 하급 챔피언 복제기 1개, 10골드를 획득합니다. K/DA 챔피언 별 레벨 총합 21 달성!",
+    "effects": {
+      "GoldCount": 10,
+      "KDAChampionCount": 3,
+      "LesserDupeCount": 1,
+      "RequiredStarLevels": 21,
+      "TinyDupeCount": 2
+    },
+    "icon": "./assets/augments/da_19_kdaprismatictour.png"
+  },
+  "da_knowledgedownloadii": {
+    "id": "da_knowledgedownloadii",
+    "nameEn": "Knowledge Download II",
+    "nameKo": "지식 다운로드 II",
+    "descKo": "경험치를 30 얻습니다.",
+    "effects": {
+      "Experience": 22
+    },
+    "icon": "./assets/augments/da_knowledgedownloadii.png"
+  },
+  "da_keepingtempo": {
+    "id": "da_keepingtempo",
+    "nameEn": "Keeping Tempo",
+    "nameKo": "템포 유지",
+    "descKo": "플레이어 대상 전투 승리 후 무료 상점 새로고침을 얻습니다.",
+    "effects": {
+      "NumFreeRerolls": 1
+    },
+    "icon": "./assets/augments/da_keepingtempo.png"
+  },
+  "da_19_kdaprismatictourplus": {
+    "id": "da_19_kdaprismatictourplus",
+    "nameEn": "K/DA Prismatic Tour+",
+    "nameKo": "K/DA 프리즘 투어+",
+    "descKo": "K/DA 프리즘 퀘스트, K/DA 챔피언 3명, 하급 챔피언 복제기 1개, 무료 새로고침 8회를 획득합니다. K/DA 챔피언 별 레벨 총합 21 달성!",
+    "effects": {
+      "FreeRerollCount": 8,
+      "KDAChampionCount": 3,
+      "LesserDupeCount": 1,
+      "RequiredStarLevels": 21
+    },
+    "icon": "./assets/augments/da_19_kdaprismatictourplus.png"
+  },
+  "da_kickstart": {
+    "id": "da_kickstart",
+    "nameEn": "Kick Start",
+    "nameKo": "시동 걸기",
+    "descKo": "무작위 2단계 2성 챔피언 1명과 1골드를 획득합니다.",
+    "effects": {
+      "ChampCost": 2,
+      "NumGold": 1,
+      "StarLevel": 2
+    },
+    "icon": "./assets/augments/da_kickstart.png"
+  },
+  "da_knowledgedownloadi": {
+    "id": "da_knowledgedownloadi",
+    "nameEn": "Knowledge Download",
+    "nameKo": "지식 다운로드",
+    "descKo": "경험치를 20 얻습니다.",
+    "effects": {
+      "XP": 20
+    },
+    "icon": "./assets/augments/da_knowledgedownloadi.png"
+  },
+  "da_kingslayer": {
+    "id": "da_kingslayer",
+    "nameEn": "Kingslayer",
+    "nameKo": "국왕시해자",
+    "descKo": "플레이어 대상 전투 승리 후 1골드를 획득합니다. 상대 플레이어의 체력이 더 높았다면, 대신 6골드를 획득합니다. 1골드를 획득합니다.",
+    "effects": {
+      "BaseGoldAfterCombat": 1,
+      "InitialGold": 1,
+      "ModifiedGoldAfterCombat": 6
+    },
+    "icon": "./assets/augments/da_kingslayer.png"
+  },
+  "da_lategamescaling": {
+    "id": "da_lategamescaling",
+    "nameEn": "Late Game Scaling",
+    "nameKo": "후반 성장",
+    "descKo": "매 플레이어 대상 전투 라운드 시작 시 경험치를 2 얻습니다. 아군 5단계 챔피언이 체력을 12%, 공격 속도를 12% 얻습니다. 2025 사이버 시티 전략가의 왕관",
+    "effects": {
+      "ChampBuff": 1.12,
+      "ChampBuffMinusOne": 0.12,
+      "ChampShopTier": 5,
+      "XPGain": 2
+    },
+    "icon": "./assets/augments/da_lategamescaling.png"
+  },
+  "da_lategamespecialist": {
+    "id": "da_lategamespecialist",
+    "nameEn": "Late Game Specialist",
+    "nameKo": "후반 전문가",
+    "descKo": "9레벨에 도달하면 27골드를 획득합니다.",
+    "effects": {
+      "LevelReq": 9,
+      "NumGold": 27
+    },
+    "icon": "./assets/augments/da_lategamespecialist.png"
+  },
+  "da_legionofthrees": {
+    "id": "da_legionofthrees",
+    "nameEn": "Legion Of Threes",
+    "nameKo": "3단계 군단",
+    "descKo": "무작위 상징 1개를 획득합니다. 아군 3단계 챔피언 및 상징을 장착한 모든 아군이 체력을 150, 공격 속도를 12% 얻습니다. 2021 심판 챔피언십",
+    "effects": {
+      "AttackSpeedPercent": 1.12,
+      "AttackSpeedPercentMinusOne": 0.12,
+      "HealthMaxAdd": 150
+    },
+    "icon": "./assets/augments/da_legionofthrees.png"
+  },
+  "da_latentforge": {
+    "id": "da_latentforge",
+    "nameEn": "Latent Forge",
+    "nameKo": "신중한 제작",
+    "descKo": "플레이어 대상 전투 8회 후 유물 모루 1개를 획득합니다.",
+    "effects": {
+      "WaitRounds": 8
+    },
+    "icon": "./assets/augments/da_latentforge.png"
+  },
+  "da_renekton19_heroaugment": {
+    "id": "da_renekton19_heroaugment",
+    "nameEn": "Lifeguard on Duty",
+    "nameKo": "안전 요원 근무 중",
+    "descKo": "레넥톤을 획득합니다. 가장 강한 아군 레넥톤이 공격력 전사가 되어 일광욕을 하며 전투를 시작하고 아군이 위험에 처하면 출동합니다.",
+    "effects": {},
+    "icon": "./assets/augments/da_renekton19_heroaugment.png"
+  },
+  "da_levelup": {
+    "id": "da_levelup",
+    "nameEn": "Level Up!",
+    "nameKo": "레벨 업!",
+    "descKo": "경험치를 구매하면 2의 추가 경험치를 얻습니다. 즉시 8 얻습니다.",
+    "effects": {
+      "AdditionalXP": 2,
+      "InstantXP": 8
+    },
+    "icon": "./assets/augments/da_levelup.png"
+  },
+  "da_livingforge": {
+    "id": "da_livingforge",
+    "nameEn": "Living Forge",
+    "nameKo": "간이 대장간",
+    "descKo": "지금 그리고 플레이어 대상 전투 10번마다 유물 모루를 획득합니다.",
+    "effects": {
+      "GenericCalc1": null,
+      "RoundCounter": 10
+    },
+    "icon": "./assets/augments/da_livingforge.png"
+  },
+  "da_ionicspark19_lightupthesky": {
+    "id": "da_ionicspark19_lightupthesky",
+    "nameEn": "Light up the Sky",
+    "nameKo": "하늘을 수놓는 불꽃",
+    "descKo": "3초마다 체력이 가장 높은 적 3명이 최대 체력의 5%에 해당하는 마법 피해 및 전장에 배치한 Ionic Spark 챔피언 하나당 1%의 추가 피해를 입습니다. 엘리스, 유나라, 애니를 획득합니다.",
+    "effects": {
+      "DamagePercentBase": 0.05,
+      "DamagePercentPerChampion": 0.01,
+      "IntervalSeconds": 3,
+      "TargetCount": 3
+    },
+    "icon": "./assets/augments/da_ionicspark19_lightupthesky.png"
+  },
+  "da_luckyglovesplus": {
+    "id": "da_luckyglovesplus",
+    "nameEn": "Lucky Gloves+",
+    "nameKo": "행운의 장갑+",
+    "descKo": "도적의 장갑이 항상 챔피언에게 최적의 아이템을 제공합니다. 지금 연습용 장갑 2개를 획득하고 플레이어 대상 전투 4회 후 1개 더 획득합니다.",
+    "effects": {
+      "CombatsUntilNextReward+": 4,
+      "Gold": 4,
+      "StartSparringGlovesAmount": 2,
+      "StartSparringGlovesAmount+": 2
+    },
+    "icon": "./assets/augments/da_luckyglovesplus.png"
+  },
+  "da_luckygloves": {
+    "id": "da_luckygloves",
+    "nameEn": "Lucky Gloves",
+    "nameKo": "행운의 장갑",
+    "descKo": "도적의 장갑이 항상 챔피언에게 최적의 아이템을 제공합니다. 연습용 장갑 2개와 4골드를 획득합니다.",
+    "effects": {
+      "CombatsUntilNextReward+": 4,
+      "Gold": 4,
+      "StartSparringGlovesAmount": 2,
+      "StartSparringGlovesAmount+": 2
+    },
+    "icon": "./assets/augments/da_luckygloves.png"
+  },
+  "da_luxurysubscription": {
+    "id": "da_luxurysubscription",
+    "nameEn": "Luxury Subscription",
+    "nameKo": "호화로운 정기 구독",
+    "descKo": "5단계 챔피언, 1단계 2성 챔피언, 5골드가 포함된 꾸러미를 획득합니다. 다음 2번의 스테이지 시작 시 꾸러미를 다시 획득합니다.",
+    "effects": {
+      "1StarCost": 5,
+      "2StarCost": 1,
+      "Gold": 5,
+      "Stages": 2
+    },
+    "icon": "./assets/augments/da_luxurysubscription.png"
+  },
+  "da_makeshiftarmori": {
+    "id": "da_makeshiftarmori",
+    "nameEn": "Makeshift Armor",
+    "nameKo": "임시변통 방어구",
+    "descKo": "아이템이 없는 챔피언이 방어력과 마법 저항력을 30 얻습니다.",
+    "effects": {
+      "Armor_Gold": 55,
+      "Armor_Silver": 30,
+      "MR_Gold": 55,
+      "MR_Silver": 30
+    },
+    "icon": "./assets/augments/da_makeshiftarmori.png"
+  },
+  "da_magicroll": {
+    "id": "da_magicroll",
+    "nameEn": "Magic Roll",
+    "nameKo": "마법 주사위",
+    "descKo": "주사위 3개를 굴립니다. 결과 총합에 따라 보상을 획득합니다.",
+    "effects": {
+      "EggTurns": 3,
+      "RewardHP": 250,
+      "RewardScale": 0.15
+    },
+    "icon": "./assets/augments/da_magicroll.png"
+  },
+  "da_madscience": {
+    "id": "da_madscience",
+    "nameEn": "Mad Science",
+    "nameKo": "미친 과학",
+    "descKo": "각 아군이 무작위로 커지거나 작아집니다. 커진 아군은 최대 체력을 12%, 공격력 및 주문력을 16% 얻습니다. 작아진 아군은 내구력을 11%, 공격 속도를 16% 얻습니다.",
+    "effects": {
+      "HugeADAP": 0.16,
+      "HugeMaxHP": 1.12,
+      "HugeMaxHPMinusOne": 0.12,
+      "HugeScale": 0.2,
+      "TinyAS": 1.16,
+      "TinyASMinusOne": 0.16,
+      "TinyDurability": 0.89,
+      "TinyDurabilityInverted": 0.11,
+      "TinyScale": -0.2
+    },
+    "icon": "./assets/augments/da_madscience.png"
+  },
+  "da_augment19_manager_managementtrack": {
+    "id": "da_augment19_manager_managementtrack",
+    "nameEn": "Management Track",
+    "nameKo": "매니지먼트의 길",
+    "descKo": "매니저 상징과 레오나를 획득합니다. 챔피언이 매니저로부터 추가 효과를 얻으면 50% 확률로 1골드를 획득합니다. 매니저 특성으로 35골드를 모으면 문도 박사와 워모그의 갑옷을 획득합니다.",
+    "effects": {
+      "GoldChance": 0.5,
+      "GoldReq": 35,
+      "GoldToGrant": 1
+    },
+    "icon": "./assets/augments/da_augment19_manager_managementtrack.png"
+  },
+  "da_makeshiftarmorii": {
+    "id": "da_makeshiftarmorii",
+    "nameEn": "Makeshift Armor II",
+    "nameKo": "임시변통 방어구 II",
+    "descKo": "아이템이 없는 챔피언이 방어력과 마법 저항력을 55 얻습니다.",
+    "effects": {
+      "Armor_Gold": 55,
+      "Armor_Silver": 30,
+      "MR_Gold": 55,
+      "MR_Silver": 30
+    },
+    "icon": "./assets/augments/da_makeshiftarmorii.png"
+  },
+  "da_min_max": {
+    "id": "da_min_max",
+    "nameEn": "Min-Max",
+    "nameKo": "최적화",
+    "descKo": "황금 아이템 제거기, 무작위 조합 아이템 4개, 4골드를 획득합니다.",
+    "effects": {
+      "GoldAmount": 4
+    },
+    "icon": "./assets/augments/da_min_max.png"
+  },
+  "da_augment19_manager_managementtrackplus": {
+    "id": "da_augment19_manager_managementtrackplus",
+    "nameEn": "Management Track+",
+    "nameKo": "매니지먼트의 길+",
+    "descKo": "매니저 상징과 레오나를 획득합니다. 챔피언이 매니저로부터 추가 효과를 얻으면 50% 확률로 1골드를 획득합니다. 매니저 특성으로 20골드를 모으면 문도 박사와 워모그의 갑옷을 획득합니다.",
+    "effects": {
+      "GoldChance": 0.5,
+      "GoldReq": 20,
+      "GoldToGrant": 1
+    },
+    "icon": "./assets/augments/da_augment19_manager_managementtrackplus.png"
+  },
+  "da_marksmanapprentice": {
+    "id": "da_marksmanapprentice",
+    "nameEn": "Marksman Apprentice",
+    "nameKo": "원거리 딜러 수습생",
+    "descKo": "곡궁을 획득합니다. 플레이어 대상 전투 3회 후 B.F. 대검을 획득합니다.",
+    "effects": {
+      "NumberOfRoundsToWait": 3
+    },
+    "icon": "./assets/augments/da_marksmanapprentice.png"
+  },
+  "da_maxbuild": {
+    "id": "da_maxbuild",
+    "nameEn": "Max Build",
+    "nameKo": "극대화 빌드",
+    "descKo": "무료 상점 새로고침을 10회 얻습니다. 9레벨에 도달하면 무료 상점 새로고침을 3회 얻고 챔피언 복제기 1개를 획득합니다. 2020 갤럭시 챔피언십",
+    "effects": {
+      "Level": 9,
+      "Rerolls": 10,
+      "RewardRolls": 3
+    },
+    "icon": "./assets/augments/da_maxbuild.png"
+  },
+  "da_moneyhungryplus": {
+    "id": "da_moneyhungryplus",
+    "nameEn": "Money Hungry+",
+    "nameKo": "돈독+",
+    "descKo": "즉시 13골드를 획득하고, 이후 매 스테이지 시작 시 7골드를 획득합니다. 골드를 획득하면 전략가 크기가 커집니다.",
+    "effects": {
+      "GoldPerRound": 0,
+      "GoldPerRoundMonsoon": 7,
+      "GoldPerRoundPlus": 0,
+      "GoldPerStage": 7,
+      "GoldPerStageMonsoon": 0,
+      "GoldPerStagePlus": 7,
+      "InitialGold": 7,
+      "InitialGoldMonsoon": 7,
+      "InitialGoldPlus": 13,
+      "MaxScaleAddendFast": 0.75,
+      "MaxScaleAddendSlow": 2,
+      "ScalePerGoldFast": 0.015,
+      "ScalePerGoldSlow": 0.01
+    },
+    "icon": "./assets/augments/da_moneyhungryplus.png"
+  },
+  "da_moneyhungry_notbroken": {
+    "id": "da_moneyhungry_notbroken",
+    "nameEn": "Money Hungry",
+    "nameKo": "돈독",
+    "descKo": "즉시 7골드를 획득하고, 이후 매 스테이지 시작 시 7골드를 획득합니다. 골드를 획득하면 전략가 크기가 커집니다.",
+    "effects": {
+      "GoldPerRound": 0,
+      "GoldPerRoundMonsoon": 7,
+      "GoldPerRoundPlus": 0,
+      "GoldPerStage": 7,
+      "GoldPerStageMonsoon": 0,
+      "GoldPerStagePlus": 7,
+      "InitialGold": 7,
+      "InitialGoldMonsoon": 7,
+      "InitialGoldPlus": 13,
+      "MaxScaleAddendFast": 0.75,
+      "MaxScaleAddendSlow": 2,
+      "ScalePerGoldFast": 0.015,
+      "ScalePerGoldSlow": 0.01
+    },
+    "icon": "./assets/augments/da_moneyhungry_notbroken.png"
+  },
+  "da_missedconnections": {
+    "id": "da_missedconnections",
+    "nameEn": "Missed Connections",
+    "nameKo": "연결 불가",
+    "descKo": "1단계 챔피언의 복사본을 1명씩 획득합니다.",
+    "effects": {},
+    "icon": "./assets/augments/da_missedconnections.png"
+  },
+  "da_nestinganvils": {
+    "id": "da_nestinganvils",
+    "nameEn": "Nesting Anvils",
+    "nameKo": "마트료시카 모루",
+    "descKo": "유물 모루 1개를 획득합니다. 모루를 열면 조합 아이템 모루 1개를 획득합니다. 획득한 조합 아이템 모루를 열면 6골드를 획득합니다.",
+    "effects": {
+      "Gold": 6,
+      "SpawnCeremonyDuration": 0.4
+    },
+    "icon": "./assets/augments/da_nestinganvils.png"
+  },
+  "da_moneymonsoon": {
+    "id": "da_moneymonsoon",
+    "nameEn": "Money Monsoon",
+    "nameKo": "돈 폭풍",
+    "descKo": "즉시 및 게임이 끝날 때까지 라운드마다 7골드를 획득합니다.",
+    "effects": {
+      "GoldPerRound": 0,
+      "GoldPerRoundMonsoon": 7,
+      "GoldPerRoundPlus": 0,
+      "GoldPerStage": 7,
+      "GoldPerStageMonsoon": 0,
+      "GoldPerStagePlus": 7,
+      "InitialGold": 7,
+      "InitialGoldMonsoon": 7,
+      "InitialGoldPlus": 13,
+      "MaxScaleAddendFast": 0.75,
+      "MaxScaleAddendSlow": 2,
+      "ScalePerGoldFast": 0.015,
+      "ScalePerGoldSlow": 0.01
+    },
+    "icon": "./assets/augments/da_moneymonsoon.png"
+  },
+  "da_nestinganvilsplus": {
+    "id": "da_nestinganvilsplus",
+    "nameEn": "Nesting Anvils+",
+    "nameKo": "마트료시카 모루+",
+    "descKo": "유물 모루 1개를 획득합니다. 모루를 열면 조합 아이템 모루 1개를 획득합니다. 획득한 조합 아이템 모루를 열면 8골드를 획득합니다.",
+    "effects": {
+      "Gold": 8,
+      "SpawnCeremonyDuration": 0.4
+    },
+    "icon": "./assets/augments/da_nestinganvilsplus.png"
+  },
+  "da_noscoutnopivot": {
+    "id": "da_noscoutnopivot",
+    "nameEn": "NO SCOUT NO PIVOT",
+    "nameKo": "단일 조합 사수",
+    "descKo": "플레이어 대상 전투에 참여한 챔피언은 대기석에 놓거나 판매할 수 없습니다. 아군 챔피언이 플레이어 대상 전투 후 체력을 1%, 공격력 및 주문력을 1% 얻습니다.",
+    "effects": {
+      "IFWEMAKEADAPHEALTHNOTEQUALNEEDTOOLTIPCHANGES": 0,
+      "PostCombatAdBoost": 0.01,
+      "PostCombatApBoost": 0.01,
+      "PostCombatHealthBoost": 0.01,
+      "VfxDuration": 1
+    },
+    "icon": "./assets/augments/da_noscoutnopivot.png"
+  },
+  "da_onebufftwobuff": {
+    "id": "da_onebufftwobuff",
+    "nameEn": "One Buff Two Buff",
+    "nameKo": "붉고 푸른 효과",
+    "descKo": "붉은 덩굴정령, 푸른 파수꾼, 챔피언 복제기를 1개씩 획득합니다.",
+    "effects": {},
+    "icon": "./assets/augments/da_onebufftwobuff.png"
+  },
+  "da_onetwosthree": {
+    "id": "da_onetwosthree",
+    "nameEn": "One Twos Three",
+    "nameKo": "하나, 둘, 셋",
+    "descKo": "1단계 챔피언 2명, 2단계 챔피언 2명, 3단계 챔피언 1명을 획득합니다.",
+    "effects": {},
+    "icon": "./assets/augments/da_onetwosthree.png"
+  },
+  "da_onetwofive": {
+    "id": "da_onetwofive",
+    "nameEn": "One, Two, Five!",
+    "nameKo": "하나, 둘, 다섯!",
+    "descKo": "무작위 조합 아이템 1개, 2골드, 무작위 5단계 챔피언 1명을 획득합니다.",
+    "effects": {
+      "Gold": 2
+    },
+    "icon": "./assets/augments/da_onetwofive.png"
+  },
+  "da_truedamage19_painintopassion": {
+    "id": "da_truedamage19_painintopassion",
+    "nameEn": "Pain into Passion",
+    "nameKo": "고통을 열정으로",
+    "descKo": "A면에서는 True Damage 챔피언이 수집한 반짝이 30개마다 공격 속도를 1%, 체력을 10 얻습니다. B면에서는 전투 패배 후 3골드를 획득합니다. 케넨, 키아나, 세나를 획득합니다.",
+    "effects": {
+      "AttackSpeedPerStep": 1,
+      "BlingPerStep": 30,
+      "GoldOnLoss": 3,
+      "HealthPerStep": 10
+    },
+    "icon": "./assets/augments/da_truedamage19_painintopassion.png"
+  },
+  "da_ionicspark19_ourheartsaligned": {
+    "id": "da_ionicspark19_ourheartsaligned",
+    "nameEn": "Our Hearts Aligned",
+    "nameKo": "하나된 마음으로",
+    "descKo": "Ionic Spark 챔피언들이 마나를 총 650 사용할 때마다 각각 6초 동안 최대 체력의 10%에 해당하는 보호막을 얻습니다. 엘리스, 유나라, 애니를 획득합니다.",
+    "effects": {
+      "Duration": 6,
+      "ManaPerShield": 650,
+      "ShieldPercentMaxHealth": 0.1
+    },
+    "icon": "./assets/augments/da_ionicspark19_ourheartsaligned.png"
+  },
+  "da_pandorasbench": {
+    "id": "da_pandorasbench",
+    "nameEn": "Pandora's Bench",
+    "nameKo": "판도라의 대기석",
+    "descKo": "라운드가 시작될 때마다 대기석 가장 오른쪽 3명의 챔피언이 동일한 단계의 무작위 챔피언으로 변신합니다. 1골드를 획득합니다.",
+    "effects": {
+      "GoldGain": 1,
+      "NumBenchSlots": 3,
+      "ReturnToBoardDelay": 1.5
+    },
+    "icon": "./assets/augments/da_pandorasbench.png"
+  },
+  "da_pandorasitemsi": {
+    "id": "da_pandorasitemsi",
+    "nameEn": "Pandora's Items",
+    "nameKo": "판도라의 아이템",
+    "descKo": "라운드 시작: 대기석의 아이템이 무작위로 변합니다. 무작위 조합 아이템 1개를 획득합니다.",
+    "effects": {
+      "GoldAmountIIMinus": 1,
+      "GoldAmountIIPlus": 4,
+      "GoldAmountIIPlusPlus": 7,
+      "NumberOfComponentsI": 1,
+      "NumberOfComponentsII": 2,
+      "NumberOfRadiantItemsIII": 1
+    },
+    "icon": "./assets/augments/da_pandorasitemsi.png"
+  },
+  "da_pandorasitemsiiplus": {
+    "id": "da_pandorasitemsiiplus",
+    "nameEn": "Pandora's Items II+",
+    "nameKo": "판도라의 아이템 II+",
+    "descKo": "라운드 시작: 대기석의 아이템이 무작위로 변합니다. 무작위 조합 아이템 2개와 4골드를 획득합니다.",
+    "effects": {
+      "GoldAmountIIMinus": 1,
+      "GoldAmountIIPlus": 4,
+      "GoldAmountIIPlusPlus": 7,
+      "NumberOfComponentsI": 1,
+      "NumberOfComponentsII": 2,
+      "NumberOfRadiantItemsIII": 1
+    },
+    "icon": "./assets/augments/da_pandorasitemsiiplus.png"
+  },
+  "da_partnersunited_i": {
+    "id": "da_partnersunited_i",
+    "nameEn": "Partners United",
+    "nameKo": "Partners United",
+    "descKo": "",
+    "effects": {},
+    "icon": "./assets/augments/da_partnersunited_i.svg"
+  },
+  "da_partnersunited_iii": {
+    "id": "da_partnersunited_iii",
+    "nameEn": "Partners United III",
+    "nameKo": "Partners United III",
+    "descKo": "",
+    "effects": {},
+    "icon": "./assets/augments/da_partnersunited_iii.svg"
+  },
+  "da_pandorasitemsiiminus": {
+    "id": "da_pandorasitemsiiminus",
+    "nameEn": "Pandora's Items II",
+    "nameKo": "판도라의 아이템 II",
+    "descKo": "라운드 시작: 대기석의 아이템이 무작위로 변합니다. 무작위 조합 아이템 2개와 1골드를 획득합니다.",
+    "effects": {
+      "GoldAmountIIMinus": 1,
+      "GoldAmountIIPlus": 4,
+      "GoldAmountIIPlusPlus": 7,
+      "NumberOfComponentsI": 1,
+      "NumberOfComponentsII": 2,
+      "NumberOfRadiantItemsIII": 1
+    },
+    "icon": "./assets/augments/da_pandorasitemsiiminus.png"
+  },
+  "da_partnersunited_ii": {
+    "id": "da_partnersunited_ii",
+    "nameEn": "Partners United II",
+    "nameKo": "Partners United II",
+    "descKo": "",
+    "effects": {},
+    "icon": "./assets/augments/da_partnersunited_ii.svg"
+  },
+  "da_pandorasitemsiii": {
+    "id": "da_pandorasitemsiii",
+    "nameEn": "Pandora's Items III",
+    "nameKo": "판도라의 아이템 III",
+    "descKo": "라운드 시작: 대기석의 아이템이 무작위로 변합니다. 찬란한 아이템 1개를 획득합니다.",
+    "effects": {
+      "GoldAmountIIMinus": 1,
+      "GoldAmountIIPlus": 4,
+      "GoldAmountIIPlusPlus": 7,
+      "NumberOfComponentsI": 1,
+      "NumberOfComponentsII": 2,
+      "NumberOfRadiantItemsIII": 1
+    },
+    "icon": "./assets/augments/da_pandorasitemsiii.png"
+  },
+  "da_partialascension": {
+    "id": "da_partialascension",
+    "nameEn": "Partial Ascension",
+    "nameKo": "불완전한 초월",
+    "descKo": "전투 시작 12초 후, 아군이 피해 증폭을 20% 얻습니다.",
+    "effects": {
+      "ActivationDelay": 12,
+      "DamageAmp": 0.2
+    },
+    "icon": "./assets/augments/da_partialascension.png"
+  },
+  "da_pandorasitemsiiplusplus": {
+    "id": "da_pandorasitemsiiplusplus",
+    "nameEn": "Pandora's Items II++",
+    "nameKo": "판도라의 아이템 II++",
+    "descKo": "라운드 시작: 대기석의 아이템이 무작위로 변합니다. 무작위 조합 아이템 2개와 7골드를 획득합니다.",
+    "effects": {
+      "GoldAmountIIMinus": 1,
+      "GoldAmountIIPlus": 4,
+      "GoldAmountIIPlusPlus": 7,
+      "NumberOfComponentsI": 1,
+      "NumberOfComponentsII": 2,
+      "NumberOfRadiantItemsIII": 1
+    },
+    "icon": "./assets/augments/da_pandorasitemsiiplusplus.png"
+  },
+  "da_patientstudy": {
+    "id": "da_patientstudy",
+    "nameEn": "Patient Study",
+    "nameKo": "끈질긴 연구",
+    "descKo": "플레이어 전투가 끝나고 승리 시 2의 경험치, 패배 시 3의 경험치를 획득합니다.",
+    "effects": {
+      "XPBonusLose": 3,
+      "XPBonusWin": 2
+    },
+    "icon": "./assets/augments/da_patientstudy.png"
+  },
+  "da_patienceisavirtue": {
+    "id": "da_patienceisavirtue",
+    "nameEn": "Patience Is A Virtue",
+    "nameKo": "참는 자에게 복을",
+    "descKo": "즉시 새로고침을 5회 얻습니다. 라운드마다, 지난 라운드에서 챔피언을 구매하지 않았다면 무료 새로고침을 1회 얻습니다.",
+    "effects": {
+      "Rerolls": 1,
+      "RerollsUpfront": 5
+    },
+    "icon": "./assets/augments/da_patienceisavirtue.png"
+  },
+  "da_19_pentakillcrown": {
+    "id": "da_19_pentakillcrown",
+    "nameEn": "Pentakill Crown",
+    "nameKo": "펜타킬 왕관",
+    "descKo": "펜타킬 상징, 곡궁, 나르를 획득합니다.",
+    "effects": {},
+    "icon": "./assets/augments/da_19_pentakillcrown.png"
+  },
+  "da_19_pentakillcirclet": {
+    "id": "da_19_pentakillcirclet",
+    "nameEn": "Pentakill Circlet",
+    "nameKo": "펜타킬 머리띠",
+    "descKo": "펜타킬 상징, 음전자 망토, 카서스를 획득합니다.",
+    "effects": {},
+    "icon": "./assets/augments/da_19_pentakillcirclet.png"
+  },
+  "da_19_pentakillprismatictour": {
+    "id": "da_19_pentakillprismatictour",
+    "nameEn": "Pentakill Prismatic Tour",
+    "nameKo": "펜타킬 프리즘 투어",
+    "descKo": "펜타킬 프리즘 퀘스트, 펜타킬 챔피언 3명, 행운의 아이템 상자 1개, 7골드를 획득합니다. (7) 펜타킬이 활성화된 상태에서 빛의 인도자로 적을 처치하고 10레벨에 도달하세요!",
+    "effects": {
+      "ChampionsCount": 3,
+      "GoldCount": 7
+    },
+    "icon": "./assets/augments/da_19_pentakillprismatictour.png"
+  },
+  "da_19_pentakillprismatictourplus": {
+    "id": "da_19_pentakillprismatictourplus",
+    "nameEn": "Pentakill Prismatic Tour+",
+    "nameKo": "펜타킬 프리즘 투어+",
+    "descKo": "펜타킬 프리즘 퀘스트, 펜타킬 챔피언 3명, 조합 아이템 2개, 6골드를 획득합니다. (7) 펜타킬이 활성화된 상태에서 빛의 인도자로 적을 처치하고 10레벨에 도달하세요!",
+    "effects": {
+      "ChampionsCount": 3,
+      "ComponentCount": 2,
+      "GoldCount": 6
+    },
+    "icon": "./assets/augments/da_19_pentakillprismatictourplus.png"
+  },
+  "da_pilfer": {
+    "id": "da_pilfer",
+    "nameEn": "Pilfer",
+    "nameKo": "슬쩍하기",
+    "descKo": "라운드마다, 이전 전투에서 아군이 처음으로 처치한 챔피언의 1성 복사본 1명을 획득합니다. 이 방식을 통해 처음으로 21골드 가치의 챔피언을 획득하면 도적의 장갑을 획득합니다.",
+    "effects": {
+      "GenericCalc1": 0,
+      "GoldForGloves": 21
+    },
+    "icon": "./assets/augments/da_pilfer.png"
+  },
+  "da_pinata": {
+    "id": "da_pinata",
+    "nameEn": "Piñata",
+    "nameKo": "피냐타",
+    "descKo": "거인의 허리띠 3개를 장착한 훈련 봇을 획득합니다. 아군 훈련 봇이 700의 피해를 입을 때마다 1골드를 떨어뜨립니다.",
+    "effects": {
+      "HealthLossPerGold": 700,
+      "NumBelts": 3
+    },
+    "icon": "./assets/augments/da_pinata.png"
+  },
+  "da_prismaticdestiny": {
+    "id": "da_prismaticdestiny",
+    "nameEn": "Prismatic Destiny",
+    "nameKo": "프리즘 운명",
+    "descKo": "무작위 프리즘 증강을 얻고 2골드를 획득합니다.",
+    "effects": {
+      "Gold": 2
+    },
+    "icon": "./assets/augments/da_prismaticdestiny.png"
+  },
+  "da_prismaticdestinyplus": {
+    "id": "da_prismaticdestinyplus",
+    "nameEn": "Prismatic Destiny+",
+    "nameKo": "프리즘 운명+",
+    "descKo": "무작위 프리즘 증강을 얻고 7골드를 획득합니다.",
+    "effects": {
+      "Gold": 7
+    },
+    "icon": "./assets/augments/da_prismaticdestinyplus.png"
+  },
+  "da_prismaticticket": {
+    "id": "da_prismaticticket",
+    "nameEn": "Prismatic Ticket",
+    "nameKo": "프리즘 티켓",
+    "descKo": "상점을 새로고침할 때마다 45% 확률로 무료 새로고침을 획득합니다.",
+    "effects": {
+      "PrismaticChance": 45
+    },
+    "icon": "./assets/augments/da_prismaticticket.png"
+  },
+  "da_portableforge": {
+    "id": "da_portableforge",
+    "nameEn": "Portable Forge",
+    "nameKo": "휴대용 대장간",
+    "descKo": "유물 4개 중 1개를 선택합니다. 유물은 고유한 효과를 지닌 강력한 아이템입니다.",
+    "effects": {},
+    "icon": "./assets/augments/da_portableforge.png"
+  },
+  "da_plotarmor": {
+    "id": "da_plotarmor",
+    "nameEn": "Plot Armor",
+    "nameKo": "주인공 버프",
+    "descKo": "아군이 방어력 및 마법 저항력을 10 얻습니다. 체력이 50% 아래로 떨어지면 전투가 끝날 때까지 대신 40만큼 얻습니다.",
+    "effects": {
+      "ArmorInstant": 10,
+      "HealthDropThreshold": 0.5,
+      "ThresholdArmorBoostCombined": 40
+    },
+    "icon": "./assets/augments/da_plotarmor.png"
+  },
+  "da_sett19_heroaugment": {
+    "id": "da_sett19_heroaugment",
+    "nameEn": "Punch Line",
+    "nameKo": "펀치라인",
+    "descKo": "세트를 획득합니다. 가장 강한 아군 세트가 공격력 전사로 변하고 펀치로 적을 처형해 멀리 날려 버립니다.",
+    "effects": {},
+    "icon": "./assets/augments/da_sett19_heroaugment.png"
+  },
+  "da_promisedprotection": {
+    "id": "da_promisedprotection",
+    "nameEn": "Promised Protection",
+    "nameKo": "약속된 보호",
+    "descKo": "수호자의 맹세를 1개 획득합니다. 수호자의 맹세를 장착한 유닛이 모든 요소로부터 얻는 마나가 15% 증가하고 최대 체력을 175 얻습니다.",
+    "effects": {
+      "FlatHP": 175,
+      "IncomingManaIncreasePercentage": 0.15
+    },
+    "icon": "./assets/augments/da_promisedprotection.png"
+  },
+  "da_19_pyramidscheme": {
+    "id": "da_19_pyramidscheme",
+    "nameEn": "Pyramid Scheme",
+    "nameKo": "피라미드 사기",
+    "descKo": "피라미드 사기 상태가 아닌 상대와 전투를 치른 후, 상대로부터 1골드를 훔치고 이 증강의 약화된 버전을 부여합니다. 라운드 시작: 사기 상태인 플레이어 하나당 1골드를 획득하거나, 모든 플레이어가 사기 상태라면 10골드를 획득합니다.",
+    "effects": {
+      "CapGold": 10,
+      "GoldPerPlayer": 1,
+      "GoldToSteal": 1,
+      "PlayersPerGoldIncrement": 1
+    },
+    "icon": "./assets/augments/da_19_pyramidscheme.png"
+  },
+  "da_radiantrascal": {
+    "id": "da_radiantrascal",
+    "nameEn": "Radiant Rascal",
+    "nameKo": "찬란한 장난꾸러기",
+    "descKo": "찬란한 도적의 장갑 1개를 획득합니다. 이 아이템은 라운드마다 2개의 무작위 찬란한 아이템을 장착시킵니다.",
+    "effects": {
+      "NumberOfGlovesToGrant": 1
+    },
+    "icon": "./assets/augments/da_radiantrascal.png"
+  },
+  "da_radiantrelic": {
+    "id": "da_radiantrelic",
+    "nameEn": "Radiant Relics",
+    "nameKo": "찬란한 유물",
+    "descKo": "찬란한 아이템 5가지 중 1개 선택. 자석 제거기 1개를 획득합니다.",
+    "effects": {},
+    "icon": "./assets/augments/da_radiantrelic.png"
+  },
+  "da_quickstreaks": {
+    "id": "da_quickstreaks",
+    "nameEn": "Quick Streaks",
+    "nameKo": "빠른 연승 및 연패",
+    "descKo": "연승 및 연패 진행도를 두 배로 얻습니다. 2골드를 획득합니다.",
+    "effects": {
+      "Gold": 2
+    },
+    "icon": "./assets/augments/da_quickstreaks.png"
+  },
+  "da_randuinsomenaugment": {
+    "id": "da_randuinsomenaugment",
+    "nameEn": "Randuin's Omen",
+    "nameKo": "란두인의 예언",
+    "descKo": "란두인의 예언 1개를 획득합니다. 이 아이템은 장착 유닛과 1칸 이내 아군에게 방어력 및 마법 저항력을 40 부여합니다.",
+    "effects": {
+      "BonusDefense": 30,
+      "Health": 150
+    },
+    "icon": "./assets/augments/da_randuinsomenaugment.png"
+  },
+  "da_recombobulator": {
+    "id": "da_recombobulator",
+    "nameEn": "Recombobulator",
+    "nameKo": "대격변 생성기",
+    "descKo": "전장의 챔피언들이 1단계 더 높은 무작위 챔피언으로 영구히 바뀝니다. (최대 5단계) 자석 제거기 2개를 획득하고 무료 새로고침을 3회 얻습니다.",
+    "effects": {
+      "NumRemovers": 2,
+      "NumRolls": 3
+    },
+    "icon": "./assets/augments/da_recombobulator.png"
+  },
+  "da_19_renegadecirclet": {
+    "id": "da_19_renegadecirclet",
+    "nameEn": "Renegade Circlet",
+    "nameKo": "무법자 머리띠",
+    "descKo": "무법자 상징, 연습용 장갑, 2성 키아나를 획득합니다.",
+    "effects": {},
+    "icon": "./assets/augments/da_19_renegadecirclet.png"
+  },
+  "da_19_rarecollection": {
+    "id": "da_19_rarecollection",
+    "nameEn": "Rare Collection",
+    "nameKo": "희귀 컬렉션",
+    "descKo": "배치된 서로 다른 해금 챔피언 하나당 아군이 체력을 40, 공격 속도를 3% 얻습니다.",
+    "effects": {},
+    "icon": "./assets/augments/da_19_rarecollection.png"
+  },
+  "da_glitterbomb19_rerollexe": {
+    "id": "da_glitterbomb19_rerollexe",
+    "nameEn": "reroll.exe",
+    "nameKo": "새로고침.exe",
+    "descKo": "이번 스테이지를 포함한 매 스테이지 시작 시 무료 새로고침 2회+보유한 하이퍼팝 열광 250개당 1회를 얻습니다. 2성 직스를 획득합니다.",
+    "effects": {
+      "BaseRerolls": 2,
+      "HypePerBonusReroll": 250
+    },
+    "icon": "./assets/augments/da_glitterbomb19_rerollexe.png"
+  },
+  "da_reunionshowi": {
+    "id": "da_reunionshowi",
+    "nameEn": "Reunion Show",
+    "nameKo": "재결합 공연",
+    "descKo": "동일한 특성을 공유하는 10골드 가치의 챔피언을 획득합니다.",
+    "effects": {
+      "Curve": null,
+      "GoldValue": 10,
+      "NumLoot": 0
+    },
+    "icon": "./assets/augments/da_reunionshowi.png"
+  },
+  "da_19_renegadecrown": {
+    "id": "da_19_renegadecrown",
+    "nameEn": "Renegade Crown",
+    "nameKo": "무법자 왕관",
+    "descKo": "무법자 상징, 정의의 손길, 키아나 2명을 획득합니다.",
+    "effects": {},
+    "icon": "./assets/augments/da_19_renegadecrown.png"
+  },
+  "da_replication": {
+    "id": "da_replication",
+    "nameEn": "Replication",
+    "nameKo": "복제",
+    "descKo": "조합 아이템 3개 중 1개를 선택합니다. 다음 2라운드 동안, 해당 조합 아이템의 복사본을 1개씩 획득합니다.",
+    "effects": {
+      "NumberOfRoundsToGrantLoot": 2
+    },
+    "icon": "./assets/augments/da_replication.png"
+  },
+  "da_reunionshowii": {
+    "id": "da_reunionshowii",
+    "nameEn": "Reunion Show II",
+    "nameKo": "재결합 공연 II",
+    "descKo": "동일한 특성을 공유하는 16골드 가치의 챔피언을 획득합니다.",
+    "effects": {
+      "Curve": null,
+      "GoldValue": 16,
+      "NumLoot": 0
+    },
+    "icon": "./assets/augments/da_reunionshowii.png"
+  },
+  "da_demonvision19_rockallnite": {
+    "id": "da_demonvision19_rockallnite",
+    "nameEn": "Rock All Nite",
+    "nameKo": "밤새도록 락",
+    "descKo": "락 챔피언이 공격력 및 주문력을 10% 얻습니다. 지옥의 우상이 생존하는 2초마다 능력치를 1% 더 얻습니다. 바루스, 올라프, 카밀을 획득합니다.",
+    "effects": {
+      "ArrivalAbilityPower": 10,
+      "ArrivalAttackDamage": 10,
+      "RampIntervalSeconds": 2,
+      "RampPercent": 1
+    },
+    "icon": "./assets/augments/da_demonvision19_rockallnite.png"
+  },
+  "da_19_demonvisioncirclet": {
+    "id": "da_19_demonvisioncirclet",
+    "nameEn": "Rock Circlet",
+    "nameKo": "락 머리띠",
+    "descKo": "락 상징, 쓸데없이 큰 지팡이, 스웨인을 획득합니다.",
+    "effects": {},
+    "icon": "./assets/augments/da_19_demonvisioncirclet.png"
+  },
+  "da_19_demonvisioncrown": {
+    "id": "da_19_demonvisioncrown",
+    "nameEn": "Rock Crown",
+    "nameKo": "락 왕관",
+    "descKo": "락 상징, 정의의 손길, 카밀을 획득합니다.",
+    "effects": {},
+    "icon": "./assets/augments/da_19_demonvisioncrown.png"
+  },
+  "da_rollingfordays": {
+    "id": "da_rollingfordays",
+    "nameEn": "Rolling For Days",
+    "nameKo": "새로고침의 날",
+    "descKo": "무료 상점 새로고침을 10회 얻습니다.",
+    "effects": {
+      "NumFreeRerolls": 10
+    },
+    "icon": "./assets/augments/da_rollingfordays.png"
+  },
+  "da_royalties": {
+    "id": "da_royalties",
+    "nameEn": "Royalties",
+    "nameKo": "저작권료",
+    "descKo": "전략가의 왕관과 2골드를 획득합니다. 게임이 끝날 때까지 라운드마다 2골드를 획득합니다.",
+    "effects": {
+      "InitialGold": 2,
+      "RecurringGold": 2
+    },
+    "icon": "./assets/augments/da_royalties.png"
+  },
+  "da_kda19_runningwild": {
+    "id": "da_kda19_runningwild",
+    "nameEn": "Running Wild",
+    "nameKo": "거친 질주",
+    "descKo": "전투 시작 시 아이템 3개를 장착하지 않은 가장 강한 아군 K/DA 챔피언 2명이 임시 추천 아이템 1개를 획득하고 체력을 30 얻습니다. 니코와 릴리아를 획득합니다.",
+    "effects": {
+      "BonusHealth": 30,
+      "ItemThreshold": 3,
+      "NumChampions": 2
+    },
+    "icon": "./assets/augments/da_kda19_runningwild.png"
+  },
+  "da_omelas": {
+    "id": "da_omelas",
+    "nameEn": "Sacrificial Dummy",
+    "nameKo": "제물 봇",
+    "descKo": "60%의 내구력을 지닌 훈련 봇을 획득합니다. 훈련 봇이 생존하는 동안, 아군 챔피언이 입는 모든 피해량은 훈련 봇에게 전가됩니다.",
+    "effects": {
+      "IncomingDamageMultiplier": 0.4,
+      "IncomingDamageMultiplierInverted": 0.6
+    },
+    "icon": "./assets/augments/da_omelas.png"
+  },
+  "da_salvagebin": {
+    "id": "da_salvagebin",
+    "nameEn": "Salvage Bin",
+    "nameKo": "재활용 쓰레기통",
+    "descKo": "지금 무작위 완성 아이템 1개를 획득하고 플레이어 대상 전투 8회 후에 조합 아이템 1개를 획득합니다. 챔피언을 판매하면 완성 아이템이 조합 아이템으로 분해됩니다. (전략가의 아이템 및 상징 제외)",
+    "effects": {
+      "Rounds": 8,
+      "RoundsPlus": 4
+    },
+    "icon": "./assets/augments/da_salvagebin.png"
+  },
+  "da_salvagebinplus": {
+    "id": "da_salvagebinplus",
+    "nameEn": "Salvage Bin+",
+    "nameKo": "재활용 쓰레기통+",
+    "descKo": "지금 무작위 완성 아이템 1개를 획득하고 플레이어 대상 전투 4회 후에 조합 아이템 1개를 획득합니다. 챔피언을 판매하면 완성 아이템이 조합 아이템으로 분해됩니다. (전략가의 아이템 및 상징 제외)",
+    "effects": {
+      "Rounds": 8,
+      "RoundsPlus": 4
+    },
+    "icon": "./assets/augments/da_salvagebinplus.png"
+  },
+  "da_seraphimsstaff": {
+    "id": "da_seraphimsstaff",
+    "nameEn": "Seraphim's Staff",
+    "nameKo": "고위천사의 지팡이",
+    "descKo": "대천사의 지팡이 1개를 획득합니다. 장착 유닛의 주문력이 110% 이상일 경우 대천사의 지팡이가 마나 재생을 2 추가로 부여합니다.",
+    "effects": {
+      "APThreshold": 2.1,
+      "APThresholdMinusOne": 1.1,
+      "ManaPerSecond": 2
+    },
+    "icon": "./assets/augments/da_seraphimsstaff.png"
+  },
+  "da_shimmerscaleessence": {
+    "id": "da_shimmerscaleessence",
+    "nameEn": "Shimmerscale Essence",
+    "nameKo": "빛비늘 정수",
+    "descKo": "도박꾼의 칼날 1개를 획득합니다. 플레이어 대상 전투 6회 후 거물의 갑옷 1개를 획득합니다.",
+    "effects": {
+      "NumberOfRoundsToWait": 6
+    },
+    "icon": "./assets/augments/da_shimmerscaleessence.png"
+  },
+  "da_shoppingspree": {
+    "id": "da_shoppingspree",
+    "nameEn": "Shopping Spree",
+    "nameKo": "흥청망청",
+    "descKo": "레벨 업하면 레벨+1만큼 상점 새로고침 기회를 얻습니다. 7골드를 획득합니다.",
+    "effects": {
+      "BonusRollPerLevel": 1,
+      "GoldGain": 7
+    },
+    "icon": "./assets/augments/da_shoppingspree.png"
+  },
+  "da_silverdestiny": {
+    "id": "da_silverdestiny",
+    "nameEn": "Silver Destiny",
+    "nameKo": "은빛 운명",
+    "descKo": "무작위 실버 증강 1개를 얻고 2골드를 획득합니다.",
+    "effects": {
+      "Gold": 2
+    },
+    "icon": "./assets/augments/da_silverdestiny.png"
+  },
+  "da_silverdestinyplusplus": {
+    "id": "da_silverdestinyplusplus",
+    "nameEn": "Silver Destiny++",
+    "nameKo": "은빛 운명++",
+    "descKo": "무작위 실버 증강 1개를 얻고 7골드를 획득합니다.",
+    "effects": {
+      "Gold": 7
+    },
+    "icon": "./assets/augments/da_silverdestinyplusplus.png"
+  },
+  "da_silverdestinyplus": {
+    "id": "da_silverdestinyplus",
+    "nameEn": "Silver Destiny+",
+    "nameKo": "은빛 운명+",
+    "descKo": "무작위 실버 증강 1개를 얻고 4골드를 획득합니다.",
+    "effects": {
+      "Gold": 4
+    },
+    "icon": "./assets/augments/da_silverdestinyplus.png"
+  },
+  "da_silverspoon": {
+    "id": "da_silverspoon",
+    "nameEn": "Silver Spoon",
+    "nameKo": "은수저",
+    "descKo": "경험치를 10 얻습니다.",
+    "effects": {
+      "XP": 10
+    },
+    "icon": "./assets/augments/da_silverspoon.png"
+  },
+  "da_slammin": {
+    "id": "da_slammin",
+    "nameEn": "Slammin'",
+    "nameKo": "재빠른 무장",
+    "descKo": "3골드를 획득합니다. 플레이어 대상 전투를 마친 후 대기석에 아이템(소모품 제외)이 없을 때마다 2의 경험치를 획득합니다.",
+    "effects": {
+      "InstantXP+": 10,
+      "NoItemsXP": 2,
+      "NoItemsXP+": 2,
+      "NumGold": 3,
+      "NumGold+": 4
+    },
+    "icon": "./assets/augments/da_slammin.png"
+  },
+  "da_slamminplus": {
+    "id": "da_slamminplus",
+    "nameEn": "Slammin'+",
+    "nameKo": "재빠른 무장+",
+    "descKo": "즉시 4골드를 획득하고 경험치를 10 얻습니다. 플레이어 대상 전투를 마친 후 대기석에 아이템(소모품 제외)이 없을 때마다 2의 경험치를 획득합니다.",
+    "effects": {
+      "InstantXP+": 10,
+      "NoItemsXP": 2,
+      "NoItemsXP+": 2,
+      "NumGold": 3,
+      "NumGold+": 4
+    },
+    "icon": "./assets/augments/da_slamminplus.png"
+  },
+  "da_19_moshercirclet": {
+    "id": "da_19_moshercirclet",
+    "nameEn": "Slayer Circlet",
+    "nameKo": "학살자 머리띠",
+    "descKo": "학살자 상징, 쇠사슬 조끼, 브라이어를 획득합니다.",
+    "effects": {},
+    "icon": "./assets/augments/da_19_moshercirclet.png"
+  },
+  "da_19_moshercrown": {
+    "id": "da_19_moshercrown",
+    "nameEn": "Slayer Crown",
+    "nameKo": "학살자 왕관",
+    "descKo": "학살자 상징, 거인의 결의, 카밀을 획득합니다.",
+    "effects": {},
+    "icon": "./assets/augments/da_19_moshercrown.png"
+  },
+  "da_slightlymagicroll": {
+    "id": "da_slightlymagicroll",
+    "nameEn": "Slightly Magic Roll",
+    "nameKo": "약간 신비한 주사위",
+    "descKo": "주사위를 굴립니다. 결과에 따라 보상을 획득합니다.",
+    "effects": {
+      "RewardHP": 160,
+      "RewardScale": 0.15
+    },
+    "icon": "./assets/augments/da_slightlymagicroll.png"
+  },
+  "da_smallgrabbag": {
+    "id": "da_smallgrabbag",
+    "nameEn": "Small Grab Bag",
+    "nameKo": "작은 꾸러미",
+    "descKo": "무작위 조합 아이템 2개를 획득합니다.",
+    "effects": {
+      "NumberOfComponents": 2
+    },
+    "icon": "./assets/augments/da_smallgrabbag.png"
+  },
+  "da_augment19_heartsteel_smallsquad": {
+    "id": "da_augment19_heartsteel_smallsquad",
+    "nameEn": "Small Squad",
+    "nameKo": "소규모 팀",
+    "descKo": "3명 이하의 HEARTSTEEL 챔피언을 배치하면 해당 챔피언의 추가 효과가 140% 증가합니다. 세트와 이즈리얼을 획득합니다.",
+    "effects": {
+      "BonusPercentIncrease": 1.4,
+      "MaxHeartsteelChamps": 3,
+      "NumChampsToGive": 2
+    },
+    "icon": "./assets/augments/da_augment19_heartsteel_smallsquad.png"
+  },
+  "da_sliceoflife": {
+    "id": "da_sliceoflife",
+    "nameEn": "Slice of Life",
+    "nameKo": "일상물",
+    "descKo": "스테이지당 두 번 무작위 챔피언 1명을 획득합니다. 스테이지마다 무작위 챔피언의 단계가 증가합니다. 이 효과는 5단계 챔피언 1명을 획득한 후 종료됩니다.",
+    "effects": {
+      "2CostRoundThreshold": 1,
+      "2CostStageThreshold": 2,
+      "3CostRoundThreshold": 1,
+      "3CostStageThreshold": 3,
+      "4CostRoundThreshold": 1,
+      "4CostStageThreshold": 4,
+      "5CostRoundThreshold": 1,
+      "5CostStageThreshold": 5,
+      "MaxChampCost": 5,
+      "NumOfMaxCosts": 1
+    },
+    "icon": "./assets/augments/da_sliceoflife.png"
+  },
+  "da_sololeveling": {
+    "id": "da_sololeveling",
+    "nameEn": "Solo Leveling",
+    "nameKo": "나 혼자 레벨업",
+    "descKo": "다음 전투 5회 동안 1의 팀 규모로 고정되지만, 배치하는 챔피언의 능력치가 크게 증가합니다. 해당 챔피언이 적을 처치할 때마다 경험치를 1 얻습니다. 이후 조합 아이템 2개를 획득합니다.",
+    "effects": {
+      "ADBonus": 50,
+      "APBonus": 50,
+      "ASBonus": 1.5,
+      "ChampSizeBuff": 0.25,
+      "Critbonus": 0.1,
+      "DamageAmpBonus": 0.3,
+      "DurabilityBonus": 0.8,
+      "HealthBonus": 525,
+      "MaxTeamSize": 1,
+      "NumCombats": 5,
+      "NumComponents": 2,
+      "OmniVampBonus": 20,
+      "XPPerKill": 1
+    },
+    "icon": "./assets/augments/da_sololeveling.png"
+  },
+  "da_soloplate": {
+    "id": "da_soloplate",
+    "nameEn": "Solo Plate",
+    "nameKo": "고독한 방패",
+    "descKo": "가고일 돌갑옷 1개를 획득합니다. 가고일 돌갑옷을 장착한 아군이 가로 열에 혼자 있는 상태로 전투를 시작할 경우 최대 체력을 17% 얻습니다.",
+    "effects": {
+      "MaxHealthPercent": 1.17,
+      "MaxHealthPercentMinusOne": 0.17,
+      "NumPlatesToGrant": 1,
+      "ScaleIncrease": 0.25
+    },
+    "icon": "./assets/augments/da_soloplate.png"
+  },
+  "da_soulawakening": {
+    "id": "da_soulawakening",
+    "nameEn": "Soul Awakening",
+    "nameKo": "영혼 각성",
+    "descKo": "전투 시작: 아군이 10초 동안 매초 공격력 및 주문력을 1.5% 얻습니다. 최대 중첩 시 10%의 추가 고정 피해를 입힙니다.",
+    "effects": {
+      "CombatStartAdBoost": 0.015,
+      "CombatStartApBoost": 0.015,
+      "IntervalLengthSeconds": 1,
+      "MaxStacksNum": 10,
+      "NumRepeatsAfterInitialApplication": 10,
+      "TrueDamage": 0.1
+    },
+    "icon": "./assets/augments/da_soulawakening.png"
+  },
+  "da_speedydoublekill": {
+    "id": "da_speedydoublekill",
+    "nameEn": "Speedy Double Kill",
+    "nameKo": "재빠른 더블 킬",
+    "descKo": "구인수의 격노검을 획득합니다. 플레이어 2명이 탈락하면 40골드를 획득합니다. 2021 운명 챔피언십",
+    "effects": {
+      "GoldAmount": 40,
+      "NumEliminationsRequired": 2,
+      "NumItems": 1
+    },
+    "icon": "./assets/augments/da_speedydoublekill.png"
+  },
+  "da_spreadingroots": {
+    "id": "da_spreadingroots",
+    "nameEn": "Spreading Roots",
+    "nameKo": "뻗어가는 뿌리",
+    "descKo": "무작위 상징 1개를 획득합니다. 전투 3회 후 1개 더 획득합니다.",
+    "effects": {
+      "Delay": 3,
+      "EmblemAmount": 1,
+      "EmblemAmount+": 2,
+      "EmblemAmountDelayed": 1,
+      "GoldAmount": 0,
+      "GoldAmount+": 2,
+      "ReforgerAmount+": 1
+    },
+    "icon": "./assets/augments/da_spreadingroots.png"
+  },
+  "da_spiritofredemption": {
+    "id": "da_spiritofredemption",
+    "nameEn": "Spirit Of Redemption",
+    "nameKo": "구원의 영혼",
+    "descKo": "정령의 형상 1개를 획득합니다. 5초마다 정령의 형상이 1칸 내 아군의 체력을 해당 아군 잃은 체력의 8%만큼 회복합니다.",
+    "effects": {
+      "HexRange": 1,
+      "PercentMissingHealth": 0.08,
+      "TimeIntervalSeconds": 5
+    },
+    "icon": "./assets/augments/da_spiritofredemption.png"
+  },
+  "da_staffsmith1": {
+    "id": "da_staffsmith1",
+    "nameEn": "Staffsmith",
+    "nameKo": "지팡이 제작자",
+    "descKo": "쓸데없이 큰 지팡이로 제작되는 무작위 완성 아이템 1개를 획득합니다.",
+    "effects": {
+      "ItemQuantity": 1
+    },
+    "icon": "./assets/augments/da_staffsmith1.png"
+  },
+  "da_staffsmith": {
+    "id": "da_staffsmith",
+    "nameEn": "Staffsmith II",
+    "nameKo": "지팡이 제작자 II",
+    "descKo": "즉시 쓸데없이 큰 지팡이로 제작되는 무작위 완성 아이템 1개를 획득하고 1라운드 후 1개 더 획득합니다.",
+    "effects": {
+      "Delay": 1,
+      "ItemQuantity": 1
+    },
+    "icon": "./assets/augments/da_staffsmith.png"
+  },
+  "da_augment19_manager_stakeholdermeeting": {
+    "id": "da_augment19_manager_stakeholdermeeting",
+    "nameEn": "Stakeholder Management",
+    "nameKo": "투자자 관리",
+    "descKo": "매니저 칸 2칸을 추가로 얻습니다. 매니저 칸에 배치된 매니저는 최대 체력을 10% 얻고, 칸 추가 효과가 50% 증가합니다. 4라운드 후 레오나와 신동 챔피언 2명을 획득합니다.",
+    "effects": {
+      "HealthPercent": 1.1,
+      "HealthPercentMinusOne": 0.1,
+      "HexPercentIncrease": 1.5,
+      "HexPercentIncreaseMinusOne": 0.5,
+      "NumRounds": 4
+    },
+    "icon": "./assets/augments/da_augment19_manager_stakeholdermeeting.png"
+  },
+  "da_staroftheshow": {
+    "id": "da_staroftheshow",
+    "nameEn": "Star of the Show",
+    "nameKo": "쇼의 주인공",
+    "descKo": "1단계 2성 비탱커 챔피언 및 해당 챔피언의 특성 중 하나의 상징을 획득합니다. 스테이지 3-1에서 동일한 챔피언을 6명 더 획득합니다.",
+    "effects": {
+      "AdditionalCopies": 6,
+      "ChampionCost": 1,
+      "InitialStarLevel": 2,
+      "RewardRound": 1,
+      "RewardStage": 3
+    },
+    "icon": "./assets/augments/da_staroftheshow.png"
+  },
+  "da_statsonstats": {
+    "id": "da_statsonstats",
+    "nameEn": "Stats On Stats",
+    "nameKo": "능력치 더하기 능력치",
+    "descKo": "지금 그리고 5라운드마다 능력치 강화 소모품 2개를 획득합니다.",
+    "effects": {
+      "NumConsumables": 2,
+      "RoundDelay": 5
+    },
+    "icon": "./assets/augments/da_statsonstats.png"
+  },
+  "da_augment19_manager_stakeholdermeetinglate": {
+    "id": "da_augment19_manager_stakeholdermeetinglate",
+    "nameEn": "Stakeholder Management+",
+    "nameKo": "투자자 관리+",
+    "descKo": "매니저 칸 2칸을 추가로 얻습니다. 매니저 칸에 배치된 매니저는 최대 체력을 10% 얻고, 칸 추가 효과가 50% 증가합니다. 레오나와 신동 챔피언 2명을 획득합니다.",
+    "effects": {
+      "HealthPercent": 1.1,
+      "HealthPercentMinusOne": 0.1,
+      "HexPercentIncrease": 1.5,
+      "HexPercentIncreaseMinusOne": 0.5,
+      "NumRounds": 4
+    },
+    "icon": "./assets/augments/da_augment19_manager_stakeholdermeetinglate.png"
+  },
+  "da_statsonstatsii": {
+    "id": "da_statsonstatsii",
+    "nameEn": "Stats On Stats II",
+    "nameKo": "능력치 더하기 능력치 II",
+    "descKo": "지금 그리고 5라운드마다 능력치 강화 소모품 3개를 획득합니다.",
+    "effects": {
+      "NumConsumables": 3,
+      "RoundDelay": 5
+    },
+    "icon": "./assets/augments/da_statsonstatsii.png"
+  },
+  "da_spreadingrootsplus": {
+    "id": "da_spreadingrootsplus",
+    "nameEn": "Spreading Roots+",
+    "nameKo": "뻗어가는 뿌리+",
+    "descKo": "무작위 상징 2개와 2골드를 획득합니다.",
+    "effects": {
+      "Delay": 3,
+      "EmblemAmount": 1,
+      "EmblemAmount+": 2,
+      "EmblemAmountDelayed": 1,
+      "GoldAmount": 0,
+      "GoldAmount+": 2,
+      "ReforgerAmount+": 1
+    },
+    "icon": "./assets/augments/da_spreadingrootsplus.png"
+  },
+  "da_strangeduetiii": {
+    "id": "da_strangeduetiii",
+    "nameEn": "Strange Duet III",
+    "nameKo": "기묘한 이중주 III",
+    "descKo": "짝지어 고립된 상태로 전투를 시작하는 아군이 내구력을 8%, 피해 증폭을 14% 얻습니다.",
+    "effects": {
+      "DamageAmp": 0.14,
+      "IncomingDamage": 0.92,
+      "IncomingDamageInverted": 0.08
+    },
+    "icon": "./assets/augments/da_strangeduetiii.png"
+  },
+  "da_strangeduet": {
+    "id": "da_strangeduet",
+    "nameEn": "Strange Duet",
+    "nameKo": "기묘한 이중주",
+    "descKo": "짝지어 고립된 상태로 전투를 시작하는 아군이 내구력을 3%, 피해 증폭을 5% 얻습니다.",
+    "effects": {
+      "DamageAmp": 0.05,
+      "IncomingDamage": 0.97,
+      "IncomingDamageInverted": 0.03
+    },
+    "icon": "./assets/augments/da_strangeduet.png"
+  },
+  "da_submittothepit": {
+    "id": "da_submittothepit",
+    "nameEn": "Submit to the Pit",
+    "nameKo": "구덩이에 굴복하라",
+    "descKo": "나와 상대의 전방 가로 2열이 구덩이가 됩니다. 아군이 구덩이에 있는 동안 매초 공격력 및 주문력을 2.5% 얻습니다.",
+    "effects": {
+      "AttackDamageAndAbilityPowerPerSecond": 0.025,
+      "IntervalSeconds": 1,
+      "StacksPerVFX": 8,
+      "StartSeconds": 1
+    },
+    "icon": "./assets/augments/da_submittothepit.png"
+  },
+  "da_pandorasbox": {
+    "id": "da_pandorasbox",
+    "nameEn": "Supercombobulator",
+    "nameKo": "초대격변",
+    "descKo": "전장의 챔피언들이 1단계 더 높은 무작위 챔피언으로 영구히 바뀝니다. (최대 5단계) 이후 모든 아이템을 재조합하고, 무작위 골드 증강을 얻고, 무작위 완성 아이템 1개를 획득합니다.",
+    "effects": {},
+    "icon": "./assets/augments/da_pandorasbox.png"
+  },
+  "da_sweettreats": {
+    "id": "da_sweettreats",
+    "nameEn": "Sweet Treats",
+    "nameKo": "달콤한 간식",
+    "descKo": "유물 모루 1개를 획득합니다. 아군이 장착한 아이템 하나당 16의 체력을 얻습니다.",
+    "effects": {
+      "BonusHealth": 16,
+      "GenericCalc1": null
+    },
+    "icon": "./assets/augments/da_sweettreats.png"
+  },
+  "da_19_swiftstrikercirclet": {
+    "id": "da_19_swiftstrikercirclet",
+    "nameEn": "Swiftstriker Circlet",
+    "nameKo": "신속타격대 머리띠",
+    "descKo": "신속타격대 상징, 곡궁, 바드, 2성 유나라를 획득합니다.",
+    "effects": {},
+    "icon": "./assets/augments/da_19_swiftstrikercirclet.png"
+  },
+  "da_swordoverflow": {
+    "id": "da_swordoverflow",
+    "nameEn": "Sword Overflow",
+    "nameKo": "넘치는 대검",
+    "descKo": "B.F. 대검 4개를 획득합니다. B.F. 대검이 공격 속도를 +4% 제공합니다.",
+    "effects": {
+      "AttackSpeedPerSword": 0.04,
+      "NumBFSwords": 4
+    },
+    "icon": "./assets/augments/da_swordoverflow.png"
+  },
+  "da_strangeduetii": {
+    "id": "da_strangeduetii",
+    "nameEn": "Strange Duet II",
+    "nameKo": "기묘한 이중주 II",
+    "descKo": "짝지어 고립된 상태로 전투를 시작하는 아군이 내구력을 5%, 피해 증폭을 8% 얻습니다.",
+    "effects": {
+      "DamageAmp": 0.08,
+      "IncomingDamage": 0.95,
+      "IncomingDamageInverted": 0.05
+    },
+    "icon": "./assets/augments/da_strangeduetii.png"
+  },
+  "da_19_swiftstrikercrown": {
+    "id": "da_19_swiftstrikercrown",
+    "nameEn": "Swiftstriker Crown",
+    "nameKo": "신속타격대 왕관",
+    "descKo": "신속타격대 상징, 라바돈의 죽음모자, 바드, 잭스를 획득합니다.",
+    "effects": {},
+    "icon": "./assets/augments/da_19_swiftstrikercrown.png"
+  },
+  "da_swordsmith1": {
+    "id": "da_swordsmith1",
+    "nameEn": "Swordsmith",
+    "nameKo": "검 제작자",
+    "descKo": "B.F. 대검으로 제작되는 무작위 완성 아이템 1개를 획득합니다.",
+    "effects": {
+      "ItemQuantity": 1
+    },
+    "icon": "./assets/augments/da_swordsmith1.png"
+  },
+  "da_swordsmith": {
+    "id": "da_swordsmith",
+    "nameEn": "Swordsmith II",
+    "nameKo": "검 제작자 II",
+    "descKo": "즉시 B.F. 대검으로 제작되는 무작위 완성 아이템 1개를 획득하고 1라운드 후 1개 더 획득합니다.",
+    "effects": {
+      "Delay": 1,
+      "ItemQuantity": 1
+    },
+    "icon": "./assets/augments/da_swordsmith.png"
+  },
+  "da_tankapprentice": {
+    "id": "da_tankapprentice",
+    "nameEn": "Tank Apprentice",
+    "nameKo": "탱커 수습생",
+    "descKo": "거인의 허리띠를 획득합니다. 플레이어 대상 전투 3회 후 음전자 망토를 획득합니다.",
+    "effects": {
+      "NumberOfRoundsToWait": 3
+    },
+    "icon": "./assets/augments/da_tankapprentice.png"
+  },
+  "da_tacticianskitchen": {
+    "id": "da_tacticianskitchen",
+    "nameEn": "Tactician's Kitchen",
+    "nameKo": "전략가의 주방",
+    "descKo": "무작위 상징 1개를 획득합니다. 3라운드 후 전략가의 망토 1개를 획득합니다.",
+    "effects": {
+      "Emblems": 1,
+      "Rounds": 3
+    },
+    "icon": "./assets/augments/da_tacticianskitchen.png"
+  },
+  "da_teambuilding": {
+    "id": "da_teambuilding",
+    "nameEn": "Team Building",
+    "nameKo": "끈끈한 우정",
+    "descKo": "하급 챔피언 복제기 1개를 획득합니다. 플레이어 대상 전투 5회 후 추가로 1개를 획득합니다. 3단계 이하의 챔피언을 복제할 수 있습니다.",
+    "effects": {
+      "PlayerRounds": 5
+    },
+    "icon": "./assets/augments/da_teambuilding.png"
+  },
+  "da_thedropgold": {
+    "id": "da_thedropgold",
+    "nameEn": "The Drop II",
+    "nameKo": "절정 II",
+    "descKo": "전투 시작 12초 후, 아군이 최대 체력의 16%를 회복하고 적은 최대 체력의 12%만큼 고정 피해를 입습니다.",
+    "effects": {
+      "Curve": 0,
+      "DamagePercent": 0.12,
+      "Delay": 12,
+      "HealPercent": 0.16,
+      "NumLoot": 0
+    },
+    "icon": "./assets/augments/da_thedropgold.png"
+  },
+  "da_thegoldendragon": {
+    "id": "da_thegoldendragon",
+    "nameEn": "The Golden Dragon",
+    "nameKo": "황금 드래곤",
+    "descKo": "거물의 갑옷 1개를 획득합니다. 거물의 갑옷을 장착한 챔피언이 +1개의 팀 슬롯을 차지하지만 체력을 600, 내구력을 15% 얻습니다. 거물의 갑옷은 골드를 제공하고 전투 시 위력도 올려줍니다. 2022 용의 땅 챔피언십",
+    "effects": {
+      "BonusDurability": 0.15,
+      "BonusHealth": 600,
+      "GenericCalc1": 0.85,
+      "IncreasedTeamSizeContribution": 1
+    },
+    "icon": "./assets/augments/da_thegoldendragon.png"
+  },
+  "da_thetower": {
+    "id": "da_thetower",
+    "nameEn": "The Tower",
+    "nameKo": "탑",
+    "descKo": "거대 훈련 봇을 획득합니다. 훈련 봇은 4초마다 가장 가까운 적 3명에게 전기 충격을 가해 최대 체력의 5%에 해당하는 고정 피해를 입힙니다.",
+    "effects": {
+      "BrokenMagicShieldMagicResistValue": 0,
+      "MaxHealthDamageMultiplier": 0.05,
+      "TowerAttackInterval": 4,
+      "TowerNumTargets": 3
+    },
+    "icon": "./assets/augments/da_thetower.png"
+  },
+  "da_heavenscale19_theimmortaljourney": {
+    "id": "da_heavenscale19_theimmortaljourney",
+    "nameEn": "The Immortal Journey",
+    "nameKo": "불멸의 영웅",
+    "descKo": "자야, 쇼진의 창, 10골드를 획득합니다.",
+    "effects": {
+      "GoldAmount": 10
+    },
+    "icon": "./assets/augments/da_heavenscale19_theimmortaljourney.png"
+  },
+  "da_goldenegg": {
+    "id": "da_goldenegg",
+    "nameEn": "The Golden Egg",
+    "nameKo": "황금 알",
+    "descKo": "11라운드 안에 부화해 막대한 전리품을 제공하는 황금 알을 획득합니다. 플레이어 대상 전투에서 승리하면 부화 타이머가 1라운드 더 빨라집니다.",
+    "effects": {
+      "GenericCalc1": 11,
+      "Rounds": 11
+    },
+    "icon": "./assets/augments/da_goldenegg.png"
+  },
+  "da_thetraittree": {
+    "id": "da_thetraittree",
+    "nameEn": "The Trait Tree",
+    "nameKo": "특성 나무",
+    "descKo": "무작위 상징 3개와 2골드를 획득합니다.",
+    "effects": {
+      "EmblemAmount": 3,
+      "EmblemAmount+": 3,
+      "GoldAmount": 2,
+      "GoldAmount+": 4,
+      "ReforgerAmount+": 1
+    },
+    "icon": "./assets/augments/da_thetraittree.png"
+  },
+  "da_thedrop": {
+    "id": "da_thedrop",
+    "nameEn": "The Drop",
+    "nameKo": "절정",
+    "descKo": "전투 시작 12초 후, 아군이 최대 체력의 12%를 회복하고 적은 최대 체력의 8%만큼 고정 피해를 입습니다.",
+    "effects": {
+      "Curve": 0,
+      "DamagePercent": 0.08,
+      "Delay": 12,
+      "HealPercent": 0.12,
+      "NumLoot": 0
+    },
+    "icon": "./assets/augments/da_thedrop.png"
+  },
+  "da_thetraittreeplus": {
+    "id": "da_thetraittreeplus",
+    "nameEn": "The Trait Tree+",
+    "nameKo": "특성 나무+",
+    "descKo": "무작위 상징 3개, 재조합기 1개, 4골드를 획득합니다.",
+    "effects": {
+      "EmblemAmount": 3,
+      "EmblemAmount+": 3,
+      "GoldAmount": 2,
+      "GoldAmount+": 4,
+      "ReforgerAmount+": 1
+    },
+    "icon": "./assets/augments/da_thetraittreeplus.png"
+  },
+  "da_threestepsahead": {
+    "id": "da_threestepsahead",
+    "nameEn": "Three Steps Ahead",
+    "nameKo": "세 발짝 더 빠르게",
+    "descKo": "다음 3번의 플레이어 대상 전투에서 패배할 때마다 5단계 챔피언 1명과 조합 아이템 2개를 획득합니다. 2026 우주의 신들 전략가의 왕관",
+    "effects": {
+      "NumComponents": 2,
+      "NumLosses": 3
+    },
+    "icon": "./assets/augments/da_threestepsahead.png"
+  },
+  "da_tonsofstatsi": {
+    "id": "da_tonsofstatsi",
+    "nameEn": "Tons of Stats!",
+    "nameKo": "엄청나게 이로운 효과!",
+    "descKo": "아군이 체력을 44, 공격력을 4%, 주문력을 4%, 방어력을 4, 마법 저항력을 4, 공격 속도를 4%, 마나를 4 얻습니다.",
+    "effects": {
+      "ADAP": 0.04,
+      "AttackSpeed": 1.04,
+      "AttackSpeedMinusOne": 0.04,
+      "Health": 44,
+      "Mana": 4,
+      "Resists": 4
+    },
+    "icon": "./assets/augments/da_tonsofstatsi.png"
+  },
+  "da_tonsofstatsii": {
+    "id": "da_tonsofstatsii",
+    "nameEn": "TONS of Stats!",
+    "nameKo": "엄청나게! 이로운! 효과!",
+    "descKo": "아군이 체력을 88, 공격력을 8%, 주문력을 8%, 방어력을 8, 마법 저항력을 8, 공격 속도를 8%, 마나를 8 얻습니다.",
+    "effects": {
+      "ADAP": 0.08,
+      "AttackSpeed": 1.08,
+      "AttackSpeedMinusOne": 0.08,
+      "Health": 88,
+      "Mana": 8,
+      "Resists": 8
+    },
+    "icon": "./assets/augments/da_tonsofstatsii.png"
+  },
+  "da_timeskip": {
+    "id": "da_timeskip",
+    "nameEn": "Time Skip",
+    "nameKo": "시간 건너뛰기",
+    "descKo": "다음 3라운드 동안 상점이 비활성화됩니다. 이후 경험치를 32 얻습니다.",
+    "effects": {
+      "ExperienceToAdd": 32,
+      "RoundsSkipped": 3
+    },
+    "icon": "./assets/augments/da_timeskip.png"
+  },
+  "da_annie19_heroaugment": {
+    "id": "da_annie19_heroaugment",
+    "nameEn": "Tibbers! I Can't See the Stage",
+    "nameKo": "티버! 무대가 안 보여",
+    "descKo": "애니를 획득하고 티버를 해금합니다. 가장 강한 아군 애니가 주문력 마법사로 변하며 전투 시작 시 가장 강한 아군 티버에게 올라탑니다.",
+    "effects": {},
+    "icon": "./assets/augments/da_annie19_heroaugment.png"
+  },
+  "da_tradesector": {
+    "id": "da_tradesector",
+    "nameEn": "Trade Sector",
+    "nameKo": "교환의 장",
+    "descKo": "라운드마다 상점 새로고침을 획득합니다. 2골드를 획득합니다.",
+    "effects": {
+      "NumFreeShopRerolls": 1,
+      "NumGold": 2,
+      "NumGoldPlus": 8
+    },
+    "icon": "./assets/augments/da_tradesector.png"
+  },
+  "da_tradesectorplus": {
+    "id": "da_tradesectorplus",
+    "nameEn": "Trade Sector+",
+    "nameKo": "교환의 장+",
+    "descKo": "라운드마다 상점 새로고침을 획득합니다. 8골드를 획득합니다.",
+    "effects": {
+      "NumFreeShopRerolls": 1,
+      "NumGold": 2,
+      "NumGoldPlus": 8
+    },
+    "icon": "./assets/augments/da_tradesectorplus.png"
+  },
+  "da_19_truedamagecrown": {
+    "id": "da_19_truedamagecrown",
+    "nameEn": "True Damage Crown",
+    "nameKo": "True Damage 왕관",
+    "descKo": "True Damage 상징, 무한의 대검, 세나를 획득합니다.",
+    "effects": {},
+    "icon": "./assets/augments/da_19_truedamagecrown.png"
+  },
+  "da_traitladder": {
+    "id": "da_traitladder",
+    "nameEn": "Trait Ladder",
+    "nameKo": "특성 사다리",
+    "descKo": "무작위 상징 1개를 획득합니다. 플레이어 대상 전투에서 고유 특성이 아닌 특성 2개를 배치하면 보상을 획득합니다. 이후 요구 특성 개수 및 보상이 증가합니다.",
+    "effects": {
+      "LowestTraitBreakpoint": 2,
+      "StartingEmblemNum": 1
+    },
+    "icon": "./assets/augments/da_traitladder.png"
+  },
+  "da_19_truedamagecirclet": {
+    "id": "da_19_truedamagecirclet",
+    "nameEn": "True Damage Circlet",
+    "nameKo": "True Damage 머리띠",
+    "descKo": "True Damage 상징, 거인의 허리띠, 에코, 키아나를 획득합니다.",
+    "effects": {},
+    "icon": "./assets/augments/da_19_truedamagecirclet.png"
+  },
+  "da_19_truedamageprismatictour": {
+    "id": "da_19_truedamageprismatictour",
+    "nameEn": "True Damage Prismatic Tour",
+    "nameKo": "True Damage 프리즘 투어",
+    "descKo": "True Damage 프리즘 퀘스트, True Damage 챔피언 3명, 조합 아이템 3개, 2골드를 획득합니다. (5) True Damage가 활성화된 상태에서 올바른 순서로 승리와 패배를 달성하세요!",
+    "effects": {
+      "ChampionsCount": 3,
+      "ComponentCount": 3,
+      "GoldCount": 2
+    },
+    "icon": "./assets/augments/da_19_truedamageprismatictour.png"
+  },
+  "da_urf": {
+    "id": "da_urf",
+    "nameEn": "U.R.F",
+    "nameKo": "U.R.F",
+    "descKo": "뒤집개 1개를 획득합니다. 뒤집개 및 프라이팬이 공격 속도를 20%, 마나 재생을 3 얻습니다.",
+    "effects": {
+      "AS": 0.2,
+      "ManaRegen": 3
+    },
+    "icon": "./assets/augments/da_urf.png"
+  },
+  "da_twinguardians": {
+    "id": "da_twinguardians",
+    "nameEn": "Twin Guardians",
+    "nameKo": "쌍둥이 수호자",
+    "descKo": "전방에 아군이 정확히 2명 있다면 해당 아군이 체력을 100, 방어력을 35, 마법 저항력을 35 얻습니다.",
+    "effects": {
+      "ArmorInstant": 35,
+      "BonusHealth": 100,
+      "MagicResistInstant": 35,
+      "NumMultiples": 2
+    },
+    "icon": "./assets/augments/da_twinguardians.png"
+  },
+  "da_oceansong19_econaugment": {
+    "id": "da_oceansong19_econaugment",
+    "nameEn": "Unearthed Treasure",
+    "nameKo": "발굴된 보물",
+    "descKo": "플레이어 대상 전투 후, 비치 팝 악기로 강화된 비치 팝 챔피언 한 종류당 전리품 획득 확률을 얻습니다! 타릭, 조이, 레넥톤을 획득합니다.",
+    "effects": {},
+    "icon": "./assets/augments/da_oceansong19_econaugment.png"
+  },
+  "da_upwardmobility": {
+    "id": "da_upwardmobility",
+    "nameEn": "Upward Mobility",
+    "nameKo": "출세가도",
+    "descKo": "경험치 구매 비용이 1 감소합니다. 레벨 업할 때마다 체력을 2, 상점 새로고침을 2회 얻습니다.",
+    "effects": {
+      "HealthOnLevelUp": 2,
+      "ReducedXPCost": 1,
+      "RerollsOnLevelUp": 2
+    },
+    "icon": "./assets/augments/da_upwardmobility.png"
+  },
+  "da_verticalityi": {
+    "id": "da_verticalityi",
+    "nameEn": "Verticality",
+    "nameKo": "고단수",
+    "descKo": "챔피언이 특성을 공유하는 아군 하나당 공격력을 1%, 주문력을 1%, 방어력을 1.5, 마법 저항력을 1.5 얻습니다.",
+    "effects": {
+      "ADAP": 0.01,
+      "Resists": 1.5
+    },
+    "icon": "./assets/augments/da_verticalityi.png"
+  },
+  "da_urfsgrabbag": {
+    "id": "da_urfsgrabbag",
+    "nameEn": "Urf's Grab Bag",
+    "nameKo": "우르프의 꾸러미",
+    "descKo": "뒤집개 1개, 무작위 조합 아이템 3개, 5골드를 획득합니다.",
+    "effects": {
+      "Gold": 5,
+      "NumComponents": 3,
+      "NumSpats": 1
+    },
+    "icon": "./assets/augments/da_urfsgrabbag.png"
+  },
+  "da_verticalityii": {
+    "id": "da_verticalityii",
+    "nameEn": "Verticality II",
+    "nameKo": "고단수 II",
+    "descKo": "챔피언이 특성을 공유하는 아군 하나당 공격력을 2%, 주문력을 2%, 방어력을 2, 마법 저항력을 2 얻습니다.",
+    "effects": {
+      "ADAP": 0.02,
+      "Resists": 2
+    },
+    "icon": "./assets/augments/da_verticalityii.png"
+  },
+  "da_verticalityiii": {
+    "id": "da_verticalityiii",
+    "nameEn": "Verticality III",
+    "nameKo": "고단수 III",
+    "descKo": "챔피언이 특성을 공유하는 아군 하나당 공격력을 3.5%, 주문력을 3.5%, 방어력을 3, 마법 저항력을 3 얻습니다.",
+    "effects": {
+      "ADAP": 0.035,
+      "Resists": 3
+    },
+    "icon": "./assets/augments/da_verticalityiii.png"
+  },
+  "da_18_weighttheworth": {
+    "id": "da_18_weighttheworth",
+    "nameEn": "Weight The Worth",
+    "nameKo": "미학의 기다림",
+    "descKo": "챔피언을 처음 3성으로 업그레이드하면 게임이 끝날 때까지 라운드마다 해당 유닛의 복사본을 획득합니다. 동일한 챔피언을 다시 3성으로 업그레이드하면 추가 복사본을 획득합니다. 하급 챔피언 복제기 1개를 획득합니다.",
+    "effects": {
+      "MaxChampions": 1,
+      "Rerolls": 0
+    },
+    "icon": "./assets/augments/da_18_weighttheworth.png"
+  },
+  "da_worththewait": {
+    "id": "da_worththewait",
+    "nameEn": "Worth the Wait",
+    "nameKo": "기다림의 미학",
+    "descKo": "무작위 1단계 챔피언 1명을 획득합니다. 게임이 끝날 때까지 해당 유닛의 복사본을 각 라운드 시작 시 획득합니다.",
+    "effects": {
+      "InitialChamps": 1,
+      "WaitRounds": 1
+    },
+    "icon": "./assets/augments/da_worththewait.png"
+  },
+  "da_warpath": {
+    "id": "da_warpath",
+    "nameEn": "Warpath",
+    "nameKo": "출정",
+    "descKo": "2단계 2성 챔피언 1명을 획득합니다. 플레이어에게 80의 피해를 입힌 후 고단계 챔피언과 아이템이 들어 있는 상자 1개를 획득합니다.",
+    "effects": {
+      "InitialLoot": 1,
+      "PlayerDamage": 80
+    },
+    "icon": "./assets/augments/da_warpath.png"
+  },
+  "da_westicktogether": {
+    "id": "da_westicktogether",
+    "nameEn": "We Stick Together",
+    "nameKo": "하나로 뭉치는 거지",
+    "descKo": "무작위 특성 상징 1개와 완성 아이템 모루 1개를 획득합니다. 해당 특성을 가진 아군은 공격 속도를 25% 얻습니다. 2025 아케인의 세계로 전략가의 왕관",
+    "effects": {
+      "Attackspeed": 1.25,
+      "AttackspeedMinusOne": 0.25,
+      "MinUnitsInTrait": 5
+    },
+    "icon": "./assets/augments/da_westicktogether.png"
+  },
+  "da_worldtour": {
+    "id": "da_worldtour",
+    "nameEn": "World Tour",
+    "nameKo": "월드 투어",
+    "descKo": "플레이어 대상 전투 7회마다 완성 아이템 모루를 획득합니다.",
+    "effects": {
+      "CombatInterval": 7
+    },
+    "icon": "./assets/augments/da_worldtour.png"
+  },
+  "da_youngandwildandfree": {
+    "id": "da_youngandwildandfree",
+    "nameEn": "Young and Wild and Free",
+    "nameKo": "젊음, 광란, 자유",
+    "descKo": "공동 선택 라운드에서 언제나 자유롭게 움직일 수 있습니다. 5골드를 획득합니다.",
+    "effects": {
+      "InstantGold": 5
+    },
+    "icon": "./assets/augments/da_youngandwildandfree.png"
+  },
+  "da_worththewaitii": {
+    "id": "da_worththewaitii",
+    "nameEn": "Worth the Wait II",
+    "nameKo": "기다림의 미학 II",
+    "descKo": "무작위 2단계 챔피언 복사본 2명을 획득합니다. 게임이 끝날 때까지 해당 유닛의 복사본을 각 라운드 시작 시 획득합니다.",
+    "effects": {
+      "InitialChamps": 2,
+      "WaitRounds": 1
+    },
+    "icon": "./assets/augments/da_worththewaitii.png"
+  },
+  "da_wandoverflow": {
+    "id": "da_wandoverflow",
+    "nameEn": "Wand Overflow",
+    "nameKo": "넘치는 지팡이",
+    "descKo": "쓸데없이 큰 지팡이 4개를 획득합니다. 쓸데없이 큰 지팡이가 공격 속도를 +5% 제공합니다.",
+    "effects": {
+      "AttackSpeedPerRod": 0.05,
+      "NumRods": 4
+    },
+    "icon": "./assets/augments/da_wandoverflow.png"
+  },
+  "da_wovenmagic": {
+    "id": "da_wovenmagic",
+    "nameEn": "Woven Magic",
+    "nameKo": "얽힌 마법",
+    "descKo": "무작위 조합 아이템 1개를 획득합니다. 아군 챔피언이 마나를 2200 사용할 때마다 추가로 조합 아이템 1개를 획득합니다. (최대: 0/3)",
+    "effects": {
+      "GenericCalc1": null,
+      "ManaPerComponent": 2200,
+      "NumberOfComponents": 3
+    },
+    "icon": "./assets/augments/da_wovenmagic.png"
+  },
+  "da_zekesheraldaugment": {
+    "id": "da_zekesheraldaugment",
+    "nameEn": "Zeke's Herald",
+    "nameKo": "지크의 전령",
+    "descKo": "지크의 전령 1개를 획득합니다. 장착 유닛과 2칸 내에 있는 같은 열의 아군이 공격 속도를 33% 얻습니다.",
+    "effects": {
+      "AttackSpeed": 30,
+      "Health": 150,
+      "HexRange": 2
+    },
+    "icon": "./assets/augments/da_zekesheraldaugment.png"
+  },
+  "da_zzrotaugment": {
+    "id": "da_zzrotaugment",
+    "nameEn": "Zz'Rot Portal",
+    "nameKo": "즈롯 차원문",
+    "descKo": "즈롯 차원문 1개를 획득합니다. 장착 시 거대한 공허 생물을 소환합니다.",
+    "effects": {
+      "AllyAS": 1.3,
+      "AllyHexes": 2,
+      "Health": 150
+    },
+    "icon": "./assets/augments/da_zzrotaugment.png"
+  }
+}
