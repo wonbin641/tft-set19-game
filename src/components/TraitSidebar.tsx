@@ -18,6 +18,7 @@ export const TraitSidebar: React.FC = () => {
     return (
       players.find((p) => p.id === scoutingPlayerId) ??
       players.find((p) => p.id === humanPlayerId) ??
+      players[0] ??
       null
     );
   }, [mode, players, scoutingPlayerId, humanPlayerId]);
@@ -42,7 +43,7 @@ export const TraitSidebar: React.FC = () => {
         <span style={{ fontSize: 11, color: "#94a3b8" }}>{traits.length}종</span>
       </div>
 
-      {mode === "tournament" && viewedPlayer && viewedPlayer.augments.length > 0 && (
+      {mode !== "sandbox" && viewedPlayer && viewedPlayer.augments.length > 0 && (
         <div
           style={{
             padding: "6px 8px",

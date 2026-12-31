@@ -101,6 +101,7 @@ export const ArenaCanvas: React.FC = () => {
   const scoutingPlayerId = useGameStore((s) => s.scoutingPlayerId);
   const lootOrbs = useGameStore((s) => s.lootOrbs);
   const combat = useGameStore((s) => s.combat);
+  const combatPerspective = useGameStore((s) => s.combatPerspective);
   const combatTickVersion = useGameStore((s) => s.combatTickVersion);
   const selectedUnitUid = useGameStore((s) => s.selectedUnitUid);
   const selectedItemBenchIndex = useGameStore((s) => s.selectedItemBenchIndex);
@@ -152,8 +153,9 @@ export const ArenaCanvas: React.FC = () => {
     }
     const viewed =
       players.find((p) => p.id === scoutingPlayerId) ??
-      players.find((p) => p.id === humanPlayerId);
-    const isScoutingOther = Boolean(viewed && viewed.id !== humanPlayerId);
+      players.find((p) => p.id === humanPlayerId) ??
+      players[0];
+    const isScoutingOther = Boolean(mode === "ai_spectate" || (viewed && viewed.id !== humanPlayerId));
     return {
       allyUnits: viewed ? viewed.units.filter((u) => u.boardPos !== null) : [],
       enemyUnits: [],
@@ -186,7 +188,7 @@ export const ArenaCanvas: React.FC = () => {
     const mx = e.clientX - rect.left;
     const my = e.clientY - rect.top;
 
-    if (mode === "tournament" && lootOrbs.length > 0) {
+    if (mode === "tournament" && scoutingPlayerId === humanPlayerId && lootOrbs.length > 0) {
       for (const orb of lootOrbs) {
         const log = hexToLogical(orb.arenaRow, orb.arenaCol);
         const pt = projectLogicalToScreen(log.x, log.y, rect.width, rect.height);
@@ -204,8 +206,10 @@ export const ArenaCanvas: React.FC = () => {
     }
 
     if (combat && (mode === "sandbox" || phase === "combat" || phase === "post_combat")) {
+      const targetRow = combatPerspective === "enemy" ? 7 - hex.row : hex.row;
+      const targetCol = combatPerspective === "enemy" ? 6 - hex.col : hex.col;
       const clickedCombatUnit = combat.units.find(
-        (u) => u.alive && u.row === hex.row && u.col === hex.col,
+        (u) => u.alive && u.row === targetRow && u.col === targetCol,
       );
       selectUnit(clickedCombatUnit?.uid ?? null);
       return;
@@ -431,7 +435,18 @@ export const ArenaCanvas: React.FC = () => {
     ctx.stroke();
     ctx.restore();
 
-    const spotlights = combat?.spotlightHexes ?? getKdaSpotlightHexes(stage);
+    const isMirroredCombat =
+      Boolean(combat) &&
+      (phase === "combat" || phase === "post_combat") &&
+      mode !== "sandbox" &&
+      combatPerspective === "enemy";
+    const MAX_LX = 6.5;
+    const MAX_LY = 7 * 0.8660254;
+
+    const rawSpotlights = combat?.spotlightHexes ?? getKdaSpotlightHexes(stage);
+    const spotlights = isMirroredCombat
+      ? rawSpotlights.map((s) => ({ row: 7 - s.row, col: 6 - s.col }))
+      : rawSpotlights;
 
     let selectedHexForRange: { hex: ArenaHex; range: number } | null = null;
     if (!combat && selectedUnitUid) {
@@ -458,7 +473,7 @@ export const ArenaCanvas: React.FC = () => {
     for (let r = 0; r < ARENA_ROWS; r++) {
       for (let c = 0; c < ARENA_COLS; c++) {
         const isEnemyHalf = r < 4;
-        const dimEnemy = mode === "tournament" && !combat && isEnemyHalf;
+        const dimEnemy = mode !== "sandbox" && !combat && isEnemyHalf;
         const log = hexToLogical(r, c);
         const pt = projectLogicalToScreen(log.x, log.y, width, height);
         const rx = 34 * pt.scale;
@@ -517,32 +532,34 @@ export const ArenaCanvas: React.FC = () => {
       }
     }
 
-    for (const orb of lootOrbs) {
-      const log = hexToLogical(orb.arenaRow, orb.arenaCol);
-      const pt = projectLogicalToScreen(log.x, log.y, width, height);
-      const r = 18 * pt.scale;
-      const orbColor =
-        orb.rarity === "gold" ? "#fde047" : orb.rarity === "blue" ? "#38bdf8" : "#cbd5e1";
+    if (mode === "tournament" && scoutingPlayerId === humanPlayerId) {
+      for (const orb of lootOrbs) {
+        const log = hexToLogical(orb.arenaRow, orb.arenaCol);
+        const pt = projectLogicalToScreen(log.x, log.y, width, height);
+        const r = 18 * pt.scale;
+        const orbColor =
+          orb.rarity === "gold" ? "#fde047" : orb.rarity === "blue" ? "#38bdf8" : "#cbd5e1";
 
-      ctx.save();
-      const g = ctx.createRadialGradient(pt.sx - 4, pt.sy - 10, 2, pt.sx, pt.sy - 6, r * 1.4);
-      g.addColorStop(0, "#ffffff");
-      g.addColorStop(0.45, orbColor);
-      g.addColorStop(1, "rgba(15, 23, 42, 0.1)");
-      ctx.fillStyle = g;
-      ctx.beginPath();
-      ctx.arc(pt.sx, pt.sy - 6, r * 1.25, 0, Math.PI * 2);
-      ctx.fill();
+        ctx.save();
+        const g = ctx.createRadialGradient(pt.sx - 4, pt.sy - 10, 2, pt.sx, pt.sy - 6, r * 1.4);
+        g.addColorStop(0, "#ffffff");
+        g.addColorStop(0.45, orbColor);
+        g.addColorStop(1, "rgba(15, 23, 42, 0.1)");
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.arc(pt.sx, pt.sy - 6, r * 1.25, 0, Math.PI * 2);
+        ctx.fill();
 
-      ctx.fillStyle = "#0f172a";
-      ctx.font = `800 ${Math.round(10.5 * pt.scale)}px Pretendard, sans-serif`;
-      ctx.textAlign = "center";
-      ctx.fillText("클릭!", pt.sx, pt.sy - 3);
+        ctx.fillStyle = "#0f172a";
+        ctx.font = `800 ${Math.round(10.5 * pt.scale)}px Pretendard, sans-serif`;
+        ctx.textAlign = "center";
+        ctx.fillText("클릭!", pt.sx, pt.sy - 3);
 
-      ctx.fillStyle = orbColor;
-      ctx.font = `700 ${Math.round(11 * pt.scale)}px Pretendard, sans-serif`;
-      ctx.fillText(orb.labelKo, pt.sx, pt.sy + 18 * pt.scale);
-      ctx.restore();
+        ctx.fillStyle = orbColor;
+        ctx.font = `700 ${Math.round(11 * pt.scale)}px Pretendard, sans-serif`;
+        ctx.fillText(orb.labelKo, pt.sx, pt.sy + 18 * pt.scale);
+        ctx.restore();
+      }
     }
 
     // 실제 캐릭터 초상화 & 아이템 아이콘이 적용된 2.5D 기물 토큰 렌더링
@@ -740,17 +757,23 @@ export const ArenaCanvas: React.FC = () => {
     if (combat && (mode === "sandbox" || phase === "combat" || phase === "post_combat")) {
       const aliveUnits = [...combat.units]
         .filter((u) => u.alive)
-        .sort((a, b) => a.renderY - b.renderY);
+        .sort((a, b) =>
+          isMirroredCombat ? b.renderY - a.renderY : a.renderY - b.renderY,
+        );
 
       for (const u of aliveUnits) {
+        const lx = isMirroredCombat ? MAX_LX - u.renderX : u.renderX;
+        const ly = isMirroredCombat ? MAX_LY - u.renderY : u.renderY;
+        const team = isMirroredCombat ? (u.team === "ally" ? "enemy" : "ally") : u.team;
+        const facingLeft = isMirroredCombat ? !u.facingLeft : u.facingLeft;
         drawUnitToken({
           uid: u.uid,
           defId: u.defId,
-          team: u.team,
+          team,
           star: u.star,
           items: u.items,
-          lx: u.renderX,
-          ly: u.renderY,
+          lx,
+          ly,
           hpRatio: u.hp / Math.max(1, u.maxHp),
           shieldRatio: u.shield / Math.max(1, u.maxHp),
           maxHp: u.maxHp,
@@ -761,13 +784,15 @@ export const ArenaCanvas: React.FC = () => {
           stealthed: u.stealthTimer > 0,
           attackAnim: u.attackAnimProgress,
           castAnim: u.castAnimProgress,
-          facingLeft: u.facingLeft,
+          facingLeft,
         });
       }
 
       for (const v of combat.vfx) {
         const t = Math.min(1, v.age / Math.max(0.05, v.duration));
-        const p1 = projectLogicalToScreen(v.x, v.y, width, height);
+        const vx = isMirroredCombat ? MAX_LX - v.x : v.x;
+        const vy = isMirroredCombat ? MAX_LY - v.y : v.y;
+        const p1 = projectLogicalToScreen(vx, vy, width, height);
         ctx.save();
         ctx.globalAlpha = Math.max(0, 1 - t);
 
@@ -803,7 +828,9 @@ export const ArenaCanvas: React.FC = () => {
           v.toX !== undefined &&
           v.toY !== undefined
         ) {
-          const p2 = projectLogicalToScreen(v.toX, v.toY, width, height);
+          const tx = isMirroredCombat ? MAX_LX - v.toX : v.toX;
+          const ty = isMirroredCombat ? MAX_LY - v.toY : v.toY;
+          const p2 = projectLogicalToScreen(tx, ty, width, height);
           ctx.strokeStyle = v.color;
           ctx.lineWidth = v.kind === "beam" ? 5.5 : 2.6;
           ctx.beginPath();
@@ -820,8 +847,10 @@ export const ArenaCanvas: React.FC = () => {
       }
 
       for (const p of combat.projectiles) {
-        const lx = p.fromX + (p.toX - p.fromX) * p.progress;
-        const ly = p.fromY + (p.toY - p.fromY) * p.progress;
+        const rawX = p.fromX + (p.toX - p.fromX) * p.progress;
+        const rawY = p.fromY + (p.toY - p.fromY) * p.progress;
+        const lx = isMirroredCombat ? MAX_LX - rawX : rawX;
+        const ly = isMirroredCombat ? MAX_LY - rawY : rawY;
         const pt = projectLogicalToScreen(lx, ly, width, height);
         ctx.save();
         ctx.fillStyle = p.color;
@@ -834,7 +863,9 @@ export const ArenaCanvas: React.FC = () => {
       }
 
       for (const ft of combat.floatingTexts) {
-        const pt = projectLogicalToScreen(ft.x, ft.y, width, height);
+        const fx = isMirroredCombat ? MAX_LX - ft.x : ft.x;
+        const fy = isMirroredCombat ? MAX_LY - ft.y : ft.y;
+        const pt = projectLogicalToScreen(fx, fy, width, height);
         const alpha = Math.max(0, 1 - ft.age / ft.duration);
         ctx.save();
         ctx.globalAlpha = alpha;
@@ -923,6 +954,7 @@ export const ArenaCanvas: React.FC = () => {
     scoutingPlayerId,
     lootOrbs,
     combat,
+    combatPerspective,
     combatTickVersion,
     selectedUnitUid,
     sandboxAllyUnits,

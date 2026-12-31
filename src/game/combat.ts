@@ -94,6 +94,7 @@ export interface CombatRuntime extends CombatState {
   periodicTimer: number;
   seq: number;
   silent: boolean;
+  muteAudio: boolean;
 }
 
 function nextId(rt: CombatRuntime, prefix: string): string {
@@ -438,6 +439,7 @@ export function createCombatRuntime(params: {
   stage: number;
   isPve: boolean;
   silent?: boolean;
+  muteAudio?: boolean;
 }): CombatRuntime {
   const spotlights = getKdaSpotlightHexes(params.stage);
   const allyTraits = evaluateBoardTraits(params.allyBoardUnits);
@@ -493,7 +495,7 @@ export function createCombatRuntime(params: {
     if (built) internalUnits.push(built);
   }
 
-  if (!params.silent) {
+  if (!params.silent && !params.muteAudio) {
     sfx.combatStart();
   }
 
@@ -525,6 +527,7 @@ export function createCombatRuntime(params: {
     periodicTimer: 0,
     seq: 0,
     silent: Boolean(params.silent),
+    muteAudio: Boolean(params.muteAudio),
   };
 }
 
@@ -677,7 +680,7 @@ function dealDamage(
   if (canCrit && Math.random() * 100 < attacker.critChance) {
     isCrit = true;
     dmg *= attacker.critDamage / 100;
-    if (!rt.silent && Math.random() < 0.45) {
+    if (!rt.silent && !rt.muteAudio && Math.random() < 0.45) {
       sfx.hit(true);
     }
   }
@@ -941,7 +944,7 @@ function executeSkill(
     : 0;
 
   caster.castAnimProgress = 1.0;
-  if (!rt.silent && powerScale >= 0.99) {
+  if (!rt.silent && !rt.muteAudio && powerScale >= 0.99) {
     sfx.skillCast();
   }
 
@@ -1636,7 +1639,7 @@ export function stepCombat(rt: CombatRuntime, dt: number): void {
         });
       }
 
-      if (!rt.silent && Math.random() < 0.35) {
+      if (!rt.silent && !rt.muteAudio && Math.random() < 0.35) {
         sfx.hit(false);
       }
 

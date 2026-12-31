@@ -231,11 +231,20 @@ export interface PlayerState {
   heartsteelHearts: number;
   /** 무료 상점 새로고침 횟수 */
   freeRerolls: number;
+  /** 자가학습 AI 에이전트 식별자 (`agent_alpha` ~ `agent_theta`) */
+  agentId?: string;
+  /** 현재 학습된 ELO 레이팅 */
+  elo?: number;
+  /** 에이전트 전술 아키타입 라벨 */
+  archetypeLabel?: string;
+  /** 실시간 AI 전술 의사결정 기록 (최신 14줄) */
+  decisionLog?: string[];
 }
 
 export type RoundKind = "pve" | "pvp" | "carousel";
 export type GamePhase = "lobby" | "planning" | "augment" | "carousel" | "combat" | "post_combat" | "gameover";
-export type AppMode = "tournament" | "sandbox";
+export type AppMode = "tournament" | "ai_spectate" | "sandbox";
+export type CameraViewMode = "single" | "overview3x3";
 
 export interface CombatUnitSnapshot {
   uid: string;

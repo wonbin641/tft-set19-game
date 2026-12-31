@@ -20,6 +20,7 @@ import {
 } from "@/game/assets";
 import { evaluateBoardTraits } from "@/game/traits";
 import { BENCH_SLOTS } from "@/game/hex";
+import { loadLeagueDb } from "@/ai/learningLeague";
 import type { UnitCost } from "@/game/types";
 
 const COST_COLOR: Record<UnitCost, string> = {
@@ -37,6 +38,9 @@ export const BottomHud: React.FC = () => {
   const galaxyId = useGameStore((s) => s.galaxyId);
   const players = useGameStore((s) => s.players);
   const humanPlayerId = useGameStore((s) => s.humanPlayerId);
+  const scoutingPlayerId = useGameStore((s) => s.scoutingPlayerId);
+  const leagueRevision = useGameStore((s) => s.leagueRevision);
+  const autoNextMatch = useGameStore((s) => s.autoNextMatch);
   const shop = useGameStore((s) => s.shop);
   const shopLocked = useGameStore((s) => s.shopLocked);
   const combat = useGameStore((s) => s.combat);
@@ -56,11 +60,25 @@ export const BottomHud: React.FC = () => {
   const selectItemBench = useGameStore((s) => s.selectItemBench);
   const equipItemOnUnit = useGameStore((s) => s.equipItemOnUnit);
   const combineBenchItems = useGameStore((s) => s.combineBenchItems);
+  const scoutPlayer = useGameStore((s) => s.scoutPlayer);
+  const setAutoNextMatch = useGameStore((s) => s.setAutoNextMatch);
+  const setAiLabOpen = useGameStore((s) => s.setAiLabOpen);
 
   const human = useMemo(
     () => players.find((p) => p.id === humanPlayerId) ?? null,
     [players, humanPlayerId],
   );
+
+  const viewedPlayer = useMemo(
+    () => players.find((p) => p.id === scoutingPlayerId) ?? human ?? players[0] ?? null,
+    [players, scoutingPlayerId, human],
+  );
+
+  const watchedAgentProfile = useMemo(() => {
+    void leagueRevision;
+    if (!viewedPlayer?.agentId) return null;
+    return loadLeagueDb().agents.find((a) => a.id === viewedPlayer.agentId) ?? null;
+  }, [viewedPlayer, leagueRevision]);
 
   const activeTraitNamesEn = useMemo(() => {
     if (!human) return new Set<string>();
@@ -96,7 +114,9 @@ export const BottomHud: React.FC = () => {
       }
     }
     const poolList =
-      mode === "sandbox" ? [...sandboxAllyUnits, ...sandboxEnemyUnits] : human?.units ?? [];
+      mode === "sandbox"
+        ? [...sandboxAllyUnits, ...sandboxEnemyUnits]
+        : viewedPlayer?.units ?? human?.units ?? [];
     const ou = poolList.find((u) => u.uid === selectedUnitUid);
     if (!ou) return null;
     const def = getChampionDef(ou.defId);
@@ -147,9 +167,12 @@ export const BottomHud: React.FC = () => {
       critChance: itemCrit,
       critDamage: itemCritDmg,
       roleKo: def.officialRoleKo ?? def.role,
-      canSell: mode === "tournament" && (phase === "planning" || ou.benchSlot !== null),
+      canSell:
+        mode === "tournament" &&
+        Boolean(viewedPlayer?.isHuman) &&
+        (phase === "planning" || ou.benchSlot !== null),
     };
-  }, [selectedUnitUid, combat, mode, sandboxAllyUnits, sandboxEnemyUnits, human, phase]);
+  }, [selectedUnitUid, combat, mode, sandboxAllyUnits, sandboxEnemyUnits, viewedPlayer, human, phase]);
 
   if (mode === "sandbox") {
     return (
@@ -251,6 +274,394 @@ export const BottomHud: React.FC = () => {
             </div>
           </div>
         )}
+      </footer>
+    );
+  }
+
+  // 8인 AI 자율 대결 모드 또는 다른 전략가 관전 시: 실시간 AI 에이전트 관전 & 학습 로그 HUD 표시!
+  if (mode === "ai_spectate" || (viewedPlayer && !viewedPlayer.isHuman)) {
+    const sp = viewedPlayer;
+    if (!sp) return null;
+    const spInterest = Math.min(getPlayerMaxInterest(sp), Math.floor(Math.max(0, sp.gold) / 10));
+    const spBoardCount = sp.units.filter((u) => u.boardPos !== null).length;
+    const spMaxTeam = getMaxTeamSize(sp);
+    const curIdx = players.findIndex((p) => p.id === sp.id);
+    const cycleSpectate = (delta: number) => {
+      if (players.length === 0) return;
+      const nxt = (curIdx + delta + players.length) % players.length;
+      scoutPlayer(players[nxt].id);
+    };
+
+    return (
+      <footer className="tft-bottom">
+        {/* 상단 스트립: 관전 대상 아이템랙 | 관전 대상 9칸 대기석 | 8인 자유 관전 스위처 */}
+        <div className="bench-strip">
+          <div className="item-rack">
+            {sp.itemBench.length === 0 ? (
+              <span style={{ fontSize: 11, color: "#64748b", paddingLeft: 8 }}>
+                관전 대상 미장착 아이템 없음
+              </span>
+            ) : (
+              sp.itemBench.map((itemId, idx) => {
+                const def = getItemDef(itemId);
+                if (!def) return null;
+                return (
+                  <div
+                    key={`${itemId}_${idx}`}
+                    className="item-slot"
+                    style={{ borderColor: def.color, cursor: "default" }}
+                    title={`${def.nameKo}\n${def.descKo}`}
+                  >
+                    <img
+                      src={getItemImageUrl(def.id)}
+                      alt={def.nameKo}
+                      style={{ width: 26, height: 26, borderRadius: 4, objectFit: "cover" }}
+                    />
+                    <span
+                      style={{
+                        color: "#f8fafc",
+                        fontSize: 9.5,
+                        whiteSpace: "nowrap",
+                        overflow: "hidden",
+                        textOverflow: "ellipsis",
+                        maxWidth: "100%",
+                      }}
+                    >
+                      {def.shortTag}
+                    </span>
+                  </div>
+                );
+              })
+            )}
+          </div>
+
+          <div className="unit-bench">
+            {Array.from({ length: BENCH_SLOTS }).map((_, slotIdx) => {
+              const unit = sp.units.find((u) => u.benchSlot === slotIdx);
+              const def = unit ? getChampionDef(unit.defId) : undefined;
+              const isSelected = Boolean(unit && selectedUnitUid === unit.uid);
+              return (
+                <div
+                  key={slotIdx}
+                  onClick={() => selectUnit(unit ? (isSelected ? null : unit.uid) : null)}
+                  className={`bench-cell ${unit ? "bench-cell-filled" : ""} ${
+                    isSelected ? "bench-cell-selected" : ""
+                  }`}
+                  style={{
+                    borderColor: def ? COST_COLOR[def.cost] : undefined,
+                    overflow: "hidden",
+                    padding: 0,
+                  }}
+                >
+                  {unit && def ? (
+                    <>
+                      <img
+                        src={getUnitImageUrl(def.id)}
+                        alt={def.nameKo}
+                        style={{
+                          position: "absolute",
+                          inset: 0,
+                          width: "100%",
+                          height: "100%",
+                          objectFit: "cover",
+                          opacity: 0.8,
+                        }}
+                      />
+                      <div
+                        style={{
+                          position: "relative",
+                          zIndex: 2,
+                          width: "100%",
+                          height: "100%",
+                          display: "flex",
+                          flexDirection: "column",
+                          justifyContent: "space-between",
+                          padding: "2px 3px",
+                          background:
+                            "linear-gradient(180deg, rgba(6,10,20,0.45) 0%, transparent 45%, rgba(6,10,20,0.92) 100%)",
+                        }}
+                      >
+                        <span
+                          style={{
+                            fontSize: 9.5,
+                            fontWeight: 900,
+                            color: unit.star === 3 ? "#fde047" : "#e2e8f0",
+                          }}
+                        >
+                          {"★".repeat(unit.star)}
+                        </span>
+                        <span
+                          style={{
+                            fontSize: 10.5,
+                            fontWeight: 800,
+                            color: "#fff",
+                            textAlign: "center",
+                            whiteSpace: "nowrap",
+                            overflow: "hidden",
+                            textOverflow: "ellipsis",
+                          }}
+                        >
+                          {def.nameKo}
+                        </span>
+                      </div>
+                    </>
+                  ) : (
+                    <span style={{ fontSize: 10, color: "#334155" }}>{slotIdx + 1}</span>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+
+          {/* 우측 8인 자유 관전 순환 컨트롤 */}
+          <div
+            style={{
+              height: 60,
+              padding: "6px 9px",
+              borderRadius: 7,
+              background: "rgba(11, 17, 30, 0.92)",
+              border: "1px solid rgba(56, 189, 248, 0.4)",
+              display: "flex",
+              flexDirection: "column",
+              justifyContent: "space-between",
+            }}
+          >
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+              <span style={{ fontSize: 11, fontWeight: 900, color: "#7dd3fc" }}>
+                🔭 8인 자유 관전 (단축키 1~8)
+              </span>
+              {mode === "tournament" && human && (
+                <button
+                  className="hex-btn hex-btn-gold"
+                  style={{ padding: "1px 7px", fontSize: 10 }}
+                  onClick={() => scoutPlayer(human.id)}
+                >
+                  ↩ 내 보드
+                </button>
+              )}
+            </div>
+            <div style={{ display: "flex", gap: 4 }}>
+              <button
+                className="hex-btn"
+                style={{ flex: 1, padding: "2px 6px", fontSize: 10.5 }}
+                onClick={() => cycleSpectate(-1)}
+              >
+                ◀ 이전 전략가
+              </button>
+              <button
+                className="hex-btn"
+                style={{ flex: 1, padding: "2px 6px", fontSize: 10.5 }}
+                onClick={() => cycleSpectate(1)}
+              >
+                다음 전략가 ▶
+              </button>
+            </div>
+          </div>
+        </div>
+
+        {/* 하단 메인 관전 행: 에이전트 프로필 | 학습 정책 & 전술 로그 | 선택 기물 인스펙터 */}
+        <div className="shop-bar">
+          {/* 좌측: 관전 대상 AI 에이전트 경제 & 목표 덱 */}
+          <div
+            style={{
+              borderRadius: 8,
+              background: "rgba(13, 20, 36, 0.94)",
+              border: "1px solid rgba(56, 189, 248, 0.32)",
+              padding: "8px 10px",
+              display: "flex",
+              flexDirection: "column",
+              justifyContent: "space-between",
+              fontSize: 11.5,
+            }}
+          >
+            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+              <span style={{ fontWeight: 900, color: "#fde68a", fontSize: 13 }}>
+                {sp.avatarEmoji} {sp.name}
+              </span>
+              {sp.elo && (
+                <span
+                  style={{
+                    fontSize: 10.5,
+                    fontWeight: 900,
+                    color: "#c084fc",
+                    background: "rgba(88, 28, 135, 0.4)",
+                    padding: "1px 6px",
+                    borderRadius: 4,
+                  }}
+                >
+                  ELO {sp.elo}
+                </span>
+              )}
+            </div>
+            <div style={{ fontSize: 11, color: "#7dd3fc", fontWeight: 800 }}>
+              🎯 목표 덱: {sp.aiCompNameKo ?? "유연 운영"}
+            </div>
+            <div style={{ fontSize: 11, color: "#cbd5e1" }}>
+              Lv.{sp.level} ({spBoardCount}/{spMaxTeam}명) · 🪙{" "}
+              <strong style={{ color: "#fde047" }}>{sp.gold}G</strong> (이자 +{spInterest}) · ♥{" "}
+              <strong style={{ color: "#86efac" }}>{sp.hp}</strong>
+            </div>
+            <div style={{ display: "flex", gap: 5 }}>
+              <button
+                className="hex-btn hex-btn-cyan"
+                style={{ flex: 1, padding: "3px 6px", fontSize: 10.5 }}
+                onClick={() => setAiLabOpen(true)}
+              >
+                🧠 AI 학습실·기록
+              </button>
+              {mode === "ai_spectate" && (
+                <button
+                  className={`hex-btn ${autoNextMatch ? "hex-btn-active" : ""}`}
+                  style={{ padding: "3px 7px", fontSize: 10.5 }}
+                  onClick={() => setAutoNextMatch(!autoNextMatch)}
+                  title="매치 종료 후 다음 세대 AI 자율 대결 자동 시작"
+                >
+                  {autoNextMatch ? "🔁 자동연속 ON" : "🔁 자동연속 OFF"}
+                </button>
+              )}
+            </div>
+          </div>
+
+          {/* 중앙: 학습된 6차원 전술 정책 & 실시간 의사결정 기록 */}
+          <div
+            style={{
+              borderRadius: 8,
+              background: "rgba(11, 17, 30, 0.94)",
+              border: "1px solid rgba(192, 132, 252, 0.3)",
+              padding: "7px 11px",
+              display: "grid",
+              gridTemplateColumns: "230px 1fr",
+              gap: 12,
+              minWidth: 0,
+              overflow: "hidden",
+            }}
+          >
+            <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between" }}>
+              <div style={{ fontSize: 10.5, fontWeight: 900, color: "#e9d5ff" }}>
+                진화 정책 파라미터 ({sp.archetypeLabel ?? "AI 전략가"})
+              </div>
+              {watchedAgentProfile ? (
+                <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "3px 8px" }}>
+                  {(
+                    [
+                      ["이자", watchedAgentProfile.policy.econGreed, "#fde047"],
+                      ["레벨", watchedAgentProfile.policy.levelAggression, "#38bdf8"],
+                      ["리롤", watchedAgentProfile.policy.rollDiscipline, "#fb923c"],
+                      ["슬램", watchedAgentProfile.policy.slamReadiness, "#f43f5e"],
+                      ["피벗", watchedAgentProfile.policy.flexPivot, "#2dd4bf"],
+                      ["배치", watchedAgentProfile.policy.positioningCare, "#c084fc"],
+                    ] as const
+                  ).map(([lbl, val, col]) => (
+                    <div key={lbl} style={{ fontSize: 9.8 }}>
+                      <div style={{ display: "flex", justifyContent: "space-between", color: "#94a3b8" }}>
+                        <span>{lbl}</span>
+                        <span style={{ color: col, fontWeight: 800 }}>{Math.round(val * 100)}%</span>
+                      </div>
+                      <div style={{ height: 4, background: "#090d16", borderRadius: 3, overflow: "hidden" }}>
+                        <div style={{ width: `${Math.round(val * 100)}%`, height: "100%", background: col }} />
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <div style={{ fontSize: 11, color: "#64748b" }}>정책 데이터 동기화 중...</div>
+              )}
+            </div>
+
+            <div
+              style={{
+                display: "flex",
+                flexDirection: "column",
+                minWidth: 0,
+                overflowY: "auto",
+                borderLeft: "1px solid rgba(148,163,184,0.18)",
+                paddingLeft: 10,
+                gap: 2.5,
+              }}
+            >
+              <div style={{ fontSize: 10.5, fontWeight: 900, color: "#38bdf8" }}>
+                📜 실시간 AI 전술 판단 & 학습 로그
+              </div>
+              {(sp.decisionLog && sp.decisionLog.length > 0
+                ? sp.decisionLog
+                : ["전술 로그 기록 대기 중..."]
+              ).map((line, i) => (
+                <div
+                  key={i}
+                  style={{
+                    fontSize: 10.8,
+                    color: i === 0 ? "#fde68a" : "#cbd5e1",
+                    fontWeight: i === 0 ? 800 : 500,
+                    whiteSpace: "nowrap",
+                    overflow: "hidden",
+                    textOverflow: "ellipsis",
+                  }}
+                >
+                  • {line}
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* 우측: 선택된 기물 인스펙터 */}
+          <div
+            style={{
+              borderRadius: 8,
+              background: "rgba(13, 20, 36, 0.94)",
+              border: "1px solid rgba(148, 163, 184, 0.24)",
+              padding: "6px 9px",
+              display: "flex",
+              alignItems: "center",
+              gap: 9,
+              fontSize: 11,
+            }}
+          >
+            {inspectedUnit ? (
+              <>
+                <img
+                  src={getUnitImageUrl(inspectedUnit.def.id)}
+                  alt={inspectedUnit.def.nameKo}
+                  style={{
+                    width: 52,
+                    height: 52,
+                    minWidth: 52,
+                    borderRadius: 8,
+                    objectFit: "cover",
+                    border: `2px solid ${COST_COLOR[inspectedUnit.def.cost]}`,
+                  }}
+                />
+                <div style={{ flex: 1, minWidth: 0, display: "flex", flexDirection: "column", gap: 3 }}>
+                  <div style={{ fontWeight: 900, fontSize: 12, color: "#fde68a" }}>
+                    {inspectedUnit.def.nameKo} {"★".repeat(inspectedUnit.star)}
+                  </div>
+                  <div style={{ fontSize: 9.8, color: "#cbd5e1" }}>
+                    HP {inspectedUnit.hp} · AD {inspectedUnit.ad} · AP {inspectedUnit.ap} · 공속{" "}
+                    {inspectedUnit.as}
+                  </div>
+                  <div style={{ fontSize: 9.8, color: "#94a3b8" }}>
+                    방/마 {inspectedUnit.armor}/{inspectedUnit.mr} · 치명{" "}
+                    <strong style={{ color: "#fde047" }}>
+                      {inspectedUnit.critChance}%/{inspectedUnit.critDamage}%
+                    </strong>
+                  </div>
+                </div>
+              </>
+            ) : (
+              <div
+                style={{
+                  width: "100%",
+                  textAlign: "center",
+                  color: "#64748b",
+                  lineHeight: 1.45,
+                }}
+              >
+                관전 중인 전장·대기석의 챔피언을 클릭하면
+                <br />
+                19.2b 상세 스탯과 스킬이 표시됩니다.
+              </div>
+            )}
+          </div>
+        </div>
       </footer>
     );
   }

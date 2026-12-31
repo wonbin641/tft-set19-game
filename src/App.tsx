@@ -3,6 +3,8 @@ import { getRoundKind, useGameStore } from "@/store/gameStore";
 import { getGalaxyDef } from "@/game/augmentsAndGalaxies";
 import { sfx } from "@/game/sound";
 import { ArenaCanvas } from "@/components/ArenaCanvas";
+import { SpectatorOverview3x3 } from "@/components/SpectatorOverview3x3";
+import { AILearningModal } from "@/components/AILearningModal";
 import { TraitSidebar } from "@/components/TraitSidebar";
 import { ScoreboardSidebar } from "@/components/ScoreboardSidebar";
 import { SandboxPanel } from "@/components/SandboxPanel";
@@ -22,6 +24,7 @@ declare global {
 export const App: React.FC = () => {
   const [bgmOn, setBgmOn] = useState(false);
   const mode = useGameStore((s) => s.mode);
+  const cameraView = useGameStore((s) => s.cameraView);
   const phase = useGameStore((s) => s.phase);
   const galaxyId = useGameStore((s) => s.galaxyId);
   const stage = useGameStore((s) => s.stage);
@@ -33,9 +36,12 @@ export const App: React.FC = () => {
   const humanPlayerId = useGameStore((s) => s.humanPlayerId);
   const scoutingPlayerId = useGameStore((s) => s.scoutingPlayerId);
   const combat = useGameStore((s) => s.combat);
+  const playerCombats = useGameStore((s) => s.playerCombats);
   const toasts = useGameStore((s) => s.toasts);
 
   const setMode = useGameStore((s) => s.setMode);
+  const setCameraView = useGameStore((s) => s.setCameraView);
+  const setAiLabOpen = useGameStore((s) => s.setAiLabOpen);
   const returnToLobby = useGameStore((s) => s.returnToLobby);
   const setCombatSpeed = useGameStore((s) => s.setCombatSpeed);
   const toggleMute = useGameStore((s) => s.toggleMute);
@@ -57,16 +63,40 @@ export const App: React.FC = () => {
     return () => cancelAnimationFrame(rafId);
   }, [tickLoop]);
 
-  // 실제 TFT 단축키 지원 (D: 리롤, F: 경험치, E: 판매, W: 보드/대기석 전환, Space: 즉시 전투 시작, 1~8: 정찰)
+  // 실제 TFT 단축키 지원 (Tab: 3×3 8인 오버뷰 전환, 1~8: 전 페이즈 8인 자유 관전, D/F/E/W/Space)
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       const tag = (e.target as HTMLElement | null)?.tagName;
       if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
 
       const st = useGameStore.getState();
-      if (st.mode !== "tournament" || st.phase === "lobby" || st.phase === "gameover") return;
+      if (st.mode === "sandbox" || st.phase === "lobby" || st.phase === "gameover") return;
 
       const key = e.key.toLowerCase();
+      if (key === "tab") {
+        e.preventDefault();
+        st.setCameraView(st.cameraView === "overview3x3" ? "single" : "overview3x3");
+        return;
+      }
+
+      if (/^[1-8]$/.test(key)) {
+        const idx = Number(key) - 1;
+        const target = st.players[idx];
+        if (target) {
+          e.preventDefault();
+          st.scoutPlayer(target.id);
+        }
+        return;
+      }
+
+      if (key === " " && st.phase === "planning") {
+        e.preventDefault();
+        st.startCombatNow();
+        return;
+      }
+
+      if (st.mode !== "tournament") return;
+
       if (key === "d") {
         e.preventDefault();
         st.rerollShop();
@@ -79,15 +109,6 @@ export const App: React.FC = () => {
       } else if (key === "w" && st.selectedUnitUid) {
         e.preventDefault();
         st.quickToggleUnitBoardBench(st.selectedUnitUid);
-      } else if (key === " " && st.phase === "planning") {
-        e.preventDefault();
-        st.startCombatNow();
-      } else if (/^[1-8]$/.test(key) && st.phase === "planning") {
-        const idx = Number(key) - 1;
-        const target = st.players[idx];
-        if (target && target.eliminatedRank === null) {
-          st.scoutPlayer(target.id);
-        }
       }
     };
 
@@ -97,10 +118,12 @@ export const App: React.FC = () => {
 
   const galaxy = getGalaxyDef(galaxyId);
   const roundKind = getRoundKind(stage, round);
+  const isMatchActive = (mode === "tournament" || mode === "ai_spectate") && phase !== "lobby";
   const scoutedPlayer =
-    mode === "tournament" && scoutingPlayerId !== humanPlayerId
+    isMatchActive && scoutingPlayerId !== humanPlayerId
       ? players.find((p) => p.id === scoutingPlayerId)
       : null;
+  const activeBinding = playerCombats[scoutingPlayerId];
 
   return (
     <div className="tft-root">
@@ -108,16 +131,29 @@ export const App: React.FC = () => {
       <header className="tft-topbar">
         <div className="topbar-left">
           <div className="brand-pill">👑 TFT 세트 19: 프리즘 투어 (19.2b)</div>
-          {mode === "tournament" && phase !== "lobby" && (
+          {isMatchActive && (
             <div className="galaxy-badge" title={galaxy.descKo}>
               🌌 {galaxy.nameKo}
+            </div>
+          )}
+          {mode === "ai_spectate" && phase !== "lobby" && (
+            <div
+              className="galaxy-badge"
+              style={{
+                background: "rgba(14, 116, 144, 0.45)",
+                borderColor: "#38bdf8",
+                color: "#e0f2fe",
+                fontWeight: 800,
+              }}
+            >
+              🤖 8인 AI 자율학습 리그
             </div>
           )}
         </div>
 
         {/* 중앙 스테이지·라운드·페이즈·타이머 */}
         <div className="topbar-center">
-          {mode === "tournament" && phase !== "lobby" ? (
+          {isMatchActive ? (
             <div className="stage-banner">
               <span className="stage-num">
                 스테이지 {stage}-{round}
@@ -136,9 +172,11 @@ export const App: React.FC = () => {
                     ? "크립 정비"
                     : "전투 준비"
                   : phase === "combat"
-                    ? combat?.overtime
-                      ? "⚡ 연장전 (URF)"
-                      : `⚔ 교전 중 vs ${combat?.opponentName ?? ""}`
+                    ? cameraView === "overview3x3"
+                      ? "⚔ 8전장 동시 교전 중"
+                      : combat?.overtime
+                        ? "⚡ 연장전 (URF)"
+                        : `⚔ 교전 중 vs ${activeBinding?.opponentName ?? combat?.opponentName ?? ""}`
                     : phase === "augment"
                       ? "증강 선택"
                       : phase === "carousel"
@@ -161,21 +199,46 @@ export const App: React.FC = () => {
                 </button>
               )}
             </div>
-          ) : (
+          ) : mode === "sandbox" ? (
             <div className="stage-banner">
               <span className="stage-num">🧪 자유 배치 & 메타 덱 교전 시뮬레이터</span>
+            </div>
+          ) : (
+            <div className="stage-banner">
+              <span className="stage-num">🌌 은하계 매치 & 8인 AI 자가학습 로비</span>
             </div>
           )}
         </div>
 
-        {/* 우측 배속 / 사운드 / 모드 전환 */}
+        {/* 우측 3×3 오버뷰 / AI 학습실 / 배속 / 사운드 / 모드 전환 */}
         <div className="topbar-right">
+          {isMatchActive && (
+            <button
+              className={`hex-btn ${cameraView === "overview3x3" ? "hex-btn-active" : "hex-btn-cyan"}`}
+              onClick={() =>
+                setCameraView(cameraView === "overview3x3" ? "single" : "overview3x3")
+              }
+              title="3×3 중앙 빈칸 8보드 하이 오버뷰 ↔ 단일 2.5D 전장 전환 (단축키: Tab)"
+            >
+              {cameraView === "overview3x3" ? "🔍 단일 전장 (Tab)" : "⊞ 3×3 오버뷰 (Tab)"}
+            </button>
+          )}
+
+          <button
+            className="hex-btn"
+            style={{ borderColor: "#c084fc", color: "#f3e8ff" }}
+            onClick={() => setAiLabOpen(true)}
+            title="8인 AI 자가학습 ELO 리더보드·정책 진화·매치 기록실 열기"
+          >
+            🧠 AI 학습실
+          </button>
+
           <div style={{ display: "flex", gap: 3 }}>
-            {([1, 2, 4] as const).map((spd) => (
+            {([1, 2, 4, 8] as const).map((spd) => (
               <button
                 key={spd}
                 className={`hex-btn ${combatSpeed === spd ? "hex-btn-active" : ""}`}
-                style={{ padding: "4px 8px", fontSize: 11.5 }}
+                style={{ padding: "4px 7px", fontSize: 11.5 }}
                 onClick={() => setCombatSpeed(spd)}
               >
                 {spd}×
@@ -195,7 +258,7 @@ export const App: React.FC = () => {
             {muted ? "🔇 음소거" : "🔊 사운드"}
           </button>
 
-          {mode === "tournament" ? (
+          {mode !== "sandbox" ? (
             <>
               <button className="hex-btn hex-btn-cyan" onClick={() => setMode("sandbox")}>
                 🧪 샌드박스
@@ -229,29 +292,43 @@ export const App: React.FC = () => {
         <TraitSidebar />
 
         <section className="arena-container">
-          {scoutedPlayer && (
+          {cameraView === "single" && scoutedPlayer && (
             <div className="scout-banner">
               <span>
-                🔭 정찰 중: {scoutedPlayer.avatarEmoji} {scoutedPlayer.name} (Lv.{scoutedPlayer.level} ·{" "}
-                {scoutedPlayer.gold}G)
+                🔭 실시간 관전: {scoutedPlayer.avatarEmoji} {scoutedPlayer.name} (Lv.
+                {scoutedPlayer.level} · {scoutedPlayer.gold}G
+                {scoutedPlayer.elo ? ` · ELO ${scoutedPlayer.elo}` : ""})
               </span>
               <button
-                className="hex-btn hex-btn-gold"
+                className="hex-btn hex-btn-cyan"
                 style={{ padding: "2px 9px", fontSize: 11 }}
-                onClick={() => scoutPlayer(humanPlayerId)}
+                onClick={() => setCameraView("overview3x3")}
               >
-                내 보드 복귀
+                ⊞ 3×3 8인 오버뷰
               </button>
+              {mode === "tournament" && (
+                <button
+                  className="hex-btn hex-btn-gold"
+                  style={{ padding: "2px 9px", fontSize: 11 }}
+                  onClick={() => scoutPlayer(humanPlayerId)}
+                >
+                  내 보드 복귀
+                </button>
+              )}
             </div>
           )}
 
-          <ArenaCanvas />
+          {isMatchActive && cameraView === "overview3x3" ? (
+            <SpectatorOverview3x3 />
+          ) : (
+            <ArenaCanvas />
+          )}
         </section>
 
         {mode === "sandbox" ? <SandboxPanel /> : <ScoreboardSidebar />}
       </main>
 
-      {/* 하단 상점 & 대기석 & 인스펙터 */}
+      {/* 하단 상점 & 대기석 & AI 관전 인스펙터 */}
       <BottomHud />
 
       {/* 토스트 알림 스택 */}
@@ -282,6 +359,9 @@ export const App: React.FC = () => {
 
       {/* 로비 / 증강 / 초밥집 / 결과 모달 */}
       <Overlays />
+
+      {/* 8인 AI 자가학습 리그 & 플레이 기록 모달 */}
+      <AILearningModal />
     </div>
   );
 };

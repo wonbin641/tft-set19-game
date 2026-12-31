@@ -7,14 +7,19 @@ export const ScoreboardSidebar: React.FC = () => {
   const [tab, setTab] = useState<"standings" | "damage">("standings");
   const [dmgTeam, setDmgTeam] = useState<"ally" | "enemy">("ally");
 
+  const mode = useGameStore((s) => s.mode);
+  const cameraView = useGameStore((s) => s.cameraView);
   const players = useGameStore((s) => s.players);
   const humanPlayerId = useGameStore((s) => s.humanPlayerId);
   const scoutingPlayerId = useGameStore((s) => s.scoutingPlayerId);
   const currentOpponentId = useGameStore((s) => s.currentOpponentId);
   const phase = useGameStore((s) => s.phase);
   const combat = useGameStore((s) => s.combat);
+  const combatPerspective = useGameStore((s) => s.combatPerspective);
+  const playerCombats = useGameStore((s) => s.playerCombats);
   const combatTickVersion = useGameStore((s) => s.combatTickVersion);
   const scoutPlayer = useGameStore((s) => s.scoutPlayer);
+  const setCameraView = useGameStore((s) => s.setCameraView);
 
   const sortedPlayers = useMemo(() => {
     return [...players].sort((a, b) => {
@@ -30,7 +35,9 @@ export const ScoreboardSidebar: React.FC = () => {
   const damageRows = useMemo(() => {
     void combatTickVersion;
     if (!combat) return [];
-    const filtered = combat.units.filter((u) => u.team === dmgTeam);
+    const effectiveSide =
+      combatPerspective === "enemy" ? (dmgTeam === "ally" ? "enemy" : "ally") : dmgTeam;
+    const filtered = combat.units.filter((u) => u.team === effectiveSide);
     return filtered
       .map((u) => ({
         uid: u.uid,
@@ -43,7 +50,7 @@ export const ScoreboardSidebar: React.FC = () => {
         heal: u.healingDone,
       }))
       .sort((a, b) => b.total - a.total);
-  }, [combat, combatTickVersion, dmgTeam]);
+  }, [combat, combatPerspective, combatTickVersion, dmgTeam]);
 
   const maxTotalDmg = Math.max(1, damageRows[0]?.total ?? 1);
 
@@ -68,7 +75,7 @@ export const ScoreboardSidebar: React.FC = () => {
 
       {tab === "standings" ? (
         <div className="panel-scroll">
-          {scoutingPlayerId !== humanPlayerId && phase === "planning" && (
+          {mode === "tournament" && scoutingPlayerId !== humanPlayerId && (
             <button
               className="hex-btn hex-btn-cyan"
               style={{ width: "100%", marginBottom: 4 }}
@@ -82,15 +89,19 @@ export const ScoreboardSidebar: React.FC = () => {
             const isDead = p.eliminatedRank !== null;
             const isScouting = scoutingPlayerId === p.id;
             const isFightingNow = phase === "combat" && currentOpponentId === p.id;
+            const binding = playerCombats[p.id];
             const interest = Math.min(getPlayerMaxInterest(p), Math.floor(Math.max(0, p.gold) / 10));
             const topUnits = p.units.filter((u) => u.boardPos !== null).slice(0, 5);
 
             return (
               <div
                 key={p.id}
-                onClick={() => {
-                  if (phase === "planning" && !isDead) scoutPlayer(p.id);
+                onClick={() => scoutPlayer(p.id)}
+                onDoubleClick={() => {
+                  scoutPlayer(p.id);
+                  if (cameraView === "overview3x3") setCameraView("single");
                 }}
+                title="클릭하여 실시간 전장·대기석·AI 판단 기록 자유 관전 (더블클릭 시 단일 확대 뷰)"
                 style={{
                   padding: "7px 9px",
                   borderRadius: 8,
@@ -106,8 +117,8 @@ export const ScoreboardSidebar: React.FC = () => {
                       : p.isHuman
                         ? "1.5px solid rgba(245, 196, 81, 0.6)"
                         : "1px solid rgba(148, 163, 184, 0.18)",
-                  opacity: isDead ? 0.45 : 1,
-                  cursor: phase === "planning" && !isDead ? "pointer" : "default",
+                  opacity: isDead ? 0.52 : 1,
+                  cursor: "pointer",
                   display: "flex",
                   flexDirection: "column",
                   gap: 4,
@@ -143,13 +154,16 @@ export const ScoreboardSidebar: React.FC = () => {
                         {idx + 1}. {p.name}
                       </div>
                       <div style={{ fontSize: 10, color: "#94a3b8" }}>
-                        Lv.{p.level} · 이자 +{interest}G
+                        Lv.{p.level} · {p.gold}G(+{interest})
+                        {p.elo && (
+                          <span style={{ color: "#c084fc", marginLeft: 4 }}>ELO {p.elo}</span>
+                        )}
                         {p.streak >= 2 && (
-                          <span style={{ color: "#fb923c", marginLeft: 4 }}>🔥{p.streak}연승</span>
+                          <span style={{ color: "#fb923c", marginLeft: 4 }}>🔥{p.streak}</span>
                         )}
                         {p.streak <= -2 && (
                           <span style={{ color: "#38bdf8", marginLeft: 4 }}>
-                            💧{Math.abs(p.streak)}연패
+                            💧{Math.abs(p.streak)}
                           </span>
                         )}
                       </div>
@@ -166,9 +180,20 @@ export const ScoreboardSidebar: React.FC = () => {
                     >
                       {isDead ? `${p.eliminatedRank}위` : p.hp}
                     </div>
-                    {isFightingNow && (
-                      <span style={{ fontSize: 9.5, color: "#fda4af", fontWeight: 800 }}>
-                        교전 중 ⚔
+                    {phase === "combat" && binding && !isDead && (
+                      <span
+                        style={{
+                          fontSize: 9,
+                          color: binding.isPve ? "#fde047" : "#fda4af",
+                          fontWeight: 800,
+                          display: "block",
+                          maxWidth: 74,
+                          whiteSpace: "nowrap",
+                          overflow: "hidden",
+                          textOverflow: "ellipsis",
+                        }}
+                      >
+                        {binding.isPve ? "크립전" : `⚔ ${binding.opponentName}`}
                       </span>
                     )}
                   </div>

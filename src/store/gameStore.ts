@@ -5,6 +5,7 @@ import type {
   AugmentDef,
   AugmentTier,
   BoardCoord,
+  CameraViewMode,
   CarouselEntry,
   GamePhase,
   LootOrb,
@@ -54,9 +55,18 @@ import {
   simulateHeadlessCombat,
   stepCombat,
 } from "@/game/combat";
-import { evaluateBoardTraits } from "@/game/traits";
+import { evaluateBoardTraits, getKdaSpotlightHexes } from "@/game/traits";
 import { BENCH_SLOTS, MAX_ITEM_BENCH } from "@/game/hex";
 import { sfx } from "@/game/sound";
+import {
+  getAgentDecisionSummary,
+  importLeagueDbJson,
+  loadLeagueDb,
+  recordMatchAndImproveAgents,
+  resetLeagueDb,
+  runFastSelfPlayTraining,
+  selectLearnedCompForAgent,
+} from "@/ai/learningLeague";
 
 const XP_TO_NEXT_LEVEL: Record<number, number> = {
   1: 2,
@@ -154,15 +164,31 @@ export interface ToastNotice {
   tone: "gold" | "cyan" | "purple" | "red" | "green";
 }
 
+export interface ArenaPairingBinding {
+  runtimeId: string;
+  /** "ally": 홈 보드 정방향, "enemy": 원정 플레이어 관점 180도 대칭 변환 */
+  perspective: "ally" | "enemy";
+  opponentId: string;
+  opponentName: string;
+  isHome: boolean;
+  isGhost: boolean;
+  isPve: boolean;
+}
+
 export interface GameStoreState {
   mode: AppMode;
+  cameraView: CameraViewMode;
   phase: GamePhase;
   galaxyId: string;
   stage: number;
   round: number;
   phaseTimer: number;
-  combatSpeed: 1 | 2 | 4;
+  combatSpeed: 1 | 2 | 4 | 8;
   muted: boolean;
+  autoNextMatch: boolean;
+  autoNextTimer: number;
+  aiLabOpen: boolean;
+  leagueRevision: number;
 
   players: PlayerState[];
   humanPlayerId: string;
@@ -185,6 +211,9 @@ export interface GameStoreState {
 
   lootOrbs: LootOrb[];
   combat: CombatRuntime | null;
+  combatPerspective: "ally" | "enemy";
+  activeCombats: Record<string, CombatRuntime>;
+  playerCombats: Record<string, ArenaPairingBinding>;
   combatTickVersion: number;
 
   selectedUnitUid: string | null;
@@ -197,9 +226,16 @@ export interface GameStoreState {
 
   // 액션
   setMode: (mode: AppMode) => void;
+  setCameraView: (view: CameraViewMode) => void;
+  setAiLabOpen: (open: boolean) => void;
+  setAutoNextMatch: (enabled: boolean) => void;
   startNewTournament: (galaxyId?: string) => void;
+  startAiSpectateMatch: (galaxyId?: string) => void;
+  trainLeagueBatch: (matchCount: number) => void;
+  resetLearningLeague: () => void;
+  importLearningLeague: (jsonText: string) => void;
   returnToLobby: () => void;
-  setCombatSpeed: (speed: 1 | 2 | 4) => void;
+  setCombatSpeed: (speed: 1 | 2 | 4 | 8) => void;
   toggleMute: () => void;
   scoutPlayer: (playerId: string) => void;
 
@@ -597,15 +633,90 @@ function applyGalaxyStartBonus(
   }
 }
 
-/** AI 봇의 매 라운드 지능형 레벨업·상점 리롤·메타 덱 구축·아이템 장착 루틴 */
+function appendDecisionLog(player: PlayerState, line: string) {
+  const prev = player.decisionLog ?? [];
+  player.decisionLog = [line, ...prev].slice(0, 14);
+}
+
+/** AI 에이전트가 학습된 증강 Q-테이블과 목표 덱 시너지를 결합해 최적의 증강을 선택 */
+function pickLearnedAugmentForBot(bot: PlayerState, choices: AugmentDef[]): AugmentDef {
+  const db = loadLeagueDb();
+  const agent = bot.agentId ? db.agents.find((a) => a.id === bot.agentId) : undefined;
+  const comp = bot.aiCompSlug ? getMetaCompBySlug(bot.aiCompSlug) : undefined;
+  const compTraits = new Set<string>();
+  for (const uid of comp?.endBoard ?? []) {
+    for (const tr of getChampionDef(uid)?.traitsEn ?? []) compTraits.add(tr);
+  }
+
+  let best = choices[0];
+  let bestScore = -999;
+  for (const ch of choices) {
+    const learnedQ = agent?.augmentQ[ch.id] ?? 0;
+    const traitMatch = ch.grantedTraitEn && compTraits.has(ch.grantedTraitEn) ? 0.42 : 0;
+    const econPreference =
+      (ch.effectKind === "econ_gold" || ch.effectKind === "econ_xp") &&
+      (agent?.policy.econGreed ?? 0.5) >= 0.7
+        ? 0.16
+        : 0;
+    const rerollPreference =
+      ch.effectKind === "free_rerolls" && (agent?.policy.rollDiscipline ?? 0.5) >= 0.7 ? 0.2 : 0;
+    const score = learnedQ + traitMatch + econPreference + rerollPreference + (Math.random() - 0.5) * 0.08;
+    if (score > bestScore) {
+      bestScore = score;
+      best = ch;
+    }
+  }
+  return best;
+}
+
+/** 학습형 AI 에이전트의 매 라운드 전술 정책(이자·레벨업·리롤·정찰 피벗·아이템 슬램·배치) 실행 */
 function runAiBotPlanningTurn(
   bot: PlayerState,
   stage: number,
   round: number,
   galaxyId: string,
   pool: Record<string, number>,
+  allPlayers?: PlayerState[],
 ) {
   if (bot.eliminatedRank !== null) return;
+  const db = loadLeagueDb();
+  const agent = bot.agentId ? db.agents.find((a) => a.id === bot.agentId) : undefined;
+  const policy = agent?.policy ?? {
+    econGreed: 0.62,
+    levelAggression: 0.6,
+    rollDiscipline: 0.6,
+    slamReadiness: 0.75,
+    flexPivot: 0.65,
+    positioningCare: 0.7,
+  };
+
+  // 0) 정찰 기반 비경합 덱 유연 피벗 (스테이지 2 ~ 3 초반에 동일 덱 경합 감지 시 학습된 flexPivot 확률로 전환!)
+  if (
+    agent &&
+    allPlayers &&
+    ((stage === 2 && (round === 2 || round === 5)) || (stage === 3 && round === 1))
+  ) {
+    const others = allPlayers.filter(
+      (p) => p.id !== bot.id && p.eliminatedRank === null && p.aiCompSlug,
+    );
+    const sameCompCount = others.filter((p) => p.aiCompSlug === bot.aiCompSlug).length;
+    if (
+      sameCompCount >= 1 &&
+      Math.random() < policy.flexPivot * (sameCompCount >= 2 ? 0.95 : 0.48)
+    ) {
+      const taken = others.map((p) => p.aiCompSlug!).filter(Boolean);
+      const nextComp = selectLearnedCompForAgent(agent, galaxyId, taken);
+      if (nextComp.slug !== bot.aiCompSlug) {
+        bot.aiCompSlug = nextComp.slug;
+        bot.aiCompNameKo = nextComp.nameKo;
+        appendDecisionLog(
+          bot,
+          `[${stage}-${round}] 🔄 정찰 경합(${sameCompCount}명) 감지 → [${nextComp.nameKo}] 피벗!`,
+        );
+      }
+    }
+  }
+
   const comp = bot.aiCompSlug ? getMetaCompBySlug(bot.aiCompSlug) : META_COMPS[0];
   const desiredSet = new Set([
     ...(comp?.endBoard ?? []),
@@ -613,8 +724,8 @@ function runAiBotPlanningTurn(
   ]);
   const xpCost = galaxyId === "galaxy-cheaper-levels" ? 3 : 4;
 
-  // 1) 목표 레벨 관리 (패스트 8/9 vs 리롤 덱 운영 스타일 반영)
-  const targetLevelByStage =
+  // 1) 에이전트 정책(econGreed, levelAggression)에 따른 이자 바닥 & 목표 레벨 관리
+  const baseTargetLevel =
     comp?.style === "reroll-1"
       ? [2, 4, 5, 6, 7, 8, 9][Math.min(6, stage - 1)]
       : comp?.style === "reroll-2"
@@ -623,18 +734,37 @@ function runAiBotPlanningTurn(
           ? [2, 4, 6, 7, 8, 9, 9][Math.min(6, stage - 1)]
           : [2, 4, 6, 8, 8, 9, 10][Math.min(6, stage - 1)];
 
+  const levelBias = stage >= 3 ? Math.round((policy.levelAggression - 0.55) * 1.6) : 0;
+  const targetLevelByStage = Math.min(10, Math.max(2, baseTargetLevel + levelBias));
+
+  const interestFloor =
+    bot.hp <= 26 || stage >= 6
+      ? 0
+      : stage === 1
+        ? 0
+        : Math.min(40, Math.round(policy.econGreed * 4.2) * 10);
+
+  const prevLevel = bot.level;
   while (
     bot.level < targetLevelByStage &&
-    bot.gold >= (stage >= 4 || bot.hp <= 30 ? xpCost : 20 + xpCost)
+    bot.gold >= (bot.hp <= 28 ? xpCost : interestFloor + xpCost)
   ) {
     bot.gold -= xpCost;
     addXpToPlayer(bot, 4, false);
   }
+  if (bot.level > prevLevel) {
+    appendDecisionLog(
+      bot,
+      `[${stage}-${round}] ⬆ Lv.${bot.level} 템포 레벨업 (이자선 ${interestFloor}G, 잔여 ${bot.gold}G)`,
+    );
+  }
 
-  // 2) 상점 탐색 및 메타 덱 기물 구매
-  const interestFloor = bot.hp <= 28 || stage >= 5 ? 0 : stage === 1 ? 0 : 20;
-  let rollsAllowed = bot.freeRerolls + (stage >= 3 ? 4 : 2);
+  // 2) 상점 탐색 및 메타 덱 기물 구매 (rollDiscipline 반영)
+  let rollsAllowed =
+    bot.freeRerolls +
+    Math.max(1, Math.round(1 + policy.rollDiscipline * (stage >= 3 ? 4.8 : 2.2)));
 
+  let latestStarLog: string | null = null;
   while (rollsAllowed >= 0 && (bot.gold >= interestFloor + 2 || bot.freeRerolls > 0)) {
     for (let s = 0; s < 5; s++) {
       const drawnId = drawFromPoolByLevel(bot.level, pool);
@@ -650,10 +780,14 @@ function runAiBotPlanningTurn(
       const alreadyThreeStar = bot.units.some((u) => u.defId === drawnId && u.star === 3);
       const alreadyTwoStarNonCarry =
         bot.units.some((u) => u.defId === drawnId && u.star >= 2) &&
-        !(comp?.carries.includes(drawnId) && comp.style.startsWith("reroll"));
+        !(comp?.carries.includes(drawnId) && (comp.style.startsWith("reroll") || policy.rollDiscipline >= 0.78));
 
       if (wants && !alreadyThreeStar && !alreadyTwoStarNonCarry && bot.gold >= def.cost && ownedCopies < 6) {
-        if (grantUnitToPlayer(bot, drawnId, 1, false)) {
+        if (
+          grantUnitToPlayer(bot, drawnId, 1, false, (uName, newSt) => {
+            latestStarLog = `[${stage}-${round}] ★ ${uName} ${newSt}성 합성 성공!`;
+          })
+        ) {
           bot.gold -= def.cost;
           continue;
         }
@@ -672,6 +806,7 @@ function runAiBotPlanningTurn(
       break;
     }
   }
+  if (latestStarLog) appendDecisionLog(bot, latestStarLog);
 
   // 3) 최종 덱에 불필요한 임시 저코스트 기물 정리 & 최정예 기물 보드 배치
   const maxTeam = getMaxTeamSize(bot);
@@ -687,6 +822,27 @@ function runAiBotPlanningTurn(
   const onBench = scored.slice(maxTeam);
 
   autoPositionBoardUnits(onBoard, comp);
+
+  // 배치 정밀도(positioningCare)가 높은 에이전트는 K/DA 아군 후열 스포트라이트에 핵심 캐리를 정확히 배치!
+  if (policy.positioningCare >= 0.65 && onBoard.length > 0) {
+    const allySpots = getKdaSpotlightHexes(stage)
+      .filter((h) => h.row >= 6)
+      .map((h) => ({ row: h.row - 4, col: h.col }));
+    const mainCarry = onBoard.find(
+      (u) => comp?.carries.includes(u.defId) && (getChampionDef(u.defId)?.range ?? 1) >= 3,
+    );
+    if (allySpots[0] && mainCarry) {
+      const occ = onBoard.find(
+        (u) =>
+          u.uid !== mainCarry.uid &&
+          u.boardPos?.row === allySpots[0].row &&
+          u.boardPos?.col === allySpots[0].col,
+      );
+      if (occ) occ.boardPos = mainCarry.boardPos ? { ...mainCarry.boardPos } : null;
+      mainCarry.boardPos = { ...allySpots[0] };
+    }
+  }
+
   onBench.forEach((u, idx) => {
     u.boardPos = null;
     if (idx < BENCH_SLOTS) {
@@ -705,7 +861,7 @@ function runAiBotPlanningTurn(
   });
   bot.units = bot.units.filter((u) => u.benchSlot !== -1);
 
-  // 4) 보유 조합템을 완성템으로 합성해 핵심 캐리와 메인 탱커에게 장착
+  // 4) 정책(slamReadiness)에 따라 보유 조합템을 완성템으로 합성해 핵심 캐리와 메인 탱커에게 장착
   const usableItems = bot.itemBench.filter(
     (id) => id !== MAGNETIC_REMOVER_ID && id !== REFORGER_ID,
   );
@@ -719,11 +875,18 @@ function runAiBotPlanningTurn(
     if (getItemDef(id)?.category === "component") componentsOnly.push(id);
     else craftedQueue.push(id);
   }
-  while (componentsOnly.length >= 2) {
-    const a = componentsOnly.shift()!;
-    const b = componentsOnly.shift()!;
-    const made = getCraftedItemForComponents(a, b);
-    if (made) craftedQueue.push(made.id);
+  const shouldSlamNow =
+    stage >= 4 || bot.hp <= 34 || componentsOnly.length >= 4 || Math.random() < policy.slamReadiness;
+  if (shouldSlamNow) {
+    while (componentsOnly.length >= 2) {
+      const a = componentsOnly.shift()!;
+      const b = componentsOnly.shift()!;
+      const made = getCraftedItemForComponents(a, b);
+      if (made) {
+        craftedQueue.push(made.id);
+        appendDecisionLog(bot, `[${stage}-${round}] 🔨 [${made.nameKo}] 즉시 슬램 조합`);
+      }
+    }
   }
 
   // 캐리 우선 장착
@@ -745,6 +908,10 @@ function runAiBotPlanningTurn(
     }
   }
   bot.itemBench = [...consumables, ...componentsOnly].slice(0, MAX_ITEM_BENCH);
+
+  if (agent && (!bot.decisionLog || bot.decisionLog.length === 0 || round === 1)) {
+    appendDecisionLog(bot, getAgentDecisionSummary(agent, bot, stage, round));
+  }
 }
 
 /** 라운드 종료 후 이자(부익부/헤지펀드 반영) + 기본 골드 + 연승/연패 골드 + 증강 라운드 효과 정산 */
@@ -952,6 +1119,7 @@ export const useGameStore = create<GameStoreState>((set, get) => {
 
   return {
     mode: "tournament",
+    cameraView: "single",
     phase: "lobby",
     galaxyId: "galaxy-prismatic-tour",
     stage: 1,
@@ -959,6 +1127,10 @@ export const useGameStore = create<GameStoreState>((set, get) => {
     phaseTimer: 25,
     combatSpeed: 1,
     muted: false,
+    autoNextMatch: true,
+    autoNextTimer: 3.8,
+    aiLabOpen: false,
+    leagueRevision: 0,
 
     players: [],
     humanPlayerId: "human",
@@ -981,6 +1153,9 @@ export const useGameStore = create<GameStoreState>((set, get) => {
 
     lootOrbs: [],
     combat: null,
+    combatPerspective: "ally",
+    activeCombats: {},
+    playerCombats: {},
     combatTickVersion: 0,
 
     selectedUnitUid: null,
@@ -993,16 +1168,59 @@ export const useGameStore = create<GameStoreState>((set, get) => {
     setMode: (mode) => {
       set({
         mode,
+        cameraView: mode === "sandbox" ? "single" : get().cameraView,
         combat: null,
+        combatPerspective: "ally",
+        activeCombats: {},
+        playerCombats: {},
         selectedUnitUid: null,
         selectedItemBenchIndex: null,
       });
     },
 
+    setCameraView: (cameraView) => {
+      set({ cameraView });
+    },
+
+    setAiLabOpen: (aiLabOpen) => {
+      set({ aiLabOpen });
+    },
+
+    setAutoNextMatch: (autoNextMatch) => {
+      set({ autoNextMatch, autoNextTimer: 3.8 });
+    },
+
+    trainLeagueBatch: (matchCount) => {
+      const { db, records } = runFastSelfPlayTraining(matchCount);
+      const latest = records[records.length - 1];
+      set((s) => ({ leagueRevision: s.leagueRevision + 1 }));
+      pushToast(
+        `⚡ 고속 자가학습 ${records.length}판 완료! (세대 #${db.generation} · 최근 우승: ${latest?.standings[0]?.emoji ?? ""} ${latest?.standings[0]?.agentName ?? ""})`,
+        "purple",
+      );
+    },
+
+    resetLearningLeague: () => {
+      resetLeagueDb();
+      set((s) => ({ leagueRevision: s.leagueRevision + 1 }));
+      pushToast("8인 AI 자가학습 리그 데이터와 정책이 초기 세대로 리셋되었습니다.", "cyan");
+    },
+
+    importLearningLeague: (jsonText) => {
+      const db = importLeagueDbJson(jsonText);
+      set((s) => ({ leagueRevision: s.leagueRevision + 1 }));
+      pushToast(`학습 데이터 로드 완료! (세대 #${db.generation}, 누적 ${db.totalMatches}판)`, "green");
+    },
+
     returnToLobby: () => {
       set({
+        mode: "tournament",
+        cameraView: "single",
         phase: "lobby",
         combat: null,
+        combatPerspective: "ally",
+        activeCombats: {},
+        playerCombats: {},
         lootOrbs: [],
       });
     },
@@ -1015,7 +1233,29 @@ export const useGameStore = create<GameStoreState>((set, get) => {
     },
 
     scoutPlayer: (playerId) => {
-      set({ scoutingPlayerId: playerId, selectedUnitUid: null });
+      const s = get();
+      if (!s.players.some((p) => p.id === playerId)) return;
+      const binding = s.playerCombats[playerId];
+      const nextCombat =
+        (s.phase === "combat" || s.phase === "post_combat") && binding
+          ? s.activeCombats[binding.runtimeId] ?? null
+          : s.mode === "sandbox"
+            ? s.combat
+            : null;
+      const nextPerspective = binding ? binding.perspective : "ally";
+
+      // 포커스된 전장의 오디오만 활성화해 8개 동시 전투의 사운드 중첩 방지
+      for (const [rtId, rt] of Object.entries(s.activeCombats)) {
+        rt.muteAudio = rtId !== binding?.runtimeId;
+      }
+
+      set({
+        scoutingPlayerId: playerId,
+        selectedUnitUid: null,
+        combat: nextCombat,
+        combatPerspective: nextPerspective,
+        currentOpponentId: binding?.opponentId ?? s.currentOpponentId,
+      });
     },
 
     startNewTournament: (requestedGalaxyId) => {
@@ -1025,12 +1265,8 @@ export const useGameStore = create<GameStoreState>((set, get) => {
           : randomPick(ALL_GALAXIES).id;
       const galaxy = getGalaxyDef(galaxyId);
       const pool = createInitialPool();
-
-      // 상위 S/A 티어 메타 덱 중 서로 다른 7개를 AI 봇에게 배정
-      const topComps = META_COMPS.filter((c) => c.tier === "S" || c.tier === "A");
-      const shuffledComps = [...(topComps.length >= 7 ? topComps : META_COMPS)].sort(
-        () => Math.random() - 0.5,
-      );
+      const db = loadLeagueDb();
+      const learnedAgents = [...db.agents].sort((a, b) => b.elo - a.elo).slice(0, 7);
 
       const human: PlayerState = {
         id: "human",
@@ -1050,16 +1286,20 @@ export const useGameStore = create<GameStoreState>((set, get) => {
         eliminatedRank: null,
         heartsteelHearts: 0,
         freeRerolls: 0,
+        decisionLog: ["[1-2] 매치 시작 — 은하계 보너스 수령 완료"],
       };
 
-      const bots: PlayerState[] = BOT_PROFILES.map((bp, idx) => {
-        const comp = shuffledComps[idx % shuffledComps.length];
+      const takenSlugs: string[] = [];
+      const bots: PlayerState[] = learnedAgents.map((ag, idx) => {
+        const bp = BOT_PROFILES[idx % BOT_PROFILES.length];
+        const comp = selectLearnedCompForAgent(ag, galaxyId, takenSlugs);
+        takenSlugs.push(comp.slug);
         return {
           id: `bot_${idx + 1}`,
-          name: bp.name,
+          name: ag.name || bp.name,
           isHuman: false,
-          avatarColor: bp.color,
-          avatarEmoji: bp.emoji,
+          avatarColor: ag.color || bp.color,
+          avatarEmoji: ag.emoji || bp.emoji,
           hp: 100,
           maxHp: 100,
           gold: 2,
@@ -1074,6 +1314,12 @@ export const useGameStore = create<GameStoreState>((set, get) => {
           aiCompNameKo: comp.nameKo,
           heartsteelHearts: 0,
           freeRerolls: 0,
+          agentId: ag.id,
+          elo: ag.elo,
+          archetypeLabel: ag.archetypeLabel,
+          decisionLog: [
+            `[1-2] 학습 목표 덱: [${comp.nameKo}] (ELO ${ag.elo} · ${ag.archetypeLabel})`,
+          ],
         };
       });
 
@@ -1082,19 +1328,21 @@ export const useGameStore = create<GameStoreState>((set, get) => {
         applyGalaxyStartBonus(p, galaxyId, pool);
       }
       for (const b of bots) {
-        runAiBotPlanningTurn(b, 1, 2, galaxyId, pool);
+        runAiBotPlanningTurn(b, 1, 2, galaxyId, pool, players);
       }
 
       const shop = rollHumanShop(human.level, pool);
 
       set({
         mode: "tournament",
+        cameraView: "single",
         phase: "planning",
         galaxyId,
         stage: 1,
         round: 2,
         phaseTimer: 26,
         players,
+        humanPlayerId: "human",
         scoutingPlayerId: "human",
         currentOpponentId: null,
         lastOpponentId: null,
@@ -1103,11 +1351,98 @@ export const useGameStore = create<GameStoreState>((set, get) => {
         shopLocked: false,
         lootOrbs: [],
         combat: null,
+        combatPerspective: "ally",
+        activeCombats: {},
+        playerCombats: {},
         selectedUnitUid: null,
         selectedItemBenchIndex: null,
+        aiLabOpen: false,
       });
 
-      pushToast(`은하계 [${galaxy.nameKo}] 매치가 시작되었습니다!`, "purple");
+      pushToast(`은하계 [${galaxy.nameKo}] 매치가 시작되었습니다! (학습된 AI 7인 참전)`, "purple");
+    },
+
+    startAiSpectateMatch: (requestedGalaxyId) => {
+      const galaxyId =
+        requestedGalaxyId && requestedGalaxyId !== "random"
+          ? requestedGalaxyId
+          : randomPick(ALL_GALAXIES).id;
+      const galaxy = getGalaxyDef(galaxyId);
+      const pool = createInitialPool();
+      const db = loadLeagueDb();
+
+      const takenSlugs: string[] = [];
+      const players: PlayerState[] = db.agents.map((ag) => {
+        const comp = selectLearnedCompForAgent(ag, galaxyId, takenSlugs);
+        takenSlugs.push(comp.slug);
+        return {
+          id: ag.id,
+          name: ag.name,
+          isHuman: false,
+          avatarColor: ag.color,
+          avatarEmoji: ag.emoji,
+          hp: 100,
+          maxHp: 100,
+          gold: 2,
+          level: 2,
+          xp: 0,
+          streak: 0,
+          units: [],
+          itemBench: [],
+          augments: [],
+          eliminatedRank: null,
+          aiCompSlug: comp.slug,
+          aiCompNameKo: comp.nameKo,
+          heartsteelHearts: 0,
+          freeRerolls: 0,
+          agentId: ag.id,
+          elo: ag.elo,
+          archetypeLabel: ag.archetypeLabel,
+          decisionLog: [
+            `[1-2] 세대 #${db.generation} 출격 → 목표 [${comp.nameKo}] (ELO ${ag.elo})`,
+          ],
+        };
+      });
+
+      for (const p of players) {
+        applyGalaxyStartBonus(p, galaxyId, pool);
+      }
+      for (const b of players) {
+        runAiBotPlanningTurn(b, 1, 2, galaxyId, pool, players);
+      }
+
+      const firstId = players[0]?.id ?? "agent_alpha";
+      set({
+        mode: "ai_spectate",
+        cameraView: "overview3x3",
+        phase: "planning",
+        galaxyId,
+        stage: 1,
+        round: 2,
+        phaseTimer: 6.5,
+        players,
+        humanPlayerId: "__spectator__",
+        scoutingPlayerId: firstId,
+        currentOpponentId: null,
+        lastOpponentId: null,
+        pool,
+        shop: [],
+        shopLocked: false,
+        lootOrbs: [],
+        combat: null,
+        combatPerspective: "ally",
+        activeCombats: {},
+        playerCombats: {},
+        selectedUnitUid: null,
+        selectedItemBenchIndex: null,
+        aiLabOpen: false,
+        autoNextTimer: 3.8,
+      });
+
+      pushToast(
+        `🤖 세대 #${db.generation} 8인 AI 자율 대결 시작! ([${galaxy.nameKo}] · 3×3 오버뷰 관전)`,
+        "cyan",
+      );
     },
 
     buyShopSlot: (slotIndex) => {
@@ -1566,13 +1901,15 @@ export const useGameStore = create<GameStoreState>((set, get) => {
 
       applyAugmentImmediateReward(human, aug, pool, true);
 
-      // AI 봇들도 동일 라운드 증강 선택 및 보상 획득
+      // AI 봇들도 학습된 증강 Q값 & 시너지 적합도 기반으로 증강 선택 및 보상 획득
       const augStage = `${s.stage}-${s.round}` as "2-1" | "3-2" | "4-2";
       for (const bot of players) {
         if (bot.isHuman || bot.eliminatedRank !== null) continue;
         const botRoll = rollAugmentChoices(augStage, s.galaxyId, bot.augments, s.augmentTier);
-        if (botRoll.choices[0]) {
-          applyAugmentImmediateReward(bot, botRoll.choices[0], pool, false);
+        if (botRoll.choices.length > 0) {
+          const picked = pickLearnedAugmentForBot(bot, botRoll.choices);
+          applyAugmentImmediateReward(bot, picked, pool, false);
+          appendDecisionLog(bot, `[${augStage}] ✦ 증강 선택: [${picked.nameKo}]`);
         }
       }
 
@@ -1662,7 +1999,7 @@ export const useGameStore = create<GameStoreState>((set, get) => {
       }
       for (const b of players) {
         if (!b.isHuman && b.eliminatedRank === null) {
-          runAiBotPlanningTurn(b, s.stage, nextRound, s.galaxyId, pool);
+          runAiBotPlanningTurn(b, s.stage, nextRound, s.galaxyId, pool, players);
         }
       }
       const nextShop = s.shopLocked ? s.shop : rollHumanShop(human.level, pool, s.shop);
@@ -1681,107 +2018,211 @@ export const useGameStore = create<GameStoreState>((set, get) => {
 
     startCombatNow: () => {
       const s = get();
-      if (s.mode !== "tournament" || s.phase !== "planning") return;
+      if ((s.mode !== "tournament" && s.mode !== "ai_spectate") || s.phase !== "planning") return;
 
       const players = s.players.map((p) => ({
         ...p,
         units: p.units.map((u) => ({ ...u, items: [...u.items] })),
         itemBench: [...p.itemBench],
+        decisionLog: p.decisionLog ? [...p.decisionLog] : [],
       }));
-      const human = players.find((p) => p.id === s.humanPlayerId);
-      if (!human) return;
+      const human = players.find((p) => p.id === s.humanPlayerId) ?? null;
 
-      // 미수령 구슬 자동 수령
-      for (const orb of s.lootOrbs) {
-        if (orb.gold) human.gold += orb.gold;
-        if (orb.itemIds) {
-          for (const it of orb.itemIds) pushItemToBench(human, it);
-        }
-      }
-
-      // 실제 TFT 규칙: 준비 시간 종료 시 보드 인원이 최대 팀 규모보다 적고 대기석에 기물이 있으면 자동 투입!
-      const maxTeam = getMaxTeamSize(human);
-      let onBoardCount = human.units.filter((u) => u.boardPos !== null).length;
-      if (onBoardCount < maxTeam) {
-        const benchUnits = human.units
-          .filter((u) => u.benchSlot !== null)
-          .sort((a, b) => (a.benchSlot ?? 0) - (b.benchSlot ?? 0));
-        for (const bu of benchUnits) {
-          if (onBoardCount >= maxTeam) break;
-          const def = getChampionDef(bu.defId);
-          const spot = findFirstEmptyBoardCoord(human.units, (def?.range ?? 1) <= 2);
-          if (spot) {
-            bu.boardPos = spot;
-            bu.benchSlot = null;
-            onBoardCount++;
+      // 인간 플레이어 미수령 구슬 자동 수령
+      if (human) {
+        for (const orb of s.lootOrbs) {
+          if (orb.gold) human.gold += orb.gold;
+          if (orb.itemIds) {
+            for (const it of orb.itemIds) pushItemToBench(human, it);
           }
         }
       }
 
+      // 실제 TFT 규칙: 준비 시간 종료 시 생존한 모든 전략가의 보드 인원이 최대 팀 규모보다 적으면 대기석 기물 자동 투입!
+      for (const p of players) {
+        if (p.eliminatedRank !== null) continue;
+        const maxTeam = getMaxTeamSize(p);
+        let onBoardCount = p.units.filter((u) => u.boardPos !== null).length;
+        if (onBoardCount < maxTeam) {
+          const benchUnits = p.units
+            .filter((u) => u.benchSlot !== null)
+            .sort((a, b) => (a.benchSlot ?? 0) - (b.benchSlot ?? 0));
+          for (const bu of benchUnits) {
+            if (onBoardCount >= maxTeam) break;
+            const def = getChampionDef(bu.defId);
+            const spot = findFirstEmptyBoardCoord(p.units, (def?.range ?? 1) <= 2);
+            if (spot) {
+              bu.boardPos = spot;
+              bu.benchSlot = null;
+              onBoardCount++;
+            }
+          }
+        }
+      }
+
+      const alivePlayers = players.filter((p) => p.eliminatedRank === null);
+      if (alivePlayers.length === 0) {
+        set({ phase: "gameover" });
+        return;
+      }
+
       const rk = getRoundKind(s.stage, s.round);
-      const allyBoard = human.units.filter((u) => u.boardPos !== null);
+      const activeCombats: Record<string, CombatRuntime> = {};
+      const playerCombats: Record<string, ArenaPairingBinding> = {};
+
+      // 관전 대상이 탈락한 상태라면 생존자 또는 기존 관전자 유지
+      const effectiveScoutId = players.some((p) => p.id === s.scoutingPlayerId)
+        ? s.scoutingPlayerId
+        : (human?.id ?? alivePlayers[0].id);
 
       if (rk === "pve") {
-        const wave = spawnAuthenticPveWave(
-          s.stage,
-          s.round,
-          s.galaxyId === "galaxy-scuttle-party",
-        );
+        // 8개 전장 동시 실시간 PvE 크립 전투 생성!
+        for (const p of alivePlayers) {
+          const wave = spawnAuthenticPveWave(
+            s.stage,
+            s.round,
+            s.galaxyId === "galaxy-scuttle-party",
+          );
+          const rtId = `pve_${p.id}`;
+          const isAudioTarget = p.id === effectiveScoutId;
+          activeCombats[rtId] = createCombatRuntime({
+            allyBoardUnits: p.units.filter((u) => u.boardPos !== null),
+            enemyBoardUnits: wave.units,
+            allyAugments: p.augments,
+            opponentId: "pve",
+            opponentName: wave.titleKo,
+            stage: s.stage,
+            isPve: true,
+            muteAudio: !isAudioTarget,
+          });
+          playerCombats[p.id] = {
+            runtimeId: rtId,
+            perspective: "ally",
+            opponentId: "pve",
+            opponentName: wave.titleKo,
+            isHome: true,
+            isGhost: false,
+            isPve: true,
+          };
+        }
 
-        const rt = createCombatRuntime({
-          allyBoardUnits: allyBoard,
-          enemyBoardUnits: wave.units,
-          allyAugments: human.augments,
-          opponentId: "pve",
-          opponentName: wave.titleKo,
-          stage: s.stage,
-          isPve: true,
-        });
-
+        const focusedBinding = playerCombats[effectiveScoutId];
         set({
           players,
-          scoutingPlayerId: s.humanPlayerId,
+          scoutingPlayerId: effectiveScoutId,
           phase: "combat",
           phaseTimer: 48,
           currentOpponentId: "pve",
           lootOrbs: [],
-          combat: rt,
+          activeCombats,
+          playerCombats,
+          combat: focusedBinding ? activeCombats[focusedBinding.runtimeId] ?? null : null,
+          combatPerspective: "ally",
           selectedUnitUid: null,
         });
         return;
       }
 
-      // PvP 매칭: 생존한 AI 봇 중 직전 상대가 아닌 봇 선택
-      const aliveBots = players.filter((p) => !p.isHuman && p.eliminatedRank === null);
-      const nonRepeat = aliveBots.filter((b) => b.id !== s.lastOpponentId);
-      const opponent = randomPick(nonRepeat.length > 0 ? nonRepeat : aliveBots);
+      // 8인 동시 실시간 PvP 매칭 (최대 4개 전장 동시 60FPS 물리 시뮬레이션!)
+      let nextLastOpponentId = s.lastOpponentId;
+      const poolToPair: PlayerState[] = [];
 
-      if (!opponent) {
-        set({ phase: "gameover" });
-        return;
+      if (human && human.eliminatedRank === null) {
+        const aliveOthers = alivePlayers.filter((p) => p.id !== human.id);
+        if (aliveOthers.length === 0) {
+          set({ phase: "gameover" });
+          return;
+        }
+        const nonRepeat = aliveOthers.filter((b) => b.id !== s.lastOpponentId);
+        const humanOpp = randomPick(nonRepeat.length > 0 ? nonRepeat : aliveOthers);
+        nextLastOpponentId = humanOpp.id;
+
+        poolToPair.push(human, humanOpp);
+        const rest = aliveOthers
+          .filter((p) => p.id !== humanOpp.id)
+          .sort(() => Math.random() - 0.5);
+        poolToPair.push(...rest);
+      } else {
+        poolToPair.push(...[...alivePlayers].sort(() => Math.random() - 0.5));
       }
 
-      const enemyBoard = opponent.units.filter((u) => u.boardPos !== null);
-      const rt = createCombatRuntime({
-        allyBoardUnits: allyBoard,
-        enemyBoardUnits: enemyBoard,
-        allyAugments: human.augments,
-        enemyAugments: opponent.augments,
-        opponentId: opponent.id,
-        opponentName: `${opponent.avatarEmoji} ${opponent.name}`,
-        stage: s.stage,
-        isPve: false,
-      });
+      for (let i = 0; i < poolToPair.length; i += 2) {
+        const home = poolToPair[i];
+        const away = poolToPair[i + 1];
+        const rtId = `pvp_${i >> 1}`;
 
+        if (away) {
+          const isAudioTarget = home.id === effectiveScoutId || away.id === effectiveScoutId;
+          activeCombats[rtId] = createCombatRuntime({
+            allyBoardUnits: home.units.filter((u) => u.boardPos !== null),
+            enemyBoardUnits: away.units.filter((u) => u.boardPos !== null),
+            allyAugments: home.augments,
+            enemyAugments: away.augments,
+            opponentId: away.id,
+            opponentName: `${away.avatarEmoji} ${away.name}`,
+            stage: s.stage,
+            isPve: false,
+            muteAudio: !isAudioTarget,
+          });
+          playerCombats[home.id] = {
+            runtimeId: rtId,
+            perspective: "ally",
+            opponentId: away.id,
+            opponentName: `${away.avatarEmoji} ${away.name}`,
+            isHome: true,
+            isGhost: false,
+            isPve: false,
+          };
+          playerCombats[away.id] = {
+            runtimeId: rtId,
+            perspective: "enemy",
+            opponentId: home.id,
+            opponentName: `${home.avatarEmoji} ${home.name}`,
+            isHome: false,
+            isGhost: false,
+            isPve: false,
+          };
+        } else {
+          // 홀수 생존자 발생 시 다른 생존자의 유령(Ghost) 군대와 실시간 대결!
+          const ghostPool = alivePlayers.filter((p) => p.id !== home.id);
+          const ghostOwner = ghostPool.length > 0 ? randomPick(ghostPool) : home;
+          const isAudioTarget = home.id === effectiveScoutId;
+          activeCombats[rtId] = createCombatRuntime({
+            allyBoardUnits: home.units.filter((u) => u.boardPos !== null),
+            enemyBoardUnits: ghostOwner.units.filter((u) => u.boardPos !== null),
+            allyAugments: home.augments,
+            enemyAugments: ghostOwner.augments,
+            opponentId: ghostOwner.id,
+            opponentName: `👻 ${ghostOwner.name} (유령)`,
+            stage: s.stage,
+            isPve: false,
+            muteAudio: !isAudioTarget,
+          });
+          playerCombats[home.id] = {
+            runtimeId: rtId,
+            perspective: "ally",
+            opponentId: ghostOwner.id,
+            opponentName: `👻 ${ghostOwner.name} (유령)`,
+            isHome: true,
+            isGhost: true,
+            isPve: false,
+          };
+        }
+      }
+
+      const focusedBinding = playerCombats[effectiveScoutId];
       set({
         players,
-        scoutingPlayerId: s.humanPlayerId,
+        scoutingPlayerId: effectiveScoutId,
         phase: "combat",
         phaseTimer: 48,
-        currentOpponentId: opponent.id,
-        lastOpponentId: opponent.id,
+        currentOpponentId: focusedBinding?.opponentId ?? null,
+        lastOpponentId: nextLastOpponentId,
         lootOrbs: [],
-        combat: rt,
+        activeCombats,
+        playerCombats,
+        combat: focusedBinding ? activeCombats[focusedBinding.runtimeId] ?? null : null,
+        combatPerspective: focusedBinding?.perspective ?? "ally",
         selectedUnitUid: null,
       });
     },
@@ -1803,14 +2244,88 @@ export const useGameStore = create<GameStoreState>((set, get) => {
         return;
       }
 
-      if (s.phase === "lobby" || s.phase === "gameover" || s.phase === "augment") return;
+      // 8인 AI 관전 모드: 매치 종료 후 연속 자동 자가학습 루프
+      if (s.phase === "gameover") {
+        if (s.mode === "ai_spectate" && s.autoNextMatch) {
+          const rem = s.autoNextTimer - dt;
+          if (rem <= 0) {
+            s.startAiSpectateMatch("random");
+          } else {
+            set({ autoNextTimer: rem });
+          }
+        }
+        return;
+      }
+
+      if (s.phase === "lobby" || s.phase === "augment") return;
 
       // 초밥집 회전 애니메이션 & 역순 선택 타이머
       if (s.phase === "carousel") {
-        const nextAngle = (s.carouselAngle + dt * 0.72) % (Math.PI * 2);
-        let pickTimer = s.carouselPickTimer - dt;
-        let canPick = s.carouselCanHumanPick;
+        const nextAngle = (s.carouselAngle + dt * 0.72 * Math.min(4, s.combatSpeed)) % (Math.PI * 2);
+        let pickTimer = s.carouselPickTimer - dt * (s.mode === "ai_spectate" ? Math.min(4, s.combatSpeed) : 1);
 
+        // 8인 AI 관전 모드에서는 체력 역순으로 8명이 자동 공동 선택 후 곧장 다음 라운드 진행!
+        if (s.mode === "ai_spectate") {
+          if (pickTimer <= 0) {
+            const players = s.players.map((p) => ({
+              ...p,
+              units: [...p.units],
+              itemBench: [...p.itemBench],
+              decisionLog: p.decisionLog ? [...p.decisionLog] : [],
+            }));
+            const pool = { ...s.pool };
+            const updatedEntries = s.carouselEntries.map((e) => ({ ...e }));
+            const aliveSorted = players
+              .filter((p) => p.eliminatedRank === null)
+              .sort((a, b) => a.hp - b.hp);
+
+            for (const bot of aliveSorted) {
+              if (updatedEntries.some((e) => e.pickedByPlayerId === bot.id)) continue;
+              const avail = updatedEntries.find((e) => !e.pickedByPlayerId);
+              if (avail) {
+                avail.pickedByPlayerId = bot.id;
+                grantUnitToPlayer(bot, avail.unitDefId, 1, false);
+                pushItemToBench(bot, avail.itemId);
+                const cName = getChampionDef(avail.unitDefId)?.nameKo ?? "";
+                const iName = getItemDef(avail.itemId)?.nameKo ?? "";
+                appendDecisionLog(bot, `[${s.stage}-4] 🎠 초밥집 획득: ${cName} + [${iName}]`);
+              }
+            }
+
+            const nextRound = 5;
+            for (const p of players) {
+              grantEndOfRoundEconomy(p, s.stage, 4, false, s.galaxyId, pool);
+            }
+            for (const b of players) {
+              if (!b.isHuman && b.eliminatedRank === null) {
+                runAiBotPlanningTurn(b, s.stage, nextRound, s.galaxyId, pool, players);
+              }
+            }
+            set({
+              players,
+              pool,
+              round: nextRound,
+              phase: "planning",
+              phaseTimer: 6.5,
+              carouselEntries: updatedEntries,
+              carouselCanHumanPick: false,
+            });
+            pushToast(`🎠 ${s.stage}-4 공동 선택 완료 — 하위 체력 AI부터 역순 드래프트!`, "gold");
+            return;
+          }
+
+          set({
+            carouselAngle: nextAngle,
+            carouselEntries: s.carouselEntries.map((e, i) => ({
+              ...e,
+              angleRad: (i / s.carouselEntries.length) * Math.PI * 2 + nextAngle,
+            })),
+            carouselPickTimer: pickTimer,
+          });
+          return;
+        }
+
+        let canPick = s.carouselCanHumanPick;
         if (!canPick && pickTimer <= 0) {
           canPick = true;
           pickTimer = 14;
@@ -1835,9 +2350,10 @@ export const useGameStore = create<GameStoreState>((set, get) => {
         return;
       }
 
-      // 준비 단계 카운트다운
+      // 준비 단계 카운트다운 (AI 관전 모드에서는 배속도 적용되어 쾌적하게 진행!)
       if (s.phase === "planning") {
-        const nextTimer = s.phaseTimer - dt;
+        const speedMult = s.mode === "ai_spectate" ? s.combatSpeed : 1;
+        const nextTimer = s.phaseTimer - dt * speedMult;
         if (nextTimer <= 0) {
           s.startCombatNow();
         } else {
@@ -1846,156 +2362,191 @@ export const useGameStore = create<GameStoreState>((set, get) => {
         return;
       }
 
-      // 전투 진행 중
-      if (s.phase === "combat" && s.combat) {
-        const steps = s.combatSpeed;
-        for (let i = 0; i < steps; i++) {
-          stepCombat(s.combat, dt);
-          if (s.combat.finished) break;
+      // 동시 다중 전장(최대 8개 PvE / 4개 PvP) 전투 진행 중!
+      if (s.phase === "combat") {
+        const runtimeList = Object.values(s.activeCombats);
+        if (runtimeList.length === 0 && s.combat) {
+          runtimeList.push(s.combat);
         }
 
-        if (!s.combat.finished) {
+        const steps = s.combatSpeed;
+        for (const rt of runtimeList) {
+          if (rt.finished) continue;
+          for (let i = 0; i < steps; i++) {
+            stepCombat(rt, dt);
+            if (rt.finished) break;
+          }
+        }
+
+        const allFinished = runtimeList.every((rt) => rt.finished);
+        if (!allFinished) {
           set({ combatTickVersion: s.combatTickVersion + 1 });
           return;
         }
 
-        // 전투 종료! 승패·피해량·AI 대 AI 매치·탈락 처리
-        const rt = s.combat;
+        // 모든 동시 전장 전투 종료! 승패·체력 피해·골드·전리품·탈락·학습 기록 정산
         const players = s.players.map((p) => ({
           ...p,
           units: [...p.units],
           itemBench: [...p.itemBench],
+          decisionLog: p.decisionLog ? [...p.decisionLog] : [],
         }));
         const pool = { ...s.pool };
-        const human = players.find((p) => p.id === s.humanPlayerId)!;
+        const human = players.find((p) => p.id === s.humanPlayerId) ?? null;
         const baseStageDmg = STAGE_BASE_DAMAGE[s.stage] ?? 12;
 
         let newOrbs: LootOrb[] = [];
+        const comps = getComponentItems(s.stage >= 3);
 
-        if (rt.isPve) {
-          if (rt.winner === "ally") {
-            sfx.victory();
-            newOrbs = generatePveLootOrbs(s.stage, s.round, s.galaxyId);
-          } else {
-            sfx.defeat();
-            const survEnemies = rt.internalUnits.filter((u) => u.alive && u.team === "enemy").length;
-            human.hp = Math.max(0, human.hp - (2 + survEnemies * 2));
-            newOrbs = generatePveLootOrbs(s.stage, s.round, s.galaxyId).slice(0, 1);
-          }
-          // AI 봇들도 크립 라운드 전리품 획득
-          const comps = getComponentItems(s.stage >= 3);
-          for (const b of players) {
-            if (!b.isHuman && b.eliminatedRank === null) {
-              pushItemToBench(b, randomPick(comps).id);
-              if (s.stage >= 2) pushItemToBench(b, randomPick(comps).id);
-              b.gold += 3;
-            }
-          }
-        } else {
-          // 인간 vs 현재 상대 봇 결과 반영
-          const opp = players.find((p) => p.id === rt.opponentId);
-          if (rt.winner === "ally") {
-            sfx.victory();
-            human.gold += 1; // PvP 승리 즉시 +1 골드!
-            human.streak = human.streak > 0 ? human.streak + 1 : 1;
-            const survAllies = rt.internalUnits.filter((u) => u.alive && u.team === "ally").length;
-            const dmg = baseStageDmg + survAllies * 2;
-            if (opp) {
-              opp.hp = Math.max(0, opp.hp - dmg);
-              opp.streak = opp.streak < 0 ? opp.streak - 1 : -1;
-            }
-            pushToast(`전투 승리! (${opp?.name ?? "상대"}에게 -${dmg} 피해, +1 골드)`, "green");
-          } else if (rt.winner === "enemy") {
-            sfx.defeat();
-            human.streak = human.streak < 0 ? human.streak - 1 : -1;
-            const survEnemies = rt.internalUnits.filter((u) => u.alive && u.team === "enemy").length;
-            const dmg = baseStageDmg + survEnemies * 2;
-            human.hp = Math.max(0, human.hp - dmg);
-            if (opp) {
-              opp.gold += 1;
-              opp.streak = opp.streak > 0 ? opp.streak + 1 : 1;
-            }
-            pushToast(`전투 패배 (-${dmg} 체력 피해)`, "red");
-          } else {
-            // 시간 초과 무승부: 양측 모두 스테이지 기본 피해
-            human.hp = Math.max(0, human.hp - baseStageDmg);
-            if (opp) opp.hp = Math.max(0, opp.hp - baseStageDmg);
-          }
-
-          // 일류 비트 골드 드롭, 전리품 증강 & HEARTSTEEL 하트 적립
-          const allyKills = rt.internalUnits
-            .filter((u) => u.team === "ally")
+        const grantKillAndHeartsteelRewards = (
+          pl: PlayerState,
+          rt: CombatRuntime,
+          teamSide: "ally" | "enemy",
+          won: boolean,
+        ) => {
+          const teamKills = rt.internalUnits
+            .filter((u) => u.team === teamSide)
             .reduce((acc, u) => acc + u.kills, 0);
+          const mods = teamSide === "ally" ? rt.allyMods : rt.enemyMods;
           const totalKillGoldChance =
-            rt.allyMods.illbeatsGoldChance +
-            evaluateAugmentCombatRules(human.augments).killGoldChance;
-          if (totalKillGoldChance > 0 && allyKills > 0) {
+            mods.illbeatsGoldChance + evaluateAugmentCombatRules(pl.augments).killGoldChance;
+          if (totalKillGoldChance > 0 && teamKills > 0) {
             let bonusG = 0;
-            for (let k = 0; k < allyKills; k++) {
+            for (let k = 0; k < teamKills; k++) {
               if (Math.random() < totalKillGoldChance) bonusG++;
             }
             if (bonusG > 0) {
-              human.gold += Math.min(4, bonusG);
-              pushToast(`전투 전리품 처치 보너스 +${Math.min(4, bonusG)} 골드!`, "gold");
+              const capped = Math.min(4, bonusG);
+              pl.gold += capped;
+              if (pl.isHuman) pushToast(`전투 전리품 처치 보너스 +${capped} 골드!`, "gold");
             }
           }
-          if (rt.allyMods.heartsteelMultiplier > 0) {
-            const baseHearts = allyKills * 4 + (rt.winner === "enemy" ? 22 : 8);
-            const gainedHearts = Math.round(baseHearts * rt.allyMods.heartsteelMultiplier);
-            human.heartsteelHearts += gainedHearts;
-            if (human.heartsteelHearts >= 80) {
-              const cashGold = Math.round(human.heartsteelHearts * 0.12);
-              human.heartsteelHearts = 0;
-              human.gold += cashGold;
-              pushItemToBench(human, randomPick(getComponentItems(true)).id);
-              pushToast(`HEARTSTEEL 박스 정산! +${cashGold} 골드 & 조합 아이템 획득!`, "purple");
+          if (mods.heartsteelMultiplier > 0) {
+            const baseHearts = teamKills * 4 + (!won ? 22 : 8);
+            const gainedHearts = Math.round(baseHearts * mods.heartsteelMultiplier);
+            pl.heartsteelHearts += gainedHearts;
+            if (pl.heartsteelHearts >= 80) {
+              const cashGold = Math.round(pl.heartsteelHearts * 0.12);
+              pl.heartsteelHearts = 0;
+              pl.gold += cashGold;
+              pushItemToBench(pl, randomPick(getComponentItems(true)).id);
+              if (pl.isHuman) {
+                pushToast(`HEARTSTEEL 박스 정산! +${cashGold} 골드 & 조합 아이템 획득!`, "purple");
+              } else {
+                appendDecisionLog(pl, `[${s.stage}-${s.round}] 💜 HEARTSTEEL 정산 +${cashGold}G!`);
+              }
             }
+          }
+        };
+
+        // 각 활성 전투 런타임별로 정확히 1회씩 결과 반영
+        const processedRuntimes = new Set<string>();
+        for (const p of players) {
+          const binding = s.playerCombats[p.id];
+          if (!binding || !binding.isHome || processedRuntimes.has(binding.runtimeId)) continue;
+          processedRuntimes.add(binding.runtimeId);
+
+          const rt = s.activeCombats[binding.runtimeId];
+          if (!rt) continue;
+
+          if (binding.isPve) {
+            if (rt.winner === "ally") {
+              if (p.isHuman) {
+                sfx.victory();
+                newOrbs = generatePveLootOrbs(s.stage, s.round, s.galaxyId);
+              } else {
+                pushItemToBench(p, randomPick(comps).id);
+                if (s.stage >= 2) pushItemToBench(p, randomPick(comps).id);
+                p.gold += s.galaxyId === "galaxy-scuttle-party" ? 6 : 3;
+                appendDecisionLog(p, `[${s.stage}-${s.round}] 📦 크립 완승 — 아이템·골드 전리품 획득`);
+              }
+            } else {
+              const survEnemies = rt.internalUnits.filter(
+                (u) => u.alive && u.team === "enemy",
+              ).length;
+              const pveLoss = 2 + survEnemies * 2;
+              p.hp = Math.max(0, p.hp - pveLoss);
+              if (p.isHuman) {
+                sfx.defeat();
+                newOrbs = generatePveLootOrbs(s.stage, s.round, s.galaxyId).slice(0, 1);
+              } else {
+                pushItemToBench(p, randomPick(comps).id);
+                appendDecisionLog(p, `[${s.stage}-${s.round}] ⚠ 크립전 패배 (-${pveLoss} HP)`);
+              }
+            }
+            continue;
           }
 
-          // 나머지 생존 AI 봇들끼리 실제 헤드리스 전투 시뮬레이션 매칭!
-          const otherBots = players.filter(
-            (p) => !p.isHuman && p.id !== rt.opponentId && p.eliminatedRank === null,
-          );
-          for (let i = 0; i < otherBots.length; i += 2) {
-            const botA = otherBots[i];
-            const botB = otherBots[i + 1];
-            if (!botB) {
-              // 홀수 생존 시 유령(Ghost) 상대전
-              const ghost = opp ?? human;
-              const sim = simulateHeadlessCombat(
-                botA.units.filter((u) => u.boardPos !== null),
-                ghost.units.filter((u) => u.boardPos !== null),
-                s.stage,
-                botA.augments,
-                ghost.augments,
-              );
-              if (sim.winner === "ally") {
-                botA.gold += 1;
-                botA.streak = botA.streak > 0 ? botA.streak + 1 : 1;
-              } else if (sim.winner === "enemy") {
-                botA.streak = botA.streak < 0 ? botA.streak - 1 : -1;
-                botA.hp = Math.max(0, botA.hp - (baseStageDmg + sim.survivingWinners * 2));
+          // PvP 결과 반영 (홈 p vs 원정 away, 유령전이면 원정 본체는 피해/보상 없음)
+          const away = binding.isGhost
+            ? null
+            : players.find((x) => x.id === binding.opponentId) ?? null;
+
+          if (rt.winner === "ally") {
+            p.gold += 1;
+            p.streak = p.streak > 0 ? p.streak + 1 : 1;
+            const survAllies = rt.internalUnits.filter((u) => u.alive && u.team === "ally").length;
+            const dmg = baseStageDmg + survAllies * 2;
+
+            if (away) {
+              away.hp = Math.max(0, away.hp - dmg);
+              away.streak = away.streak < 0 ? away.streak - 1 : -1;
+              if (!away.isHuman) {
+                appendDecisionLog(away, `[${s.stage}-${s.round}] 🛡 vs ${p.name} 패배 (-${dmg} HP)`);
               }
-              continue;
             }
-            const sim = simulateHeadlessCombat(
-              botA.units.filter((u) => u.boardPos !== null),
-              botB.units.filter((u) => u.boardPos !== null),
-              s.stage,
-              botA.augments,
-              botB.augments,
-            );
-            if (sim.winner === "ally") {
-              botA.gold += 1;
-              botA.streak = botA.streak > 0 ? botA.streak + 1 : 1;
-              botB.streak = botB.streak < 0 ? botB.streak - 1 : -1;
-              botB.hp = Math.max(0, botB.hp - (baseStageDmg + sim.survivingWinners * 2));
-            } else if (sim.winner === "enemy") {
-              botB.gold += 1;
-              botB.streak = botB.streak > 0 ? botB.streak + 1 : 1;
-              botA.streak = botA.streak < 0 ? botA.streak - 1 : -1;
-              botA.hp = Math.max(0, botA.hp - (baseStageDmg + sim.survivingWinners * 2));
+            if (!p.isHuman) {
+              appendDecisionLog(
+                p,
+                `[${s.stage}-${s.round}] ⚔ vs ${binding.opponentName} 승리 (+1G, 상대 -${dmg} HP)`,
+              );
             }
+
+            if (p.isHuman) {
+              sfx.victory();
+              pushToast(`전투 승리! (${away?.name ?? binding.opponentName}에게 -${dmg} 피해, +1 골드)`, "green");
+            } else if (away?.isHuman) {
+              sfx.defeat();
+              pushToast(`전투 패배 (-${dmg} 체력 피해)`, "red");
+            }
+          } else if (rt.winner === "enemy") {
+            const survEnemies = rt.internalUnits.filter((u) => u.alive && u.team === "enemy").length;
+            const dmg = baseStageDmg + survEnemies * 2;
+            p.hp = Math.max(0, p.hp - dmg);
+            p.streak = p.streak < 0 ? p.streak - 1 : -1;
+            if (!p.isHuman) {
+              appendDecisionLog(
+                p,
+                `[${s.stage}-${s.round}] 🛡 vs ${binding.opponentName} 패배 (-${dmg} HP)`,
+              );
+            }
+
+            if (away) {
+              away.gold += 1;
+              away.streak = away.streak > 0 ? away.streak + 1 : 1;
+              if (!away.isHuman) {
+                appendDecisionLog(
+                  away,
+                  `[${s.stage}-${s.round}] ⚔ vs ${p.name} 원정 승리 (+1G, 상대 -${dmg} HP)`,
+                );
+              }
+            }
+
+            if (p.isHuman) {
+              sfx.defeat();
+              pushToast(`전투 패배 (-${dmg} 체력 피해)`, "red");
+            } else if (away?.isHuman) {
+              sfx.victory();
+              pushToast(`원정 전투 승리! (${p.name}에게 -${dmg} 피해, +1 골드)`, "green");
+            }
+          } else {
+            p.hp = Math.max(0, p.hp - baseStageDmg);
+            if (away) away.hp = Math.max(0, away.hp - baseStageDmg);
+          }
+
+          grantKillAndHeartsteelRewards(p, rt, "ally", rt.winner === "ally");
+          if (away) {
+            grantKillAndHeartsteelRewards(away, rt, "enemy", rt.winner === "enemy");
           }
         }
 
@@ -2011,31 +2562,62 @@ export const useGameStore = create<GameStoreState>((set, get) => {
             returnUnitCopiesToPool(u, pool);
           }
           dead.units = [];
+          appendDecisionLog(dead, `[${s.stage}-${s.round}] 💀 최종 ${dead.eliminatedRank}위 확정`);
           if (!dead.isHuman) {
             pushToast(`${dead.avatarEmoji} ${dead.name} 탈락! (${dead.eliminatedRank}위)`, "cyan");
           }
         }
 
-        // 인간 플레이어 탈락 또는 최후의 1인 우승 판정
         const remainingAlive = players.filter((p) => p.eliminatedRank === null);
-        if (human.eliminatedRank !== null) {
-          set({
-            players,
-            pool,
-            phase: "gameover",
-            lootOrbs: [],
-            combatTickVersion: s.combatTickVersion + 1,
+
+        // 매치 종료 판정 및 AI 자가학습 기록·ELO·정책 진화 반영!
+        const isHumanEliminated = Boolean(human && human.eliminatedRank !== null);
+        const isMatchComplete =
+          remainingAlive.length <= 1 || (s.mode === "tournament" && isHumanEliminated);
+
+        if (isMatchComplete) {
+          // 아직 순위가 정해지지 않은 생존자들을 남은 체력 순으로 1, 2, ... 순위 부여
+          const survivorsSorted = [...remainingAlive].sort((a, b) => b.hp - a.hp);
+          survivorsSorted.forEach((surv, idx) => {
+            surv.eliminatedRank = idx + 1;
           });
-          return;
-        }
-        if (remainingAlive.length <= 1 && remainingAlive[0]?.isHuman) {
-          human.eliminatedRank = 1;
-          sfx.starUp(3);
+
+          if (human && human.eliminatedRank === 1) {
+            sfx.starUp(3);
+          }
+
+          const { db, record } = recordMatchAndImproveAgents({
+            galaxyId: s.galaxyId,
+            mode: s.mode === "ai_spectate" ? "live_spectate" : "human_tournament",
+            totalStages: s.stage,
+            results: players.map((pl) => ({
+              agentId: pl.agentId ?? pl.id,
+              playerName: pl.name,
+              emoji: pl.avatarEmoji,
+              isHuman: pl.isHuman,
+              placement: pl.eliminatedRank ?? 8,
+              compSlug: pl.aiCompSlug ?? "human-flex",
+              compNameKo: pl.isHuman ? "플레이어 전략 덱" : pl.aiCompNameKo ?? "유연 덱",
+              finalLevel: pl.level,
+              augments: pl.augments,
+            })),
+          });
+
+          // 업데이트된 ELO를 플레이어 상태에도 동기화
+          for (const pl of players) {
+            const updatedAg = pl.agentId ? db.agents.find((a) => a.id === pl.agentId) : undefined;
+            if (updatedAg) pl.elo = updatedAg.elo;
+          }
+
+          pushToast(`🧠 학습 완료: ${record.lessonSummaryKo}`, "purple");
+
           set({
             players,
             pool,
             phase: "gameover",
             lootOrbs: [],
+            autoNextTimer: 3.8,
+            leagueRevision: s.leagueRevision + 1,
             combatTickVersion: s.combatTickVersion + 1,
           });
           return;
@@ -2046,15 +2628,16 @@ export const useGameStore = create<GameStoreState>((set, get) => {
           pool,
           lootOrbs: newOrbs,
           phase: "post_combat",
-          phaseTimer: 2.2,
+          phaseTimer: s.mode === "ai_spectate" ? 1.5 : 2.2,
           combatTickVersion: s.combatTickVersion + 1,
         });
         return;
       }
 
-      // 전투 직후 2.2초 브리핑 후 다음 스테이지/라운드로 전환
+      // 전투 직후 브리핑 후 다음 스테이지/라운드로 전환
       if (s.phase === "post_combat") {
-        const nextTimer = s.phaseTimer - dt;
+        const speedMult = s.mode === "ai_spectate" ? Math.min(4, s.combatSpeed) : 1;
+        const nextTimer = s.phaseTimer - dt * speedMult;
         if (nextTimer > 0) {
           set({ phaseTimer: nextTimer });
           return;
@@ -2076,28 +2659,68 @@ export const useGameStore = create<GameStoreState>((set, get) => {
           units: [...p.units],
           itemBench: [...p.itemBench],
           augments: [...p.augments],
+          decisionLog: p.decisionLog ? [...p.decisionLog] : [],
         }));
         const pool = { ...s.pool };
-        const human = players.find((p) => p.id === s.humanPlayerId)!;
+        const human = players.find((p) => p.id === s.humanPlayerId) ?? null;
 
         // 라운드 종료 이자·골드·XP 정산
         for (const p of players) {
           grantEndOfRoundEconomy(p, s.stage, s.round, isFirstOfStage, s.galaxyId, pool);
         }
 
-        // AI 봇 다음 라운드 준비 운영
+        // AI 에이전트 다음 라운드 준비 운영 (정찰 피벗 + 정책 레벨업/리롤/아이템)
         for (const b of players) {
           if (!b.isHuman && b.eliminatedRank === null) {
-            runAiBotPlanningTurn(b, nextStage, nextRound, s.galaxyId, pool);
+            runAiBotPlanningTurn(b, nextStage, nextRound, s.galaxyId, pool, players);
           }
         }
 
-        const nextShop = s.shopLocked ? s.shop : rollHumanShop(human.level, pool, s.shop);
+        const nextShop = human
+          ? s.shopLocked
+            ? s.shop
+            : rollHumanShop(human.level, pool, s.shop)
+          : [];
         const nextShopLocked = false;
+
+        // 관전 중인 AI가 탈락했으면 생존 중인 1위 AI로 자연스럽게 시점 전환
+        let nextScoutId = s.scoutingPlayerId;
+        if (s.mode === "ai_spectate") {
+          const curWatched = players.find((p) => p.id === nextScoutId);
+          if (!curWatched || curWatched.eliminatedRank !== null) {
+            const topAlive = players
+              .filter((p) => p.eliminatedRank === null)
+              .sort((a, b) => b.hp - a.hp)[0];
+            if (topAlive) nextScoutId = topAlive.id;
+          }
+        }
 
         // X-4 공동 선택 초밥집 라운드 진입!
         if (nextStage >= 2 && nextRound === 4) {
           const entries = buildCarouselEntries(nextStage);
+
+          if (s.mode === "ai_spectate" || !human) {
+            set({
+              players,
+              pool,
+              shop: nextShop,
+              shopLocked: nextShopLocked,
+              scoutingPlayerId: nextScoutId,
+              stage: nextStage,
+              round: nextRound,
+              phase: "carousel",
+              carouselEntries: entries,
+              carouselAngle: 0,
+              carouselCanHumanPick: false,
+              carouselPickTimer: 2.0,
+              combat: null,
+              activeCombats: {},
+              playerCombats: {},
+            });
+            pushToast(`🎠 스테이지 ${nextStage}-4 AI 공동 선택(초밥집) 진행 중...`, "gold");
+            return;
+          }
+
           // 체력이 인간보다 낮은 AI 봇들이 먼저 1~2개 집어가도록 현실적인 역순 픽 구현!
           const lowerHpBots = players
             .filter((p) => !p.isHuman && p.eliminatedRank === null && p.hp < human.hp)
@@ -2126,6 +2749,8 @@ export const useGameStore = create<GameStoreState>((set, get) => {
             carouselCanHumanPick: lowerHpBots.length === 0,
             carouselPickTimer: lowerHpBots.length === 0 ? 14 : 1.6,
             combat: null,
+            activeCombats: {},
+            playerCombats: {},
           });
           pushToast(`스테이지 ${nextStage}-4 공동 선택(초밥집)이 시작됩니다!`, "gold");
           return;
@@ -2134,6 +2759,36 @@ export const useGameStore = create<GameStoreState>((set, get) => {
         // 2-1 / 3-2 / 4-2 마법공학 증강 선택 라운드 진입!
         const stageKey = `${nextStage}-${nextRound}`;
         if (stageKey === "2-1" || stageKey === "3-2" || stageKey === "4-2") {
+          // 8인 AI 자율 대결 모드에서는 모달 정지 없이 8개 에이전트가 학습된 증강 Q값으로 즉시 자율 선택!
+          if (s.mode === "ai_spectate" || !human) {
+            const tierSample = rollAugmentChoices(stageKey, s.galaxyId, []).tier;
+            for (const bot of players) {
+              if (bot.isHuman || bot.eliminatedRank !== null) continue;
+              const botRoll = rollAugmentChoices(stageKey, s.galaxyId, bot.augments, tierSample);
+              if (botRoll.choices.length > 0) {
+                const picked = pickLearnedAugmentForBot(bot, botRoll.choices);
+                applyAugmentImmediateReward(bot, picked, pool, false);
+                appendDecisionLog(bot, `[${stageKey}] ✦ 학습 증강 선택: [${picked.nameKo}]`);
+              }
+            }
+            set({
+              players,
+              pool,
+              shop: nextShop,
+              shopLocked: nextShopLocked,
+              scoutingPlayerId: nextScoutId,
+              stage: nextStage,
+              round: nextRound,
+              phase: "planning",
+              phaseTimer: 6.5,
+              combat: null,
+              activeCombats: {},
+              playerCombats: {},
+            });
+            pushToast(`✦ ${stageKey} 8인 AI 에이전트 증강 자율 선택 완료!`, "purple");
+            return;
+          }
+
           const rolled = rollAugmentChoices(
             stageKey,
             s.galaxyId,
@@ -2151,6 +2806,8 @@ export const useGameStore = create<GameStoreState>((set, get) => {
             augmentChoices: rolled.choices,
             augmentRerolled: [false, false, false],
             combat: null,
+            activeCombats: {},
+            playerCombats: {},
           });
           return;
         }
@@ -2160,11 +2817,14 @@ export const useGameStore = create<GameStoreState>((set, get) => {
           pool,
           shop: nextShop,
           shopLocked: nextShopLocked,
+          scoutingPlayerId: nextScoutId,
           stage: nextStage,
           round: nextRound,
           phase: "planning",
-          phaseTimer: 26,
+          phaseTimer: s.mode === "ai_spectate" ? 6.5 : 26,
           combat: null,
+          activeCombats: {},
+          playerCombats: {},
         });
       }
     },

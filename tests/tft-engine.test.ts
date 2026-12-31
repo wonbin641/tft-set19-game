@@ -41,6 +41,12 @@ import {
 } from "@/game/hex";
 import { simulateHeadlessCombat } from "@/game/combat";
 import { instantiateMetaCompPreset, META_COMPS } from "@/game/metaComps";
+import {
+  exportLeagueDbJson,
+  importLeagueDbJson,
+  resetLeagueDb,
+  runFastSelfPlayTraining,
+} from "@/ai/learningLeague";
 import { useGameStore } from "@/store/gameStore";
 import type { OwnedUnit } from "@/game/types";
 
@@ -290,5 +296,91 @@ describe("TFT 세트 19 (19.2b) 데이터베이스 및 게임 엔진 검증", ()
     expect(jinx.startMana).toBe(30);
     expect(jinx.maxMana).toBe(90);
     expect(jinx.manaPerAttack).toBe(10);
+  });
+
+  it("8인 AI 에이전트가 자가 대결을 수행하며 플레이 기록·ELO·메타덱 Q값·6차원 정책을 실제로 진화시킨다", () => {
+    const initial = resetLeagueDb();
+    const seedPolicies = new Map(
+      initial.agents.map((a) => [a.id, { ...a.policy }]),
+    );
+
+    const { db, records } = runFastSelfPlayTraining(3);
+    expect(records.length).toBe(3);
+    expect(db.totalMatches).toBe(3);
+    expect(db.generation).toBe(4);
+    expect(db.matchHistory.length).toBe(3);
+
+    // 1~8위 전원의 순위 및 ELO 변화가 기록되어야 함
+    const latest = records[2];
+    expect(latest.standings.map((s) => s.placement)).toEqual([1, 2, 3, 4, 5, 6, 7, 8]);
+    expect(db.agents.some((a) => a.elo !== 1200)).toBe(true);
+    expect(db.agents.every((a) => Object.keys(a.compMemory).length > 0)).toBe(true);
+
+    // 하위권을 경험한 에이전트들의 6차원 정책이 세대 진화로 갱신되었는지 검증
+    const evolvedCount = db.agents.filter((ag) => {
+      const seed = seedPolicies.get(ag.id)!;
+      return (
+        ag.policy.econGreed !== seed.econGreed ||
+        ag.policy.levelAggression !== seed.levelAggression ||
+        ag.policy.flexPivot !== seed.flexPivot
+      );
+    }).length;
+    expect(evolvedCount).toBeGreaterThan(0);
+
+    // JSON 직렬화 내보내기 & 복원 검증
+    const exported = exportLeagueDbJson();
+    resetLeagueDb();
+    const restored = importLeagueDbJson(exported);
+    expect(restored.totalMatches).toBe(3);
+    expect(restored.generation).toBe(4);
+  });
+
+  it("8인 AI 관전 모드에서 3×3 오버뷰, 8전장 동시 실시간 전투(PvE 8개·PvP 4매치 8관점) 및 전 페이즈 자유 관전이 작동한다", () => {
+    const store = useGameStore.getState();
+    store.startAiSpectateMatch("galaxy-prismatic-tour");
+
+    let st = useGameStore.getState();
+    expect(st.mode).toBe("ai_spectate");
+    expect(st.cameraView).toBe("overview3x3");
+    expect(st.players.length).toBe(8);
+    expect(st.players.every((p) => !p.isHuman && Boolean(p.agentId))).toBe(true);
+
+    // 1-2 크립 라운드: 8명 전원의 실시간 PvE 전투 런타임이 동시에 생성되어야 함
+    useGameStore.getState().startCombatNow();
+    st = useGameStore.getState();
+    expect(st.phase).toBe("combat");
+    expect(Object.keys(st.activeCombats).length).toBe(8);
+    expect(Object.keys(st.playerCombats).length).toBe(8);
+
+    // 전투 도중 1~8번 중 아무 플레이어나 자유롭게 관전 전환 시 오디오 포커스와 전투 뷰가 즉시 전환됨
+    const fifthPlayer = st.players[4];
+    useGameStore.getState().scoutPlayer(fifthPlayer.id);
+    st = useGameStore.getState();
+    expect(st.scoutingPlayerId).toBe(fifthPlayer.id);
+    const focusedRtId = st.playerCombats[fifthPlayer.id].runtimeId;
+    expect(st.activeCombats[focusedRtId].muteAudio).toBe(false);
+    const mutedOthers = Object.entries(st.activeCombats).filter(([id]) => id !== focusedRtId);
+    expect(mutedOthers.every(([, rt]) => rt.muteAudio === true)).toBe(true);
+
+    // PvP 라운드(2-2) 세팅 후 동시 4매치(홈 4명 ally + 원정 4명 enemy 대칭 관점) 매칭 검증
+    useGameStore.setState({
+      stage: 2,
+      round: 2,
+      phase: "planning",
+      activeCombats: {},
+      playerCombats: {},
+    });
+    useGameStore.getState().startCombatNow();
+    st = useGameStore.getState();
+    expect(Object.keys(st.activeCombats).length).toBe(4);
+    expect(Object.keys(st.playerCombats).length).toBe(8);
+
+    const awayEntry = Object.entries(st.playerCombats).find(
+      ([, bind]) => bind.perspective === "enemy",
+    )!;
+    expect(awayEntry).toBeDefined();
+    useGameStore.getState().scoutPlayer(awayEntry[0]);
+    st = useGameStore.getState();
+    expect(st.combatPerspective).toBe("enemy");
   });
 });

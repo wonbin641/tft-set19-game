@@ -41,8 +41,13 @@ export const Overlays: React.FC = () => {
   const carouselEntries = useGameStore((s) => s.carouselEntries);
   const carouselCanHumanPick = useGameStore((s) => s.carouselCanHumanPick);
   const carouselPickTimer = useGameStore((s) => s.carouselPickTimer);
+  const autoNextMatch = useGameStore((s) => s.autoNextMatch);
+  const autoNextTimer = useGameStore((s) => s.autoNextTimer);
 
   const startNewTournament = useGameStore((s) => s.startNewTournament);
+  const startAiSpectateMatch = useGameStore((s) => s.startAiSpectateMatch);
+  const setAiLabOpen = useGameStore((s) => s.setAiLabOpen);
+  const setAutoNextMatch = useGameStore((s) => s.setAutoNextMatch);
   const setMode = useGameStore((s) => s.setMode);
   const chooseAugment = useGameStore((s) => s.chooseAugment);
   const rerollAugmentSlot = useGameStore((s) => s.rerollAugmentSlot);
@@ -201,20 +206,41 @@ export const Overlays: React.FC = () => {
             </div>
           </div>
 
-          <div style={{ display: "flex", gap: 12, marginTop: 16 }}>
+          <div style={{ display: "flex", gap: 10, marginTop: 16, flexWrap: "wrap" }}>
             <button
               className="hex-btn hex-btn-gold"
-              style={{ flex: 2, padding: "13px 20px", fontSize: 15.5, fontWeight: 900 }}
+              style={{ flex: 1.6, padding: "13px 18px", fontSize: 15, fontWeight: 900 }}
               onClick={() => startNewTournament(selectedLobbyGalaxy)}
             >
-              ⚔ 8인 토너먼트 게임 시작
+              ⚔ 8인 토너먼트 시작 (나 vs 학습 AI 7인)
             </button>
             <button
               className="hex-btn hex-btn-cyan"
-              style={{ flex: 1, padding: "13px 18px", fontSize: 14.5, fontWeight: 800 }}
+              style={{ flex: 1.6, padding: "13px 18px", fontSize: 14.5, fontWeight: 900 }}
+              onClick={() => startAiSpectateMatch(selectedLobbyGalaxy)}
+            >
+              🤖 8인 AI 자율 대결 & 3×3 오버뷰 관전
+            </button>
+            <button
+              className="hex-btn"
+              style={{
+                flex: 1,
+                padding: "13px 14px",
+                fontSize: 13.5,
+                fontWeight: 800,
+                borderColor: "#c084fc",
+                color: "#f3e8ff",
+              }}
+              onClick={() => setAiLabOpen(true)}
+            >
+              🧠 AI 자가학습실
+            </button>
+            <button
+              className="hex-btn"
+              style={{ flex: 1, padding: "13px 14px", fontSize: 13.5, fontWeight: 800 }}
               onClick={() => setMode("sandbox")}
             >
-              🧪 자유 배치 샌드박스 & 메타 실험실
+              🧪 자유 샌드박스
             </button>
           </div>
         </div>
@@ -363,8 +389,32 @@ export const Overlays: React.FC = () => {
     );
   }
 
-  // 회전 공동 선택(초밥집) — 실제 캐릭터 초상화 + 아이템 아이콘 렌더링!
+  // 회전 공동 선택(초밥집) — 8인 AI 자율 관전 모드에서는 3×3 오버뷰를 가리지 않고 상단 배너로 진행!
   if (phase === "carousel") {
+    if (mode === "ai_spectate") {
+      return (
+        <div
+          style={{
+            position: "absolute",
+            top: 54,
+            left: "50%",
+            transform: "translateX(-50%)",
+            zIndex: 35,
+            padding: "7px 18px",
+            borderRadius: 999,
+            background: "rgba(15, 23, 42, 0.94)",
+            border: "1.5px solid #fde047",
+            color: "#fde68a",
+            fontSize: 12.5,
+            fontWeight: 900,
+            boxShadow: "0 8px 24px rgba(0,0,0,0.65)",
+          }}
+        >
+          🎠 스테이지 {stage}-4 AI 공동 선택 드래프트 진행 중... ({Math.max(1, Math.ceil(carouselPickTimer))}초)
+        </div>
+      );
+    }
+
     const radiusPx = 162;
     return (
       <div className="modal-backdrop">
@@ -507,30 +557,44 @@ export const Overlays: React.FC = () => {
   }
 
   if (phase === "gameover") {
-    const human = players.find((p) => p.id === humanPlayerId);
-    const rank = human?.eliminatedRank ?? 1;
-    const isWin = rank === 1;
     const finalStandings = [...players].sort(
       (a, b) => (a.eliminatedRank ?? 1) - (b.eliminatedRank ?? 1),
     );
+    const champion = finalStandings[0];
+    const human = players.find((p) => p.id === humanPlayerId);
+    const rank = human?.eliminatedRank ?? 1;
+    const isWin = mode === "ai_spectate" ? true : rank === 1;
 
     return (
       <div className="modal-backdrop">
-        <div className="modal-card" style={{ maxWidth: 680 }}>
+        <div className="modal-card" style={{ maxWidth: 720 }}>
           <div style={{ textAlign: "center", marginBottom: 16 }}>
             <div style={{ fontSize: 42 }}>{isWin ? "🏆" : rank <= 4 ? "🎖️" : "⚔️"}</div>
-            <h2
-              style={{
-                fontSize: 28,
-                fontWeight: 900,
-                color: isWin ? "#fde047" : rank <= 4 ? "#38bdf8" : "#f8fafc",
-              }}
-            >
-              최종 순위 {rank}위 {isWin ? "— 프리즘 투어 최종 우승!" : rank <= 4 ? "(순방 성공!)" : ""}
-            </h2>
-            <div style={{ fontSize: 12.5, color: "#94a3b8", marginTop: 4 }}>
-              도달 스테이지: {stage}-{round}
-            </div>
+            {mode === "ai_spectate" ? (
+              <>
+                <h2 style={{ fontSize: 26, fontWeight: 900, color: "#fde047" }}>
+                  🤖 {champion?.avatarEmoji} {champion?.name} 최종 우승! (ELO {champion?.elo ?? 1200})
+                </h2>
+                <div style={{ fontSize: 12.5, color: "#cbd5e1", marginTop: 4 }}>
+                  우승 메타 덱: <strong style={{ color: "#7dd3fc" }}>{champion?.aiCompNameKo}</strong> · 도달 스테이지: {stage}-{round} · 8개 에이전트 학습 데이터 & 정책 진화 반영 완료!
+                </div>
+              </>
+            ) : (
+              <>
+                <h2
+                  style={{
+                    fontSize: 28,
+                    fontWeight: 900,
+                    color: isWin ? "#fde047" : rank <= 4 ? "#38bdf8" : "#f8fafc",
+                  }}
+                >
+                  최종 순위 {rank}위 {isWin ? "— 프리즘 투어 최종 우승!" : rank <= 4 ? "(순방 성공!)" : ""}
+                </h2>
+                <div style={{ fontSize: 12.5, color: "#94a3b8", marginTop: 4 }}>
+                  도달 스테이지: {stage}-{round} · 이번 판 결과를 바탕으로 AI 7인의 ELO와 정책이 업데이트되었습니다.
+                </div>
+              </>
+            )}
           </div>
 
           <div style={{ display: "flex", flexDirection: "column", gap: 6, marginBottom: 18 }}>
@@ -543,14 +607,19 @@ export const Overlays: React.FC = () => {
                   alignItems: "center",
                   padding: "8px 12px",
                   borderRadius: 8,
-                  background: p.isHuman ? "rgba(245, 196, 81, 0.16)" : "rgba(15, 23, 42, 0.8)",
-                  border: p.isHuman
-                    ? "1.5px solid #fbbf24"
-                    : "1px solid rgba(148, 163, 184, 0.2)",
+                  background:
+                    p.isHuman || (mode === "ai_spectate" && idx === 0)
+                      ? "rgba(245, 196, 81, 0.16)"
+                      : "rgba(15, 23, 42, 0.8)",
+                  border:
+                    p.isHuman || (mode === "ai_spectate" && idx === 0)
+                      ? "1.5px solid #fbbf24"
+                      : "1px solid rgba(148, 163, 184, 0.2)",
                 }}
               >
                 <span style={{ fontWeight: 800 }}>
-                  #{p.eliminatedRank ?? idx + 1} {p.avatarEmoji} {p.name} (Lv.{p.level})
+                  #{p.eliminatedRank ?? idx + 1} {p.avatarEmoji} {p.name} (Lv.{p.level}
+                  {p.elo ? ` · ELO ${p.elo}` : ""})
                 </span>
                 <span style={{ fontSize: 12, color: "#cbd5e1" }}>
                   {p.isHuman ? "플레이어" : p.aiCompNameKo}
@@ -559,17 +628,62 @@ export const Overlays: React.FC = () => {
             ))}
           </div>
 
-          <div style={{ display: "flex", gap: 10 }}>
-            <button
-              className="hex-btn hex-btn-gold"
-              style={{ flex: 1, padding: "11px", fontSize: 14 }}
-              onClick={() => startNewTournament(selectedLobbyGalaxy)}
+          {mode === "ai_spectate" && (
+            <div
+              style={{
+                marginBottom: 12,
+                padding: "8px 12px",
+                borderRadius: 8,
+                background: "rgba(14, 116, 144, 0.22)",
+                border: "1px solid rgba(56, 189, 248, 0.4)",
+                display: "flex",
+                justifyContent: "space-between",
+                alignItems: "center",
+                fontSize: 12.5,
+              }}
             >
-              🔄 새 8인 토너먼트 시작
+              <span>
+                {autoNextMatch
+                  ? `🔁 ${Math.max(1, Math.ceil(autoNextTimer))}초 후 다음 세대 8인 AI 자율 대결이 자동 시작됩니다...`
+                  : "자동 연속 대결이 일시정지되어 있습니다."}
+              </span>
+              <button
+                className={`hex-btn ${autoNextMatch ? "hex-btn-active" : ""}`}
+                onClick={() => setAutoNextMatch(!autoNextMatch)}
+              >
+                {autoNextMatch ? "일시정지" : "자동 연속 켜기"}
+              </button>
+            </div>
+          )}
+
+          <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
+            {mode === "ai_spectate" ? (
+              <button
+                className="hex-btn hex-btn-gold"
+                style={{ flex: 1.2, padding: "11px", fontSize: 13.5 }}
+                onClick={() => startAiSpectateMatch("random")}
+              >
+                🤖 다음 세대 AI 대결 즉시 시작
+              </button>
+            ) : (
+              <button
+                className="hex-btn hex-btn-gold"
+                style={{ flex: 1.2, padding: "11px", fontSize: 13.5 }}
+                onClick={() => startNewTournament(selectedLobbyGalaxy)}
+              >
+                🔄 새 8인 토너먼트 시작
+              </button>
+            )}
+            <button
+              className="hex-btn hex-btn-cyan"
+              style={{ flex: 1, padding: "11px", fontSize: 13.5 }}
+              onClick={() => setAiLabOpen(true)}
+            >
+              🧠 AI 학습 기록·리더보드
             </button>
             <button
               className="hex-btn"
-              style={{ flex: 1, padding: "11px", fontSize: 14 }}
+              style={{ flex: 1, padding: "11px", fontSize: 13.5 }}
               onClick={() => useGameStore.getState().returnToLobby()}
             >
               🌌 은하계 로비로 이동
