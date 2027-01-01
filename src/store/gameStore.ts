@@ -188,6 +188,7 @@ export interface GameStoreState {
   autoNextMatch: boolean;
   autoNextTimer: number;
   aiLabOpen: boolean;
+  mobileModalOpen: boolean;
   leagueRevision: number;
 
   players: PlayerState[];
@@ -228,6 +229,7 @@ export interface GameStoreState {
   setMode: (mode: AppMode) => void;
   setCameraView: (view: CameraViewMode) => void;
   setAiLabOpen: (open: boolean) => void;
+  setMobileModalOpen: (open: boolean) => void;
   setAutoNextMatch: (enabled: boolean) => void;
   startNewTournament: (galaxyId?: string) => void;
   startAiSpectateMatch: (galaxyId?: string) => void;
@@ -1130,6 +1132,7 @@ export const useGameStore = create<GameStoreState>((set, get) => {
     autoNextMatch: true,
     autoNextTimer: 3.8,
     aiLabOpen: false,
+    mobileModalOpen: false,
     leagueRevision: 0,
 
     players: [],
@@ -1184,6 +1187,10 @@ export const useGameStore = create<GameStoreState>((set, get) => {
 
     setAiLabOpen: (aiLabOpen) => {
       set({ aiLabOpen });
+    },
+
+    setMobileModalOpen: (mobileModalOpen) => {
+      set({ mobileModalOpen });
     },
 
     setAutoNextMatch: (autoNextMatch) => {

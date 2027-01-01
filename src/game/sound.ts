@@ -10,6 +10,11 @@ class HextechSoundEngine {
   public bgmPlaying = false;
   public volume = 0.38;
 
+  /** 모바일(iOS Safari / Android Chrome) 첫 터치 시 오디오 컨텍스트 잠금 해제 */
+  public unlock(): void {
+    this.ensureContext();
+  }
+
   private ensureContext(): AudioContext | null {
     if (this.muted || typeof window === "undefined") return null;
     if (!this.ctx) {

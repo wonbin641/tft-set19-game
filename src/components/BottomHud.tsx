@@ -1,4 +1,4 @@
-import React, { useMemo } from "react";
+import React, { useMemo, useState } from "react";
 import {
   getMaxTeamSize,
   getPlayerMaxInterest,
@@ -21,6 +21,7 @@ import {
 import { evaluateBoardTraits } from "@/game/traits";
 import { BENCH_SLOTS } from "@/game/hex";
 import { loadLeagueDb } from "@/ai/learningLeague";
+import { useMobileViewport } from "@/hooks/useMobileViewport";
 import type { UnitCost } from "@/game/types";
 
 const COST_COLOR: Record<UnitCost, string> = {
@@ -33,7 +34,10 @@ const COST_COLOR: Record<UnitCost, string> = {
 };
 
 export const BottomHud: React.FC = () => {
+  const { isMobile } = useMobileViewport();
+  const [mobileDetailOpen, setMobileDetailOpen] = useState(false);
   const mode = useGameStore((s) => s.mode);
+  const cameraView = useGameStore((s) => s.cameraView);
   const phase = useGameStore((s) => s.phase);
   const galaxyId = useGameStore((s) => s.galaxyId);
   const players = useGameStore((s) => s.players);
@@ -61,6 +65,7 @@ export const BottomHud: React.FC = () => {
   const equipItemOnUnit = useGameStore((s) => s.equipItemOnUnit);
   const combineBenchItems = useGameStore((s) => s.combineBenchItems);
   const scoutPlayer = useGameStore((s) => s.scoutPlayer);
+  const setCameraView = useGameStore((s) => s.setCameraView);
   const setAutoNextMatch = useGameStore((s) => s.setAutoNextMatch);
   const setAiLabOpen = useGameStore((s) => s.setAiLabOpen);
 
@@ -291,6 +296,200 @@ export const BottomHud: React.FC = () => {
       const nxt = (curIdx + delta + players.length) % players.length;
       scoutPlayer(players[nxt].id);
     };
+
+    if (isMobile) {
+      return (
+        <footer className="tft-bottom tft-bottom-mobile">
+          {/* 1열: 8인 AI 원탭 관전 스위처 (같은 AI 재탭 시 3×3 ↔ 단일 확대 전환!) */}
+          <div
+            style={{
+              display: "flex",
+              gap: 4,
+              overflowX: "auto",
+              paddingBottom: 2,
+            }}
+          >
+            {mode === "tournament" && human && (
+              <button
+                className="hex-btn hex-btn-gold"
+                style={{ padding: "4px 8px", fontSize: 11, flexShrink: 0 }}
+                onClick={() => scoutPlayer(human.id)}
+              >
+                ↩ 내 보드
+              </button>
+            )}
+            {players.map((p, idx) => {
+              const active = p.id === sp.id;
+              const dead = p.eliminatedRank !== null;
+              return (
+                <button
+                  key={p.id}
+                  className={`hex-btn ${active ? "hex-btn-active" : ""}`}
+                  style={{
+                    padding: "4px 7px",
+                    fontSize: 10.5,
+                    flexShrink: 0,
+                    opacity: dead ? 0.48 : 1,
+                    borderColor: active ? "#fde047" : p.avatarColor,
+                  }}
+                  onClick={() => {
+                    if (active) {
+                      setCameraView(cameraView === "overview3x3" ? "single" : "overview3x3");
+                    } else {
+                      scoutPlayer(p.id);
+                    }
+                  }}
+                >
+                  #{idx + 1} {p.avatarEmoji} {dead ? `${p.eliminatedRank}위` : `♥${p.hp}`}
+                </button>
+              );
+            })}
+          </div>
+
+          {/* 2열: 선택된 AI 실시간 요약 + 최신 전술 로그 + 상세 토글 */}
+          <div
+            style={{
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "space-between",
+              gap: 6,
+              padding: "4px 7px",
+              borderRadius: 7,
+              background: "rgba(13, 20, 36, 0.94)",
+              border: "1px solid rgba(56, 189, 248, 0.32)",
+            }}
+          >
+            <div style={{ minWidth: 0, flex: 1 }}>
+              <div
+                style={{
+                  fontSize: 11.5,
+                  fontWeight: 900,
+                  color: "#fde68a",
+                  whiteSpace: "nowrap",
+                  overflow: "hidden",
+                  textOverflow: "ellipsis",
+                }}
+              >
+                {sp.avatarEmoji} {sp.name}{" "}
+                <span style={{ color: "#c084fc", fontSize: 10.5 }}>
+                  {sp.elo ? `ELO ${sp.elo}` : ""}
+                </span>{" "}
+                · <span style={{ color: "#7dd3fc" }}>{sp.aiCompNameKo ?? "유연 운영"}</span> · Lv.
+                {sp.level} · {sp.gold}G(+{spInterest})
+              </div>
+              <div
+                style={{
+                  fontSize: 10.5,
+                  color: "#cbd5e1",
+                  whiteSpace: "nowrap",
+                  overflow: "hidden",
+                  textOverflow: "ellipsis",
+                  marginTop: 1,
+                }}
+              >
+                📜 {sp.decisionLog?.[0] ?? "실시간 AI 전술 판단 대기 중..."}
+              </div>
+            </div>
+
+            <div style={{ display: "flex", gap: 4, flexShrink: 0 }}>
+              {mode === "ai_spectate" && (
+                <button
+                  className={`hex-btn ${autoNextMatch ? "hex-btn-active" : ""}`}
+                  style={{ padding: "4px 7px", fontSize: 10 }}
+                  onClick={() => setAutoNextMatch(!autoNextMatch)}
+                >
+                  {autoNextMatch ? "🔁자동" : "⏸수동"}
+                </button>
+              )}
+              <button
+                className={`hex-btn ${mobileDetailOpen ? "hex-btn-cyan" : ""}`}
+                style={{ padding: "4px 8px", fontSize: 10.5 }}
+                onClick={() => setMobileDetailOpen((v) => !v)}
+              >
+                {mobileDetailOpen ? "▼ 닫기" : "▲ 대기석·로그"}
+              </button>
+            </div>
+          </div>
+
+          {/* 3열(펼침 시): 대기석 9칸 + 아이템 + 전술 로그 상세 */}
+          {mobileDetailOpen && (
+            <div
+              style={{
+                display: "flex",
+                flexDirection: "column",
+                gap: 6,
+                padding: "6px 8px",
+                borderRadius: 8,
+                background: "rgba(9, 14, 26, 0.96)",
+                border: "1px solid rgba(192, 132, 252, 0.35)",
+              }}
+            >
+              <div style={{ display: "flex", gap: 4, overflowX: "auto" }}>
+                {Array.from({ length: BENCH_SLOTS }).map((_, slotIdx) => {
+                  const unit = sp.units.find((u) => u.benchSlot === slotIdx);
+                  const def = unit ? getChampionDef(unit.defId) : undefined;
+                  return (
+                    <div
+                      key={slotIdx}
+                      onClick={() => selectUnit(unit ? unit.uid : null)}
+                      style={{
+                        width: 38,
+                        height: 38,
+                        minWidth: 38,
+                        borderRadius: 6,
+                        overflow: "hidden",
+                        position: "relative",
+                        background: "rgba(15,23,42,0.85)",
+                        border: def
+                          ? `1.5px solid ${COST_COLOR[def.cost]}`
+                          : "1px dashed rgba(148,163,184,0.25)",
+                      }}
+                    >
+                      {unit && def && (
+                        <>
+                          <img
+                            src={getUnitImageUrl(def.id)}
+                            alt={def.nameKo}
+                            style={{ width: "100%", height: "100%", objectFit: "cover" }}
+                          />
+                          <span
+                            style={{
+                              position: "absolute",
+                              left: 2,
+                              top: 0,
+                              fontSize: 8.5,
+                              fontWeight: 900,
+                              color: "#fde047",
+                              textShadow: "0 1px 2px #000",
+                            }}
+                          >
+                            {"★".repeat(unit.star)}
+                          </span>
+                        </>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+
+              {inspectedUnit && (
+                <div style={{ fontSize: 10.5, color: "#fde68a", fontWeight: 700 }}>
+                  선택 기물: {inspectedUnit.def.nameKo} {"★".repeat(inspectedUnit.star)} — HP{" "}
+                  {inspectedUnit.hp} · AD {inspectedUnit.ad} · 치명 {inspectedUnit.critChance}%/
+                  {inspectedUnit.critDamage}%
+                </div>
+              )}
+
+              <div style={{ maxHeight: 72, overflowY: "auto", fontSize: 10.5, color: "#cbd5e1" }}>
+                {(sp.decisionLog ?? []).slice(0, 5).map((line, i) => (
+                  <div key={i}>• {line}</div>
+                ))}
+              </div>
+            </div>
+          )}
+        </footer>
+      );
+    }
 
     return (
       <footer className="tft-bottom">
@@ -677,6 +876,216 @@ export const BottomHud: React.FC = () => {
   const selectedBenchItemId =
     selectedItemBenchIndex !== null ? human.itemBench[selectedItemBenchIndex] : null;
   const selectedBenchItemDef = selectedBenchItemId ? getItemDef(selectedBenchItemId) : undefined;
+
+  if (isMobile) {
+    return (
+      <footer className="tft-bottom tft-bottom-mobile">
+        {/* 모바일 직접 플레이 모드: 가로 스크롤 대기석 + 아이템 */}
+        <div style={{ display: "flex", gap: 6, alignItems: "center", overflowX: "auto" }}>
+          <div style={{ display: "flex", gap: 3, flexShrink: 0 }}>
+            {Array.from({ length: BENCH_SLOTS }).map((_, slotIdx) => {
+              const unit = human.units.find((u) => u.benchSlot === slotIdx);
+              const def = unit ? getChampionDef(unit.defId) : undefined;
+              const isSelected = Boolean(unit && selectedUnitUid === unit.uid);
+              return (
+                <div
+                  key={slotIdx}
+                  onClick={() => {
+                    if (unit && selectedItemBenchIndex !== null) {
+                      equipItemOnUnit(unit.uid, selectedItemBenchIndex);
+                      return;
+                    }
+                    if (!unit && selectedUnitUid) {
+                      moveUnitToBench(selectedUnitUid, slotIdx);
+                      return;
+                    }
+                    selectUnit(unit ? (isSelected ? null : unit.uid) : null);
+                  }}
+                  style={{
+                    width: 36,
+                    height: 36,
+                    borderRadius: 6,
+                    position: "relative",
+                    overflow: "hidden",
+                    background: "rgba(15,23,42,0.85)",
+                    border: isSelected
+                      ? "2px solid #38bdf8"
+                      : def
+                        ? `1.5px solid ${COST_COLOR[def.cost]}`
+                        : "1px dashed rgba(148,163,184,0.28)",
+                  }}
+                >
+                  {unit && def && (
+                    <>
+                      <img
+                        src={getUnitImageUrl(def.id)}
+                        alt={def.nameKo}
+                        style={{ width: "100%", height: "100%", objectFit: "cover" }}
+                      />
+                      <span
+                        style={{
+                          position: "absolute",
+                          left: 2,
+                          top: 0,
+                          fontSize: 8.5,
+                          fontWeight: 900,
+                          color: "#fde047",
+                          textShadow: "0 1px 2px #000",
+                        }}
+                      >
+                        {"★".repeat(unit.star)}
+                      </span>
+                    </>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+
+          {human.itemBench.map((itemId, idx) => {
+            const def = getItemDef(itemId);
+            if (!def) return null;
+            const isSelected = selectedItemBenchIndex === idx;
+            return (
+              <div
+                key={`${itemId}_${idx}`}
+                onClick={() => {
+                  if (
+                    selectedBenchItemId &&
+                    selectedItemBenchIndex !== null &&
+                    selectedItemBenchIndex !== idx &&
+                    selectedBenchItemDef?.category === "component" &&
+                    def.category === "component"
+                  ) {
+                    combineBenchItems(selectedItemBenchIndex, idx);
+                  } else {
+                    selectItemBench(isSelected ? null : idx);
+                  }
+                }}
+                style={{
+                  width: 34,
+                  height: 34,
+                  minWidth: 34,
+                  borderRadius: 6,
+                  border: isSelected ? "2px solid #38bdf8" : `1.5px solid ${def.color}`,
+                  background: "#131d33",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                }}
+              >
+                <img
+                  src={getItemImageUrl(def.id)}
+                  alt={def.nameKo}
+                  style={{ width: 26, height: 26, borderRadius: 4 }}
+                />
+              </div>
+            );
+          })}
+        </div>
+
+        {/* 모바일 경제 & 액션 버튼 행 */}
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 5 }}>
+          <div style={{ display: "flex", gap: 5, alignItems: "center" }}>
+            <button
+              className="hex-btn hex-btn-cyan"
+              style={{ padding: "5px 9px", fontSize: 11 }}
+              onClick={buyXp}
+              disabled={human.level >= 10 || human.gold < xpCost}
+            >
+              +XP ({xpCost}G) · Lv.{human.level}
+            </button>
+            <button
+              className="hex-btn hex-btn-gold"
+              style={{ padding: "5px 9px", fontSize: 11 }}
+              onClick={rerollShop}
+              disabled={human.freeRerolls <= 0 && human.gold < 2}
+            >
+              🔄 리롤 ({human.freeRerolls > 0 ? "무료" : "2G"})
+            </button>
+            {inspectedUnit?.canSell && (
+              <button
+                className="hex-btn hex-btn-crimson"
+                style={{ padding: "5px 8px", fontSize: 10.5 }}
+                onClick={() => sellUnit(inspectedUnit.uid)}
+              >
+                판매 +{getUnitSellValue(inspectedUnit.def.cost, inspectedUnit.star)}G
+              </button>
+            )}
+          </div>
+          <span style={{ fontSize: 12, fontWeight: 900, color: "#fde047" }}>
+            🪙 {human.gold}G (+{interest}) · {boardCount}/{maxTeam}명
+          </span>
+        </div>
+
+        {/* 모바일 5칸 터치 상점 카드 */}
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns: "repeat(5, minmax(64px, 1fr))",
+            gap: 5,
+            height: 58,
+            overflowX: "auto",
+          }}
+        >
+          {Array.from({ length: 5 }).map((_, idx) => {
+            const slot = shop[idx];
+            const def = slot?.defId && !slot.purchased ? getChampionDef(slot.defId) : undefined;
+            if (!def) return <div key={idx} className="shop-card shop-card-empty" />;
+            const canAfford = human.gold >= def.cost;
+            return (
+              <div
+                key={idx}
+                onClick={() => buyShopSlot(idx)}
+                className={`shop-card cost-border-${def.cost}`}
+                style={{ opacity: canAfford ? 1 : 0.5, padding: 0 }}
+              >
+                <img
+                  src={getUnitSplashUrl(def.id)}
+                  alt={def.nameKo}
+                  style={{
+                    position: "absolute",
+                    inset: 0,
+                    width: "100%",
+                    height: "100%",
+                    objectFit: "cover",
+                  }}
+                />
+                <div
+                  style={{
+                    position: "relative",
+                    zIndex: 2,
+                    height: "100%",
+                    padding: "3px 5px",
+                    display: "flex",
+                    flexDirection: "column",
+                    justifyContent: "space-between",
+                    background: "linear-gradient(180deg, rgba(6,10,20,0.45), rgba(6,10,20,0.9))",
+                  }}
+                >
+                  <span style={{ fontSize: 9, color: COST_COLOR[def.cost], fontWeight: 900 }}>
+                    🪙{def.cost}
+                  </span>
+                  <span
+                    style={{
+                      fontSize: 10.5,
+                      fontWeight: 900,
+                      color: "#fff",
+                      whiteSpace: "nowrap",
+                      overflow: "hidden",
+                      textOverflow: "ellipsis",
+                    }}
+                  >
+                    {def.nameKo}
+                  </span>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </footer>
+    );
+  }
 
   return (
     <footer className="tft-bottom">

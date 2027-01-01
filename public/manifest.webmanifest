@@ -1,0 +1,40 @@
+{
+  "name": "TFT 세트 19: 프리즘 투어 — 8인 AI 자가학습 & 관전",
+  "short_name": "TFT 세트19",
+  "description": "전략적 팀 전투 세트 19 (19.2b) — 8인 AI 자율 대결 3×3 오버뷰 관전 & 풀 게임",
+  "lang": "ko",
+  "start_url": "./?mode=ai_spectate",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#060911",
+  "theme_color": "#090e1a",
+  "icons": [
+    {
+      "src": "./pwa-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./pwa-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "8인 AI 자율 대결 3×3 관전",
+      "short_name": "AI 8인 관전",
+      "url": "./?mode=ai_spectate",
+      "icons": [{ "src": "./pwa-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "8인 토너먼트 직접 플레이",
+      "short_name": "토너먼트",
+      "url": "./",
+      "icons": [{ "src": "./pwa-192.png", "sizes": "192x192" }]
+    }
+  ]
+}

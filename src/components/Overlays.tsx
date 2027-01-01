@@ -4,6 +4,7 @@ import { ALL_GALAXIES, getGalaxyDef } from "@/game/augmentsAndGalaxies";
 import { getChampionDef } from "@/game/champions";
 import { getItemDef } from "@/game/items";
 import { getAugmentImageUrl, getItemImageUrl, getUnitImageUrl } from "@/game/assets";
+import { useMobileViewport } from "@/hooks/useMobileViewport";
 import type { UnitCost } from "@/game/types";
 
 const COST_COLOR: Record<UnitCost, string> = {
@@ -29,6 +30,7 @@ const SHOWCASE_HERO_IDS = [
 ];
 
 export const Overlays: React.FC = () => {
+  const { isMobile, isPortraitMobile } = useMobileViewport();
   const mode = useGameStore((s) => s.mode);
   const phase = useGameStore((s) => s.phase);
   const stage = useGameStore((s) => s.stage);
@@ -47,6 +49,7 @@ export const Overlays: React.FC = () => {
   const startNewTournament = useGameStore((s) => s.startNewTournament);
   const startAiSpectateMatch = useGameStore((s) => s.startAiSpectateMatch);
   const setAiLabOpen = useGameStore((s) => s.setAiLabOpen);
+  const setMobileModalOpen = useGameStore((s) => s.setMobileModalOpen);
   const setAutoNextMatch = useGameStore((s) => s.setAutoNextMatch);
   const setMode = useGameStore((s) => s.setMode);
   const chooseAugment = useGameStore((s) => s.chooseAugment);
@@ -84,8 +87,8 @@ export const Overlays: React.FC = () => {
           <div
             style={{
               display: "grid",
-              gridTemplateColumns: "repeat(10, 1fr)",
-              gap: 8,
+              gridTemplateColumns: isMobile ? "repeat(5, 1fr)" : "repeat(10, 1fr)",
+              gap: isMobile ? 5 : 8,
               marginTop: 14,
             }}
           >
@@ -153,9 +156,13 @@ export const Overlays: React.FC = () => {
             <div
               style={{
                 display: "grid",
-                gridTemplateColumns: "repeat(5, 1fr)",
+                gridTemplateColumns: isPortraitMobile
+                  ? "repeat(2, 1fr)"
+                  : isMobile
+                    ? "repeat(3, 1fr)"
+                    : "repeat(5, 1fr)",
                 gap: 6,
-                maxHeight: 185,
+                maxHeight: isMobile ? 145 : 185,
                 overflowY: "auto",
                 paddingRight: 4,
               }}
@@ -234,6 +241,20 @@ export const Overlays: React.FC = () => {
               onClick={() => setAiLabOpen(true)}
             >
               🧠 AI 자가학습실
+            </button>
+            <button
+              className="hex-btn"
+              style={{
+                flex: 1,
+                padding: "13px 14px",
+                fontSize: 13.5,
+                fontWeight: 800,
+                borderColor: "#38bdf8",
+                color: "#e0f2fe",
+              }}
+              onClick={() => setMobileModalOpen(true)}
+            >
+              📱 휴대폰 실행·QR
             </button>
             <button
               className="hex-btn"
@@ -415,25 +436,27 @@ export const Overlays: React.FC = () => {
       );
     }
 
-    const radiusPx = 162;
+    const wheelSize = isMobile ? 296 : 430;
+    const centerPos = wheelSize * 0.5;
+    const radiusPx = isMobile ? 110 : 162;
     return (
       <div className="modal-backdrop">
         <div className="modal-card" style={{ maxWidth: 680, textAlign: "center" }}>
           <div style={{ fontSize: 12, color: "#38bdf8", fontWeight: 800 }}>
             스테이지 {stage}-4 공동 선택 (초밥집)
           </div>
-          <h2 style={{ fontSize: 22, fontWeight: 900, color: "#fde68a", marginTop: 3 }}>
+          <h2 style={{ fontSize: isMobile ? 17 : 22, fontWeight: 900, color: "#fde68a", marginTop: 3 }}>
             {carouselCanHumanPick
-              ? `원하는 챔피언 + 아이템을 클릭하여 획득하세요! (${Math.ceil(carouselPickTimer)}초)`
+              ? `원하는 챔피언 + 아이템을 탭하여 획득하세요! (${Math.ceil(carouselPickTimer)}초)`
               : "하위 체력 전략가가 먼저 선택 중입니다... 잠시만 기다리세요!"}
           </h2>
 
           <div
             style={{
               position: "relative",
-              width: 430,
-              height: 430,
-              margin: "18px auto 8px",
+              width: wheelSize,
+              height: wheelSize,
+              margin: "14px auto 8px",
               borderRadius: "50%",
               background:
                 "radial-gradient(circle, rgba(56,189,248,0.16) 0%, rgba(15,23,42,0.92) 66%, rgba(8,12,24,0.98) 100%)",
@@ -447,8 +470,8 @@ export const Overlays: React.FC = () => {
                 left: "50%",
                 top: "50%",
                 transform: "translate(-50%, -50%)",
-                width: 84,
-                height: 84,
+                width: isMobile ? 64 : 84,
+                height: isMobile ? 64 : 84,
                 borderRadius: "50%",
                 border: "2px dashed rgba(250, 204, 21, 0.65)",
                 display: "flex",
@@ -466,8 +489,8 @@ export const Overlays: React.FC = () => {
               const champ = getChampionDef(entry.unitDefId);
               const item = getItemDef(entry.itemId);
               if (!champ || !item) return null;
-              const x = 215 + Math.cos(entry.angleRad) * radiusPx;
-              const y = 215 + Math.sin(entry.angleRad) * radiusPx;
+              const x = centerPos + Math.cos(entry.angleRad) * radiusPx;
+              const y = centerPos + Math.sin(entry.angleRad) * radiusPx;
               const taken = Boolean(entry.pickedByPlayerId);
 
               return (

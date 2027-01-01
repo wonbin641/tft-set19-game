@@ -195,7 +195,10 @@ fs.mkdirSync(buildDir, { recursive: true });
 
 const png32 = renderTftIcon(32);
 const png64 = renderTftIcon(64);
+const png180 = renderTftIcon(180);
+const png192 = renderTftIcon(192);
 const png256 = renderTftIcon(256);
+const png512 = renderTftIcon(512);
 const ico = buildIcoFromPngs([
   { size: 32, png: png32 },
   { size: 64, png: png64 },
@@ -204,4 +207,12 @@ const ico = buildIcoFromPngs([
 
 fs.writeFileSync(path.join(buildDir, "icon.ico"), ico);
 fs.writeFileSync(path.join(buildDir, "icon.png"), png256);
-console.log(`TFT 세트 19 아이콘 생성 완료: build/icon.ico (${ico.length}B), build/icon.png (${png256.length}B)`);
+
+const publicDir = path.join(ROOT, "public");
+fs.mkdirSync(publicDir, { recursive: true });
+fs.writeFileSync(path.join(publicDir, "apple-touch-icon.png"), png180);
+fs.writeFileSync(path.join(publicDir, "pwa-192.png"), png192);
+fs.writeFileSync(path.join(publicDir, "pwa-512.png"), png512);
+console.log(
+  `TFT 세트 19 아이콘 생성 완료: build/icon.ico (${ico.length}B), PWA 아이콘(180/192/512) 생성 완료`,
+);

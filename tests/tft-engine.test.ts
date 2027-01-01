@@ -48,6 +48,7 @@ import {
   runFastSelfPlayTraining,
 } from "@/ai/learningLeague";
 import { useGameStore } from "@/store/gameStore";
+import { encodeQrMatrix } from "@/utils/qrSvg";
 import type { OwnedUnit } from "@/game/types";
 
 describe("TFT 세트 19 (19.2b) 데이터베이스 및 게임 엔진 검증", () => {
@@ -382,5 +383,30 @@ describe("TFT 세트 19 (19.2b) 데이터베이스 및 게임 엔진 검증", ()
     useGameStore.getState().scoutPlayer(awayEntry[0]);
     st = useGameStore.getState();
     expect(st.combatPerspective).toBe("enemy");
+  });
+
+  it("모바일 PWA 매니페스트·서비스워커·아이콘 및 휴대폰 접속용 QR 코드 매트릭스가 정상 생성된다", () => {
+    const publicDir = path.resolve(__dirname, "..", "public");
+    const manifestPath = path.join(publicDir, "manifest.webmanifest");
+    expect(fs.existsSync(manifestPath)).toBe(true);
+    expect(fs.existsSync(path.join(publicDir, "sw.js"))).toBe(true);
+    expect(fs.existsSync(path.join(publicDir, "pwa-192.png"))).toBe(true);
+    expect(fs.existsSync(path.join(publicDir, "pwa-512.png"))).toBe(true);
+    expect(fs.existsSync(path.join(publicDir, "apple-touch-icon.png"))).toBe(true);
+
+    const manifest = JSON.parse(fs.readFileSync(manifestPath, "utf-8")) as {
+      display: string;
+      start_url: string;
+    };
+    expect(manifest.display).toBe("standalone");
+    expect(manifest.start_url).toContain("ai_spectate");
+
+    const qr = encodeQrMatrix("https://wonbin641.github.io/tft-set19-game/?mode=ai_spectate");
+    expect(qr.length).toBeGreaterThanOrEqual(33);
+    expect(qr[0].length).toBe(qr.length);
+    // 좌상단·우상단·좌하단 Finder 패턴 모서리가 모두 암점(true)이어야 함
+    expect(qr[0][0]).toBe(true);
+    expect(qr[0][qr.length - 1]).toBe(true);
+    expect(qr[qr.length - 1][0]).toBe(true);
   });
 });

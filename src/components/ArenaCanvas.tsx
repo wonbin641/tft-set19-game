@@ -968,10 +968,15 @@ export const ArenaCanvas: React.FC = () => {
     <canvas
       ref={canvasRef}
       className="arena-canvas"
+      style={{ touchAction: "none" }}
       onContextMenu={(e) => e.preventDefault()}
       onPointerDown={handlePointerDown}
       onPointerMove={handlePointerMove}
       onPointerUp={handlePointerUp}
+      onPointerCancel={() => {
+        setHoverHex(null);
+        setDraggingUnit(null);
+      }}
       onPointerLeave={() => {
         setHoverHex(null);
         setDraggingUnit(null);

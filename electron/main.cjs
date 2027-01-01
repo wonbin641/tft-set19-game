@@ -9,6 +9,7 @@ const isSmokeTest = process.argv.includes("--smoke-test");
 
 let mainWindow = null;
 let serverHandle = null;
+let lanServerHandle = null;
 
 function getAppVersion() {
   try {
@@ -146,6 +147,29 @@ ipcMain.handle("desktop:toggle-fullscreen", () => {
 ipcMain.handle("desktop:get-url", () => serverHandle?.url ?? "");
 ipcMain.handle("desktop:get-version", () => getAppVersion());
 
+ipcMain.handle("desktop:get-lan-status", () => ({
+  enabled: Boolean(lanServerHandle),
+  urls: lanServerHandle?.lanUrls ?? [],
+}));
+
+ipcMain.handle("desktop:toggle-lan-server", async (_ev, enable) => {
+  if (!enable) {
+    if (lanServerHandle) {
+      await lanServerHandle.close();
+      lanServerHandle = null;
+    }
+    return { enabled: false, urls: [] };
+  }
+  if (!lanServerHandle) {
+    const distDir = path.join(__dirname, "..", "dist");
+    lanServerHandle = await startStaticServer(distDir, [51880, 51881, 51882, 0], "0.0.0.0");
+  }
+  return {
+    enabled: true,
+    urls: lanServerHandle.lanUrls ?? [],
+  };
+});
+
 app.whenReady().then(() => {
   createMainWindow().catch((err) => {
     console.error("[TFT Set 19] 실행 실패:", err);
@@ -158,6 +182,10 @@ app.on("window-all-closed", () => {
 });
 
 app.on("before-quit", () => {
+  if (lanServerHandle) {
+    void lanServerHandle.close();
+    lanServerHandle = null;
+  }
   if (serverHandle) {
     void serverHandle.close();
     serverHandle = null;

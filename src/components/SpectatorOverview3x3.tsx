@@ -21,6 +21,7 @@ import {
   hexToLogical,
   playerBoardToAllyArena,
 } from "@/game/hex";
+import { useMobileViewport } from "@/hooks/useMobileViewport";
 import type { PlayerState, UnitCost } from "@/game/types";
 
 const COST_COLOR: Record<UnitCost, string> = {
@@ -116,6 +117,7 @@ interface MiniArenaCellProps {
   stage: number;
   phase: string;
   isSelected: boolean;
+  compactMobile: boolean;
   runtime: CombatRuntime | null;
   binding?: ArenaPairingBinding;
   combatTickVersion: number;
@@ -131,6 +133,7 @@ const MiniArenaCell: React.FC<MiniArenaCellProps> = ({
   stage,
   phase,
   isSelected,
+  compactMobile,
   runtime,
   binding,
   combatTickVersion,
@@ -482,20 +485,20 @@ const MiniArenaCell: React.FC<MiniArenaCellProps> = ({
           display: "flex",
           alignItems: "center",
           justifyContent: "space-between",
-          padding: "4px 7px",
+          padding: compactMobile ? "2px 4px" : "4px 7px",
           background: isSelected
             ? "linear-gradient(90deg, rgba(14,116,144,0.52), rgba(15,23,42,0.92))"
             : "rgba(7, 11, 22, 0.92)",
           borderBottom: "1px solid rgba(148, 163, 184, 0.16)",
-          gap: 6,
+          gap: compactMobile ? 3 : 6,
         }}
       >
-        <div style={{ display: "flex", alignItems: "center", gap: 5, minWidth: 0 }}>
+        <div style={{ display: "flex", alignItems: "center", gap: compactMobile ? 3 : 5, minWidth: 0 }}>
           <span
             style={{
-              fontSize: 10,
+              fontSize: compactMobile ? 8.5 : 10,
               fontWeight: 900,
-              padding: "1px 5px",
+              padding: compactMobile ? "0 3px" : "1px 5px",
               borderRadius: 4,
               background: player.avatarColor,
               color: "#090d16",
@@ -503,10 +506,10 @@ const MiniArenaCell: React.FC<MiniArenaCellProps> = ({
           >
             #{slotNumber}
           </span>
-          <span style={{ fontSize: 12 }}>{player.avatarEmoji}</span>
+          <span style={{ fontSize: compactMobile ? 10 : 12 }}>{player.avatarEmoji}</span>
           <span
             style={{
-              fontSize: 11.5,
+              fontSize: compactMobile ? 9.5 : 11.5,
               fontWeight: 900,
               color: player.isHuman ? "#fde047" : "#f8fafc",
               whiteSpace: "nowrap",
@@ -516,7 +519,7 @@ const MiniArenaCell: React.FC<MiniArenaCellProps> = ({
           >
             {player.name}
           </span>
-          {player.elo && (
+          {!compactMobile && player.elo && (
             <span
               style={{
                 fontSize: 9.5,
@@ -532,18 +535,23 @@ const MiniArenaCell: React.FC<MiniArenaCellProps> = ({
           )}
         </div>
 
-        <div style={{ display: "flex", alignItems: "center", gap: 5, flexShrink: 0 }}>
-          <span style={{ fontSize: 10, color: "#94a3b8", fontWeight: 700 }}>
-            Lv.{player.level}
-          </span>
-          <span style={{ fontSize: 10.5, color: "#fde047", fontWeight: 800 }}>
-            🪙{player.gold}G<span style={{ fontSize: 9, color: "#94a3b8" }}>(+{interest})</span>
+        <div style={{ display: "flex", alignItems: "center", gap: compactMobile ? 3 : 5, flexShrink: 0 }}>
+          {!compactMobile && (
+            <span style={{ fontSize: 10, color: "#94a3b8", fontWeight: 700 }}>
+              Lv.{player.level}
+            </span>
+          )}
+          <span style={{ fontSize: compactMobile ? 9 : 10.5, color: "#fde047", fontWeight: 800 }}>
+            {compactMobile ? `${player.gold}G` : `🪙${player.gold}G`}
+            {!compactMobile && (
+              <span style={{ fontSize: 9, color: "#94a3b8" }}>(+{interest})</span>
+            )}
           </span>
           <span
             style={{
-              fontSize: 11,
+              fontSize: compactMobile ? 9.5 : 11,
               fontWeight: 900,
-              padding: "0 5px",
+              padding: compactMobile ? "0 3px" : "0 5px",
               borderRadius: 4,
               background: isDead
                 ? "rgba(51,65,85,0.6)"
@@ -553,80 +561,84 @@ const MiniArenaCell: React.FC<MiniArenaCellProps> = ({
               color: isDead ? "#94a3b8" : player.hp <= 25 ? "#fda4af" : "#86efac",
             }}
           >
-            {isDead ? `${player.eliminatedRank}위` : `♥ ${player.hp}`}
+            {isDead ? `${player.eliminatedRank}위` : `♥${player.hp}`}
           </span>
-          <button
-            className="hex-btn"
-            style={{ padding: "1px 5px", fontSize: 9.5 }}
-            onClick={(e) => {
-              e.stopPropagation();
-              onFocusZoom();
-            }}
-            title="이 전장으로 오버뷰 줌인 포커스"
-          >
-            🎯
-          </button>
+          {!compactMobile && (
+            <button
+              className="hex-btn"
+              style={{ padding: "1px 5px", fontSize: 9.5 }}
+              onClick={(e) => {
+                e.stopPropagation();
+                onFocusZoom();
+              }}
+              title="이 전장으로 오버뷰 줌인 포커스"
+            >
+              🎯
+            </button>
+          )}
           <button
             className="hex-btn hex-btn-cyan"
-            style={{ padding: "1px 5px", fontSize: 9.5 }}
+            style={{ padding: compactMobile ? "1px 4px" : "1px 5px", fontSize: compactMobile ? 8.5 : 9.5 }}
             onClick={(e) => {
               e.stopPropagation();
               onEnterSingleView();
             }}
-            title="2.5D 전체화면 단일 전장으로 확대 관전 (더블클릭)"
+            title="2.5D 전체화면 단일 전장으로 확대 관전 (더블탭/더블클릭)"
           >
-            🔍 확대
+            {compactMobile ? "🔍" : "🔍 확대"}
           </button>
         </div>
       </div>
 
       {/* 서브 배너: 목표 메타 덱 & 현재 교전 상대 */}
-      <div
-        style={{
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "center",
-          padding: "2px 7px",
-          fontSize: 9.5,
-          background: "rgba(15, 23, 42, 0.72)",
-          color: "#cbd5e1",
-          borderBottom: "1px solid rgba(148,163,184,0.1)",
-        }}
-      >
-        <span
+      {!compactMobile && (
+        <div
           style={{
-            whiteSpace: "nowrap",
-            overflow: "hidden",
-            textOverflow: "ellipsis",
-            color: "#7dd3fc",
-            fontWeight: 700,
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+            padding: "2px 7px",
+            fontSize: 9.5,
+            background: "rgba(15, 23, 42, 0.72)",
+            color: "#cbd5e1",
+            borderBottom: "1px solid rgba(148,163,184,0.1)",
           }}
         >
-          {player.isHuman ? "👑 직접 플레이" : `🎯 ${player.aiCompNameKo ?? "유연 운영"}`}
-        </span>
-        <span
-          style={{
-            whiteSpace: "nowrap",
-            color:
-              phase === "combat" && binding
-                ? binding.isPve
-                  ? "#fde047"
-                  : "#fda4af"
-                : "#94a3b8",
-            fontWeight: 700,
-          }}
-        >
-          {phase === "combat" && binding && !isDead
-            ? binding.isPve
-              ? `🐉 ${binding.opponentName}`
-              : `${binding.isHome ? "🏠 홈" : "🚀 원정"} vs ${binding.opponentName}`
-            : player.streak >= 2
-              ? `🔥 ${player.streak}연승`
-              : player.streak <= -2
-                ? `💧 ${Math.abs(player.streak)}연패`
-                : "정비 중"}
-        </span>
-      </div>
+          <span
+            style={{
+              whiteSpace: "nowrap",
+              overflow: "hidden",
+              textOverflow: "ellipsis",
+              color: "#7dd3fc",
+              fontWeight: 700,
+            }}
+          >
+            {player.isHuman ? "👑 직접 플레이" : `🎯 ${player.aiCompNameKo ?? "유연 운영"}`}
+          </span>
+          <span
+            style={{
+              whiteSpace: "nowrap",
+              color:
+                phase === "combat" && binding
+                  ? binding.isPve
+                    ? "#fde047"
+                    : "#fda4af"
+                  : "#94a3b8",
+              fontWeight: 700,
+            }}
+          >
+            {phase === "combat" && binding && !isDead
+              ? binding.isPve
+                ? `🐉 ${binding.opponentName}`
+                : `${binding.isHome ? "🏠 홈" : "🚀 원정"} vs ${binding.opponentName}`
+              : player.streak >= 2
+                ? `🔥 ${player.streak}연승`
+                : player.streak <= -2
+                  ? `💧 ${Math.abs(player.streak)}연패`
+                  : "정비 중"}
+          </span>
+        </div>
+      )}
 
       {/* 중앙 8×7 조감도 캔버스 */}
       <div style={{ flex: 1, minHeight: 0, position: "relative" }}>
@@ -636,98 +648,111 @@ const MiniArenaCell: React.FC<MiniArenaCellProps> = ({
         />
       </div>
 
-      {/* 하단 미니 아이템랙 & 9칸 대기석 스트립 */}
-      <div
-        style={{
-          height: 24,
-          minHeight: 24,
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "space-between",
-          padding: "2px 6px",
-          background: "rgba(6, 10, 19, 0.95)",
-          borderTop: "1px solid rgba(148, 163, 184, 0.16)",
-          gap: 6,
-        }}
-      >
-        <div style={{ display: "flex", alignItems: "center", gap: 2, overflow: "hidden" }}>
-          {player.itemBench.slice(0, 5).map((iid, idx) => (
-            <img
-              key={`${iid}_${idx}`}
-              src={getItemImageUrl(iid)}
-              alt=""
-              title={getItemDef(iid)?.nameKo}
-              style={{
-                width: 15,
-                height: 15,
-                borderRadius: 3,
-                border: "1px solid rgba(255,255,255,0.3)",
-              }}
-            />
-          ))}
-          {player.itemBench.length > 5 && (
-            <span style={{ fontSize: 9, color: "#94a3b8" }}>+{player.itemBench.length - 5}</span>
-          )}
-        </div>
-
-        <div style={{ display: "flex", alignItems: "center", gap: 2 }}>
-          {Array.from({ length: BENCH_SLOTS }).map((_, bIdx) => {
-            const bu = player.units.find((u) => u.benchSlot === bIdx);
-            const def = bu ? getChampionDef(bu.defId) : undefined;
-            return (
-              <div
-                key={bIdx}
-                title={def ? `${def.nameKo} ${"★".repeat(bu!.star)}` : `대기석 ${bIdx + 1}`}
+      {/* 하단 미니 아이템랙 & 9칸 대기석 스트립 (모바일 초소형 셀에서는 캔버스 가시성 극대화) */}
+      {!compactMobile && (
+        <div
+          style={{
+            height: 24,
+            minHeight: 24,
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+            padding: "2px 6px",
+            background: "rgba(6, 10, 19, 0.95)",
+            borderTop: "1px solid rgba(148, 163, 184, 0.16)",
+            gap: 6,
+          }}
+        >
+          <div style={{ display: "flex", alignItems: "center", gap: 2, overflow: "hidden" }}>
+            {player.itemBench.slice(0, 5).map((iid, idx) => (
+              <img
+                key={`${iid}_${idx}`}
+                src={getItemImageUrl(iid)}
+                alt=""
+                title={getItemDef(iid)?.nameKo}
                 style={{
-                  width: 17,
-                  height: 17,
+                  width: 15,
+                  height: 15,
                   borderRadius: 3,
-                  background: "rgba(15, 23, 42, 0.9)",
-                  border: def
-                    ? `1px solid ${COST_COLOR[def.cost]}`
-                    : "1px dashed rgba(148,163,184,0.2)",
-                  position: "relative",
-                  overflow: "hidden",
+                  border: "1px solid rgba(255,255,255,0.3)",
                 }}
-              >
-                {bu && def && (
-                  <>
-                    <img
-                      src={getUnitImageUrl(def.id)}
-                      alt=""
-                      style={{ width: "100%", height: "100%", objectFit: "cover" }}
-                    />
-                    {bu.star >= 2 && (
-                      <span
-                        style={{
-                          position: "absolute",
-                          right: 0,
-                          bottom: -1,
-                          fontSize: 7,
-                          fontWeight: 900,
-                          color: bu.star === 3 ? "#fde047" : "#fff",
-                          textShadow: "0 0 2px #000",
-                        }}
-                      >
-                        {bu.star}★
-                      </span>
-                    )}
-                  </>
-                )}
-              </div>
-            );
-          })}
+              />
+            ))}
+            {player.itemBench.length > 5 && (
+              <span style={{ fontSize: 9, color: "#94a3b8" }}>+{player.itemBench.length - 5}</span>
+            )}
+          </div>
+
+          <div style={{ display: "flex", alignItems: "center", gap: 2 }}>
+            {Array.from({ length: BENCH_SLOTS }).map((_, bIdx) => {
+              const bu = player.units.find((u) => u.benchSlot === bIdx);
+              const def = bu ? getChampionDef(bu.defId) : undefined;
+              return (
+                <div
+                  key={bIdx}
+                  title={def ? `${def.nameKo} ${"★".repeat(bu!.star)}` : `대기석 ${bIdx + 1}`}
+                  style={{
+                    width: 17,
+                    height: 17,
+                    borderRadius: 3,
+                    background: "rgba(15, 23, 42, 0.9)",
+                    border: def
+                      ? `1px solid ${COST_COLOR[def.cost]}`
+                      : "1px dashed rgba(148,163,184,0.2)",
+                    position: "relative",
+                    overflow: "hidden",
+                  }}
+                >
+                  {bu && def && (
+                    <>
+                      <img
+                        src={getUnitImageUrl(def.id)}
+                        alt=""
+                        style={{ width: "100%", height: "100%", objectFit: "cover" }}
+                      />
+                      {bu.star >= 2 && (
+                        <span
+                          style={{
+                            position: "absolute",
+                            right: 0,
+                            bottom: -1,
+                            fontSize: 7,
+                            fontWeight: 900,
+                            color: bu.star === 3 ? "#fde047" : "#fff",
+                            textShadow: "0 0 2px #000",
+                          }}
+                        >
+                          {bu.star}★
+                        </span>
+                      )}
+                    </>
+                  )}
+                </div>
+              );
+            })}
+          </div>
         </div>
-      </div>
+      )}
     </div>
   );
 };
 
 export const SpectatorOverview3x3: React.FC = () => {
   const viewportRef = useRef<HTMLDivElement | null>(null);
+  const { isMobile } = useMobileViewport();
   const [zoom, setZoom] = useState(1);
   const [pan, setPan] = useState({ x: 0, y: 0 });
   const [assetVer, setAssetVer] = useState(0);
+  const pointersRef = useRef<Map<number, { x: number; y: number }>>(new Map());
+  const pinchRef = useRef<{
+    startDist: number;
+    startZoom: number;
+    startMidX: number;
+    startMidY: number;
+    startPanX: number;
+    startPanY: number;
+  } | null>(null);
+  const lastTapRef = useRef<{ playerId: string; ts: number } | null>(null);
   const dragStateRef = useRef<{
     active: boolean;
     moved: boolean;
@@ -810,6 +835,28 @@ export const SpectatorOverview3x3: React.FC = () => {
 
   const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
     if ((e.target as HTMLElement).closest("button, input")) return;
+    pointersRef.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+    // 휴대폰 두 손가락 핀치 줌 시작!
+    if (pointersRef.current.size === 2) {
+      const pts = Array.from(pointersRef.current.values());
+      const dist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
+      const midX = (pts[0].x + pts[1].x) * 0.5;
+      const midY = (pts[0].y + pts[1].y) * 0.5;
+      pinchRef.current = {
+        startDist: Math.max(20, dist),
+        startZoom: zoom,
+        startMidX: midX,
+        startMidY: midY,
+        startPanX: pan.x,
+        startPanY: pan.y,
+      };
+      dragStateRef.current.active = false;
+      dragStateRef.current.moved = true;
+      return;
+    }
+
+    pinchRef.current = null;
     dragStateRef.current = {
       active: true,
       moved: false,
@@ -821,11 +868,45 @@ export const SpectatorOverview3x3: React.FC = () => {
   };
 
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (pointersRef.current.has(e.pointerId)) {
+      pointersRef.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    }
+
+    // 두 손가락 핀치 확대/축소 + 중심점 패닝 동시 처리!
+    if (pointersRef.current.size >= 2 && pinchRef.current) {
+      const pts = Array.from(pointersRef.current.values());
+      const dist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
+      const midX = (pts[0].x + pts[1].x) * 0.5;
+      const midY = (pts[0].y + pts[1].y) * 0.5;
+
+      const vp = viewportRef.current;
+      const rect = vp?.getBoundingClientRect();
+      const centerX = rect ? rect.left + rect.width * 0.5 : window.innerWidth * 0.5;
+      const centerY = rect ? rect.top + rect.height * 0.5 : window.innerHeight * 0.5;
+
+      const pinch = pinchRef.current;
+      const nextZoom = clampZoom(pinch.startZoom * (dist / pinch.startDist));
+      const ratio = nextZoom / pinch.startZoom;
+
+      const anchorX = pinch.startMidX - centerX;
+      const anchorY = pinch.startMidY - centerY;
+      const scaledPanX = anchorX - (anchorX - pinch.startPanX) * ratio;
+      const scaledPanY = anchorY - (anchorY - pinch.startPanY) * ratio;
+
+      setZoom(nextZoom);
+      setPan({
+        x: scaledPanX + (midX - pinch.startMidX),
+        y: scaledPanY + (midY - pinch.startMidY),
+      });
+      dragStateRef.current.moved = true;
+      return;
+    }
+
     const st = dragStateRef.current;
     if (!st.active) return;
     const dx = e.clientX - st.startX;
     const dy = e.clientY - st.startY;
-    if (Math.hypot(dx, dy) >= 5) {
+    if (Math.hypot(dx, dy) >= 7) {
       st.moved = true;
     }
     if (st.moved) {
@@ -836,8 +917,14 @@ export const SpectatorOverview3x3: React.FC = () => {
     }
   };
 
-  const handlePointerUp = () => {
-    dragStateRef.current.active = false;
+  const handlePointerUp = (e: React.PointerEvent<HTMLDivElement>) => {
+    pointersRef.current.delete(e.pointerId);
+    if (pointersRef.current.size < 2) {
+      pinchRef.current = null;
+    }
+    if (pointersRef.current.size === 0) {
+      dragStateRef.current.active = false;
+    }
   };
 
   const zoomPct = useMemo(() => Math.round(zoom * 100), [zoom]);
@@ -849,12 +936,14 @@ export const SpectatorOverview3x3: React.FC = () => {
       onPointerDown={handlePointerDown}
       onPointerMove={handlePointerMove}
       onPointerUp={handlePointerUp}
+      onPointerCancel={handlePointerUp}
       onPointerLeave={handlePointerUp}
       style={{
         position: "relative",
         width: "100%",
         height: "100%",
         overflow: "hidden",
+        touchAction: "none",
         background:
           "radial-gradient(circle at 50% 50%, rgba(15, 23, 42, 0.45) 0%, rgba(4, 7, 15, 0.96) 100%)",
         cursor: dragStateRef.current.moved ? "grabbing" : zoom > 1.02 ? "grab" : "default",
@@ -864,14 +953,16 @@ export const SpectatorOverview3x3: React.FC = () => {
       <div
         style={{
           position: "absolute",
-          top: 8,
+          top: isMobile ? 5 : 8,
           left: "50%",
           transform: "translateX(-50%)",
           zIndex: 18,
+          maxWidth: "calc(100% - 14px)",
+          overflowX: "auto",
           display: "flex",
           alignItems: "center",
-          gap: 7,
-          padding: "5px 12px",
+          gap: isMobile ? 4 : 7,
+          padding: isMobile ? "3px 9px" : "5px 12px",
           borderRadius: 999,
           background: "rgba(9, 14, 26, 0.92)",
           border: "1px solid rgba(245, 196, 81, 0.45)",
@@ -879,9 +970,11 @@ export const SpectatorOverview3x3: React.FC = () => {
           backdropFilter: "blur(8px)",
         }}
       >
-        <span style={{ fontSize: 11.5, fontWeight: 900, color: "#fde68a" }}>
-          ⊞ 3×3 8인 하이 오버뷰
-        </span>
+        {!isMobile && (
+          <span style={{ fontSize: 11.5, fontWeight: 900, color: "#fde68a", whiteSpace: "nowrap" }}>
+            ⊞ 3×3 8인 하이 오버뷰
+          </span>
+        )}
 
         <button
           className="hex-btn"
@@ -892,21 +985,23 @@ export const SpectatorOverview3x3: React.FC = () => {
           ➖
         </button>
 
-        <input
-          type="range"
-          min={65}
-          max={350}
-          value={zoomPct}
-          onChange={(e) => setZoom(clampZoom(Number(e.target.value) / 100))}
-          style={{ width: 92, accentColor: "#38bdf8", cursor: "pointer" }}
-          title="마우스 휠로도 원하는 보드를 자유롭게 확대·축소할 수 있습니다"
-        />
+        {!isMobile && (
+          <input
+            type="range"
+            min={65}
+            max={350}
+            value={zoomPct}
+            onChange={(e) => setZoom(clampZoom(Number(e.target.value) / 100))}
+            style={{ width: 92, accentColor: "#38bdf8", cursor: "pointer" }}
+            title="마우스 휠 또는 두 손가락 핀치로 원하는 보드를 확대·축소할 수 있습니다"
+          />
+        )}
 
         <span
           style={{
-            minWidth: 42,
+            minWidth: 38,
             textAlign: "center",
-            fontSize: 11,
+            fontSize: isMobile ? 10.5 : 11,
             fontWeight: 800,
             color: "#38bdf8",
           }}
@@ -925,28 +1020,29 @@ export const SpectatorOverview3x3: React.FC = () => {
 
         <button
           className="hex-btn"
-          style={{ padding: "2px 8px", fontSize: 10.5 }}
+          style={{ padding: "2px 7px", fontSize: 10.5, whiteSpace: "nowrap" }}
           onClick={resetView}
           title="전체 3×3 조감도 100% 정렬 복귀"
         >
-          ⟲ 전체 맞춤
+          {isMobile ? "⟲100%" : "⟲ 전체 맞춤"}
         </button>
 
         <div
           style={{
             width: 1,
-            height: 16,
+            height: 15,
             background: "rgba(148, 163, 184, 0.3)",
-            margin: "0 2px",
+            margin: "0 1px",
+            flexShrink: 0,
           }}
         />
 
-        <div style={{ display: "flex", gap: 3 }}>
+        <div style={{ display: "flex", gap: 3, flexShrink: 0 }}>
           {players.map((p, idx) => (
             <button
               key={p.id}
               className={`hex-btn ${scoutingPlayerId === p.id ? "hex-btn-active" : ""}`}
-              style={{ padding: "2px 6px", fontSize: 10 }}
+              style={{ padding: isMobile ? "2px 5px" : "2px 6px", fontSize: 10 }}
               onClick={() => focusZoomOnSlot(idx)}
               title={`#${idx + 1} ${p.name} 보드로 215% 줌인 포커스`}
             >
@@ -961,14 +1057,15 @@ export const SpectatorOverview3x3: React.FC = () => {
         style={{
           width: "100%",
           height: "100%",
-          padding: "44px 10px 10px",
+          padding: isMobile ? "36px 5px 5px" : "44px 10px 10px",
           transform: `translate(${pan.x}px, ${pan.y}px) scale(${zoom})`,
           transformOrigin: "center center",
-          transition: dragStateRef.current.active ? "none" : "transform 0.11s ease-out",
+          transition:
+            dragStateRef.current.active || pinchRef.current ? "none" : "transform 0.11s ease-out",
           display: "grid",
           gridTemplateColumns: "repeat(3, minmax(0, 1fr))",
           gridTemplateRows: "repeat(3, minmax(0, 1fr))",
-          gap: 9,
+          gap: isMobile ? 5 : 9,
         }}
       >
         {GRID_3X3_SLOTS.map((playerIndex, cellIdx) => {
@@ -1004,14 +1101,23 @@ export const SpectatorOverview3x3: React.FC = () => {
               stage={stage}
               phase={phase}
               isSelected={scoutingPlayerId === p.id}
+              compactMobile={isMobile}
               runtime={rt}
               binding={binding}
               combatTickVersion={combatTickVersion}
               assetVer={assetVer}
               onSelect={() => {
-                if (!dragStateRef.current.moved) {
+                if (dragStateRef.current.moved) return;
+                const now = performance.now();
+                const last = lastTapRef.current;
+                if (last && last.playerId === p.id && now - last.ts < 320) {
+                  lastTapRef.current = null;
                   scoutPlayer(p.id);
+                  setCameraView("single");
+                  return;
                 }
+                lastTapRef.current = { playerId: p.id, ts: now };
+                scoutPlayer(p.id);
               }}
               onFocusZoom={() => focusZoomOnSlot(playerIndex)}
               onEnterSingleView={() => {

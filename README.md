@@ -3,14 +3,26 @@
 실제 **TFT 세트 19 (`19.2b`) 공식 데이터**를 반영하여 **8인 풀 게임 토너먼트**와 **자유 배치 & 메타 덱 교전 샌드박스**를 모두 플레이할 수 있는 독립 실행 프로그램입니다.  
 **Windows 무설치 포터블 `.exe`** 및 **로컬 웹 브라우저 앱** 두 가지 형태를 모두 지원합니다.
 
-## 📥 바로 다운로드 (Windows 실행 파일 — `v1.4.0` 8인 AI 자가학습·플레이 기록 리그 & 3×3 중앙 빈칸 8전장 오버뷰·줌 관전 시스템)
+## 📱 휴대폰(아이폰 · 갤럭시) 즉시 실행 & 홈 화면 앱 설치 (`v1.5.0` 모바일 PWA)
 
-Node.js나 별도 설치 과정 없이 아래 파일을 다운로드해 즉시 실행할 수 있습니다.
+PC나 별도 파일 설치 없이 **스마트폰 브라우저(Safari / Chrome)로 아래 링크만 열면 휴대폰에서 즉시 실행·관전**할 수 있으며, **[홈 화면에 추가 / 앱 설치]**를 누르면 전체화면 모바일 앱으로 설치됩니다.
+
+| 실행 모드 | 휴대폰 바로가기 링크 | 설명 |
+| --- | --- | --- |
+| **🤖 8인 AI 자율 대결 & 3×3 관전 직행 (권장)** | [**휴대폰에서 8인 AI 관전 바로 열기**](https://wonbin641.github.io/tft-set19-game/?mode=ai_spectate) | 접속 즉시 8명의 AI 자율 대결과 3×3 중앙 빈칸 오버뷰(두 손가락 핀치 줌·더블탭 확대) 자동 시작 |
+| **👑 메인 로비 (직접 플레이 & 학습실)** | [**모바일 웹앱 메인 로비 열기**](https://wonbin641.github.io/tft-set19-game/) | 은하계 25종 선택 · 8인 토너먼트 직접 터치 플레이 · AI 자가학습실 · 샌드박스 |
+
+- **휴대폰 터치 조작**: `3×3` 오버뷰에서 **두 손가락 핀치 줌(확대/축소)** · **한 손가락 드래그 패닝** · 보드 **더블탭(`🔍`)** 시 단일 2.5D 전장 전환 · 하단 `#1 ~ #8` 버튼 원탭 관전 전환 · `▼ 전체화면` 버튼으로 상·하단 UI 최소화 지원
+- **홈 화면 앱 설치(PWA)**: Android Chrome 메뉴(`⋮ → 앱 설치`) 또는 iPhone Safari(`공유 [↑] → 홈 화면에 추가`)로 주소창 없는 독립 앱으로 설치 가능
+
+## 📥 바로 다운로드 (Windows PC 실행 파일 — `v1.5.0` 모바일 QR 공유 & 8인 AI 자가학습·3×3 오버뷰 완전체)
+
+Node.js나 별도 설치 과정 없이 아래 파일을 다운로드해 PC에서도 즉시 실행할 수 있습니다(앱 내 `📱 휴대폰·QR` 버튼으로 스마트폰 카메라 즉시 연동 지원).
 
 | 배포 형태 | 파일명 | 다운로드 링크 | 설명 |
 | --- | --- | --- | --- |
-| **단일 무설치 포터블 EXE (권장)** | `TFT-Set19-Game-1.4.0-Portable.exe` | [**바로 다운로드 (.exe)**](https://github.com/wonbin641/tft-set19-game/releases/download/v1.4.0/TFT-Set19-Game-1.4.0-Portable.exe) | 8인 AI 자율 대결·자가학습 기록 + 3×3 중앙 빈칸 8전장 동시 오버뷰·줌 + 19.2b 풀 데이터 |
-| **무설치 폴더 압축본 ZIP** | `TFT-Set19-Game-1.4.0-win-x64.zip` | [**바로 다운로드 (.zip)**](https://github.com/wonbin641/tft-set19-game/releases/download/v1.4.0/TFT-Set19-Game-1.4.0-win-x64.zip) | 압축 해제 후 `TFT Set 19 Prismatic Tour.exe` 실행 |
+| **단일 무설치 포터블 EXE (권장)** | `TFT-Set19-Game-1.5.0-Portable.exe` | [**바로 다운로드 (.exe)**](https://github.com/wonbin641/tft-set19-game/releases/download/v1.5.0/TFT-Set19-Game-1.5.0-Portable.exe) | 모바일 QR/Wi-Fi 로컬 서버 공유 + 8인 AI 자가학습 + 3×3 8전장 오버뷰 탑재 |
+| **무설치 폴더 압축본 ZIP** | `TFT-Set19-Game-1.5.0-win-x64.zip` | [**바로 다운로드 (.zip)**](https://github.com/wonbin641/tft-set19-game/releases/download/v1.5.0/TFT-Set19-Game-1.5.0-win-x64.zip) | 압축 해제 후 `TFT Set 19 Prismatic Tour.exe` 실행 |
 | **전체 릴리스 페이지** | GitHub Releases | [**최신 릴리스 보기**](https://github.com/wonbin641/tft-set19-game/releases/latest) | 버전별 릴리스 노트 및 체크섬 확인 |
 
 ## 1. 주요 구현 시스템
@@ -54,7 +66,7 @@ Node.js나 별도 설치 과정 없이 아래 파일을 다운로드해 즉시 �
 
 ```powershell
 # 1) Windows 무설치 포터블 실행 파일 (즉시 더블클릭 실행)
-.\release\TFT-Set19-Game-1.4.0-Portable.exe
+.\release\TFT-Set19-Game-1.5.0-Portable.exe
 
 # 2) 로컬 웹 브라우저 개발 서버 실행 (http://localhost:5180)
 npm.cmd run dev

@@ -1,5 +1,6 @@
 const fs = require("node:fs");
 const http = require("node:http");
+const os = require("node:os");
 const path = require("node:path");
 
 const MIME_TYPES = {
@@ -9,6 +10,7 @@ const MIME_TYPES = {
   ".cjs": "application/javascript; charset=utf-8",
   ".css": "text/css; charset=utf-8",
   ".json": "application/json; charset=utf-8",
+  ".webmanifest": "application/manifest+json; charset=utf-8",
   ".svg": "image/svg+xml",
   ".png": "image/png",
   ".jpg": "image/jpeg",
@@ -59,7 +61,7 @@ function createStaticServer(distDir) {
   });
 }
 
-function listenOnPort(server, port) {
+function listenOnPort(server, port, host = "127.0.0.1") {
   return new Promise((resolve, reject) => {
     const onError = (err) => {
       server.off("listening", onListening);
@@ -72,17 +74,31 @@ function listenOnPort(server, port) {
     };
     server.once("error", onError);
     server.once("listening", onListening);
-    server.listen(port, "127.0.0.1");
+    server.listen(port, host);
   });
 }
 
-async function startStaticServer(distDir, preferredPorts = [51800, 51801, 51802, 0]) {
+function getLocalLanIpv4List() {
+  const nets = os.networkInterfaces();
+  const ips = [];
+  for (const list of Object.values(nets)) {
+    if (!Array.isArray(list)) continue;
+    for (const item of list) {
+      if (item && item.family === "IPv4" && !item.internal && item.address) {
+        ips.push(item.address);
+      }
+    }
+  }
+  return ips;
+}
+
+async function startStaticServer(distDir, preferredPorts = [51800, 51801, 51802, 0], host = "127.0.0.1") {
   const server = createStaticServer(distDir);
   let boundPort = null;
   let lastError = null;
   for (const port of preferredPorts) {
     try {
-      boundPort = await listenOnPort(server, port);
+      boundPort = await listenOnPort(server, port, host);
       break;
     } catch (err) {
       lastError = err;
@@ -92,12 +108,17 @@ async function startStaticServer(distDir, preferredPorts = [51800, 51801, 51802,
   if (boundPort === null) {
     throw lastError || new Error("로컬 게임 서버 포트를 바인딩하지 못했습니다.");
   }
+  const lanUrls =
+    host === "0.0.0.0"
+      ? getLocalLanIpv4List().map((ip) => `http://${ip}:${boundPort}/`)
+      : [];
   return {
     server,
     port: boundPort,
     url: `http://127.0.0.1:${boundPort}/`,
+    lanUrls,
     close: () => new Promise((resolve) => server.close(() => resolve())),
   };
 }
 
-module.exports = { startStaticServer };
+module.exports = { startStaticServer, getLocalLanIpv4List };

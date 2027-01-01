@@ -7,6 +7,7 @@ import {
   loadLeagueDb,
 } from "@/ai/learningLeague";
 import { getMetaCompBySlug } from "@/game/metaComps";
+import { useMobileViewport } from "@/hooks/useMobileViewport";
 
 const POLICY_LABELS: { key: keyof AgentPolicy; labelKo: string; color: string }[] = [
   { key: "econGreed", labelKo: "이자 보존", color: "#fde047" },
@@ -37,6 +38,7 @@ function getBestLearnedComp(agent: LearnedAgentProfile): {
 }
 
 export const AILearningModal: React.FC = () => {
+  const { isMobile } = useMobileViewport();
   const aiLabOpen = useGameStore((s) => s.aiLabOpen);
   const leagueRevision = useGameStore((s) => s.leagueRevision);
   const autoNextMatch = useGameStore((s) => s.autoNextMatch);
@@ -248,7 +250,7 @@ export const AILearningModal: React.FC = () => {
             style={{
               marginTop: 12,
               display: "grid",
-              gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
+              gridTemplateColumns: isMobile ? "1fr" : "repeat(2, minmax(0, 1fr))",
               gap: 10,
             }}
           >
@@ -511,7 +513,9 @@ export const AILearningModal: React.FC = () => {
                   <div
                     style={{
                       display: "grid",
-                      gridTemplateColumns: "repeat(4, minmax(0, 1fr))",
+                      gridTemplateColumns: isMobile
+                        ? "repeat(2, minmax(0, 1fr))"
+                        : "repeat(4, minmax(0, 1fr))",
                       gap: 5,
                     }}
                   >
