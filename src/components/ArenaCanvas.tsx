@@ -41,20 +41,21 @@ function projectLogicalToScreen(
   height: number,
 ): ScreenPt {
   const normY = ly / (7 * 0.8660254);
-  const perspectiveScale = 0.82 + normY * 0.26;
-  const usableH = Math.min(height * 0.82, width * 0.56);
-  const baseHexW = Math.min((width * 0.78) / 7.4, usableH / 5.4);
+  const perspectiveScale = 0.84 + normY * 0.25;
+  const isCompact = width < 760;
+  const usableH = Math.min(height * 0.86, width * (isCompact ? 0.78 : 0.58));
+  const baseHexW = Math.min((width * (isCompact ? 0.95 : 0.85)) / 7.05, usableH / 5.2);
 
   const centerX = width * 0.5;
-  const topY = (height - usableH) * 0.5 + 16;
+  const topY = (height - usableH) * 0.5 + 14;
 
   const dx = (lx - 3.25) * baseHexW * perspectiveScale;
-  const perspY = Math.pow(Math.max(0, normY), 1.08) * usableH;
+  const perspY = Math.pow(Math.max(0, normY), 1.07) * usableH;
 
   return {
     sx: centerX + dx,
     sy: topY + perspY,
-    scale: (baseHexW / 68) * perspectiveScale,
+    scale: (baseHexW / 64) * perspectiveScale,
   };
 }
 
@@ -156,8 +157,13 @@ export const ArenaCanvas: React.FC = () => {
       players.find((p) => p.id === humanPlayerId) ??
       players[0];
     const isScoutingOther = Boolean(mode === "ai_spectate" || (viewed && viewed.id !== humanPlayerId));
+    const sourceUnits = viewed
+      ? viewed.units.length > 0
+        ? viewed.units
+        : viewed.finalUnitsSnapshot ?? []
+      : [];
     return {
-      allyUnits: viewed ? viewed.units.filter((u) => u.boardPos !== null) : [],
+      allyUnits: sourceUnits.filter((u) => u.boardPos !== null),
       enemyUnits: [],
       isScoutingOther,
     };
@@ -624,7 +630,7 @@ export const ArenaCanvas: React.FC = () => {
       }
 
       const borderCol = COST_COLOR[def.cost] ?? "#94a3b8";
-      const radius = 22.5 * s;
+      const radius = Math.max(15.5, 24.5 * s);
       const portraitImg = getCachedCanvasImage(getUnitImageUrl(def.id));
 
       // 원형 클리핑 후 실제 챔피언 초상화 렌더링!
@@ -715,40 +721,50 @@ export const ArenaCanvas: React.FC = () => {
         ctx.fillRect(barX, barY + hpH + 1, manaFillW, manaH);
       }
 
-      // 실제 장착 아이템 썸네일 3칸 렌더링!
+      // 실제 장착 아이템 썸네일 3칸 고시인성 렌더링 (모바일에서도 크게 식별!)
+      const badgeSize = Math.max(15.5, 19.5 * pt.scale);
       if (params.items.length > 0) {
-        const badgeSize = 14.5 * pt.scale;
-        const gap = 2 * pt.scale;
+        const gap = Math.max(2, 2.5 * pt.scale);
         const totalW = params.items.length * badgeSize + (params.items.length - 1) * gap;
         let ix = cx - totalW * 0.5;
-        const iy = cy + radius - 6 * pt.scale;
+        const iy = cy + radius - badgeSize * 0.36;
         for (const itemId of params.items) {
           const iDef = getItemDef(itemId);
           const itemImg = getCachedCanvasImage(getItemImageUrl(itemId));
-          ctx.fillStyle = "#090d16";
-          ctx.fillRect(ix - 0.8, iy - 0.8, badgeSize + 1.6, badgeSize + 1.6);
+          ctx.fillStyle = "#060912";
+          ctx.fillRect(ix - 1.4, iy - 1.4, badgeSize + 2.8, badgeSize + 2.8);
           if (itemImg) {
             ctx.drawImage(itemImg, ix, iy, badgeSize, badgeSize);
           } else {
             ctx.fillStyle = iDef?.color ?? "#fbbf24";
             ctx.fillRect(ix, iy, badgeSize, badgeSize);
           }
-          ctx.strokeStyle = iDef?.color ?? "#fde68a";
-          ctx.lineWidth = 1.1;
-          ctx.strokeRect(ix, iy, badgeSize, badgeSize);
+          ctx.strokeStyle = iDef?.color ?? "#fde047";
+          ctx.lineWidth = 1.6;
+          ctx.strokeRect(ix - 0.5, iy - 0.5, badgeSize + 1, badgeSize + 1);
           ix += badgeSize + gap;
         }
       }
 
-      // 하단 챔피언 이름 배지
-      const nameOffsetY =
-        params.items.length > 0 ? cy + radius + 17 * pt.scale : cy + radius + 13 * pt.scale;
-      ctx.font = `800 ${Math.max(9, Math.round(10 * pt.scale))}px Pretendard, sans-serif`;
+      // 하단 챔피언 한글 이름 고대비 캡슐 배지
+      const fontPx = Math.max(10.5, Math.round(11.5 * pt.scale));
+      ctx.font = `900 ${fontPx}px Pretendard, sans-serif`;
       ctx.textAlign = "center";
-      ctx.strokeStyle = "rgba(4, 7, 15, 0.96)";
-      ctx.lineWidth = 3.2;
-      ctx.strokeText(def.nameKo, cx, nameOffsetY);
-      ctx.fillStyle = "#f8fafc";
+      const textW = ctx.measureText(def.nameKo).width;
+      const nameOffsetY =
+        params.items.length > 0
+          ? cy + radius + badgeSize * 0.66 + fontPx + 1
+          : cy + radius + fontPx + 3;
+
+      ctx.fillStyle = "rgba(4, 8, 18, 0.86)";
+      const pillW = textW + 10;
+      const pillH = fontPx + 4;
+      ctx.fillRect(cx - pillW * 0.5, nameOffsetY - fontPx + 1, pillW, pillH);
+      ctx.strokeStyle = borderCol;
+      ctx.lineWidth = 1;
+      ctx.strokeRect(cx - pillW * 0.5, nameOffsetY - fontPx + 1, pillW, pillH);
+
+      ctx.fillStyle = "#ffffff";
       ctx.fillText(def.nameKo, cx, nameOffsetY);
 
       ctx.restore();

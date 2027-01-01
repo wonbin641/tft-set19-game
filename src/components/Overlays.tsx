@@ -4,6 +4,8 @@ import { ALL_GALAXIES, getGalaxyDef } from "@/game/augmentsAndGalaxies";
 import { getChampionDef } from "@/game/champions";
 import { getItemDef } from "@/game/items";
 import { getAugmentImageUrl, getItemImageUrl, getUnitImageUrl } from "@/game/assets";
+import { buildDetailedStandingSnapshot } from "@/ai/learningLeague";
+import { ChampionLoadoutStrip } from "@/components/ChampionLoadoutStrip";
 import { useMobileViewport } from "@/hooks/useMobileViewport";
 import type { UnitCost } from "@/game/types";
 
@@ -590,7 +592,7 @@ export const Overlays: React.FC = () => {
 
     return (
       <div className="modal-backdrop">
-        <div className="modal-card" style={{ maxWidth: 720 }}>
+        <div className="modal-card" style={{ maxWidth: 960 }}>
           <div style={{ textAlign: "center", marginBottom: 16 }}>
             <div style={{ fontSize: 42 }}>{isWin ? "🏆" : rank <= 4 ? "🎖️" : "⚔️"}</div>
             {mode === "ai_spectate" ? (
@@ -620,35 +622,64 @@ export const Overlays: React.FC = () => {
             )}
           </div>
 
-          <div style={{ display: "flex", flexDirection: "column", gap: 6, marginBottom: 18 }}>
-            {finalStandings.map((p, idx) => (
-              <div
-                key={p.id}
-                style={{
-                  display: "flex",
-                  justifyContent: "space-between",
-                  alignItems: "center",
-                  padding: "8px 12px",
-                  borderRadius: 8,
-                  background:
-                    p.isHuman || (mode === "ai_spectate" && idx === 0)
-                      ? "rgba(245, 196, 81, 0.16)"
-                      : "rgba(15, 23, 42, 0.8)",
-                  border:
-                    p.isHuman || (mode === "ai_spectate" && idx === 0)
-                      ? "1.5px solid #fbbf24"
-                      : "1px solid rgba(148, 163, 184, 0.2)",
-                }}
-              >
-                <span style={{ fontWeight: 800 }}>
-                  #{p.eliminatedRank ?? idx + 1} {p.avatarEmoji} {p.name} (Lv.{p.level}
-                  {p.elo ? ` · ELO ${p.elo}` : ""})
-                </span>
-                <span style={{ fontSize: 12, color: "#cbd5e1" }}>
-                  {p.isHuman ? "플레이어" : p.aiCompNameKo}
-                </span>
-              </div>
-            ))}
+          <div style={{ display: "flex", flexDirection: "column", gap: 8, marginBottom: 18 }}>
+            {finalStandings.map((p, idx) => {
+              const snap = buildDetailedStandingSnapshot(
+                p.finalUnitsSnapshot && p.finalUnitsSnapshot.length > 0
+                  ? p.finalUnitsSnapshot
+                  : p.units,
+                p.finalItemBenchSnapshot ?? p.itemBench,
+                p.augments,
+              );
+              return (
+                <div
+                  key={p.id}
+                  style={{
+                    display: "flex",
+                    flexDirection: "column",
+                    gap: 6,
+                    padding: "9px 12px",
+                    borderRadius: 8,
+                    background:
+                      p.isHuman || (mode === "ai_spectate" && idx === 0)
+                        ? "rgba(245, 196, 81, 0.14)"
+                        : "rgba(15, 23, 42, 0.86)",
+                    border:
+                      p.isHuman || (mode === "ai_spectate" && idx === 0)
+                        ? "1.5px solid #fbbf24"
+                        : "1px solid rgba(148, 163, 184, 0.22)",
+                  }}
+                >
+                  <div
+                    style={{
+                      display: "flex",
+                      justifyContent: "space-between",
+                      alignItems: "center",
+                      flexWrap: "wrap",
+                      gap: 6,
+                    }}
+                  >
+                    <span style={{ fontWeight: 900, fontSize: 13 }}>
+                      #{p.eliminatedRank ?? idx + 1} {p.avatarEmoji} {p.name} (Lv.{p.level}
+                      {p.elo ? ` · ELO ${p.elo}` : ""}
+                      {p.eliminatedStage ? ` · ${p.eliminatedStage}` : ""})
+                    </span>
+                    <span style={{ fontSize: 12, color: "#7dd3fc", fontWeight: 800 }}>
+                      {p.isHuman ? "👑 플레이어 전략 덱" : p.aiCompNameKo}
+                    </span>
+                  </div>
+
+                  <ChampionLoadoutStrip
+                    units={snap.finalBoard}
+                    unequippedItems={snap.unequippedItems}
+                    activeTraits={snap.activeTraits}
+                    augments={snap.augmentsDetail}
+                    showItemNames={true}
+                    size={isMobile ? "sm" : "md"}
+                  />
+                </div>
+              );
+            })}
           </div>
 
           {mode === "ai_spectate" && (

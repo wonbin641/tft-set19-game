@@ -189,6 +189,7 @@ export interface GameStoreState {
   autoNextTimer: number;
   aiLabOpen: boolean;
   mobileModalOpen: boolean;
+  rosterModalOpen: boolean;
   leagueRevision: number;
 
   players: PlayerState[];
@@ -230,6 +231,7 @@ export interface GameStoreState {
   setCameraView: (view: CameraViewMode) => void;
   setAiLabOpen: (open: boolean) => void;
   setMobileModalOpen: (open: boolean) => void;
+  setRosterModalOpen: (open: boolean) => void;
   setAutoNextMatch: (enabled: boolean) => void;
   startNewTournament: (galaxyId?: string) => void;
   startAiSpectateMatch: (galaxyId?: string) => void;
@@ -1133,6 +1135,7 @@ export const useGameStore = create<GameStoreState>((set, get) => {
     autoNextTimer: 3.8,
     aiLabOpen: false,
     mobileModalOpen: false,
+    rosterModalOpen: false,
     leagueRevision: 0,
 
     players: [],
@@ -1191,6 +1194,10 @@ export const useGameStore = create<GameStoreState>((set, get) => {
 
     setMobileModalOpen: (mobileModalOpen) => {
       set({ mobileModalOpen });
+    },
+
+    setRosterModalOpen: (rosterModalOpen) => {
+      set({ rosterModalOpen });
     },
 
     setAutoNextMatch: (autoNextMatch) => {
@@ -2557,7 +2564,7 @@ export const useGameStore = create<GameStoreState>((set, get) => {
           }
         }
 
-        // 탈락자 순위 확정 및 보유 기물 상점 풀 반환
+        // 탈락자 순위 확정, 최종 전장·아이템 스냅샷 보존 및 보유 기물 상점 풀 반환
         const newlyDead = players
           .filter((p) => p.eliminatedRank === null && p.hp <= 0)
           .sort((a, b) => a.hp - b.hp);
@@ -2565,6 +2572,13 @@ export const useGameStore = create<GameStoreState>((set, get) => {
         for (const dead of newlyDead) {
           const aliveCountBefore = players.filter((p) => p.eliminatedRank === null).length;
           dead.eliminatedRank = aliveCountBefore;
+          dead.eliminatedStage = `${s.stage}-${s.round}`;
+          dead.finalUnitsSnapshot = dead.units.map((u) => ({
+            ...u,
+            items: [...u.items],
+            boardPos: u.boardPos ? { ...u.boardPos } : null,
+          }));
+          dead.finalItemBenchSnapshot = [...dead.itemBench];
           for (const u of dead.units) {
             returnUnitCopiesToPool(u, pool);
           }
@@ -2583,10 +2597,18 @@ export const useGameStore = create<GameStoreState>((set, get) => {
           remainingAlive.length <= 1 || (s.mode === "tournament" && isHumanEliminated);
 
         if (isMatchComplete) {
-          // 아직 순위가 정해지지 않은 생존자들을 남은 체력 순으로 1, 2, ... 순위 부여
+          // 아직 순위가 정해지지 않은 생존자들을 남은 체력 순으로 1, 2, ... 순위 부여 및 최종 스냅샷 저장
           const survivorsSorted = [...remainingAlive].sort((a, b) => b.hp - a.hp);
           survivorsSorted.forEach((surv, idx) => {
             surv.eliminatedRank = idx + 1;
+            surv.eliminatedStage =
+              idx === 0 ? `${s.stage}-${s.round} (우승)` : `${s.stage}-${s.round}`;
+            surv.finalUnitsSnapshot = surv.units.map((u) => ({
+              ...u,
+              items: [...u.items],
+              boardPos: u.boardPos ? { ...u.boardPos } : null,
+            }));
+            surv.finalItemBenchSnapshot = [...surv.itemBench];
           });
 
           if (human && human.eliminatedRank === 1) {
@@ -2606,7 +2628,11 @@ export const useGameStore = create<GameStoreState>((set, get) => {
               compSlug: pl.aiCompSlug ?? "human-flex",
               compNameKo: pl.isHuman ? "플레이어 전략 덱" : pl.aiCompNameKo ?? "유연 덱",
               finalLevel: pl.level,
+              finalGold: pl.gold,
+              eliminatedStage: pl.eliminatedStage,
               augments: pl.augments,
+              units: pl.finalUnitsSnapshot ?? pl.units,
+              itemBench: pl.finalItemBenchSnapshot ?? pl.itemBench,
             })),
           });
 

@@ -6,6 +6,7 @@ import { useMobileViewport } from "@/hooks/useMobileViewport";
 import { ArenaCanvas } from "@/components/ArenaCanvas";
 import { SpectatorOverview3x3 } from "@/components/SpectatorOverview3x3";
 import { AILearningModal } from "@/components/AILearningModal";
+import { LiveRosterModal } from "@/components/LiveRosterModal";
 import {
   type BeforeInstallPromptEvent,
   MobileAccessModal,
@@ -58,6 +59,7 @@ export const App: React.FC = () => {
   const setCameraView = useGameStore((s) => s.setCameraView);
   const setAiLabOpen = useGameStore((s) => s.setAiLabOpen);
   const setMobileModalOpen = useGameStore((s) => s.setMobileModalOpen);
+  const setRosterModalOpen = useGameStore((s) => s.setRosterModalOpen);
   const returnToLobby = useGameStore((s) => s.returnToLobby);
   const setCombatSpeed = useGameStore((s) => s.setCombatSpeed);
   const toggleMute = useGameStore((s) => s.toggleMute);
@@ -285,21 +287,32 @@ export const App: React.FC = () => {
           style={isMobile ? { gap: 4, flexWrap: "wrap", justifyContent: "flex-end" } : undefined}
         >
           {isMatchActive && (
-            <button
-              className={`hex-btn ${cameraView === "overview3x3" ? "hex-btn-active" : "hex-btn-cyan"}`}
-              style={isMobile ? { padding: "4px 7px", fontSize: 11 } : undefined}
-              onClick={() =>
-                setCameraView(cameraView === "overview3x3" ? "single" : "overview3x3")
-              }
-            >
-              {cameraView === "overview3x3"
-                ? isMobile
-                  ? "🔍 단일"
-                  : "🔍 단일 전장 (Tab)"
-                : isMobile
-                  ? "⊞ 3×3"
-                  : "⊞ 3×3 오버뷰 (Tab)"}
-            </button>
+            <>
+              <button
+                className={`hex-btn ${cameraView === "overview3x3" ? "hex-btn-active" : "hex-btn-cyan"}`}
+                style={isMobile ? { padding: "4px 7px", fontSize: 11 } : undefined}
+                onClick={() =>
+                  setCameraView(cameraView === "overview3x3" ? "single" : "overview3x3")
+                }
+              >
+                {cameraView === "overview3x3"
+                  ? isMobile
+                    ? "🔍 단일"
+                    : "🔍 단일 전장 (Tab)"
+                  : isMobile
+                    ? "⊞ 3×3"
+                    : "⊞ 3×3 오버뷰 (Tab)"}
+              </button>
+
+              <button
+                className="hex-btn hex-btn-gold"
+                style={isMobile ? { padding: "4px 7px", fontSize: 11 } : undefined}
+                onClick={() => setRosterModalOpen(true)}
+                title="8명 전원의 배치 챔피언·별 등급·장착 아이템 한글명을 한눈에 크게 보기"
+              >
+                {isMobile ? "📋덱·템" : "📋 8인 덱·아이템"}
+              </button>
+            </>
           )}
 
           <div style={{ display: "flex", gap: 2 }}>
@@ -555,6 +568,9 @@ export const App: React.FC = () => {
 
       {/* 8인 AI 자가학습 리그 & 플레이 기록 모달 */}
       <AILearningModal />
+
+      {/* 8인 실시간 배치 기물 & 장착 아이템 상세 현황판 */}
+      <LiveRosterModal />
 
       {/* 휴대폰 실행 · QR 스캔 · 홈 화면 앱(PWA) 설치 모달 */}
       <MobileAccessModal

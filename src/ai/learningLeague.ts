@@ -1,4 +1,4 @@
-import type { OwnedUnit, PlayerState, UnitCost } from "@/game/types";
+import type { OwnedUnit, PlayerState, StarLevel, UnitCost } from "@/game/types";
 import {
   getAllChampions,
   getChampionDef,
@@ -16,9 +16,11 @@ import {
 } from "@/game/items";
 import {
   ALL_GALAXIES,
+  getAugmentDef,
   getGalaxyDef,
   rollAugmentChoices,
 } from "@/game/augmentsAndGalaxies";
+import { evaluateBoardTraits } from "@/game/traits";
 import {
   autoPositionBoardUnits,
   getMetaCompBySlug,
@@ -72,6 +74,37 @@ export interface LearnedAgentProfile {
   augmentQ: Record<string, number>;
 }
 
+export interface RecordedItemInfo {
+  itemId: string;
+  nameKo: string;
+  category: string;
+}
+
+export interface RecordedUnitInfo {
+  unitId: string;
+  nameKo: string;
+  cost: UnitCost;
+  star: StarLevel;
+  traitsKo: string[];
+  boardPos: { row: number; col: number } | null;
+  items: RecordedItemInfo[];
+}
+
+export interface RecordedTraitInfo {
+  traitId: string;
+  nameKo: string;
+  count: number;
+  activeBreakpoint: number;
+  tier: string;
+}
+
+export interface RecordedAugmentInfo {
+  augmentId: string;
+  nameKo: string;
+  tier: string;
+  descKo: string;
+}
+
 export interface MatchStandingRecord {
   agentId: string;
   agentName: string;
@@ -80,9 +113,103 @@ export interface MatchStandingRecord {
   compSlug: string;
   compNameKo: string;
   finalLevel: number;
+  finalGold?: number;
+  eliminatedStage?: string;
   eloBefore: number;
   eloAfter: number;
   eloDelta: number;
+  /** 최종 전장 배치 챔피언 & 각 챔피언이 장착한 아이템 상세 목록 */
+  finalBoard?: RecordedUnitInfo[];
+  /** 최종 대기석 보유 챔피언 목록 */
+  benchUnits?: RecordedUnitInfo[];
+  /** 미장착 보유 아이템 목록 */
+  unequippedItems?: RecordedItemInfo[];
+  /** 활성화된 시너지 상세 목록 */
+  activeTraits?: RecordedTraitInfo[];
+  /** 선택한 마법공학 증강 상세 목록 */
+  augmentsDetail?: RecordedAugmentInfo[];
+}
+
+/** 플레이어 기물·아이템·시너지·증강을 한글명 포함 상세 기록 구조체로 변환 */
+export function buildDetailedStandingSnapshot(
+  units: OwnedUnit[],
+  itemBench: string[],
+  augmentIds: string[],
+): {
+  finalBoard: RecordedUnitInfo[];
+  benchUnits: RecordedUnitInfo[];
+  unequippedItems: RecordedItemInfo[];
+  activeTraits: RecordedTraitInfo[];
+  augmentsDetail: RecordedAugmentInfo[];
+} {
+  const toRecordedItem = (iid: string): RecordedItemInfo => {
+    const def = getItemDef(iid);
+    return {
+      itemId: iid,
+      nameKo: def?.nameKo ?? iid,
+      category: def?.category ?? "item",
+    };
+  };
+
+  const toRecordedUnit = (u: OwnedUnit): RecordedUnitInfo => {
+    const def = getChampionDef(u.defId);
+    return {
+      unitId: u.defId,
+      nameKo: def?.nameKo ?? u.defId,
+      cost: def?.cost ?? 1,
+      star: u.star,
+      traitsKo: def?.traitsKo ? [...def.traitsKo] : [],
+      boardPos: u.boardPos ? { row: u.boardPos.row, col: u.boardPos.col } : null,
+      items: u.items.map(toRecordedItem),
+    };
+  };
+
+  const boardOwned = units.filter((u) => u.boardPos !== null);
+  const benchOwned = units.filter((u) => u.boardPos === null);
+
+  const finalBoard = boardOwned
+    .map(toRecordedUnit)
+    .sort(
+      (a, b) =>
+        b.items.length * 18 +
+        b.star * 15 +
+        b.cost * 4 -
+        (a.items.length * 18 + a.star * 15 + a.cost * 4),
+    );
+
+  const benchUnits = benchOwned
+    .map(toRecordedUnit)
+    .sort((a, b) => b.star * 10 + b.cost - (a.star * 10 + a.cost));
+
+  const unequippedItems = itemBench.map(toRecordedItem);
+
+  const activeTraits: RecordedTraitInfo[] = evaluateBoardTraits(boardOwned)
+    .filter((t) => t.activeBreakpoint > 0)
+    .map((t) => ({
+      traitId: t.id,
+      nameKo: t.nameKo,
+      count: t.count,
+      activeBreakpoint: t.activeBreakpoint,
+      tier: t.tier,
+    }));
+
+  const augmentsDetail: RecordedAugmentInfo[] = augmentIds.map((augId) => {
+    const def = getAugmentDef(augId);
+    return {
+      augmentId: augId,
+      nameKo: def?.nameKo ?? augId,
+      tier: def?.tier ?? "gold",
+      descKo: def?.descKo ?? "",
+    };
+  });
+
+  return {
+    finalBoard,
+    benchUnits,
+    unequippedItems,
+    activeTraits,
+    augmentsDetail,
+  };
 }
 
 export interface MatchHistoryRecord {
@@ -333,7 +460,11 @@ export function recordMatchAndImproveAgents(params: {
     compSlug: string;
     compNameKo: string;
     finalLevel: number;
+    finalGold?: number;
+    eliminatedStage?: string;
     augments: string[];
+    units?: OwnedUnit[];
+    itemBench?: string[];
   }[];
 }): { db: LearningLeagueDatabase; record: MatchHistoryRecord } {
   const db = loadLeagueDb();
@@ -446,6 +577,11 @@ export function recordMatchAndImproveAgents(params: {
     .map((r) => {
       const before = eloBeforeMap.get(r.agentId) ?? 1200;
       const delta = eloDeltaMap.get(r.agentId) ?? 0;
+      const detail = buildDetailedStandingSnapshot(
+        r.units ?? [],
+        r.itemBench ?? [],
+        r.augments,
+      );
       return {
         agentId: r.agentId,
         agentName: r.playerName,
@@ -454,15 +590,30 @@ export function recordMatchAndImproveAgents(params: {
         compSlug: r.compSlug,
         compNameKo: r.compNameKo,
         finalLevel: r.finalLevel,
+        finalGold: r.finalGold ?? 0,
+        eliminatedStage: r.eliminatedStage ?? `${params.totalStages}스테이지`,
         eloBefore: before,
         eloAfter: before + delta,
         eloDelta: delta,
+        finalBoard: detail.finalBoard,
+        benchUnits: detail.benchUnits,
+        unequippedItems: detail.unequippedItems,
+        activeTraits: detail.activeTraits,
+        augmentsDetail: detail.augmentsDetail,
       };
     });
 
   const winner = standings[0];
+  const winnerCarriesSummary = (winner.finalBoard ?? [])
+    .slice(0, 3)
+    .map((u) => {
+      const itText =
+        u.items.length > 0 ? `(${u.items.map((it) => it.nameKo).join("·")})` : "";
+      return `${u.nameKo} ${"★".repeat(u.star)}${itText}`;
+    })
+    .join(", ");
   const galaxy = getGalaxyDef(params.galaxyId);
-  const lessonSummaryKo = `${winner.emoji} ${winner.agentName} 우승 ([${winner.compNameKo}], Lv.${winner.finalLevel}, ELO +${winner.eloDelta}) — 하위 4개 에이전트가 우승 운영 파라미터(이자·템포·비경합 피벗)를 학습해 세대 #${db.generation + 1}로 진화했습니다.`;
+  const lessonSummaryKo = `${winner.emoji} ${winner.agentName} 우승 ([${winner.compNameKo}], Lv.${winner.finalLevel}, ELO +${winner.eloDelta}${winnerCarriesSummary ? ` · 주력: ${winnerCarriesSummary}` : ""}) — 하위 4개 에이전트가 우승 운영 파라미터를 학습해 세대 #${db.generation + 1}로 진화했습니다.`;
 
   const record: MatchHistoryRecord = {
     matchId: `match_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
@@ -728,13 +879,20 @@ export function runFastSelfPlayTraining(matchCount: number): {
           }
         }
 
-        // 탈락 순위 기록
+        // 탈락 순위 및 최종 덱·아이템 스냅샷 기록
         const newlyDead = simPlayers
           .filter((p) => p.eliminatedRank === null && p.hp <= 0)
           .sort((a, b) => a.hp - b.hp);
         for (const dead of newlyDead) {
           const remCount = simPlayers.filter((p) => p.eliminatedRank === null).length;
           dead.eliminatedRank = remCount;
+          dead.eliminatedStage = `${stage}-${round}`;
+          dead.finalUnitsSnapshot = dead.units.map((u) => ({
+            ...u,
+            items: [...u.items],
+            boardPos: u.boardPos ? { ...u.boardPos } : null,
+          }));
+          dead.finalItemBenchSnapshot = [...dead.itemBench];
         }
       }
       if (simPlayers.filter((p) => p.eliminatedRank === null).length <= 1) break;
@@ -746,6 +904,13 @@ export function runFastSelfPlayTraining(matchCount: number): {
       .sort((a, b) => b.hp - a.hp);
     survivors.forEach((p, idx) => {
       p.eliminatedRank = idx + 1;
+      p.eliminatedStage = idx === 0 ? `${maxReachedStage}-6 (우승)` : `${maxReachedStage}-6`;
+      p.finalUnitsSnapshot = p.units.map((u) => ({
+        ...u,
+        items: [...u.items],
+        boardPos: u.boardPos ? { ...u.boardPos } : null,
+      }));
+      p.finalItemBenchSnapshot = [...p.itemBench];
     });
 
     const outcome = recordMatchAndImproveAgents({
@@ -761,7 +926,11 @@ export function runFastSelfPlayTraining(matchCount: number): {
         compSlug: p.aiCompSlug ?? "",
         compNameKo: p.aiCompNameKo ?? "",
         finalLevel: p.level,
+        finalGold: p.gold,
+        eliminatedStage: p.eliminatedStage,
         augments: p.augments,
+        units: p.finalUnitsSnapshot ?? p.units,
+        itemBench: p.finalItemBenchSnapshot ?? p.itemBench,
       })),
     });
     records.push(outcome.record);

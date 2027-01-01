@@ -36,6 +36,7 @@ const COST_COLOR: Record<UnitCost, string> = {
 export const BottomHud: React.FC = () => {
   const { isMobile } = useMobileViewport();
   const [mobileDetailOpen, setMobileDetailOpen] = useState(false);
+  const [spectateRackMode, setSpectateRackMode] = useState<"board" | "bench">("board");
   const mode = useGameStore((s) => s.mode);
   const cameraView = useGameStore((s) => s.cameraView);
   const phase = useGameStore((s) => s.phase);
@@ -68,6 +69,7 @@ export const BottomHud: React.FC = () => {
   const setCameraView = useGameStore((s) => s.setCameraView);
   const setAutoNextMatch = useGameStore((s) => s.setAutoNextMatch);
   const setAiLabOpen = useGameStore((s) => s.setAiLabOpen);
+  const setRosterModalOpen = useGameStore((s) => s.setRosterModalOpen);
 
   const human = useMemo(
     () => players.find((p) => p.id === humanPlayerId) ?? null,
@@ -118,10 +120,16 @@ export const BottomHud: React.FC = () => {
           : null;
       }
     }
+    const viewedUnits =
+      viewedPlayer && viewedPlayer.units.length > 0
+        ? viewedPlayer.units
+        : viewedPlayer?.finalUnitsSnapshot ?? [];
     const poolList =
       mode === "sandbox"
         ? [...sandboxAllyUnits, ...sandboxEnemyUnits]
-        : viewedPlayer?.units ?? human?.units ?? [];
+        : viewedUnits.length > 0
+          ? viewedUnits
+          : human?.units ?? [];
     const ou = poolList.find((u) => u.uid === selectedUnitUid);
     if (!ou) return null;
     const def = getChampionDef(ou.defId);
@@ -287,8 +295,22 @@ export const BottomHud: React.FC = () => {
   if (mode === "ai_spectate" || (viewedPlayer && !viewedPlayer.isHuman)) {
     const sp = viewedPlayer;
     if (!sp) return null;
+    const spUnitsSource = sp.units.length > 0 ? sp.units : sp.finalUnitsSnapshot ?? [];
+    const spItemSource =
+      sp.units.length > 0 || !sp.finalItemBenchSnapshot
+        ? sp.itemBench
+        : sp.finalItemBenchSnapshot;
+    const spBoardUnits = spUnitsSource
+      .filter((u) => u.boardPos !== null)
+      .sort(
+        (a, b) =>
+          b.items.length * 18 +
+          b.star * 15 +
+          (getChampionDef(b.defId)?.cost ?? 1) * 4 -
+          (a.items.length * 18 + a.star * 15 + (getChampionDef(a.defId)?.cost ?? 1) * 4),
+      );
     const spInterest = Math.min(getPlayerMaxInterest(sp), Math.floor(Math.max(0, sp.gold) / 10));
-    const spBoardCount = sp.units.filter((u) => u.boardPos !== null).length;
+    const spBoardCount = spBoardUnits.length;
     const spMaxTeam = getMaxTeamSize(sp);
     const curIdx = players.findIndex((p) => p.id === sp.id);
     const cycleSpectate = (delta: number) => {
@@ -300,7 +322,7 @@ export const BottomHud: React.FC = () => {
     if (isMobile) {
       return (
         <footer className="tft-bottom tft-bottom-mobile">
-          {/* 1열: 8인 AI 원탭 관전 스위처 (같은 AI 재탭 시 3×3 ↔ 단일 확대 전환!) */}
+          {/* 1열: 8인 AI 원탭 관전 스위처 + 8인 전체 덱·아이템 표 버튼 */}
           <div
             style={{
               display: "flex",
@@ -309,6 +331,13 @@ export const BottomHud: React.FC = () => {
               paddingBottom: 2,
             }}
           >
+            <button
+              className="hex-btn hex-btn-cyan"
+              style={{ padding: "4px 8px", fontSize: 10.5, flexShrink: 0 }}
+              onClick={() => setRosterModalOpen(true)}
+            >
+              📋 8인 덱·아이템
+            </button>
             {mode === "tournament" && human && (
               <button
                 className="hex-btn hex-btn-gold"
@@ -346,7 +375,164 @@ export const BottomHud: React.FC = () => {
             })}
           </div>
 
-          {/* 2열: 선택된 AI 실시간 요약 + 최신 전술 로그 + 상세 토글 */}
+          {/* 2열(항상 노출!): 현재 관전 중인 전략가의 전장 배치 챔피언 + 한글 이름 + 장착 아이템 아이콘 카드 */}
+          <div
+            style={{
+              display: "flex",
+              gap: 5,
+              overflowX: "auto",
+              padding: "3px 4px",
+              borderRadius: 7,
+              background: "rgba(8, 13, 25, 0.94)",
+              border: "1px solid rgba(245, 196, 81, 0.3)",
+            }}
+          >
+            {spBoardUnits.length === 0 ? (
+              <span style={{ fontSize: 11, color: "#64748b", padding: "4px 6px" }}>
+                배치된 챔피언 없음
+              </span>
+            ) : (
+              spBoardUnits.map((u) => {
+                const def = getChampionDef(u.defId);
+                if (!def) return null;
+                const isSelected = selectedUnitUid === u.uid;
+                const borderCol = COST_COLOR[def.cost];
+                return (
+                  <div
+                    key={u.uid}
+                    onClick={() => selectUnit(isSelected ? null : u.uid)}
+                    style={{
+                      display: "flex",
+                      alignItems: "center",
+                      gap: 5,
+                      padding: "3px 6px",
+                      borderRadius: 7,
+                      background: isSelected
+                        ? "rgba(14, 116, 144, 0.42)"
+                        : "rgba(15, 23, 42, 0.95)",
+                      border: isSelected
+                        ? "1.5px solid #38bdf8"
+                        : `1px solid ${u.items.length > 0 ? borderCol : "rgba(148,163,184,0.28)"}`,
+                      flexShrink: 0,
+                    }}
+                  >
+                    <div style={{ position: "relative", width: 34, height: 34 }}>
+                      <img
+                        src={getUnitImageUrl(def.id)}
+                        alt={def.nameKo}
+                        style={{
+                          width: 34,
+                          height: 34,
+                          borderRadius: 6,
+                          objectFit: "cover",
+                          border: `2px solid ${borderCol}`,
+                        }}
+                      />
+                      <span
+                        style={{
+                          position: "absolute",
+                          left: 2,
+                          top: -2,
+                          fontSize: 8.5,
+                          fontWeight: 900,
+                          color: u.star === 3 ? "#fde047" : "#f8fafc",
+                          textShadow: "0 1px 2px #000",
+                        }}
+                      >
+                        {"★".repeat(u.star)}
+                      </span>
+                    </div>
+
+                    <div style={{ display: "flex", flexDirection: "column", gap: 2 }}>
+                      <span style={{ fontSize: 11, fontWeight: 900, color: "#f8fafc" }}>
+                        {def.nameKo}
+                      </span>
+                      {u.items.length > 0 ? (
+                        <div style={{ display: "flex", gap: 2 }}>
+                          {u.items.map((iid, iIdx) => (
+                            <img
+                              key={`${iid}_${iIdx}`}
+                              src={getItemImageUrl(iid)}
+                              alt={getItemDef(iid)?.nameKo ?? ""}
+                              style={{
+                                width: 16,
+                                height: 16,
+                                borderRadius: 3,
+                                background: "#090d16",
+                                border: `1px solid ${getItemDef(iid)?.color ?? "#fde047"}`,
+                              }}
+                            />
+                          ))}
+                        </div>
+                      ) : (
+                        <span style={{ fontSize: 9, color: "#64748b" }}>노템</span>
+                      )}
+                    </div>
+                  </div>
+                );
+              })
+            )}
+          </div>
+
+          {/* 챔피언 탭 시 장착 아이템 한글 이름 & 상세 스탯 배너 즉시 표시! */}
+          {inspectedUnit && (
+            <div
+              style={{
+                padding: "6px 8px",
+                borderRadius: 7,
+                background: "rgba(9, 15, 29, 0.97)",
+                border: `1.5px solid ${COST_COLOR[inspectedUnit.def.cost]}`,
+                fontSize: 11,
+                display: "flex",
+                flexDirection: "column",
+                gap: 4,
+              }}
+            >
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                <strong style={{ color: "#fde047" }}>
+                  {inspectedUnit.def.nameKo} {"★".repeat(inspectedUnit.star)} ({inspectedUnit.def.traitsKo.join("·")})
+                </strong>
+                <span style={{ color: "#cbd5e1", fontSize: 10 }}>
+                  HP {inspectedUnit.hp} · AD {inspectedUnit.ad} · 치명 {inspectedUnit.critChance}%/{inspectedUnit.critDamage}%
+                </span>
+              </div>
+              {inspectedUnit.items.length > 0 ? (
+                <div style={{ display: "flex", flexWrap: "wrap", gap: 4 }}>
+                  {inspectedUnit.items.map((iid, i) => {
+                    const iDef = getItemDef(iid);
+                    return (
+                      <span
+                        key={i}
+                        style={{
+                          display: "inline-flex",
+                          alignItems: "center",
+                          gap: 4,
+                          padding: "2px 6px",
+                          borderRadius: 5,
+                          background: "rgba(19, 29, 52, 0.95)",
+                          border: `1px solid ${iDef?.color ?? "#fde047"}`,
+                          color: "#fde68a",
+                          fontWeight: 800,
+                          fontSize: 10.5,
+                        }}
+                      >
+                        <img
+                          src={getItemImageUrl(iid)}
+                          alt=""
+                          style={{ width: 16, height: 16, borderRadius: 3 }}
+                        />
+                        {iDef?.nameKo ?? iid}
+                      </span>
+                    );
+                  })}
+                </div>
+              ) : (
+                <div style={{ fontSize: 10, color: "#64748b" }}>장착된 아이템 없음</div>
+              )}
+            </div>
+          )}
+
+          {/* 3열: 선택된 AI 실시간 요약 + 최신 전술 로그 + 대기석 토글 */}
           <div
             style={{
               display: "flex",
@@ -362,7 +548,7 @@ export const BottomHud: React.FC = () => {
             <div style={{ minWidth: 0, flex: 1 }}>
               <div
                 style={{
-                  fontSize: 11.5,
+                  fontSize: 11,
                   fontWeight: 900,
                   color: "#fde68a",
                   whiteSpace: "nowrap",
@@ -370,21 +556,15 @@ export const BottomHud: React.FC = () => {
                   textOverflow: "ellipsis",
                 }}
               >
-                {sp.avatarEmoji} {sp.name}{" "}
-                <span style={{ color: "#c084fc", fontSize: 10.5 }}>
-                  {sp.elo ? `ELO ${sp.elo}` : ""}
-                </span>{" "}
-                · <span style={{ color: "#7dd3fc" }}>{sp.aiCompNameKo ?? "유연 운영"}</span> · Lv.
-                {sp.level} · {sp.gold}G(+{spInterest})
+                {sp.avatarEmoji} {sp.name} · <span style={{ color: "#7dd3fc" }}>{sp.aiCompNameKo ?? "유연 운영"}</span> · Lv.{sp.level} · {sp.gold}G(+{spInterest})
               </div>
               <div
                 style={{
-                  fontSize: 10.5,
+                  fontSize: 10,
                   color: "#cbd5e1",
                   whiteSpace: "nowrap",
                   overflow: "hidden",
                   textOverflow: "ellipsis",
-                  marginTop: 1,
                 }}
               >
                 📜 {sp.decisionLog?.[0] ?? "실시간 AI 전술 판단 대기 중..."}
@@ -403,7 +583,7 @@ export const BottomHud: React.FC = () => {
               )}
               <button
                 className={`hex-btn ${mobileDetailOpen ? "hex-btn-cyan" : ""}`}
-                style={{ padding: "4px 8px", fontSize: 10.5 }}
+                style={{ padding: "4px 8px", fontSize: 10 }}
                 onClick={() => setMobileDetailOpen((v) => !v)}
               >
                 {mobileDetailOpen ? "▼ 닫기" : "▲ 대기석·로그"}
@@ -411,7 +591,7 @@ export const BottomHud: React.FC = () => {
             </div>
           </div>
 
-          {/* 3열(펼침 시): 대기석 9칸 + 아이템 + 전술 로그 상세 */}
+          {/* 4열(펼침 시): 대기석 기물 + 미장착 아이템 + 전술 로그 상세 */}
           {mobileDetailOpen && (
             <div
               style={{
@@ -424,9 +604,36 @@ export const BottomHud: React.FC = () => {
                 border: "1px solid rgba(192, 132, 252, 0.35)",
               }}
             >
+              {spItemSource.length > 0 && (
+                <div style={{ display: "flex", flexWrap: "wrap", gap: 4 }}>
+                  {spItemSource.map((iid, idx) => {
+                    const iDef = getItemDef(iid);
+                    return (
+                      <span
+                        key={`${iid}_${idx}`}
+                        style={{
+                          display: "inline-flex",
+                          alignItems: "center",
+                          gap: 3,
+                          padding: "1px 5px",
+                          borderRadius: 4,
+                          background: "rgba(19, 29, 52, 0.9)",
+                          border: "1px solid rgba(148,163,184,0.3)",
+                          fontSize: 10,
+                          color: "#e2e8f0",
+                        }}
+                      >
+                        <img src={getItemImageUrl(iid)} alt="" style={{ width: 14, height: 14 }} />
+                        {iDef?.nameKo ?? iid}
+                      </span>
+                    );
+                  })}
+                </div>
+              )}
+
               <div style={{ display: "flex", gap: 4, overflowX: "auto" }}>
                 {Array.from({ length: BENCH_SLOTS }).map((_, slotIdx) => {
-                  const unit = sp.units.find((u) => u.benchSlot === slotIdx);
+                  const unit = spUnitsSource.find((u) => u.benchSlot === slotIdx);
                   const def = unit ? getChampionDef(unit.defId) : undefined;
                   return (
                     <div
@@ -472,14 +679,6 @@ export const BottomHud: React.FC = () => {
                 })}
               </div>
 
-              {inspectedUnit && (
-                <div style={{ fontSize: 10.5, color: "#fde68a", fontWeight: 700 }}>
-                  선택 기물: {inspectedUnit.def.nameKo} {"★".repeat(inspectedUnit.star)} — HP{" "}
-                  {inspectedUnit.hp} · AD {inspectedUnit.ad} · 치명 {inspectedUnit.critChance}%/
-                  {inspectedUnit.critDamage}%
-                </div>
-              )}
-
               <div style={{ maxHeight: 72, overflowY: "auto", fontSize: 10.5, color: "#cbd5e1" }}>
                 {(sp.decisionLog ?? []).slice(0, 5).map((line, i) => (
                   <div key={i}>• {line}</div>
@@ -493,130 +692,218 @@ export const BottomHud: React.FC = () => {
 
     return (
       <footer className="tft-bottom">
-        {/* 상단 스트립: 관전 대상 아이템랙 | 관전 대상 9칸 대기석 | 8인 자유 관전 스위처 */}
-        <div className="bench-strip">
-          <div className="item-rack">
-            {sp.itemBench.length === 0 ? (
-              <span style={{ fontSize: 11, color: "#64748b", paddingLeft: 8 }}>
-                관전 대상 미장착 아이템 없음
-              </span>
-            ) : (
-              sp.itemBench.map((itemId, idx) => {
-                const def = getItemDef(itemId);
-                if (!def) return null;
-                return (
-                  <div
-                    key={`${itemId}_${idx}`}
-                    className="item-slot"
-                    style={{ borderColor: def.color, cursor: "default" }}
-                    title={`${def.nameKo}\n${def.descKo}`}
-                  >
-                    <img
-                      src={getItemImageUrl(def.id)}
-                      alt={def.nameKo}
-                      style={{ width: 26, height: 26, borderRadius: 4, objectFit: "cover" }}
-                    />
-                    <span
+        {/* 상단 스트립: [전장 배치 기물 & 장착 아이템 상세 카드] <-> [대기석 9칸 & 미장착 아이템] 전환 + 8인 스위처 */}
+        <div
+          className="bench-strip"
+          style={{ gridTemplateColumns: "1fr 315px" }}
+        >
+          <div
+            style={{
+              display: "flex",
+              alignItems: "center",
+              gap: 6,
+              overflowX: "auto",
+              height: 62,
+              padding: "3px 6px",
+              borderRadius: 7,
+              background: "rgba(6, 10, 20, 0.85)",
+              border: "1px solid rgba(245, 196, 81, 0.32)",
+            }}
+          >
+            <div style={{ display: "flex", flexDirection: "column", gap: 3, flexShrink: 0 }}>
+              <button
+                className={`hex-btn ${spectateRackMode === "board" ? "hex-btn-active" : ""}`}
+                style={{ padding: "2px 7px", fontSize: 10 }}
+                onClick={() => setSpectateRackMode("board")}
+              >
+                ⚔ 배치기물·템 ({spBoardUnits.length})
+              </button>
+              <button
+                className={`hex-btn ${spectateRackMode === "bench" ? "hex-btn-active" : ""}`}
+                style={{ padding: "2px 7px", fontSize: 10 }}
+                onClick={() => setSpectateRackMode("bench")}
+              >
+                🪑 대기석·보유템
+              </button>
+            </div>
+
+            {spectateRackMode === "board" ? (
+              spBoardUnits.length === 0 ? (
+                <span style={{ fontSize: 11.5, color: "#64748b", paddingLeft: 8 }}>
+                  현재 전장에 배치된 챔피언이 없습니다.
+                </span>
+              ) : (
+                spBoardUnits.map((u) => {
+                  const def = getChampionDef(u.defId);
+                  if (!def) return null;
+                  const isSelected = selectedUnitUid === u.uid;
+                  const borderCol = COST_COLOR[def.cost];
+                  return (
+                    <div
+                      key={u.uid}
+                      onClick={() => selectUnit(isSelected ? null : u.uid)}
+                      title={`${def.nameKo} ${"★".repeat(u.star)}\n장착 아이템: ${
+                        u.items.length > 0
+                          ? u.items.map((iid) => getItemDef(iid)?.nameKo ?? iid).join(", ")
+                          : "없음"
+                      }`}
                       style={{
-                        color: "#f8fafc",
-                        fontSize: 9.5,
-                        whiteSpace: "nowrap",
-                        overflow: "hidden",
-                        textOverflow: "ellipsis",
-                        maxWidth: "100%",
+                        display: "flex",
+                        alignItems: "center",
+                        gap: 6,
+                        padding: "4px 7px",
+                        borderRadius: 7,
+                        background: isSelected
+                          ? "rgba(14, 116, 144, 0.42)"
+                          : "rgba(15, 23, 42, 0.94)",
+                        border: isSelected
+                          ? "1.5px solid #38bdf8"
+                          : `1.5px solid ${u.items.length > 0 ? borderCol : "rgba(148,163,184,0.26)"}`,
+                        cursor: "pointer",
+                        flexShrink: 0,
                       }}
                     >
-                      {def.shortTag}
-                    </span>
-                  </div>
-                );
-              })
+                      <div style={{ position: "relative", width: 40, height: 40 }}>
+                        <img
+                          src={getUnitImageUrl(def.id)}
+                          alt={def.nameKo}
+                          style={{
+                            width: 40,
+                            height: 40,
+                            borderRadius: 7,
+                            objectFit: "cover",
+                            border: `2px solid ${borderCol}`,
+                          }}
+                        />
+                        <span
+                          style={{
+                            position: "absolute",
+                            left: 2,
+                            top: -2,
+                            fontSize: 9.5,
+                            fontWeight: 900,
+                            color: u.star === 3 ? "#fde047" : "#f8fafc",
+                            textShadow: "0 1px 3px #000",
+                          }}
+                        >
+                          {"★".repeat(u.star)}
+                        </span>
+                      </div>
+
+                      <div style={{ display: "flex", flexDirection: "column", gap: 2 }}>
+                        <span style={{ fontSize: 11.5, fontWeight: 900, color: "#f8fafc" }}>
+                          {def.nameKo}
+                        </span>
+                        {u.items.length > 0 ? (
+                          <div style={{ display: "flex", alignItems: "center", gap: 3 }}>
+                            {u.items.map((iid, iIdx) => {
+                              const iDef = getItemDef(iid);
+                              return (
+                                <span
+                                  key={`${iid}_${iIdx}`}
+                                  style={{
+                                    display: "inline-flex",
+                                    alignItems: "center",
+                                    gap: 2,
+                                    padding: "1px 4px",
+                                    borderRadius: 4,
+                                    background: "#090d16",
+                                    border: `1px solid ${iDef?.color ?? "#fde047"}`,
+                                    fontSize: 9.5,
+                                    fontWeight: 700,
+                                    color: "#fde68a",
+                                  }}
+                                >
+                                  <img
+                                    src={getItemImageUrl(iid)}
+                                    alt={iDef?.nameKo ?? ""}
+                                    style={{ width: 15, height: 15, borderRadius: 3 }}
+                                  />
+                                  {iDef?.nameKo ?? iid}
+                                </span>
+                              );
+                            })}
+                          </div>
+                        ) : (
+                          <span style={{ fontSize: 9.5, color: "#64748b" }}>장착 아이템 없음</span>
+                        )}
+                      </div>
+                    </div>
+                  );
+                })
+              )
+            ) : (
+              <>
+                {spItemSource.map((itemId, idx) => {
+                  const def = getItemDef(itemId);
+                  if (!def) return null;
+                  return (
+                    <div
+                      key={`${itemId}_${idx}`}
+                      style={{
+                        display: "inline-flex",
+                        alignItems: "center",
+                        gap: 4,
+                        padding: "4px 7px",
+                        borderRadius: 6,
+                        background: "#131d33",
+                        border: `1.5px solid ${def.color}`,
+                        flexShrink: 0,
+                      }}
+                      title={def.descKo}
+                    >
+                      <img
+                        src={getItemImageUrl(def.id)}
+                        alt={def.nameKo}
+                        style={{ width: 22, height: 22, borderRadius: 4 }}
+                      />
+                      <span style={{ fontSize: 10.5, fontWeight: 800, color: "#fde68a" }}>
+                        {def.nameKo}
+                      </span>
+                    </div>
+                  );
+                })}
+                {spUnitsSource
+                  .filter((u) => u.benchSlot !== null)
+                  .map((unit) => {
+                    const def = getChampionDef(unit.defId);
+                    if (!def) return null;
+                    return (
+                      <div
+                        key={unit.uid}
+                        onClick={() => selectUnit(unit.uid)}
+                        style={{
+                          display: "inline-flex",
+                          alignItems: "center",
+                          gap: 5,
+                          padding: "3px 7px",
+                          borderRadius: 6,
+                          background: "rgba(15, 23, 42, 0.9)",
+                          border: `1.5px solid ${COST_COLOR[def.cost]}`,
+                          cursor: "pointer",
+                          flexShrink: 0,
+                        }}
+                      >
+                        <img
+                          src={getUnitImageUrl(def.id)}
+                          alt={def.nameKo}
+                          style={{ width: 28, height: 28, borderRadius: 5 }}
+                        />
+                        <span style={{ fontSize: 10.5, fontWeight: 800, color: "#f8fafc" }}>
+                          {def.nameKo} {"★".repeat(unit.star)}
+                        </span>
+                      </div>
+                    );
+                  })}
+              </>
             )}
           </div>
 
-          <div className="unit-bench">
-            {Array.from({ length: BENCH_SLOTS }).map((_, slotIdx) => {
-              const unit = sp.units.find((u) => u.benchSlot === slotIdx);
-              const def = unit ? getChampionDef(unit.defId) : undefined;
-              const isSelected = Boolean(unit && selectedUnitUid === unit.uid);
-              return (
-                <div
-                  key={slotIdx}
-                  onClick={() => selectUnit(unit ? (isSelected ? null : unit.uid) : null)}
-                  className={`bench-cell ${unit ? "bench-cell-filled" : ""} ${
-                    isSelected ? "bench-cell-selected" : ""
-                  }`}
-                  style={{
-                    borderColor: def ? COST_COLOR[def.cost] : undefined,
-                    overflow: "hidden",
-                    padding: 0,
-                  }}
-                >
-                  {unit && def ? (
-                    <>
-                      <img
-                        src={getUnitImageUrl(def.id)}
-                        alt={def.nameKo}
-                        style={{
-                          position: "absolute",
-                          inset: 0,
-                          width: "100%",
-                          height: "100%",
-                          objectFit: "cover",
-                          opacity: 0.8,
-                        }}
-                      />
-                      <div
-                        style={{
-                          position: "relative",
-                          zIndex: 2,
-                          width: "100%",
-                          height: "100%",
-                          display: "flex",
-                          flexDirection: "column",
-                          justifyContent: "space-between",
-                          padding: "2px 3px",
-                          background:
-                            "linear-gradient(180deg, rgba(6,10,20,0.45) 0%, transparent 45%, rgba(6,10,20,0.92) 100%)",
-                        }}
-                      >
-                        <span
-                          style={{
-                            fontSize: 9.5,
-                            fontWeight: 900,
-                            color: unit.star === 3 ? "#fde047" : "#e2e8f0",
-                          }}
-                        >
-                          {"★".repeat(unit.star)}
-                        </span>
-                        <span
-                          style={{
-                            fontSize: 10.5,
-                            fontWeight: 800,
-                            color: "#fff",
-                            textAlign: "center",
-                            whiteSpace: "nowrap",
-                            overflow: "hidden",
-                            textOverflow: "ellipsis",
-                          }}
-                        >
-                          {def.nameKo}
-                        </span>
-                      </div>
-                    </>
-                  ) : (
-                    <span style={{ fontSize: 10, color: "#334155" }}>{slotIdx + 1}</span>
-                  )}
-                </div>
-              );
-            })}
-          </div>
-
-          {/* 우측 8인 자유 관전 순환 컨트롤 */}
+          {/* 우측 8인 자유 관전 순환 컨트롤 + 전체 덱·아이템 표 */}
           <div
             style={{
-              height: 60,
-              padding: "6px 9px",
+              height: 62,
+              padding: "5px 9px",
               borderRadius: 7,
               background: "rgba(11, 17, 30, 0.92)",
               border: "1px solid rgba(56, 189, 248, 0.4)",
@@ -625,14 +912,18 @@ export const BottomHud: React.FC = () => {
               justifyContent: "space-between",
             }}
           >
-            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-              <span style={{ fontSize: 11, fontWeight: 900, color: "#7dd3fc" }}>
-                🔭 8인 자유 관전 (단축키 1~8)
-              </span>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 4 }}>
+              <button
+                className="hex-btn hex-btn-gold"
+                style={{ padding: "2px 7px", fontSize: 10.5 }}
+                onClick={() => setRosterModalOpen(true)}
+              >
+                📋 8인 전체 덱·아이템 크게 보기
+              </button>
               {mode === "tournament" && human && (
                 <button
-                  className="hex-btn hex-btn-gold"
-                  style={{ padding: "1px 7px", fontSize: 10 }}
+                  className="hex-btn hex-btn-cyan"
+                  style={{ padding: "2px 7px", fontSize: 10 }}
                   onClick={() => scoutPlayer(human.id)}
                 >
                   ↩ 내 보드
@@ -829,20 +1120,51 @@ export const BottomHud: React.FC = () => {
                     border: `2px solid ${COST_COLOR[inspectedUnit.def.cost]}`,
                   }}
                 />
-                <div style={{ flex: 1, minWidth: 0, display: "flex", flexDirection: "column", gap: 3 }}>
+                <div style={{ flex: 1, minWidth: 0, display: "flex", flexDirection: "column", gap: 2.5 }}>
                   <div style={{ fontWeight: 900, fontSize: 12, color: "#fde68a" }}>
                     {inspectedUnit.def.nameKo} {"★".repeat(inspectedUnit.star)}
                   </div>
                   <div style={{ fontSize: 9.8, color: "#cbd5e1" }}>
                     HP {inspectedUnit.hp} · AD {inspectedUnit.ad} · AP {inspectedUnit.ap} · 공속{" "}
-                    {inspectedUnit.as}
-                  </div>
-                  <div style={{ fontSize: 9.8, color: "#94a3b8" }}>
-                    방/마 {inspectedUnit.armor}/{inspectedUnit.mr} · 치명{" "}
+                    {inspectedUnit.as} · 치명{" "}
                     <strong style={{ color: "#fde047" }}>
                       {inspectedUnit.critChance}%/{inspectedUnit.critDamage}%
                     </strong>
                   </div>
+                  {inspectedUnit.items.length > 0 ? (
+                    <div style={{ display: "flex", flexWrap: "wrap", gap: 3 }}>
+                      {inspectedUnit.items.map((iid, i) => {
+                        const iDef = getItemDef(iid);
+                        return (
+                          <span
+                            key={i}
+                            title={iDef?.descKo}
+                            style={{
+                              display: "inline-flex",
+                              alignItems: "center",
+                              gap: 3,
+                              padding: "1px 5px",
+                              borderRadius: 4,
+                              background: "#090d16",
+                              border: `1px solid ${iDef?.color ?? "#fde047"}`,
+                              fontSize: 9.5,
+                              fontWeight: 800,
+                              color: "#fde68a",
+                            }}
+                          >
+                            <img
+                              src={getItemImageUrl(iid)}
+                              alt=""
+                              style={{ width: 14, height: 14, borderRadius: 2 }}
+                            />
+                            {iDef?.nameKo ?? iid}
+                          </span>
+                        );
+                      })}
+                    </div>
+                  ) : (
+                    <div style={{ fontSize: 9.5, color: "#64748b" }}>장착 아이템 없음</div>
+                  )}
                 </div>
               </>
             ) : (

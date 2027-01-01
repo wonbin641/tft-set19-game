@@ -82,32 +82,31 @@ function drawTopDownHex(
   ctx.closePath();
 }
 
-/** 높은 조감도(High Bird's-Eye Overview) 투영 함수 */
+/** 높은 조감도(High Bird's-Eye Overview) 투영 함수 — 전장 점유율 극대화 */
 function projectHighOverview(
   lx: number,
   ly: number,
   width: number,
   height: number,
 ): { sx: number; sy: number; hexR: number } {
-  const padX = width * 0.07;
-  const padY = height * 0.085;
+  const padX = width * 0.032;
+  const padY = height * 0.048;
   const availW = Math.max(40, width - padX * 2);
   const availH = Math.max(40, height - padY * 2);
 
-  // 높은 상공에서 내려다보는 깔끔한 조감도 비율 (원근 왜곡 최소화)
-  const stepX = availW / 7.1;
-  const stepY = availH / 6.7;
+  const stepX = availW / 7.02;
+  const stepY = availH / 6.35;
   const step = Math.min(stepX, stepY * 1.06);
 
   const gridW = MAX_LOGICAL_X * step;
-  const gridH = MAX_LOGICAL_Y * step * 0.92;
+  const gridH = MAX_LOGICAL_Y * step * 0.91;
   const originX = (width - gridW) * 0.5;
-  const originY = (height - gridH) * 0.5 + 2;
+  const originY = (height - gridH) * 0.5 + 1;
 
   return {
     sx: originX + lx * step,
-    sy: originY + ly * step * 0.92,
-    hexR: step * 0.49,
+    sy: originY + ly * step * 0.91,
+    hexR: step * 0.5,
   };
 }
 
@@ -256,7 +255,7 @@ const MiniArenaCell: React.FC<MiniArenaCellProps> = ({
       if (!def) return;
       const pt = projectHighOverview(params.lx, params.ly, width, height);
       const r =
-        pt.hexR * (params.star === 3 ? 0.82 : params.star === 2 ? 0.74 : 0.67);
+        pt.hexR * (params.star === 3 ? 0.95 : params.star === 2 ? 0.87 : 0.8);
 
       // 스킬 시전 파동
       if ((params.castAnim ?? 0) > 0.05 || params.star === 3) {
@@ -264,7 +263,7 @@ const MiniArenaCell: React.FC<MiniArenaCellProps> = ({
         ctx.arc(pt.sx, pt.sy, r + 3, 0, Math.PI * 2);
         ctx.strokeStyle =
           (params.castAnim ?? 0) > 0.05 ? def.skill.color : "rgba(250, 204, 21, 0.85)";
-        ctx.lineWidth = 1.6;
+        ctx.lineWidth = 1.8;
         ctx.stroke();
       }
 
@@ -275,7 +274,7 @@ const MiniArenaCell: React.FC<MiniArenaCellProps> = ({
       ctx.arc(pt.sx, pt.sy, r, 0, Math.PI * 2);
       ctx.clip();
       if (img) {
-        ctx.drawImage(img, pt.sx - r * 1.05, pt.sy - r * 1.05, r * 2.1, r * 2.1);
+        ctx.drawImage(img, pt.sx - r * 1.06, pt.sy - r * 1.06, r * 2.12, r * 2.12);
       } else {
         ctx.fillStyle = def.accentColor;
         ctx.fillRect(pt.sx - r, pt.sy - r, r * 2, r * 2);
@@ -286,46 +285,75 @@ const MiniArenaCell: React.FC<MiniArenaCellProps> = ({
       ctx.beginPath();
       ctx.arc(pt.sx, pt.sy, r, 0, Math.PI * 2);
       ctx.strokeStyle = COST_COLOR[def.cost] ?? "#94a3b8";
-      ctx.lineWidth = params.star >= 2 ? 2 : 1.4;
+      ctx.lineWidth = params.star >= 2 ? 2.2 : 1.6;
       ctx.stroke();
 
       ctx.beginPath();
-      ctx.arc(pt.sx, pt.sy, r + 1.4, 0.15 * Math.PI, 0.85 * Math.PI);
+      ctx.arc(pt.sx, pt.sy, r + 1.5, 0.15 * Math.PI, 0.85 * Math.PI);
       ctx.strokeStyle = params.team === "ally" ? "#4ade80" : "#fb7185";
-      ctx.lineWidth = 1.8;
+      ctx.lineWidth = 1.9;
       ctx.stroke();
 
       // 상단 미니 체력·마나바 + 성급
-      const bw = Math.max(14, r * 2.05);
+      const bw = Math.max(16, r * 2.15);
       const bx = pt.sx - bw * 0.5;
       const by = pt.sy - r - 5.5;
-      ctx.fillStyle = "rgba(5, 8, 16, 0.9)";
-      ctx.fillRect(bx - 0.5, by - 0.5, bw + 1, 4.8);
+      ctx.fillStyle = "rgba(5, 8, 16, 0.92)";
+      ctx.fillRect(bx - 0.5, by - 0.5, bw + 1, 5.2);
       ctx.fillStyle = params.team === "ally" ? "#22c55e" : "#ef4444";
-      ctx.fillRect(bx, by, Math.max(0, Math.min(1, params.hpRatio)) * bw, 2.6);
+      ctx.fillRect(bx, by, Math.max(0, Math.min(1, params.hpRatio)) * bw, 2.8);
       if (params.maxMana > 0) {
         ctx.fillStyle = "#38bdf8";
-        ctx.fillRect(bx, by + 2.8, Math.max(0, Math.min(1, params.manaRatio)) * bw, 1.5);
+        ctx.fillRect(bx, by + 3.0, Math.max(0, Math.min(1, params.manaRatio)) * bw, 1.6);
       }
 
-      if (params.star >= 2) {
-        ctx.font = `900 ${Math.max(7, Math.round(r * 0.62))}px sans-serif`;
+      if (params.star >= 1) {
+        ctx.font = `900 ${Math.max(7.5, Math.round(r * 0.58))}px sans-serif`;
         ctx.textAlign = "center";
-        ctx.fillStyle = params.star === 3 ? "#fde047" : "#e2e8f0";
+        ctx.strokeStyle = "rgba(0,0,0,0.9)";
+        ctx.lineWidth = 2;
+        ctx.strokeText("★".repeat(params.star), pt.sx, by - 1.5);
+        ctx.fillStyle =
+          params.star === 3 ? "#fde047" : params.star === 2 ? "#e2e8f0" : "#f59e0b";
         ctx.fillText("★".repeat(params.star), pt.sx, by - 1.5);
       }
 
-      // 장착 아이템 미니 도트
+      // 실제 장착 아이템 아이콘 이미지 렌더링 (색상 점 대신 선명한 실제 아이템 아이콘!)
       if (params.items.length > 0) {
-        const dot = Math.max(3.2, r * 0.36);
-        let ix = pt.sx - ((params.items.length * (dot + 1) - 1) * 0.5);
-        const iy = pt.sy + r - dot * 0.45;
+        const iconSz = Math.max(8.5, r * 0.68);
+        const gap = 1.2;
+        const totalW = params.items.length * iconSz + (params.items.length - 1) * gap;
+        let ix = pt.sx - totalW * 0.5;
+        const iy = pt.sy + r - iconSz * 0.42;
         for (const iid of params.items) {
-          const iColor = getItemDef(iid)?.color ?? "#fde047";
-          ctx.fillStyle = iColor;
-          ctx.fillRect(ix, iy, dot, dot);
-          ix += dot + 1;
+          const iDef = getItemDef(iid);
+          const itemImg = getCachedCanvasImage(getItemImageUrl(iid));
+          ctx.fillStyle = "#060912";
+          ctx.fillRect(ix - 0.8, iy - 0.8, iconSz + 1.6, iconSz + 1.6);
+          if (itemImg) {
+            ctx.drawImage(itemImg, ix, iy, iconSz, iconSz);
+          } else {
+            ctx.fillStyle = iDef?.color ?? "#fde047";
+            ctx.fillRect(ix, iy, iconSz, iconSz);
+          }
+          ctx.strokeStyle = iDef?.color ?? "#fde68a";
+          ctx.lineWidth = 1;
+          ctx.strokeRect(ix, iy, iconSz, iconSz);
+          ix += iconSz + gap;
         }
+      }
+
+      // 충분한 타일 크기이거나 줌인 시 챔피언 한글 이름 배지 표시
+      if (r >= 9.5) {
+        const nameY =
+          params.items.length > 0 ? pt.sy + r + Math.max(8.5, r * 0.68) * 0.68 + 6 : pt.sy + r + 8.5;
+        ctx.font = `800 ${Math.max(7.5, Math.round(r * 0.54))}px Pretendard, sans-serif`;
+        ctx.textAlign = "center";
+        ctx.strokeStyle = "rgba(3, 6, 14, 0.95)";
+        ctx.lineWidth = 2.4;
+        ctx.strokeText(def.nameKo, pt.sx, nameY);
+        ctx.fillStyle = "#f8fafc";
+        ctx.fillText(def.nameKo, pt.sx, nameY);
       }
     };
 
@@ -648,91 +676,130 @@ const MiniArenaCell: React.FC<MiniArenaCellProps> = ({
         />
       </div>
 
-      {/* 하단 미니 아이템랙 & 9칸 대기석 스트립 (모바일 초소형 셀에서는 캔버스 가시성 극대화) */}
-      {!compactMobile && (
-        <div
-          style={{
-            height: 24,
-            minHeight: 24,
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "space-between",
-            padding: "2px 6px",
-            background: "rgba(6, 10, 19, 0.95)",
-            borderTop: "1px solid rgba(148, 163, 184, 0.16)",
-            gap: 6,
-          }}
-        >
-          <div style={{ display: "flex", alignItems: "center", gap: 2, overflow: "hidden" }}>
-            {player.itemBench.slice(0, 5).map((iid, idx) => (
-              <img
-                key={`${iid}_${idx}`}
-                src={getItemImageUrl(iid)}
-                alt=""
-                title={getItemDef(iid)?.nameKo}
+      {/* 하단 실시간 전장 배치 챔피언 & 장착 아이템 로스터 바 (모바일·데스크톱 공통 고시인성!) */}
+      <div
+        style={{
+          minHeight: compactMobile ? 26 : 38,
+          display: "flex",
+          alignItems: "center",
+          gap: compactMobile ? 3 : 4,
+          padding: compactMobile ? "2px 4px" : "3px 6px",
+          background: "rgba(6, 10, 19, 0.96)",
+          borderTop: "1px solid rgba(148, 163, 184, 0.2)",
+          overflowX: "auto",
+        }}
+      >
+        {(() => {
+          const sourceUnits =
+            player.units.length > 0 ? player.units : player.finalUnitsSnapshot ?? [];
+          const deployed = sourceUnits
+            .filter((u) => u.boardPos !== null)
+            .sort(
+              (a, b) =>
+                b.items.length * 18 +
+                b.star * 15 +
+                (getChampionDef(b.defId)?.cost ?? 1) * 4 -
+                (a.items.length * 18 + a.star * 15 + (getChampionDef(a.defId)?.cost ?? 1) * 4),
+            );
+          if (deployed.length === 0) {
+            return (
+              <span style={{ fontSize: 9.5, color: "#64748b" }}>
+                {isDead ? `최종 ${player.eliminatedRank}위` : "배치 기물 없음"}
+              </span>
+            );
+          }
+          return deployed.map((u) => {
+            const def = getChampionDef(u.defId);
+            if (!def) return null;
+            const cCol = COST_COLOR[def.cost];
+            return (
+              <div
+                key={u.uid}
+                title={`${def.nameKo} ${"★".repeat(u.star)}${
+                  u.items.length > 0
+                    ? ` — ${u.items.map((iid) => getItemDef(iid)?.nameKo ?? iid).join(", ")}`
+                    : ""
+                }`}
                 style={{
-                  width: 15,
-                  height: 15,
-                  borderRadius: 3,
-                  border: "1px solid rgba(255,255,255,0.3)",
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: 3,
+                  padding: compactMobile ? "1px 3px" : "2px 5px",
+                  borderRadius: 5,
+                  background: "rgba(15, 23, 42, 0.94)",
+                  border: `1px solid ${u.items.length > 0 ? cCol : "rgba(148,163,184,0.28)"}`,
+                  flexShrink: 0,
                 }}
-              />
-            ))}
-            {player.itemBench.length > 5 && (
-              <span style={{ fontSize: 9, color: "#94a3b8" }}>+{player.itemBench.length - 5}</span>
-            )}
-          </div>
-
-          <div style={{ display: "flex", alignItems: "center", gap: 2 }}>
-            {Array.from({ length: BENCH_SLOTS }).map((_, bIdx) => {
-              const bu = player.units.find((u) => u.benchSlot === bIdx);
-              const def = bu ? getChampionDef(bu.defId) : undefined;
-              return (
+              >
                 <div
-                  key={bIdx}
-                  title={def ? `${def.nameKo} ${"★".repeat(bu!.star)}` : `대기석 ${bIdx + 1}`}
                   style={{
-                    width: 17,
-                    height: 17,
-                    borderRadius: 3,
-                    background: "rgba(15, 23, 42, 0.9)",
-                    border: def
-                      ? `1px solid ${COST_COLOR[def.cost]}`
-                      : "1px dashed rgba(148,163,184,0.2)",
                     position: "relative",
-                    overflow: "hidden",
+                    width: compactMobile ? 19 : 24,
+                    height: compactMobile ? 19 : 24,
                   }}
                 >
-                  {bu && def && (
-                    <>
-                      <img
-                        src={getUnitImageUrl(def.id)}
-                        alt=""
-                        style={{ width: "100%", height: "100%", objectFit: "cover" }}
-                      />
-                      {bu.star >= 2 && (
-                        <span
-                          style={{
-                            position: "absolute",
-                            right: 0,
-                            bottom: -1,
-                            fontSize: 7,
-                            fontWeight: 900,
-                            color: bu.star === 3 ? "#fde047" : "#fff",
-                            textShadow: "0 0 2px #000",
-                          }}
-                        >
-                          {bu.star}★
-                        </span>
-                      )}
-                    </>
-                  )}
+                  <img
+                    src={getUnitImageUrl(def.id)}
+                    alt={def.nameKo}
+                    style={{
+                      width: "100%",
+                      height: "100%",
+                      borderRadius: 4,
+                      objectFit: "cover",
+                      border: `1.5px solid ${cCol}`,
+                    }}
+                  />
+                  <span
+                    style={{
+                      position: "absolute",
+                      left: 1,
+                      top: -2,
+                      fontSize: compactMobile ? 7 : 8,
+                      fontWeight: 900,
+                      color: u.star === 3 ? "#fde047" : u.star === 2 ? "#e2e8f0" : "#f59e0b",
+                      textShadow: "0 1px 2px #000",
+                    }}
+                  >
+                    {"★".repeat(u.star)}
+                  </span>
                 </div>
-              );
-            })}
-          </div>
-        </div>
-      )}
+
+                {!compactMobile && (
+                  <span
+                    style={{
+                      fontSize: 9.8,
+                      fontWeight: 800,
+                      color: "#f8fafc",
+                      whiteSpace: "nowrap",
+                    }}
+                  >
+                    {def.nameKo}
+                  </span>
+                )}
+
+                {u.items.length > 0 && (
+                  <div style={{ display: "flex", gap: 1.5 }}>
+                    {u.items.map((iid, iIdx) => (
+                      <img
+                        key={`${iid}_${iIdx}`}
+                        src={getItemImageUrl(iid)}
+                        alt={getItemDef(iid)?.nameKo ?? ""}
+                        style={{
+                          width: compactMobile ? 12 : 15,
+                          height: compactMobile ? 12 : 15,
+                          borderRadius: 3,
+                          background: "#090d16",
+                          border: `1px solid ${getItemDef(iid)?.color ?? "#fde047"}`,
+                        }}
+                      />
+                    ))}
+                  </div>
+                )}
+              </div>
+            );
+          });
+        })()}
+      </div>
     </div>
   );
 };

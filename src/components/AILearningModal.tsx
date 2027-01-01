@@ -7,6 +7,7 @@ import {
   loadLeagueDb,
 } from "@/ai/learningLeague";
 import { getMetaCompBySlug } from "@/game/metaComps";
+import { ChampionLoadoutStrip } from "@/components/ChampionLoadoutStrip";
 import { useMobileViewport } from "@/hooks/useMobileViewport";
 
 const POLICY_LABELS: { key: keyof AgentPolicy; labelKo: string; color: string }[] = [
@@ -52,6 +53,7 @@ export const AILearningModal: React.FC = () => {
   const importLearningLeague = useGameStore((s) => s.importLearningLeague);
 
   const [tab, setTab] = useState<"leaderboard" | "history" | "architecture">("leaderboard");
+  const [expandedMatchIds, setExpandedMatchIds] = useState<Record<string, boolean>>({});
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
   const db = useMemo(() => {
@@ -510,55 +512,160 @@ export const AILearningModal: React.FC = () => {
 
                   <div style={{ fontSize: 11.5, color: "#cbd5e1" }}>{rec.lessonSummaryKo}</div>
 
-                  <div
-                    style={{
-                      display: "grid",
-                      gridTemplateColumns: isMobile
-                        ? "repeat(2, minmax(0, 1fr))"
-                        : "repeat(4, minmax(0, 1fr))",
-                      gap: 5,
-                    }}
-                  >
-                    {rec.standings.map((st) => (
-                      <div
-                        key={`${rec.matchId}_${st.agentId}_${st.placement}`}
-                        style={{
-                          padding: "4px 7px",
-                          borderRadius: 6,
-                          background: "rgba(8, 12, 23, 0.85)",
-                          border:
-                            st.placement === 1
-                              ? "1px solid rgba(250,204,21,0.5)"
-                              : "1px solid rgba(148,163,184,0.14)",
-                          fontSize: 10.5,
-                          display: "flex",
-                          justifyContent: "space-between",
-                          alignItems: "center",
-                          gap: 4,
-                        }}
-                      >
-                        <span
-                          style={{
-                            whiteSpace: "nowrap",
-                            overflow: "hidden",
-                            textOverflow: "ellipsis",
-                            fontWeight: 700,
-                          }}
-                        >
-                          #{st.placement} {st.emoji} {st.agentName}
-                        </span>
-                        <span
-                          style={{
-                            fontWeight: 800,
-                            color: st.eloDelta >= 0 ? "#4ade80" : "#fb7185",
-                            flexShrink: 0,
-                          }}
-                        >
-                          {st.eloDelta >= 0 ? `+${st.eloDelta}` : st.eloDelta}
-                        </span>
-                      </div>
-                    ))}
+                  {/* 롤체지지(lolchess) 스타일 1~8위 전원 챔피언·장착 아이템·시너지·증강 상세 기록 */}
+                  <div style={{ display: "flex", justifyContent: "flex-end" }}>
+                    <button
+                      className="hex-btn hex-btn-cyan"
+                      style={{ padding: "3px 9px", fontSize: 10.5 }}
+                      onClick={() =>
+                        setExpandedMatchIds((prev) => ({
+                          ...prev,
+                          [rec.matchId]: !(prev[rec.matchId] ?? idx === 0),
+                        }))
+                      }
+                    >
+                      {(expandedMatchIds[rec.matchId] ?? idx === 0)
+                        ? "▲ 1~8위 챔피언·아이템 상세 접기"
+                        : "▼ 1~8위 챔피언·아이템 상세 펼치기"}
+                    </button>
                   </div>
+
+                  {(expandedMatchIds[rec.matchId] ?? idx === 0) ? (
+                    <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+                      {rec.standings.map((st) => (
+                        <div
+                          key={`${rec.matchId}_${st.agentId}_${st.placement}`}
+                          style={{
+                            padding: "9px 11px",
+                            borderRadius: 8,
+                            background: "rgba(8, 12, 23, 0.92)",
+                            border:
+                              st.placement === 1
+                                ? "1.5px solid rgba(250, 204, 21, 0.7)"
+                                : st.placement <= 4
+                                  ? "1px solid rgba(56, 189, 248, 0.35)"
+                                  : "1px solid rgba(148, 163, 184, 0.18)",
+                            display: "flex",
+                            flexDirection: "column",
+                            gap: 6,
+                          }}
+                        >
+                          <div
+                            style={{
+                              display: "flex",
+                              justifyContent: "space-between",
+                              alignItems: "center",
+                              flexWrap: "wrap",
+                              gap: 6,
+                            }}
+                          >
+                            <div style={{ display: "flex", alignItems: "center", gap: 7, flexWrap: "wrap" }}>
+                              <span
+                                style={{
+                                  fontSize: 12.5,
+                                  fontWeight: 900,
+                                  color:
+                                    st.placement === 1
+                                      ? "#fde047"
+                                      : st.placement <= 4
+                                        ? "#7dd3fc"
+                                        : "#f1f5f9",
+                                }}
+                              >
+                                #{st.placement}위 {st.emoji} {st.agentName}
+                              </span>
+                              <span
+                                style={{
+                                  fontSize: 11,
+                                  fontWeight: 800,
+                                  color: "#38bdf8",
+                                  background: "rgba(14, 116, 144, 0.25)",
+                                  padding: "1px 7px",
+                                  borderRadius: 4,
+                                }}
+                              >
+                                {st.compNameKo}
+                              </span>
+                              <span style={{ fontSize: 11, color: "#94a3b8" }}>
+                                Lv.{st.finalLevel}
+                                {st.finalGold !== undefined ? ` · 잔여 ${st.finalGold}G` : ""}
+                                {st.eliminatedStage ? ` · ${st.eliminatedStage}` : ""}
+                              </span>
+                            </div>
+
+                            <span
+                              style={{
+                                fontSize: 11.5,
+                                fontWeight: 900,
+                                color: st.eloDelta >= 0 ? "#4ade80" : "#fb7185",
+                              }}
+                            >
+                              ELO {st.eloAfter} ({st.eloDelta >= 0 ? `+${st.eloDelta}` : st.eloDelta})
+                            </span>
+                          </div>
+
+                          <ChampionLoadoutStrip
+                            units={st.finalBoard ?? []}
+                            unequippedItems={st.unequippedItems ?? []}
+                            activeTraits={st.activeTraits ?? []}
+                            augments={st.augmentsDetail ?? []}
+                            showItemNames={true}
+                            size={isMobile ? "sm" : "md"}
+                          />
+                        </div>
+                      ))}
+                    </div>
+                  ) : (
+                    <div
+                      style={{
+                        display: "grid",
+                        gridTemplateColumns: isMobile
+                          ? "repeat(2, minmax(0, 1fr))"
+                          : "repeat(4, minmax(0, 1fr))",
+                        gap: 5,
+                      }}
+                    >
+                      {rec.standings.map((st) => (
+                        <div
+                          key={`${rec.matchId}_${st.agentId}_${st.placement}`}
+                          style={{
+                            padding: "4px 7px",
+                            borderRadius: 6,
+                            background: "rgba(8, 12, 23, 0.85)",
+                            border:
+                              st.placement === 1
+                                ? "1px solid rgba(250,204,21,0.5)"
+                                : "1px solid rgba(148,163,184,0.14)",
+                            fontSize: 10.5,
+                            display: "flex",
+                            justifyContent: "space-between",
+                            alignItems: "center",
+                            gap: 4,
+                          }}
+                        >
+                          <span
+                            style={{
+                              whiteSpace: "nowrap",
+                              overflow: "hidden",
+                              textOverflow: "ellipsis",
+                              fontWeight: 700,
+                            }}
+                          >
+                            #{st.placement} {st.emoji} {st.agentName} ({(st.finalBoard ?? []).length}기물)
+                          </span>
+                          <span
+                            style={{
+                              fontWeight: 800,
+                              color: st.eloDelta >= 0 ? "#4ade80" : "#fb7185",
+                              flexShrink: 0,
+                            }}
+                          >
+                            {st.eloDelta >= 0 ? `+${st.eloDelta}` : st.eloDelta}
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                  )}
                 </div>
               ))
             )}

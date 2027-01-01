@@ -239,6 +239,12 @@ export interface PlayerState {
   archetypeLabel?: string;
   /** 실시간 AI 전술 의사결정 기록 (최신 14줄) */
   decisionLog?: string[];
+  /** 탈락 또는 경기 종료 시점의 최종 기물(전장+대기석) 스냅샷 */
+  finalUnitsSnapshot?: OwnedUnit[];
+  /** 탈락 또는 경기 종료 시점의 미장착 아이템 대기석 스냅샷 */
+  finalItemBenchSnapshot?: string[];
+  /** 탈락/종료 라운드 표기 (예: "4-6", "5-5 (우승)") */
+  eliminatedStage?: string;
 }
 
 export type RoundKind = "pve" | "pvp" | "carousel";

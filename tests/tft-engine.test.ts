@@ -311,11 +311,22 @@ describe("TFT 세트 19 (19.2b) 데이터베이스 및 게임 엔진 검증", ()
     expect(db.generation).toBe(4);
     expect(db.matchHistory.length).toBe(3);
 
-    // 1~8위 전원의 순위 및 ELO 변화가 기록되어야 함
+    // 1~8위 전원의 순위, ELO 변화 및 최종 배치 챔피언·장착 아이템·시너지·증강 상세 정보가 기록되어야 함
     const latest = records[2];
     expect(latest.standings.map((s) => s.placement)).toEqual([1, 2, 3, 4, 5, 6, 7, 8]);
     expect(db.agents.some((a) => a.elo !== 1200)).toBe(true);
     expect(db.agents.every((a) => Object.keys(a.compMemory).length > 0)).toBe(true);
+    for (const st of latest.standings) {
+      expect((st.finalBoard ?? []).length).toBeGreaterThan(0);
+      expect(st.finalBoard![0].nameKo.length).toBeGreaterThan(0);
+      expect(Array.isArray(st.augmentsDetail)).toBe(true);
+    }
+    const totalEquippedRecorded = latest.standings.reduce(
+      (sum, st) =>
+        sum + (st.finalBoard ?? []).reduce((uSum, u) => uSum + u.items.length, 0),
+      0,
+    );
+    expect(totalEquippedRecorded).toBeGreaterThan(0);
 
     // 하위권을 경험한 에이전트들의 6차원 정책이 세대 진화로 갱신되었는지 검증
     const evolvedCount = db.agents.filter((ag) => {

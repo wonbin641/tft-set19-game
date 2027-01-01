@@ -1,7 +1,8 @@
 import React, { useMemo, useState } from "react";
 import { getPlayerMaxInterest, useGameStore } from "@/store/gameStore";
 import { getChampionDef } from "@/game/champions";
-import { getUnitImageUrl } from "@/game/assets";
+import { getItemDef } from "@/game/items";
+import { getItemImageUrl, getUnitImageUrl } from "@/game/assets";
 
 export const ScoreboardSidebar: React.FC = () => {
   const [tab, setTab] = useState<"standings" | "damage">("standings");
@@ -20,6 +21,7 @@ export const ScoreboardSidebar: React.FC = () => {
   const combatTickVersion = useGameStore((s) => s.combatTickVersion);
   const scoutPlayer = useGameStore((s) => s.scoutPlayer);
   const setCameraView = useGameStore((s) => s.setCameraView);
+  const setRosterModalOpen = useGameStore((s) => s.setRosterModalOpen);
 
   const sortedPlayers = useMemo(() => {
     return [...players].sort((a, b) => {
@@ -75,6 +77,14 @@ export const ScoreboardSidebar: React.FC = () => {
 
       {tab === "standings" ? (
         <div className="panel-scroll">
+          <button
+            className="hex-btn hex-btn-gold"
+            style={{ width: "100%", marginBottom: 4, fontSize: 11.5, padding: "5px 8px" }}
+            onClick={() => setRosterModalOpen(true)}
+          >
+            📋 8인 전체 기물·장착 아이템 크게 보기
+          </button>
+
           {mode === "tournament" && scoutingPlayerId !== humanPlayerId && (
             <button
               className="hex-btn hex-btn-cyan"
@@ -91,7 +101,17 @@ export const ScoreboardSidebar: React.FC = () => {
             const isFightingNow = phase === "combat" && currentOpponentId === p.id;
             const binding = playerCombats[p.id];
             const interest = Math.min(getPlayerMaxInterest(p), Math.floor(Math.max(0, p.gold) / 10));
-            const topUnits = p.units.filter((u) => u.boardPos !== null).slice(0, 5);
+            const unitSource = p.units.length > 0 ? p.units : p.finalUnitsSnapshot ?? [];
+            const topUnits = unitSource
+              .filter((u) => u.boardPos !== null)
+              .sort(
+                (a, b) =>
+                  b.items.length * 18 +
+                  b.star * 15 +
+                  (getChampionDef(b.defId)?.cost ?? 1) * 4 -
+                  (a.items.length * 18 + a.star * 15 + (getChampionDef(a.defId)?.cost ?? 1) * 4),
+              )
+              .slice(0, 7);
 
             return (
               <div
@@ -220,37 +240,92 @@ export const ScoreboardSidebar: React.FC = () => {
                   />
                 </div>
 
-                {/* 상대 전략가 배치 기물 미니 초상화 프리뷰 */}
-                {!isDead && topUnits.length > 0 && (
-                  <div style={{ display: "flex", alignItems: "center", gap: 3, marginTop: 1 }}>
-                    {topUnits.map((u) => (
-                      <img
-                        key={u.uid}
-                        src={getUnitImageUrl(u.defId)}
-                        alt=""
-                        style={{
-                          width: 18,
-                          height: 18,
-                          borderRadius: 4,
-                          objectFit: "cover",
-                          border: "1px solid rgba(255,255,255,0.28)",
-                        }}
-                      />
-                    ))}
+                {/* 상대 전략가 배치 기물 + 별 등급 + 실제 장착 아이템 아이콘 프리뷰 */}
+                {topUnits.length > 0 && (
+                  <div style={{ display: "flex", flexDirection: "column", gap: 3, marginTop: 2 }}>
                     {!p.isHuman && p.aiCompNameKo && (
-                      <span
+                      <div
                         style={{
-                          fontSize: 9.5,
-                          color: "#94a3b8",
-                          marginLeft: 3,
+                          fontSize: 10,
+                          color: "#7dd3fc",
+                          fontWeight: 800,
                           whiteSpace: "nowrap",
                           overflow: "hidden",
                           textOverflow: "ellipsis",
                         }}
                       >
-                        {p.aiCompNameKo}
-                      </span>
+                        🎯 {p.aiCompNameKo}
+                      </div>
                     )}
+                    <div style={{ display: "flex", alignItems: "flex-start", gap: 4, flexWrap: "wrap" }}>
+                      {topUnits.map((u) => {
+                        const uDef = getChampionDef(u.defId);
+                        const itemNames = u.items
+                          .map((iid) => getItemDef(iid)?.nameKo ?? iid)
+                          .join(", ");
+                        return (
+                          <div
+                            key={u.uid}
+                            title={`${uDef?.nameKo ?? u.defId} ${"★".repeat(u.star)}${
+                              itemNames ? `\n장착: ${itemNames}` : ""
+                            }`}
+                            style={{
+                              display: "flex",
+                              flexDirection: "column",
+                              alignItems: "center",
+                              gap: 1,
+                            }}
+                          >
+                            <div style={{ position: "relative", width: 26, height: 26 }}>
+                              <img
+                                src={getUnitImageUrl(u.defId)}
+                                alt={uDef?.nameKo ?? ""}
+                                style={{
+                                  width: 26,
+                                  height: 26,
+                                  borderRadius: 5,
+                                  objectFit: "cover",
+                                  border:
+                                    u.items.length > 0
+                                      ? "1.5px solid #fbbf24"
+                                      : "1px solid rgba(255,255,255,0.3)",
+                                }}
+                              />
+                              <span
+                                style={{
+                                  position: "absolute",
+                                  left: 1,
+                                  top: -2,
+                                  fontSize: 7.5,
+                                  fontWeight: 900,
+                                  color: u.star === 3 ? "#fde047" : "#f8fafc",
+                                  textShadow: "0 1px 2px #000",
+                                }}
+                              >
+                                {"★".repeat(u.star)}
+                              </span>
+                            </div>
+                            {u.items.length > 0 && (
+                              <div style={{ display: "flex", gap: 1 }}>
+                                {u.items.map((iid, iIdx) => (
+                                  <img
+                                    key={`${iid}_${iIdx}`}
+                                    src={getItemImageUrl(iid)}
+                                    alt=""
+                                    style={{
+                                      width: 10,
+                                      height: 10,
+                                      borderRadius: 2,
+                                      border: "0.8px solid rgba(255,255,255,0.5)",
+                                    }}
+                                  />
+                                ))}
+                              </div>
+                            )}
+                          </div>
+                        );
+                      })}
+                    </div>
                   </div>
                 )}
               </div>

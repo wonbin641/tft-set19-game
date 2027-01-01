@@ -25,7 +25,12 @@ export const TraitSidebar: React.FC = () => {
 
   const boardUnits = useMemo(() => {
     if (mode === "sandbox") return sandboxAllyUnits;
-    return viewedPlayer ? viewedPlayer.units.filter((u) => u.boardPos !== null) : [];
+    if (!viewedPlayer) return [];
+    const src =
+      viewedPlayer.units.length > 0
+        ? viewedPlayer.units
+        : viewedPlayer.finalUnitsSnapshot ?? [];
+    return src.filter((u) => u.boardPos !== null);
   }, [mode, sandboxAllyUnits, viewedPlayer]);
 
   const traits = useMemo(() => evaluateBoardTraits(boardUnits), [boardUnits]);
