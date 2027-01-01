@@ -9,6 +9,11 @@ import type {
   UnitRole,
 } from "./types";
 import { getMonsterDef } from "./monsters";
+import {
+  buildChampionSkillSpec192b,
+  getSpecialManaProfile192b,
+  getUnit192bRecord,
+} from "./skills192b";
 
 interface Exact192bChampionEntry {
   officialRoleEn: string;
@@ -714,13 +719,30 @@ for (const u of raw.units) {
     }
   }
 
-  const skill: ChampionSkillSpec = override?.skill
+  const baseSkillNameKo = override?.skill?.nameKo ?? defaultSkill.nameKo;
+  const basePattern = override?.skill?.pattern ?? defaultSkill.pattern;
+  const skill192b = buildChampionSkillSpec192b(u.id, baseSkillNameKo, basePattern, accentColor);
+
+  const skill: ChampionSkillSpec = skill192b
     ? {
         ...defaultSkill,
-        ...override.skill,
-        color: override.skill.color ?? accentColor,
+        ...(override?.skill ?? {}),
+        ...skill192b,
+        color: override?.skill?.color ?? accentColor,
       }
-    : defaultSkill;
+    : override?.skill
+      ? {
+          ...defaultSkill,
+          ...override.skill,
+          color: override.skill.color ?? accentColor,
+        }
+      : defaultSkill;
+
+  const rec192b = getUnit192bRecord(u.id);
+  const manaProfile = getSpecialManaProfile192b(u.id);
+
+  const hpByStar = rec192b?.hpByStar ?? exact?.hpByStar;
+  const adByStar = rec192b?.adByStar ?? exact?.adByStar;
 
   const traitsKo = u.traits.map((en) => koDict.traitKoByEn[en] ?? en);
   const traitIds = u.traits.map((en) => TRAIT_ID_BY_EN.get(en) ?? en);
@@ -735,25 +757,43 @@ for (const u of raw.units) {
     traitsKo,
     iconUrl: u.icon,
     role,
-    officialRoleKo: exact?.officialRoleKo,
-    hp: exact?.hp ?? base.hp,
-    hpByStar: exact?.hpByStar,
-    ad: exact?.ad ?? base.ad,
-    adByStar: exact?.adByStar,
-    armor: exact?.armor ?? base.armor,
-    mr: exact?.mr ?? base.mr,
-    attackSpeed: exact?.attackSpeed ?? base.attackSpeed,
+    officialRoleKo: rec192b?.roleKo ?? exact?.officialRoleKo,
+    hp: hpByStar ? hpByStar[0] : (exact?.hp ?? base.hp),
+    hpByStar,
+    ad: adByStar ? adByStar[0] : (exact?.ad ?? base.ad),
+    adByStar,
+    armor: rec192b?.armor ?? exact?.armor ?? base.armor,
+    mr: rec192b?.mr ?? exact?.mr ?? base.mr,
+    attackSpeed: rec192b?.attackSpeed ?? exact?.attackSpeed ?? base.attackSpeed,
     critChance: exact?.critChance ?? 25,
     critDamage: exact?.critDamage ?? 140,
-    range: exact ? Math.min(10, Math.max(1, exact.range)) : (override?.range ?? base.range),
-    startMana: exact ? exact.startMana : (override?.startMana ?? base.startMana),
-    maxMana: exact ? exact.maxMana : (override?.maxMana ?? base.maxMana),
-    manaPerAttack: exact?.manaPerAttack ?? 10,
-    passiveManaRegen: exact?.passiveManaRegen ?? 0,
-    isTankManaOnHit: exact?.isTankManaOnHit ?? role === "tank",
+    range: rec192b
+      ? Math.min(10, Math.max(1, rec192b.range))
+      : exact
+        ? Math.min(10, Math.max(1, exact.range))
+        : (override?.range ?? base.range),
+    startMana: manaProfile
+      ? manaProfile.startMana
+      : exact
+        ? exact.startMana
+        : (override?.startMana ?? base.startMana),
+    maxMana: manaProfile
+      ? manaProfile.maxMana
+      : exact
+        ? exact.maxMana
+        : (override?.maxMana ?? base.maxMana),
+    manaPerAttack: manaProfile?.manaPerAttack ?? exact?.manaPerAttack ?? 10,
+    passiveManaRegen: manaProfile?.passiveManaRegen ?? exact?.passiveManaRegen ?? 0,
+    isTankManaOnHit: manaProfile?.noMana || manaProfile?.isAttackStackMana || manaProfile?.isTimerMana
+      ? false
+      : (exact?.isTankManaOnHit ?? role === "tank"),
     isFighterStageAs: exact?.isFighterStageAs ?? role === "fighter",
     isAssassinOffTargetDr: exact?.isAssassinOffTargetDr ?? role === "assassin",
-    castSeconds: exact?.castSeconds ?? 0.45,
+    noMana: manaProfile?.noMana ?? false,
+    isAttackStackMana: manaProfile?.isAttackStackMana ?? false,
+    isTimerMana: manaProfile?.isTimerMana ?? false,
+    noBasicAttack: manaProfile?.noBasicAttack ?? false,
+    castSeconds: manaProfile?.isAttackStackMana ? 0.12 : (exact?.castSeconds ?? 0.45),
     accentColor,
     skill,
   });

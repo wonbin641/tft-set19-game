@@ -1,11 +1,8 @@
 import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import {
-  getAllChampions,
-  getChampionDef,
-  getStarScaledHpAd,
-} from "@/game/champions";
+import { getAllChampions, getChampionDef, getChampionsByCost, getStarScaledHpAd } from "@/game/champions";
+import { getAllUnits192bRecords } from "@/game/skills192b";
 import {
   getAllItems,
   getArtifactItems,
@@ -419,5 +416,139 @@ describe("TFT 세트 19 (19.2b) 데이터베이스 및 게임 엔진 검증", ()
     expect(qr[0][0]).toBe(true);
     expect(qr[0][qr.length - 1]).toBe(true);
     expect(qr[qr.length - 1][0]).toBe(true);
+  });
+
+  it("업로드된 units-192b.json(94종)과 티버·로크·쉬바나·소나(AD 0)·나르(3타)·진(4타)·케넨/올라프(노마나)·스미치(4초)가 1:1 일치한다", () => {
+    const records = getAllUnits192bRecords();
+    expect(records.length).toBe(94);
+
+    for (const rec of records) {
+      const def = getChampionDef(rec.id)!;
+      expect(def, `${rec.id} 정의 누락`).toBeDefined();
+      expect(getStarScaledHpAd(def, 1), `${rec.id} 1성 HP/AD 불일치`).toEqual({
+        hp: rec.hpByStar[0],
+        ad: rec.adByStar[0],
+      });
+      expect(getStarScaledHpAd(def, 2), `${rec.id} 2성 HP/AD 불일치`).toEqual({
+        hp: rec.hpByStar[1],
+        ad: rec.adByStar[1],
+      });
+      expect(getStarScaledHpAd(def, 3), `${rec.id} 3성 HP/AD 불일치`).toEqual({
+        hp: rec.hpByStar[2],
+        ad: rec.adByStar[2],
+      });
+      expect(def.armor).toBe(rec.armor);
+      expect(def.mr).toBe(rec.mr);
+      expect(def.attackSpeed).toBe(rec.attackSpeed);
+    }
+
+    // 수정된 4종 기본 스탯 및 특수 마나 기물 확인
+    expect(getStarScaledHpAd(getChampionDef("DA_Tibbers19")!, 1).hp).toBe(1000);
+    expect(getStarScaledHpAd(getChampionDef("DA_Locke19")!, 1).hp).toBe(1000);
+    expect(getStarScaledHpAd(getChampionDef("DA_Shyvana19")!, 1).hp).toBe(1000);
+
+    const sona = getChampionDef("DA_Sona19")!;
+    expect(getStarScaledHpAd(sona, 1)).toEqual({ hp: 1000, ad: 0 });
+    expect(sona.noBasicAttack).toBe(true);
+
+    const gnar = getChampionDef("DA_Gnar19")!;
+    expect(gnar.maxMana).toBe(3);
+    expect(gnar.manaPerAttack).toBe(1);
+    expect(gnar.isAttackStackMana).toBe(true);
+
+    const jhin = getChampionDef("DA_Jhin19")!;
+    expect(jhin.maxMana).toBe(4);
+    expect(jhin.manaPerAttack).toBe(1);
+    expect(jhin.isAttackStackMana).toBe(true);
+
+    expect(getChampionDef("DA_Kennen19")!.noMana).toBe(true);
+    expect(getChampionDef("DA_Kennen19")!.maxMana).toBe(0);
+    expect(getChampionDef("DA_Olaf19")!.noMana).toBe(true);
+    expect(getChampionDef("DA_Olaf19")!.maxMana).toBe(0);
+    expect(getChampionDef("DA_Smeech19")!.isTimerMana).toBe(true);
+  });
+
+  it("세트 19 공식 크립 라운드 구성(1-2~7-7, 바람 드래곤 포함)이 일치하며 1스테이지 미니언·바위 게를 1성 기물로 안정 클리어한다", () => {
+    const w12 = spawnAuthenticPveWave(1, 2, false);
+    expect(w12.units.map((u) => u.defId)).toEqual(["PVE_MeleeMinion", "PVE_MeleeMinion"]);
+
+    const w13 = spawnAuthenticPveWave(1, 3, false);
+    expect(w13.units.map((u) => u.defId)).toEqual([
+      "PVE_MeleeMinion",
+      "PVE_MeleeMinion",
+      "PVE_CasterMinion",
+    ]);
+
+    const w14 = spawnAuthenticPveWave(1, 4, false);
+    expect(w14.units.map((u) => u.defId)).toEqual([
+      "PVE_MeleeMinion",
+      "PVE_MeleeMinion",
+      "PVE_CasterMinion",
+      "PVE_CasterMinion",
+    ]);
+
+    const w27 = spawnAuthenticPveWave(2, 7, false);
+    expect(w27.units.map((u) => u.defId)).toEqual([
+      "PVE_AncientKrug",
+      "PVE_AncientKrug",
+      "PVE_AncientKrug",
+    ]);
+
+    expect(spawnAuthenticPveWave(5, 7, false).units.map((u) => u.defId)).toEqual(["PVE_CloudDrake"]);
+    expect(spawnAuthenticPveWave(6, 7, false).units.map((u) => u.defId)).toEqual(["PVE_ElderDragon"]);
+    expect(spawnAuthenticPveWave(7, 7, false).units.map((u) => u.defId)).toEqual(["PVE_RiftHerald"]);
+
+    // 1-2 단독 1코스트 1성 기물로 일반 미니언 및 바위 게 웅덩이 100% 승리 검증
+    for (const starterId of ["DA_Gnar19", "DA_Elise19", "DA_Zoe19", "DA_Katarina19"]) {
+      const solo: OwnedUnit[] = [
+        { uid: "s1", defId: starterId, star: 1, items: [], boardPos: { row: 1, col: 3 }, benchSlot: null },
+      ];
+      expect(simulateHeadlessCombat(solo, w12.units, 1).winner, `1-2 ${starterId} 패배`).toBe("ally");
+      const scuttle12 = spawnAuthenticPveWave(1, 2, true);
+      expect(simulateHeadlessCombat(solo, scuttle12.units, 1).winner, `1-2 바위게 ${starterId} 패배`).toBe("ally");
+    }
+
+    // 1-3, 1-4 기본 2기물(엘리스 1성 + 조이 1성) 클리어 검증
+    const duo: OwnedUnit[] = [
+      { uid: "d1", defId: "DA_Elise19", star: 1, items: [], boardPos: { row: 0, col: 3 }, benchSlot: null },
+      { uid: "d2", defId: "DA_Zoe19", star: 1, items: [], boardPos: { row: 3, col: 3 }, benchSlot: null },
+    ];
+    expect(simulateHeadlessCombat(duo, w13.units, 1).winner).toBe("ally");
+    expect(simulateHeadlessCombat(duo, w14.units, 1).winner).toBe("ally");
+  });
+
+  it("모든 5코스트 3성(19종) 및 7코스트 3성(4종) 총 23종 기물이 풀템급 1코스트 3성(나르·올라프·엘리스) 및 다수 1코 3성을 압도적으로 격파한다", () => {
+    const legendaries = [...getChampionsByCost(5), ...getChampionsByCost(7)];
+    expect(legendaries.length).toBe(23);
+
+    const oneCostBosses = ["DA_Gnar19", "DA_Olaf19", "DA_Elise19"];
+
+    for (const leg of legendaries) {
+      const allyBoard: OwnedUnit[] = [
+        {
+          uid: `leg_${leg.id}`,
+          defId: leg.id,
+          star: 3,
+          items: [],
+          boardPos: { row: leg.range >= 3 ? 3 : 1, col: 3 },
+          benchSlot: null,
+        },
+      ];
+
+      for (const foeId of oneCostBosses) {
+        const enemyBoard: OwnedUnit[] = [
+          {
+            uid: `foe_${foeId}`,
+            defId: foeId,
+            star: 3,
+            items: ["DA_GuinsoosRageblade", "DA_Bloodthirster"],
+            boardPos: { row: 1, col: 3 },
+            benchSlot: null,
+          },
+        ];
+        const res = simulateHeadlessCombat(allyBoard, enemyBoard, 5);
+        expect(res.winner, `${leg.nameKo}(${leg.id}) 3성이 2코어템 ${foeId} 3성에게 패배함`).toBe("ally");
+      }
+    }
   });
 });

@@ -25,10 +25,10 @@ const MONSTER_LIST: MonsterDef[] = [
     traitsKo: ["협곡 미니언"],
     iconUrl: "",
     role: "fighter",
-    hp: 340,
-    ad: 26,
-    armor: 15,
-    mr: 15,
+    hp: 200,
+    ad: 16,
+    armor: 0,
+    mr: 0,
     attackSpeed: 0.65,
     critChance: 25,
     critDamage: 140,
@@ -39,11 +39,11 @@ const MONSTER_LIST: MonsterDef[] = [
     isMonster: true,
     monsterGimmick: "minion",
     skill: {
-      nameKo: "미니언 검격",
-      descKo: "근접한 전략가의 챔피언을 검으로 공격합니다.",
+      nameKo: "미니언 기본 공격",
+      descKo: "마나와 스킬이 없으며 근접한 챔피언에게 기본 공격만 가합니다.",
       pattern: "single_burst",
       damageType: "physical",
-      baseValue: [40, 60, 90],
+      baseValue: [0, 0, 0],
       color: "#ef4444",
     },
   },
@@ -57,25 +57,25 @@ const MONSTER_LIST: MonsterDef[] = [
     traitsKo: ["협곡 미니언"],
     iconUrl: "",
     role: "caster",
-    hp: 240,
-    ad: 34,
-    armor: 10,
-    mr: 15,
+    hp: 130,
+    ad: 24,
+    armor: 0,
+    mr: 0,
     attackSpeed: 0.65,
     critChance: 25,
     critDamage: 140,
     range: 3,
     startMana: 0,
-    maxMana: 60,
+    maxMana: 0,
     accentColor: "#60a5fa",
     isMonster: true,
     monsterGimmick: "minion",
     skill: {
-      nameKo: "비전 마력탄",
-      descKo: "강화된 마법 구체를 발사해 대상에게 마법 피해를 입힙니다.",
+      nameKo: "원거리 미니언 탄환",
+      descKo: "마나와 스킬이 없으며 원거리에서 기본 공격 탄환만 발사합니다.",
       pattern: "single_burst",
-      damageType: "magic",
-      baseValue: [95, 130, 180],
+      damageType: "physical",
+      baseValue: [0, 0, 0],
       color: "#60a5fa",
     },
   },
@@ -122,26 +122,25 @@ const MONSTER_LIST: MonsterDef[] = [
     traitsKo: ["바위 게 파티"],
     iconUrl: "",
     role: "tank",
-    hp: 780,
-    ad: 24,
-    armor: 35,
-    mr: 35,
+    hp: 210,
+    ad: 0,
+    armor: 0,
+    mr: 0,
     attackSpeed: 0.55,
-    critChance: 25,
+    critChance: 0,
     critDamage: 140,
     range: 1,
-    startMana: 20,
-    maxMana: 70,
+    startMana: 0,
+    maxMana: 0,
     accentColor: "#34d399",
     isMonster: true,
     monsterGimmick: "scuttle_skitter",
     skill: {
-      nameKo: "단단한 등껍질",
-      descKo: "등껍질을 웅크려 보호막을 얻고 옆으로 미끄러집니다.",
+      nameKo: "보물 품은 도주",
+      descKo: "공격하지 않고 전장을 돌아다니며 처치 시 풍성한 전리품을 떨어뜨립니다.",
       pattern: "shield_slam",
       damageType: "magic",
-      baseValue: [60, 90, 130],
-      secondaryValue: [220, 340, 480],
+      baseValue: [0, 0, 0],
       radius: 1,
       color: "#34d399",
     },
@@ -191,29 +190,26 @@ const MONSTER_LIST: MonsterDef[] = [
     traitsKo: ["2-7 정글 몬스터"],
     iconUrl: "",
     role: "tank",
-    hp: 1350,
-    ad: 92,
-    armor: 55,
-    mr: 45,
-    attackSpeed: 0.58,
+    hp: 1200,
+    ad: 88,
+    armor: 50,
+    mr: 25,
+    attackSpeed: 0.65,
     critChance: 25,
     critDamage: 140,
     range: 1,
-    startMana: 30,
-    maxMana: 85,
+    startMana: 0,
+    maxMana: 0,
     accentColor: "#d6d3d1",
     isMonster: true,
     monsterGimmick: "krug_brotherhood",
     skill: {
-      nameKo: "암석 대지 분쇄",
-      descKo: "바위 주먹으로 지면을 강타해 물리 피해와 기절을 입힙니다. (다른 돌거북 사망 시 체력 대폭 회복!)",
+      nameKo: "돌거북 결속",
+      descKo: "한 마리가 쓰러지면 살아남은 나머지 돌거북이 체력을 전부 회복합니다.",
       pattern: "shield_slam",
       damageType: "physical",
-      baseValue: [210, 310, 450],
-      secondaryValue: [280, 380, 520],
-      adRatio: 1.3,
+      baseValue: [0, 0, 0],
       radius: 1,
-      ccDuration: 1.1,
       color: "#d6d3d1",
     },
   },
@@ -383,13 +379,46 @@ const MONSTER_LIST: MonsterDef[] = [
     },
   },
   {
+    id: "PVE_CloudDrake",
+    nameEn: "Cloud Drake",
+    nameKo: "바람 드래곤",
+    cost: 5,
+    traitsEn: [],
+    traitIds: [],
+    traitsKo: ["5-7 바람 레이드 보스"],
+    iconUrl: "",
+    role: "caster",
+    hp: 5800,
+    ad: 175,
+    armor: 70,
+    mr: 70,
+    attackSpeed: 0.85,
+    critChance: 25,
+    critDamage: 140,
+    range: 2,
+    startMana: 30,
+    maxMana: 75,
+    accentColor: "#38bdf8",
+    isMonster: true,
+    monsterGimmick: "dragon_breath",
+    skill: {
+      nameKo: "질풍의 폭풍 브레스",
+      descKo: "전방 부채꼴 범위에 거센 칼바람 브레스를 뿜어 광역 마법 피해를 입힙니다.",
+      pattern: "aoe_circle",
+      damageType: "magic",
+      baseValue: [520, 760, 1120],
+      radius: 2,
+      color: "#38bdf8",
+    },
+  },
+  {
     id: "PVE_ElderDragon",
     nameEn: "Elder Dragon",
     nameKo: "장로 드래곤",
     cost: 7,
     traitsEn: [],
     traitIds: [],
-    traitsKo: ["5-7 고대 레이드 보스"],
+    traitsKo: ["6-7 고대 레이드 보스"],
     iconUrl: "",
     role: "caster",
     hp: 7600,
@@ -399,7 +428,7 @@ const MONSTER_LIST: MonsterDef[] = [
     attackSpeed: 0.82,
     critChance: 25,
     critDamage: 140,
-    range: 3,
+    range: 2,
     startMana: 35,
     maxMana: 75,
     accentColor: "#fbbf24",
@@ -407,7 +436,7 @@ const MONSTER_LIST: MonsterDef[] = [
     monsterGimmick: "dragon_breath",
     skill: {
       nameKo: "장로의 소각 화염 브레스",
-      descKo: "전방 광역에 고대 용의 불길을 뿜어 막대한 마법 피해와 화상을 입힙니다.",
+      descKo: "전방 부채꼴 광역에 고대 용의 불길을 뿜어 막대한 마법 피해와 화상을 입힙니다.",
       pattern: "aoe_circle",
       damageType: "magic",
       baseValue: [680, 980, 1450],
@@ -422,7 +451,7 @@ const MONSTER_LIST: MonsterDef[] = [
     cost: 7,
     traitsEn: [],
     traitIds: [],
-    traitsKo: ["6-7 공허 레이드 보스"],
+    traitsKo: ["7-7 공허 레이드 보스"],
     iconUrl: "",
     role: "tank",
     hp: 9800,
@@ -492,11 +521,11 @@ export function spawnAuthenticPveWave(
   });
 
   if (scuttleParty) {
-    if (stage === 1) {
-      const cnt = round === 2 ? 2 : round === 3 ? 3 : 4;
+    if (stage < 5) {
+      const cnt = stage === 1 ? (round === 2 ? 2 : round === 3 ? 3 : 4) : 4;
       const cols = [2, 4, 1, 5];
       return {
-        titleKo: `🦀 보물 바위 게 파티 (1-${round})`,
+        titleKo: `🦀 보물 바위 게 웅덩이 (${stage}-${round})`,
         units: Array.from({ length: cnt }, (_, i) =>
           mk(i + 1, "PVE_ScuttleCrab", i < 2 ? 0 : 1, cols[i]),
         ),
@@ -505,14 +534,14 @@ export function spawnAuthenticPveWave(
     return {
       titleKo: `🦀 대왕 황금 바위 게 (${stage}-${round})`,
       units: [
-        mk(1, "PVE_GiantScuttle", 0, 3, stage >= 4 ? ["DA_WarmogsArmor", "DA_TitansResolve"] : []),
+        mk(1, "PVE_GiantScuttle", 0, 3, stage >= 6 ? ["DA_WarmogsArmor", "DA_TitansResolve"] : []),
         mk(2, "PVE_ScuttleCrab", 1, 1),
         mk(3, "PVE_ScuttleCrab", 1, 5),
       ],
     };
   }
 
-  // 스테이지 1: 협곡 미니언 웨이브 (1-2, 1-3, 1-4)
+  // 스테이지 1: 세트 19 공식 협곡 미니언 웨이브 (1-2: 근접 2 / 1-3: 근접 2, 원거리 1 / 1-4: 근접 2, 원거리 2)
   if (stage === 1) {
     if (round <= 2) {
       return {
@@ -529,31 +558,29 @@ export function spawnAuthenticPveWave(
         units: [
           mk(1, "PVE_MeleeMinion", 0, 2),
           mk(2, "PVE_MeleeMinion", 0, 4),
-          mk(3, "PVE_CasterMinion", 2, 2),
-          mk(4, "PVE_CasterMinion", 2, 4),
+          mk(3, "PVE_CasterMinion", 2, 3),
         ],
       };
     }
     return {
-      titleKo: "공성 미니언 수비대 (1-4)",
+      titleKo: "협곡 미니언 수비대 (1-4)",
       units: [
-        mk(1, "PVE_MeleeMinion", 0, 1),
-        mk(2, "PVE_MeleeMinion", 0, 5),
-        mk(3, "PVE_SiegeMinion", 1, 3),
-        mk(4, "PVE_CasterMinion", 2, 2),
-        mk(5, "PVE_CasterMinion", 2, 4),
+        mk(1, "PVE_MeleeMinion", 0, 2),
+        mk(2, "PVE_MeleeMinion", 0, 4),
+        mk(3, "PVE_CasterMinion", 2, 2),
+        mk(4, "PVE_CasterMinion", 2, 4),
       ],
     };
   }
 
-  // 스테이지 2-7: 실제 TFT 돌거북(크루그) 삼각 진형 (우측 2마리 집중 vs 좌측 고립 1마리!)
+  // 스테이지 2-7: 세트 19 공식 고대 돌거북 3마리 삼각 진형 (우측 2마리 집중 vs 좌측 고립 1마리!)
   if (stage === 2) {
     return {
       titleKo: "🪨 고대 돌거북 소굴 (2-7)",
       units: [
         mk(1, "PVE_AncientKrug", 0, 1),
         mk(2, "PVE_AncientKrug", 0, 5),
-        mk(3, "PVE_MiniKrug", 1, 4),
+        mk(3, "PVE_AncientKrug", 1, 4),
       ],
     };
   }
@@ -586,17 +613,27 @@ export function spawnAuthenticPveWave(
     };
   }
 
-  // 스테이지 5-7: 장로 드래곤 단독 레이드 보스
+  // 스테이지 5-7: 세트 19 공식 바람 드래곤 단독 레이드 보스
   if (stage === 5) {
     return {
-      titleKo: "🐉 고대 장로 드래곤 (5-7)",
+      titleKo: "🌪️ 바람 드래곤 (5-7)",
+      units: [
+        mk(1, "PVE_CloudDrake", 1, 3, ["DA_Quicksilver"]),
+      ],
+    };
+  }
+
+  // 스테이지 6-7: 세트 19 공식 장로 드래곤 단독 레이드 보스
+  if (stage === 6) {
+    return {
+      titleKo: "🐉 고대 장로 드래곤 (6-7)",
       units: [
         mk(1, "PVE_ElderDragon", 1, 3, ["DA_Morellonomicon", "DA_DragonsClaw"]),
       ],
     };
   }
 
-  // 스테이지 6-7+: 협곡의 전령 레이드 보스
+  // 스테이지 7-7+: 세트 19 공식 협곡의 전령 레이드 보스
   return {
     titleKo: `👾 공허의 협곡의 전령 (${stage}-7)`,
     units: [

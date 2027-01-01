@@ -107,7 +107,8 @@
     "PVE_CrimsonRaptor": "./assets/monsters/PVE_CrimsonRaptor.png",
     "PVE_MiniRaptor": "./assets/monsters/PVE_MiniRaptor.png",
     "PVE_ElderDragon": "./assets/monsters/PVE_ElderDragon.png",
-    "PVE_RiftHerald": "./assets/monsters/PVE_RiftHerald.png"
+    "PVE_RiftHerald": "./assets/monsters/PVE_RiftHerald.png",
+    "PVE_CloudDrake": "./assets/monsters/PVE_CloudDrake.png"
   },
   "items": {
     "BFSword": "./assets/items/BFSword.webp",
@@ -727,7 +728,8 @@
     "PVE_CrimsonRaptor": "./assets/monsters/PVE_CrimsonRaptor.png",
     "PVE_MiniRaptor": "./assets/monsters/PVE_MiniRaptor.png",
     "PVE_ElderDragon": "./assets/monsters/PVE_ElderDragon.png",
-    "PVE_RiftHerald": "./assets/monsters/PVE_RiftHerald.png"
+    "PVE_RiftHerald": "./assets/monsters/PVE_RiftHerald.png",
+    "PVE_CloudDrake": "./assets/monsters/PVE_CloudDrake.png"
   },
   "splashes": {
     "DA_Elise19": "./assets/splashes/DA_Elise19.png",

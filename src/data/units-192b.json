@@ -1,0 +1,6546 @@
+{
+  "patch": "19.2b",
+  "unitsCount": 94,
+  "checkedOn": "2027-01-02",
+  "sources": {
+    "units": "https://www.littlebuddybot.com/ko/19.2b/set/",
+    "unitsCrossCheck": "https://wiki.leagueoflegends.com/en-us/TFT:List_of_champions/Base_statistics/Set_19"
+  },
+  "howToRead": {
+    "AP": "주문력 100일 때 수치. 실제값 = 수치 × 주문력/100",
+    "AD": "기본 공격력일 때 수치. 실제값 = 수치 × (현재 공격력/기본 공격력)",
+    "FLAT": "고정치",
+    "HP%": "자신의 최대 체력 %",
+    "DEF%": "(방어력 + 마법 저항력)의 %",
+    "TARGETHP%": "대상 최대 체력 %",
+    "APTARGETHP%": "대상 최대 체력 %, 주문력 비례",
+    "순서": "1성 / 2성 / 3성"
+  },
+  "units": [
+    {
+      "id": "DA_Elise19",
+      "nameKo": "엘리스",
+      "nameEn": "Elise",
+      "cost": 1,
+      "traitsKo": [
+        "Ionic Spark",
+        "프론트맨"
+      ],
+      "roleKo": "마법 탱커",
+      "hpByStar": [
+        700,
+        1260,
+        2268
+      ],
+      "adByStar": [
+        50,
+        75,
+        112
+      ],
+      "attackSpeed": 0.6,
+      "armor": 40,
+      "mr": 40,
+      "range": 1,
+      "startMana": 60,
+      "maxMana": 120,
+      "noMana": false,
+      "baseStatStatus": "19.2b 표와 일치",
+      "unconfirmed": [],
+      "fixedFromGame": [],
+      "skill": [
+        {
+          "label": "첫 사용 시 최대 체력 증가",
+          "type": "maxhp",
+          "components": [
+            {
+              "kind": "AP",
+              "values": [
+                280,
+                330,
+                400
+              ]
+            }
+          ]
+        },
+        {
+          "label": "거미줄 피해",
+          "type": "magic",
+          "components": [
+            {
+              "kind": "AP",
+              "values": [
+                90,
+                135,
+                200
+              ]
+            }
+          ],
+          "note": "이번 라운드 최고 피해 적 방향, 첫 적중 대상 1.5초 기절"
+        },
+        {
+          "label": "두 번째 사용부터 회복",
+          "type": "heal",
+          "components": [
+            {
+              "kind": "AP",
+              "values": [
+                230,
+                300,
+                350
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DA_Gnar19",
+      "nameKo": "나르",
+      "nameEn": "Gnar",
+      "cost": 1,
+      "traitsKo": [
+        "펜타킬",
+        "재주꾼"
+      ],
+      "roleKo": "물리 전문가",
+      "hpByStar": [
+        500,
+        900,
+        1620
+      ],
+      "adByStar": [
+        40,
+        60,
+        90
+      ],
+      "attackSpeed": 0.7,
+      "armor": 25,
+      "mr": 25,
+      "range": 4,
+      "startMana": 0,
+      "maxMana": 3,
+      "noMana": false,
+      "baseStatStatus": "19.2b 표와 일치",
+      "unconfirmed": [],
+      "fixedFromGame": [],
+      "skill": [
+        {
+          "label": "3번째 기본 공격마다 바위",
+          "type": "physical",
+          "components": [
+            {
+              "kind": "AD",
+              "values": [
+                120,
+                180,
+                270
+              ]
+            }
+          ],
+          "note": "지속 효과. 발동마다 공격 속도 +9%(AP 비례)"
+        }
+      ]
+    },
+    {
+      "id": "DA_Katarina19",
+      "nameKo": "카타리나",
+      "nameEn": "Katarina",
+      "cost": 1,
+      "traitsKo": [
+        "클래식",
+        "학살자"
+      ],
+      "roleKo": "마법 전사",
+      "hpByStar": [
+        650,
+        1170,
+        2106
+      ],
+      "adByStar": [
+        30,
+        45,
+        67
+      ],
+      "attackSpeed": 0.75,
+      "armor": 35,
+      "mr": 35,
+      "range": 1,
+      "startMana": 0,
+      "maxMana": 40,
+      "noMana": false,
+      "baseStatStatus": "19.2b 표와 일치",
+      "unconfirmed": [],
+      "fixedFromGame": [],
+      "skill": [
+        {
+          "label": "회전 베기(인접 적)",
+          "type": "magic",
+          "components": [
+            {
+              "kind": "AP",
+              "values": [
+                120,
+                180,
+                285
+              ]
+            }
+          ],
+          "note": "적중 대상 8초 매료"
+        },
+        {
+          "label": "현재 대상 추가 타격",
+          "type": "magic",
+          "components": [
+            {
+              "kind": "AP",
+              "values": [
+                240,
+                360,
+                610
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DA_Kayn19",
+      "nameKo": "케인",
+      "nameEn": "Kayn",
+      "cost": 1,
+      "traitsKo": [
+        "HEARTSTEEL",
+        "학살자"
+      ],
+      "roleKo": "물리 전사",
+      "hpByStar": [
+        650,
+        1170,
+        2106
+      ],
+      "adByStar": [
+        42,
+        63,
+        94
+      ],
+      "attackSpeed": 0.75,
+      "armor": 35,
+      "mr": 35,
+      "range": 1,
+      "startMana": 0,
+      "maxMana": 30,
+      "noMana": false,
+      "baseStatStatus": "19.2b 표와 일치",
+      "unconfirmed": [],
+      "fixedFromGame": [],
+      "skill": [
+        {
+          "label": "일직선 2칸 휩쓸기",
+          "type": "physical",
+          "components": [
+            {
+              "kind": "AD",
+              "values": [
+                105,
+                160,
+                240
+              ]
+            },
+            {
+              "kind": "AP",
+              "values": [
+                15,
+                25,
+                45
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DA_Kennen19",
+      "nameKo": "케넨",
+      "nameEn": "Kennen",
+      "cost": 1,
+      "traitsKo": [
+        "True Damage",
+        "경호대"
+      ],
+      "roleKo": "마법 탱커",
+      "hpByStar": [
+        700,
+        1260,
+        2268
+      ],
+      "adByStar": [
+        45,
+        67,
+        101
+      ],
+      "attackSpeed": 0.65,
+      "armor": 45,
+      "mr": 45,
+      "range": 1,
+      "startMana": null,
+      "maxMana": null,
+      "noMana": true,
+      "baseStatStatus": "19.2b 표와 일치",
+      "unconfirmed": [],
+      "fixedFromGame": [],
+      "skill": [
+        {
+          "label": "받는 피해 감소(고정치)",
+          "type": "damage_reduction",
+          "components": [
+            {
+              "kind": "FLAT",
+              "values": [
+                7,
+                7,
+                7
+              ]
+            },
+            {
+              "kind": "AP",
+              "values": [
+                6,
+                9,
+                14
+              ]
+            }
+          ],
+          "note": "지속 효과, 마나 없음"
+        },
+        {
+          "label": "매초 인접 적 피해",
+          "type": "magic",
+          "components": [
+            {
+              "kind": "AP",
+              "values": [
+                12,
+                18,
+                30
+              ]
+            }
+          ],
+          "note": "지속 효과"
+        }
+      ]
+    },
+    {
+      "id": "DA_Kobuko19",
+      "nameKo": "코부코",
+      "nameEn": "Kobuko",
+      "cost": 1,
+      "traitsKo": [
+        "하이퍼팝",
+        "프론트맨"
+      ],
+      "roleKo": "마법 탱커",
+      "hpByStar": [
+        700,
+        1260,
+        2268
+      ],
+      "adByStar": [
+        65,
+        97,
+        146
+      ],
+      "attackSpeed": 0.6,
+      "armor": 40,
+      "mr": 40,
+      "range": 1,
+      "startMana": 40,
+      "maxMana": 90,
+      "noMana": false,
+      "baseStatStatus": "19.2b 표와 일치",
+      "unconfirmed": [],
+      "fixedFromGame": [],
+      "skill": [
+        {
+          "label": "매초 회복",
+          "type": "heal",
+          "components": [
+            {
+              "kind": "HP%",
+              "values": [
+                1,
+                1,
+                1
+              ]
+            },
+            {
+              "kind": "AP",
+              "values": [
+                35,
+                45,
+                60
+              ]
+            }
+          ],
+          "note": "8초 동안"
+        }
+      ]
+    },
+    {
+      "id": "DA_Lillia19",
+      "nameKo": "릴리아",
+      "nameEn": "Lillia",
+      "cost": 1,
+      "traitsKo": [
+        "K/DA",
+        "경호대"
+      ],
+      "roleKo": "마법 탱커",
+      "hpByStar": [
+        700,
+        1260,
+        2268
+      ],
+      "adByStar": [
+        45,
+        67,
+        101
+      ],
+      "attackSpeed": 0.6,
+      "armor": 40,
+      "mr": 40,
+      "range": 1,
+      "startMana": 40,
+      "maxMana": 100,
+      "noMana": false,
+      "baseStatStatus": "19.2b 표와 일치",
+      "unconfirmed": [],
+      "fixedFromGame": [],
+      "skill": [
+        {
+          "label": "회복",
+          "type": "heal",
+          "components": [
+            {
+              "kind": "AP",
+              "values": [
+                330,
+                400,
+                600
+              ]
+            }
+          ]
+        },
+        {
+          "label": "대상 주변 1칸 피해",
+          "type": "magic",
+          "components": [
+            {
+              "kind": "AP",
+              "values": [
+                120,
+                180,
+                270
+              ]
+            }
+          ],
+          "note": "5초 동안 10% 약화"
+        }
+      ]
+    },
+    {
+      "id": "DA_Neeko19",
+      "nameKo": "니코",
+      "nameEn": "Neeko",
+      "cost": 1,
+      "traitsKo": [
+        "K/DA",
+        "앙코르",
+        "신동"
+      ],
+      "roleKo": "마법 캐스터",
+      "hpByStar": [
+        500,
+        900,
+        1620
+      ],
+      "adByStar": [
+        30,
+        45,
+        67
+      ],
+      "attackSpeed": 0.7,
+      "armor": 25,
+      "mr": 25,
+      "range": 4,
+      "startMana": 0,
+      "maxMana": 40,
+      "noMana": false,
+      "baseStatStatus": "19.2b 표와 일치",
+      "unconfirmed": [],
+      "fixedFromGame": [],
+      "skill": [
+        {
+          "label": "꽃가루 줄기 1개당",
+          "type": "magic",
+          "components": [
+            {
+              "kind": "AP",
+              "values": [
+                74,
+                110,
+                165
+              ]
+            }
+          ],
+          "note": "대상에게 3개. 처치 시 영구 주문력 +1%"
+        }
+      ]
+    },
+    {
+      "id": "DA_Olaf19",
+      "nameKo": "올라프",
+      "nameEn": "Olaf",
+      "cost": 1,
+      "traitsKo": [
+        "펜타킬",
+        "락",
+        "전쟁기계"
+      ],
+      "roleKo": "물리 탱커",
+      "hpByStar": [
+        650,
+        1170,
+        2106
+      ],
+      "adByStar": [
+        60,
+        90,
+        135
+      ],
+      "attackSpeed": 0.6,
+      "armor": 40,
+      "mr": 40,
+      "range": 1,
+      "startMana": null,
+      "maxMana": null,
+      "noMana": true,
+      "baseStatStatus": "19.2b 표와 일치",
+      "unconfirmed": [],
+      "fixedFromGame": [],
+      "skill": [
+        {
+          "label": "기본 공격 시 회복",
+          "type": "heal",
+          "components": [
+            {
+              "kind": "HP%",
+              "values": [
+                1,
+                1,
+                1
+              ]
+            },
+            {
+              "kind": "AP",
+              "values": [
+                12,
+                16,
+                25
+              ]
+            }
+          ],
+          "note": "지속 효과, 마나 없음. 사망 시 한 번 체력 전부 회복, 공격 속도 +100%, 매초 최대 체력 22% 감소"
+        }
+      ]
+    },
+    {
+      "id": "DA_Sett19",
+      "nameKo": "세트",
+      "nameEn": "Sett",
+      "cost": 1,
+      "traitsKo": [
+        "HEARTSTEEL",
+        "프론트맨"
+      ],
+      "roleKo": "물리 탱커",
+      "hpByStar": [
+        700,
+        1260,
+        2268
+      ],
+      "adByStar": [
+        45,
+        67,
+        101
+      ],
+      "attackSpeed": 0.6,
+      "armor": 30,
+      "mr": 30,
+      "range": 1,
+      "startMana": 30,
+      "maxMana": 90,
+      "noMana": false,
+      "baseStatStatus": "19.2b 표와 일치",
+      "unconfirmed": [],
+      "fixedFromGame": [],
+      "skill": [
+        {
+          "label": "회복",
+          "type": "heal",
+          "components": [
+            {
+              "kind": "AP",
+              "values": [
+                200,
+                210,
+                220
+              ]
+            },
+            {
+              "kind": "HP%",
+              "values": [
+                4,
+                4,
+                4
+              ]
+            }
+          ],
+          "note": "얻는 최대 체력 +30%(지속)"
+        },
+        {
+          "label": "대상 타격 1회당",
+          "type": "physical",
+          "components": [
+            {
+              "kind": "HP%",
+              "values": [
+                7,
+                7,
+                7
+              ]
+            }
+          ],
+          "note": "2회"
+        }
+      ]
+    },
+    {
+      "id": "DA_Taric19",
+      "nameKo": "타릭",
+      "nameEn": "Taric",
+      "cost": 1,
+      "traitsKo": [
+        "비치 팝",
+        "전쟁기계"
+      ],
+      "roleKo": "마법 탱커",
+      "hpByStar": [
+        700,
+        1260,
+        2268
+      ],
+      "adByStar": [
+        65,
+        97,
+        146
+      ],
+      "attackSpeed": 0.65,
+      "armor": 40,
+      "mr": 40,
+      "range": 1,
+      "startMana": 30,
+      "maxMana": 90,
+      "noMana": false,
+      "baseStatStatus": "19.2b 표와 일치",
+      "unconfirmed": [
+        "2·3성 공격력: 같은 자료가 83/124로 표기하지만 1성×1.5 규칙과 맞지 않아 97/146 사용"
+      ],
+      "fixedFromGame": [],
+      "skill": [
+        {
+          "label": "자신과 주변 아군 보호막",
+          "type": "shield",
+          "components": [
+            {
+              "kind": "AP",
+              "values": [
+                275,
+                350,
+                500
+              ]
+            }
+          ],
+          "note": "4초"
+        }
+      ]
+    },
+    {
+      "id": "DA_Varus19",
+      "nameKo": "바루스",
+      "nameEn": "Varus",
+      "cost": 1,
+      "traitsKo": [
+        "락",
+        "앙코르"
+      ],
+      "roleKo": "물리 캐스터",
+      "hpByStar": [
+        500,
+        900,
+        1620
+      ],
+      "adByStar": [
+        35,
+        52,
+        78
+      ],
+      "attackSpeed": 0.7,
+      "armor": 25,
+      "mr": 25,
+      "range": 4,
+      "startMana": 30,
+      "maxMana": 65,
+      "noMana": false,
+      "baseStatStatus": "19.2b 표와 일치",
+      "unconfirmed": [
+        "2·3성 공격력: 같은 자료가 68/101로 표기하지만 1성×1.5 규칙과 맞지 않아 52/78 사용"
+      ],
+      "fixedFromGame": [],
+      "skill": [
+        {
+          "label": "대상 피해",
+          "type": "physical",
+          "components": [
+            {
+              "kind": "AD",
+              "values": [
+                245,
+                370,
+                590
+              ]
+            },
+            {
+              "kind": "AP",
+              "values": [
+                30,
+                45,
+                70
+              ]
+            }
+          ],
+          "note": "4초 동안 20% 둔화"
+        },
+        {
+          "label": "인접 적 피해",
+          "type": "physical",
+          "components": [
+            {
+              "kind": "AD",
+              "values": [
+                122.5,
+                185,
+                295
+              ]
+            },
+            {
+              "kind": "AP",
+              "values": [
+                15,
+                22.5,
+                35
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DA_Yunara19",
+      "nameKo": "유나라",
+      "nameEn": "Yunara",
+      "cost": 1,
+      "traitsKo": [
+        "Ionic Spark",
+        "신속타격대"
+      ],
+      "roleKo": "물리 원거리 딜러",
+      "hpByStar": [
+        500,
+        900,
+        1620
+      ],
+      "adByStar": [
+        50,
+        75,
+        112
+      ],
+      "attackSpeed": 0.7,
+      "armor": 25,
+      "mr": 25,
+      "range": 4,
+      "startMana": 50,
+      "maxMana": 80,
+      "noMana": false,
+      "baseStatStatus": "19.2b 표와 일치",
+      "unconfirmed": [],
+      "fixedFromGame": [],
+      "skill": [
+        {
+          "label": "기본 공격 추가 구체",
+          "type": "physical",
+          "components": [
+            {
+              "kind": "AD",
+              "values": [
+                14,
+                21,
+                33
+              ]
+            },
+            {
+              "kind": "AP",
+              "values": [
+                3,
+                5,
+                7
+              ]
+            }
+          ],
+          "note": "사용 후 전투 끝까지(중첩)"
+        }
+      ]
+    },
+    {
+      "id": "DA_Ziggs19",
+      "nameKo": "직스",
+      "nameEn": "Ziggs",
+      "cost": 1,
+      "traitsKo": [
+        "하이퍼팝",
+        "비전 마법사",
+        "신속타격대"
+      ],
+      "roleKo": "마법 원거리 딜러",
+      "hpByStar": [
+        500,
+        900,
+        1620
+      ],
+      "adByStar": [
+        10,
+        15,
+        22
+      ],
+      "attackSpeed": 0.7,
+      "armor": 25,
+      "mr": 25,
+      "range": 4,
+      "startMana": 0,
+      "maxMana": 50,
+      "noMana": false,
+      "baseStatStatus": "19.2b 표와 일치",
+      "unconfirmed": [],
+      "fixedFromGame": [],
+      "skill": [
+        {
+          "label": "기본 공격 추가 피해",
+          "type": "magic",
+          "components": [
+            {
+              "kind": "AP",
+              "values": [
+                33,
+                50,
+                75
+              ]
+            }
+          ],
+          "note": "지속 효과"
+        },
+        {
+          "label": "폭탄 대상 피해",
+          "type": "magic",
+          "components": [
+            {
+              "kind": "AP",
+              "values": [
+                155,
+                235,
+                355
+              ]
+            }
+          ]
+        },
+        {
+          "label": "폭탄 인접 피해",
+          "type": "magic",
+          "components": [
+            {
+              "kind": "AP",
+              "values": [
+                70,
+                105,
+                160
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DA_Zoe19",
+      "nameKo": "조이",
+      "nameEn": "Zoe",
+      "cost": 1,
+      "traitsKo": [
+        "비치 팝",
+        "비전 마법사"
+      ],
+      "roleKo": "마법 캐스터",
+      "hpByStar": [
+        500,
+        900,
+        1620
+      ],
+      "adByStar": [
+        30,
+        45,
+        67
+      ],
+      "attackSpeed": 0.7,
+      "armor": 25,
+      "mr": 25,
+      "range": 4,
+      "startMana": 15,
+      "maxMana": 90,
+      "noMana": false,
+      "baseStatStatus": "19.2b 표와 일치",
+      "unconfirmed": [],
+      "fixedFromGame": [],
+      "skill": [
+        {
+          "label": "통통볼(첫 적중 대상)",
+          "type": "magic",
+          "components": [
+            {
+              "kind": "AP",
+              "values": [
+                470,
+                705,
+                1200
+              ]
+            }
+          ],
+          "note": "가장 먼 적 방향. 대상 사망 시 초과 피해가 다음 적으로"
+        }
+      ]
+    },
+    {
+      "id": "DA_Annie19",
+      "nameKo": "애니",
+      "nameEn": "Annie",
+      "cost": 2,
+      "traitsKo": [
+        "Ionic Spark",
+        "비전 마법사",
+        "전쟁기계"
+      ],
+      "roleKo": "마법 탱커",
+      "hpByStar": [
+        900,
+        1620,
+        2916
+      ],
+      "adByStar": [
+        50,
+        75,
+        112
+      ],
+      "attackSpeed": 0.6,
+      "armor": 45,
+      "mr": 45,
+      "range": 1,
+      "startMana": 20,
+      "maxMana": 80,
+      "noMana": false,
+      "baseStatStatus": "19.2b 표와 일치",
+      "unconfirmed": [],
+      "fixedFromGame": [],
+      "skill": [
+        {
+          "label": "보호막",
+          "type": "shield",
+          "components": [
+            {
+              "kind": "AP",
+              "values": [
+                300,
+                350,
+                475
+              ]
+            }
+          ],
+          "note": "4초. 19.2b에서 325/375/525에서 내려감"
+        },
+        {
+          "label": "원뿔 범위 피해",
+          "type": "magic",
+          "components": [
+            {
+              "kind": "AP",
+              "values": [
+                80,
+                120,
+                180
+              ]
+            }
+          ],
+          "note": "4초 동안 1% 화상과 상처"
+        }
+      ]
+    },
+    {
+      "id": "DA_Ashe19",
+      "nameKo": "애쉬",
+      "nameEn": "Ashe",
+      "cost": 2,
+      "traitsKo": [
+        "비치 팝",
+        "신속타격대"
+      ],
+      "roleKo": "물리 원거리 딜러",
+      "hpByStar": [
+        550,
+        990,
+        1782
+      ],
+      "adByStar": [
+        50,
+        75,
+        112
+      ],
+      "attackSpeed": 0.75,
+      "armor": 30,
+      "mr": 30,
+      "range": 5,
+      "startMana": 20,
+      "maxMana": 60,
+      "noMana": false,
+      "baseStatStatus": "19.2b 표와 일치",
+      "unconfirmed": [],
+      "fixedFromGame": [],
+      "skill": [
+        {
+          "label": "화살 1개당",
+          "type": "physical",
+          "components": [
+            {
+              "kind": "AD",
+              "values": [
+                35,
+                53,
+                80
+              ]
+            }
+          ],
+          "note": "다음 기본 공격 6회가 화살 3개씩, 공격 속도 +30%+20%(AP)"
+        }
+      ]
+    },
+    {
+      "id": "DA_Camille19",
+      "nameKo": "카밀",
+      "nameEn": "Camille",
+      "cost": 2,
+      "traitsKo": [
+        "락",
+        "학살자"
+      ],
+      "roleKo": "물리 전사",
+      "hpByStar": [
+        750,
+        1350,
+        2430
+      ],
+      "adByStar": [
+        45,
+        67,
+        101
+      ],
+      "attackSpeed": 0.8,
+      "armor": 45,
+      "mr": 45,
+      "range": 1,
+      "startMana": 0,
+      "maxMana": 40,
+      "noMana": false,
+      "baseStatStatus": "19.2b 표와 일치",
+      "unconfirmed": [],
+      "fixedFromGame": [],
+      "skill": [
+        {
+          "label": "대상 사망 시 갈고리",
+          "type": "physical",
+          "components": [
+            {
+              "kind": "AD",
+              "values": [
+                90,
+                135,
+                210
+              ]
+            }
+          ],
+          "note": "지속 효과"
+        },
+        {
+          "label": "원뿔 범위 발차기",
+          "type": "physical",
+          "components": [
+            {
+              "kind": "AD",
+              "values": [
+                195,
+                290,
+                475
+              ]
+            },
+            {
+              "kind": "AP",
+              "values": [
+                60,
+                90,
+                135
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DA_Ezreal19",
+      "nameKo": "이즈리얼",
+      "nameEn": "Ezreal",
+      "cost": 2,
+      "traitsKo": [
+        "HEARTSTEEL",
+        "앙코르"
+      ],
+      "roleKo": "물리 캐스터",
+      "hpByStar": [
+        550,
+        990,
+        1782
+      ],
+      "adByStar": [
+        40,
+        60,
+        90
+      ],
+      "attackSpeed": 0.75,
+      "armor": 30,
+      "mr": 30,
+      "range": 4,
+      "startMana": 0,
+      "maxMana": 35,
+      "noMana": false,
+      "baseStatStatus": "19.2b 표와 일치",
+      "unconfirmed": [],
+      "fixedFromGame": [],
+      "skill": [
+        {
+          "label": "폭발 대상 피해",
+          "type": "physical",
+          "components": [
+            {
+              "kind": "AD",
+              "values": [
+                200,
+                300,
+                460
+              ]
+            },
+            {
+              "kind": "AP",
+              "values": [
+                30,
+                45,
+                70
+              ]
+            }
+          ]
+        },
+        {
+          "label": "1칸 내 적 피해",
+          "type": "physical",
+          "components": [
+            {
+              "kind": "AD",
+              "values": [
+                66,
+                99,
+                151.8
+              ]
+            },
+            {
+              "kind": "AP",
+              "values": [
+                9.9,
+                14.85,
+                23.1
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DA_Gragas19",
+      "nameKo": "그라가스",
+      "nameEn": "Gragas",
+      "cost": 2,
+      "traitsKo": [
+        "K/DA",
+        "전쟁기계"
+      ],
+      "roleKo": "마법 탱커",
+      "hpByStar": [
+        950,
+        1710,
+        3078
+      ],
+      "adByStar": [
+        50,
+        75,
+        112
+      ],
+      "attackSpeed": 0.55,
+      "armor": 45,
+      "mr": 45,
+      "range": 1,
+      "startMana": 30,
+      "maxMana": 80,
+      "noMana": false,
+      "baseStatStatus": "19.2b 표와 일치",
+      "unconfirmed": [],
+      "fixedFromGame": [],
+      "skill": [
+        {
+          "label": "매초 회복",
+          "type": "heal",
+          "components": [
+            {
+              "kind": "HP%",
+              "values": [
+                2,
+                2,
+                2
+              ]
+            },
+            {
+              "kind": "AP",
+              "values": [
+                55,
+                60,
+                65
+              ]
+            }
+          ],
+          "note": "5초 동안"
+        },
+        {
+          "label": "기본 공격 추가 피해",
+          "type": "magic",
+          "components": [
+            {
+              "kind": "HP%",
+              "values": [
+                6,
+                6,
+                6
+              ]
+            },
+            {
+              "kind": "AP",
+              "values": [
+                60,
+                80,
+                100
+              ]
+            }
+          ],
+          "note": "5초 동안"
+        }
+      ]
+    },
+    {
+      "id": "DA_Illaoi19",
+      "nameKo": "일라오이",
+      "nameEn": "Illaoi",
+      "cost": 2,
+      "traitsKo": [
+        "일류 비트",
+        "프론트맨"
+      ],
+      "roleKo": "마법 탱커",
+      "hpByStar": [
+        950,
+        1710,
+        3078
+      ],
+      "adByStar": [
+        50,
+        75,
+        112
+      ],
+      "attackSpeed": 0.65,
+      "armor": 45,
+      "mr": 45,
+      "range": 1,
+      "startMana": 30,
+      "maxMana": 90,
+      "noMana": false,
+      "baseStatStatus": "19.2b 표와 일치",
+      "unconfirmed": [],
+      "fixedFromGame": [],
+      "skill": [
+        {
+          "label": "회복",
+          "type": "heal",
+          "components": [
+            {
+              "kind": "AP",
+              "values": [
+                300,
+                350,
+                550
+              ]
+            }
+          ]
+        },
+        {
+          "label": "일직선 2칸 피해",
+          "type": "magic",
+          "components": [
+            {
+              "kind": "AP",
+              "values": [
+                120,
+                180,
+                270
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DA_Jax19",
+      "nameKo": "잭스",
+      "nameEn": "Jax",
+      "cost": 2,
+      "traitsKo": [
+        "EDM",
+        "경호대",
+        "신속타격대"
+      ],
+      "roleKo": "마법 전사",
+      "hpByStar": [
+        750,
+        1350,
+        2430
+      ],
+      "adByStar": [
+        15,
+        22,
+        33
+      ],
+      "attackSpeed": 0.75,
+      "armor": 50,
+      "mr": 50,
+      "range": 1,
+      "startMana": 0,
+      "maxMana": 30,
+      "noMana": false,
+      "baseStatStatus": "19.2b 표와 일치",
+      "unconfirmed": [],
+      "fixedFromGame": [],
+      "skill": [
+        {
+          "label": "대상 강타",
+          "type": "magic",
+          "components": [
+            {
+              "kind": "AP",
+              "values": [
+                190,
+                285,
+                450
+              ]
+            }
+          ],
+          "note": "피해의 20% 회복, 전투 끝까지 공격 속도 +15%. 19.2b에서 200/300/480에서 내려감"
+        },
+        {
+          "label": "EDM 업그레이드 광선",
+          "type": "magic",
+          "components": [
+            {
+              "kind": "AP",
+              "values": [
+                42,
+                63,
+                100
+              ]
+            }
+          ],
+          "note": "가장 가까운 적 2명, 관통마다 40% 감소"
+        }
+      ]
+    },
+    {
+      "id": "DA_Karthus19",
+      "nameKo": "카서스",
+      "nameEn": "Karthus",
+      "cost": 2,
+      "traitsKo": [
+        "펜타킬",
+        "비전 마법사"
+      ],
+      "roleKo": "마법 캐스터",
+      "hpByStar": [
+        550,
+        990,
+        1782
+      ],
+      "adByStar": [
+        30,
+        45,
+        67
+      ],
+      "attackSpeed": 0.75,
+      "armor": 30,
+      "mr": 30,
+      "range": 4,
+      "startMana": 10,
+      "maxMana": 50,
+      "noMana": false,
+      "baseStatStatus": "19.2b 표와 일치",
+      "unconfirmed": [],
+      "fixedFromGame": [],
+      "skill": [
+        {
+          "label": "대상 피해",
+          "type": "magic",
+          "components": [
+            {
+              "kind": "AP",
+              "values": [
+                440,
+                660,
+                1000
+              ]
+            }
+          ],
+          "note": "대상이 죽으면 70% 위력으로 재사용"
+        }
+      ]
+    },
+    {
+      "id": "DA_Lucian19",
+      "nameKo": "루시안",
+      "nameEn": "Lucian",
+      "cost": 2,
+      "traitsKo": [
+        "재즈",
+        "스타 제조기",
+        "앙코르"
+      ],
+      "roleKo": "물리 캐스터",
+      "hpByStar": [
+        550,
+        990,
+        1782
+      ],
+      "adByStar": [
+        30,
+        45,
+        67
+      ],
+      "attackSpeed": 0.75,
+      "armor": 30,
+      "mr": 30,
+      "range": 4,
+      "startMana": 0,
+      "maxMana": 20,
+      "noMana": false,
+      "baseStatStatus": "19.2b 표와 일치",
+      "unconfirmed": [],
+      "fixedFromGame": [],
+      "skill": [
+        {
+          "label": "탄환 1발당",
+          "type": "physical",
+          "components": [
+            {
+              "kind": "AD",
+              "values": [
+                90,
+                135,
+                205
+              ]
+            },
+            {
+              "kind": "AP",
+              "values": [
+                8,
+                12,
+                18
+              ]
+            }
+          ],
+          "note": "2발"
+        }
+      ]
+    },
+    {
+      "id": "DA_Lulu19",
+      "nameKo": "룰루",
+      "nameEn": "Lulu",
+      "cost": 2,
+      "traitsKo": [
+        "하이퍼팝",
+        "안무가"
+      ],
+      "roleKo": "마법 캐스터",
+      "hpByStar": [
+        550,
+        990,
+        1782
+      ],
+      "adByStar": [
+        35,
+        52,
+        78
+      ],
+      "attackSpeed": 0.75,
+      "armor": 30,
+      "mr": 30,
+      "range": 4,
+      "startMana": 0,
+      "maxMana": 40,
+      "noMana": false,
+      "baseStatStatus": "19.2b 표와 일치",
+      "unconfirmed": [],
+      "fixedFromGame": [],
+      "skill": [
+        {
+          "label": "변덕쟁이 적중 시 피해",
+          "type": "magic",
+          "components": [
+            {
+              "kind": "AP",
+              "values": [
+                20,
+                30,
+                45
+              ]
+            }
+          ],
+          "note": "아군 1명 5초, 공격 속도 +45/55/65%(AP)+35% 점차 감소. 급성장과 번갈아 사용"
+        },
+        {
+          "label": "급성장 체력 증가",
+          "type": "maxhp",
+          "components": [
+            {
+              "kind": "AP",
+              "values": [
+                175,
+                260,
+                395
+              ]
+            }
+          ],
+          "note": "아군 1명 5초"
+        },
+        {
+          "label": "급성장 매초 인접 적 피해",
+          "type": "magic",
+          "components": [
+            {
+              "kind": "AP",
+              "values": [
+                20,
+                30,
+                45
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DA_Lux19",
+      "nameKo": "럭스",
+      "nameEn": "Lux",
+      "cost": 2,
+      "traitsKo": [
+        "Ionic Spark",
+        "신동"
+      ],
+      "roleKo": "마법 캐스터",
+      "hpByStar": [
+        550,
+        990,
+        1782
+      ],
+      "adByStar": [
+        30,
+        45,
+        67
+      ],
+      "attackSpeed": 0.75,
+      "armor": 30,
+      "mr": 30,
+      "range": 4,
+      "startMana": 0,
+      "maxMana": 40,
+      "noMana": false,
+      "baseStatStatus": "19.2b 표와 일치",
+      "unconfirmed": [],
+      "fixedFromGame": [],
+      "skill": [
+        {
+          "label": "대상 피해",
+          "type": "magic",
+          "components": [
+            {
+              "kind": "AP",
+              "values": [
+                300,
+                450,
+                675
+              ]
+            }
+          ],
+          "note": "적 사망마다 마나 +8"
+        },
+        {
+          "label": "주변 적 피해",
+          "type": "magic",
+          "components": [
+            {
+              "kind": "AP",
+              "values": [
+                160,
+                240,
+                360
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DA_Nasus19",
+      "nameKo": "나서스",
+      "nameEn": "Nasus",
+      "cost": 2,
+      "traitsKo": [
+        "클래식",
+        "경호대"
+      ],
+      "roleKo": "마법 탱커",
+      "hpByStar": [
+        950,
+        1710,
+        3078
+      ],
+      "adByStar": [
+        50,
+        75,
+        112
+      ],
+      "attackSpeed": 0.6,
+      "armor": 45,
+      "mr": 45,
+      "range": 1,
+      "startMana": 25,
+      "maxMana": 75,
+      "noMana": false,
+      "baseStatStatus": "19.2b 표와 일치",
+      "unconfirmed": [],
+      "fixedFromGame": [],
+      "skill": [
+        {
+          "label": "매초 자신 회복",
+          "type": "heal",
+          "components": [
+            {
+              "kind": "AP",
+              "values": [
+                100,
+                130,
+                225
+              ]
+            }
+          ],
+          "note": "2칸 구역 5초"
+        },
+        {
+          "label": "매초 아군 회복",
+          "type": "heal",
+          "components": [
+            {
+              "kind": "AP",
+              "values": [
+                20,
+                30,
+                50
+              ]
+            }
+          ]
+        },
+        {
+          "label": "매초 적 피해",
+          "type": "magic",
+          "components": [
+            {
+              "kind": "AP",
+              "values": [
+                30,
+                45,
+                70
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DA_Qiyana19",
+      "nameKo": "키아나",
+      "nameEn": "Qiyana",
+      "cost": 2,
+      "traitsKo": [
+        "True Damage",
+        "무법자"
+      ],
+      "roleKo": "물리 전사",
+      "hpByStar": [
+        750,
+        1350,
+        2430
+      ],
+      "adByStar": [
+        45,
+        67,
+        101
+      ],
+      "attackSpeed": 0.8,
+      "armor": 40,
+      "mr": 40,
+      "range": 1,
+      "startMana": 0,
+      "maxMana": 40,
+      "noMana": false,
+      "baseStatStatus": "19.2b 표와 일치",
+      "unconfirmed": [],
+      "fixedFromGame": [],
+      "skill": [
+        {
+          "label": "대상 피해",
+          "type": "physical",
+          "components": [
+            {
+              "kind": "AD",
+              "values": [
+                210,
+                315,
+                475
+              ]
+            },
+            {
+              "kind": "AP",
+              "values": [
+                30,
+                45,
+                70
+              ]
+            }
+          ],
+          "note": "무기 색에 따라 추가 효과"
+        },
+        {
+          "label": "일직선 다른 적 피해",
+          "type": "physical",
+          "components": [
+            {
+              "kind": "AD",
+              "values": [
+                105,
+                157.5,
+                237.5
+              ]
+            },
+            {
+              "kind": "AP",
+              "values": [
+                15,
+                22.5,
+                35
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DA_RenataGlasc19",
+      "nameKo": "레나타 글라스크",
+      "nameEn": "Renata Glasc",
+      "cost": 2,
+      "traitsKo": [
+        "클래식",
+        "안무가"
+      ],
+      "roleKo": "마법 캐스터",
+      "hpByStar": [
+        550,
+        990,
+        1782
+      ],
+      "adByStar": [
+        30,
+        45,
+        67
+      ],
+      "attackSpeed": 0.75,
+      "armor": 30,
+      "mr": 30,
+      "range": 4,
+      "startMana": 0,
+      "maxMana": 45,
+      "noMana": false,
+      "baseStatStatus": "19.2b 표와 일치",
+      "unconfirmed": [],
+      "fixedFromGame": [],
+      "skill": [
+        {
+          "label": "독소 1중첩당(15초 동안)",
+          "type": "magic",
+          "components": [
+            {
+              "kind": "AP",
+              "values": [
+                175,
+                260,
+                600
+              ]
+            }
+          ],
+          "note": "대상 2중첩, 주변 적 2명 1중첩씩"
+        }
+      ]
+    },
+    {
+      "id": "DA_Renekton19",
+      "nameKo": "레넥톤",
+      "nameEn": "Renekton",
+      "cost": 2,
+      "traitsKo": [
+        "비치 팝",
+        "프론트맨"
+      ],
+      "roleKo": "물리 탱커",
+      "hpByStar": [
+        950,
+        1710,
+        3078
+      ],
+      "adByStar": [
+        50,
+        75,
+        112
+      ],
+      "attackSpeed": 0.65,
+      "armor": 40,
+      "mr": 40,
+      "range": 1,
+      "startMana": 60,
+      "maxMana": 110,
+      "noMana": false,
+      "baseStatStatus": "19.2b 표와 일치",
+      "unconfirmed": [],
+      "fixedFromGame": [],
+      "skill": [
+        {
+          "label": "최대 체력 증가",
+          "type": "maxhp",
+          "components": [
+            {
+              "kind": "AP",
+              "values": [
+                180,
+                230,
+                325
+              ]
+            }
+          ],
+          "note": "전투 끝까지"
+        },
+        {
+          "label": "인접 적 회전 베기",
+          "type": "physical",
+          "components": [
+            {
+              "kind": "HP%",
+              "values": [
+                8,
+                8,
+                8
+              ]
+            },
+            {
+              "kind": "AD",
+              "values": [
+                100,
+                145,
+                240
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DA_Samira19",
+      "nameKo": "사미라",
+      "nameEn": "Samira",
+      "cost": 2,
+      "traitsKo": [
+        "클래식",
+        "무법자",
+        "재주꾼"
+      ],
+      "roleKo": "물리 캐스터",
+      "hpByStar": [
+        550,
+        990,
+        1782
+      ],
+      "adByStar": [
+        42,
+        63,
+        94
+      ],
+      "attackSpeed": 0.75,
+      "armor": 30,
+      "mr": 30,
+      "range": 4,
+      "startMana": 0,
+      "maxMana": 55,
+      "noMana": false,
+      "baseStatStatus": "19.2b 표와 일치",
+      "unconfirmed": [],
+      "fixedFromGame": [],
+      "skill": [
+        {
+          "label": "탄환 1발당",
+          "type": "physical",
+          "components": [
+            {
+              "kind": "AD",
+              "values": [
+                31,
+                47,
+                70
+              ]
+            },
+            {
+              "kind": "AP",
+              "values": [
+                4,
+                6,
+                9
+              ]
+            }
+          ],
+          "note": "10발. 치명타 시 7초 매료"
+        }
+      ]
+    },
+    {
+      "id": "DA_Seraphine19_Indie",
+      "nameKo": "세라핀",
+      "nameEn": "Seraphine",
+      "cost": 2,
+      "traitsKo": [
+        "인디"
+      ],
+      "roleKo": "마법 캐스터",
+      "hpByStar": [
+        700,
+        1260,
+        2268
+      ],
+      "adByStar": [
+        30,
+        45,
+        67
+      ],
+      "attackSpeed": 0.75,
+      "armor": 30,
+      "mr": 30,
+      "range": 4,
+      "startMana": 0,
+      "maxMana": 50,
+      "noMana": false,
+      "baseStatStatus": "19.2b 표와 일치",
+      "unconfirmed": [],
+      "fixedFromGame": [],
+      "skill": [
+        {
+          "label": "음파(2.5초 합계)",
+          "type": "magic",
+          "components": [
+            {
+              "kind": "AP",
+              "values": [
+                520,
+                780,
+                1150
+              ]
+            }
+          ]
+        },
+        {
+          "label": "떠오르는 스타 추가 음파 1개당",
+          "type": "magic",
+          "components": [
+            {
+              "kind": "AP",
+              "values": [
+                20,
+                30,
+                45
+              ]
+            }
+          ],
+          "note": "6개"
+        },
+        {
+          "label": "슈퍼스타 모든 적",
+          "type": "magic",
+          "components": [
+            {
+              "kind": "AP",
+              "values": [
+                45,
+                68,
+                100
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DA_Tristana19",
+      "nameKo": "트리스타나",
+      "nameEn": "Tristana",
+      "cost": 2,
+      "traitsKo": [
+        "하이퍼팝",
+        "스타 제조기"
+      ],
+      "roleKo": "물리 캐스터",
+      "hpByStar": [
+        550,
+        990,
+        1782
+      ],
+      "adByStar": [
+        45,
+        67,
+        101
+      ],
+      "attackSpeed": 0.75,
+      "armor": 30,
+      "mr": 30,
+      "range": 4,
+      "startMana": 0,
+      "maxMana": 55,
+      "noMana": false,
+      "baseStatStatus": "19.2b 표와 일치",
+      "unconfirmed": [],
+      "fixedFromGame": [],
+      "skill": [
+        {
+          "label": "폭탄 1개당",
+          "type": "physical",
+          "components": [
+            {
+              "kind": "AD",
+              "values": [
+                140,
+                210,
+                315
+              ]
+            },
+            {
+              "kind": "AP",
+              "values": [
+                15,
+                20,
+                30
+              ]
+            }
+          ],
+          "note": "주변 적 3명"
+        },
+        {
+          "label": "마지막 폭발",
+          "type": "physical",
+          "components": [
+            {
+              "kind": "AD",
+              "values": [
+                280,
+                420,
+                630
+              ]
+            },
+            {
+              "kind": "AP",
+              "values": [
+                30,
+                40,
+                60
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DA_Amumu19",
+      "nameKo": "아무무",
+      "nameEn": "Amumu",
+      "cost": 3,
+      "traitsKo": [
+        "이모코어"
+      ],
+      "roleKo": "마법 탱커",
+      "hpByStar": [
+        1200,
+        2160,
+        3888
+      ],
+      "adByStar": [
+        50,
+        75,
+        112
+      ],
+      "attackSpeed": 0.65,
+      "armor": 60,
+      "mr": 60,
+      "range": 1,
+      "startMana": 60,
+      "maxMana": 120,
+      "noMana": false,
+      "baseStatStatus": "19.2b 표와 일치",
+      "unconfirmed": [],
+      "fixedFromGame": [],
+      "skill": [
+        {
+          "label": "회복",
+          "type": "heal",
+          "components": [
+            {
+              "kind": "AP",
+              "values": [
+                450,
+                575,
+                725
+              ]
+            }
+          ]
+        },
+        {
+          "label": "붕대 피해",
+          "type": "magic",
+          "components": [
+            {
+              "kind": "AP",
+              "values": [
+                100,
+                150,
+                240
+              ]
+            }
+          ],
+          "note": "가장 가까운 적 4명, 1.25/1.5/1.75초 기절"
+        }
+      ]
+    },
+    {
+      "id": "DA_Bard19",
+      "nameKo": "바드",
+      "nameEn": "Bard",
+      "cost": 3,
+      "traitsKo": [
+        "재즈",
+        "신속타격대"
+      ],
+      "roleKo": "마법 원거리 딜러",
+      "hpByStar": [
+        650,
+        1170,
+        2106
+      ],
+      "adByStar": [
+        30,
+        45,
+        67
+      ],
+      "attackSpeed": 0.75,
+      "armor": 35,
+      "mr": 35,
+      "range": 4,
+      "startMana": 20,
+      "maxMana": 80,
+      "noMana": false,
+      "baseStatStatus": "19.2b 표와 일치",
+      "unconfirmed": [],
+      "fixedFromGame": [],
+      "skill": [
+        {
+          "label": "정령 무리",
+          "type": "magic",
+          "components": [
+            {
+              "kind": "AP",
+              "values": [
+                265,
+                400,
+                690
+              ]
+            }
+          ],
+          "note": "관통 유닛마다 30% 감소(최소 25%)"
+        }
+      ]
+    },
+    {
+      "id": "DA_Braum19",
+      "nameKo": "브라움",
+      "nameEn": "Braum",
+      "cost": 3,
+      "traitsKo": [
+        "일류 비트",
+        "전쟁기계"
+      ],
+      "roleKo": "마법 탱커",
+      "hpByStar": [
+        1100,
+        1980,
+        3564
+      ],
+      "adByStar": [
+        55,
+        82,
+        123
+      ],
+      "attackSpeed": 0.6,
+      "armor": 50,
+      "mr": 50,
+      "range": 1,
+      "startMana": 75,
+      "maxMana": 135,
+      "noMana": false,
+      "baseStatStatus": "19.2b 표와 일치",
+      "unconfirmed": [],
+      "fixedFromGame": [],
+      "skill": [
+        {
+          "label": "보호막",
+          "type": "shield",
+          "components": [
+            {
+              "kind": "AP",
+              "values": [
+                275,
+                325,
+                375
+              ]
+            },
+            {
+              "kind": "HP%",
+              "values": [
+                10,
+                10,
+                10
+              ]
+            }
+          ],
+          "note": "4초"
+        },
+        {
+          "label": "인접 적 피해",
+          "type": "magic",
+          "components": [
+            {
+              "kind": "AP",
+              "values": [
+                120,
+                180,
+                300
+              ]
+            }
+          ],
+          "note": "1초 기절"
+        }
+      ]
+    },
+    {
+      "id": "DA_Briar19",
+      "nameKo": "브라이어",
+      "nameEn": "Briar",
+      "cost": 3,
+      "traitsKo": [
+        "Ionic Spark",
+        "학살자"
+      ],
+      "roleKo": "물리 암살자",
+      "hpByStar": [
+        850,
+        1530,
+        2754
+      ],
+      "adByStar": [
+        50,
+        75,
+        112
+      ],
+      "attackSpeed": 0.8,
+      "armor": 45,
+      "mr": 45,
+      "range": 1,
+      "startMana": 0,
+      "maxMana": 30,
+      "noMana": false,
+      "baseStatStatus": "19.2b 표와 일치",
+      "unconfirmed": [],
+      "fixedFromGame": [],
+      "skill": [
+        {
+          "label": "회복",
+          "type": "heal",
+          "components": [
+            {
+              "kind": "AP",
+              "values": [
+                80,
+                120,
+                160
+              ]
+            }
+          ]
+        },
+        {
+          "label": "돌진 착지 1칸 피해",
+          "type": "physical",
+          "components": [
+            {
+              "kind": "AD",
+              "values": [
+                95,
+                145,
+                230
+              ]
+            }
+          ]
+        },
+        {
+          "label": "강화 기본 공격 1회당",
+          "type": "physical",
+          "components": [
+            {
+              "kind": "AD",
+              "values": [
+                83,
+                125,
+                210
+              ]
+            }
+          ],
+          "note": "3회, 공격 속도 +200%"
+        }
+      ]
+    },
+    {
+      "id": "DA_Draven19",
+      "nameKo": "드레이븐",
+      "nameEn": "Draven",
+      "cost": 3,
+      "traitsKo": [
+        "일류 비트",
+        "재주꾼"
+      ],
+      "roleKo": "물리 캐스터",
+      "hpByStar": [
+        650,
+        1170,
+        2106
+      ],
+      "adByStar": [
+        45,
+        67,
+        101
+      ],
+      "attackSpeed": 0.75,
+      "armor": 35,
+      "mr": 35,
+      "range": 4,
+      "startMana": 0,
+      "maxMana": 60,
+      "noMana": false,
+      "baseStatStatus": "19.2b 표와 일치",
+      "unconfirmed": [],
+      "fixedFromGame": [],
+      "skill": [
+        {
+          "label": "레코드 대상 피해",
+          "type": "physical",
+          "components": [
+            {
+              "kind": "AD",
+              "values": [
+                155,
+                235,
+                370
+              ]
+            }
+          ]
+        },
+        {
+          "label": "소용돌이 매초(나눠서)",
+          "type": "physical",
+          "components": [
+            {
+              "kind": "AD",
+              "values": [
+                125,
+                190,
+                300
+              ]
+            },
+            {
+              "kind": "AP",
+              "values": [
+                15,
+                25,
+                35
+              ]
+            }
+          ],
+          "note": "1칸, 3초"
+        }
+      ]
+    },
+    {
+      "id": "DA_Ekko19",
+      "nameKo": "에코",
+      "nameEn": "Ekko",
+      "cost": 3,
+      "traitsKo": [
+        "True Damage",
+        "전쟁기계",
+        "신동"
+      ],
+      "roleKo": "마법 탱커",
+      "hpByStar": [
+        1100,
+        1980,
+        3564
+      ],
+      "adByStar": [
+        50,
+        75,
+        112
+      ],
+      "attackSpeed": 0.65,
+      "armor": 50,
+      "mr": 50,
+      "range": 1,
+      "startMana": 30,
+      "maxMana": 120,
+      "noMana": false,
+      "baseStatStatus": "19.2b 표와 일치",
+      "unconfirmed": [],
+      "fixedFromGame": [],
+      "skill": [
+        {
+          "label": "회복",
+          "type": "heal",
+          "components": [
+            {
+              "kind": "AP",
+              "values": [
+                125,
+                150,
+                200
+              ]
+            }
+          ],
+          "note": "되감은 피해량만큼 추가 회복. 지속 효과로 받은 피해의 35%를 4초에 걸쳐 되감음"
+        },
+        {
+          "label": "대상 피해",
+          "type": "magic",
+          "components": [
+            {
+              "kind": "AP",
+              "values": [
+                230,
+                345,
+                675
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DA_Evelynn19",
+      "nameKo": "이블린",
+      "nameEn": "Evelynn",
+      "cost": 3,
+      "traitsKo": [
+        "K/DA",
+        "무법자"
+      ],
+      "roleKo": "마법 전사",
+      "hpByStar": [
+        850,
+        1530,
+        2754
+      ],
+      "adByStar": [
+        30,
+        45,
+        67
+      ],
+      "attackSpeed": 0.8,
+      "armor": 50,
+      "mr": 50,
+      "range": 1,
+      "startMana": 0,
+      "maxMana": 40,
+      "noMana": false,
+      "baseStatStatus": "19.2b 표와 일치",
+      "unconfirmed": [],
+      "fixedFromGame": [],
+      "skill": [
+        {
+          "label": "대상 피해",
+          "type": "magic",
+          "components": [
+            {
+              "kind": "AP",
+              "values": [
+                230,
+                345,
+                550
+              ]
+            }
+          ],
+          "note": "마법 저항력 35% 무시"
+        },
+        {
+          "label": "반원 범위 다른 적",
+          "type": "magic",
+          "components": [
+            {
+              "kind": "AP",
+              "values": [
+                90,
+                135,
+                215
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DA_Galio19",
+      "nameKo": "갈리오",
+      "nameEn": "Galio",
+      "cost": 3,
+      "traitsKo": [
+        "재즈",
+        "프론트맨"
+      ],
+      "roleKo": "마법 탱커",
+      "hpByStar": [
+        1100,
+        1980,
+        3564
+      ],
+      "adByStar": [
+        50,
+        75,
+        112
+      ],
+      "attackSpeed": 0.65,
+      "armor": 50,
+      "mr": 50,
+      "range": 1,
+      "startMana": 50,
+      "maxMana": 120,
+      "noMana": false,
+      "baseStatStatus": "19.2b 표와 일치",
+      "unconfirmed": [],
+      "fixedFromGame": [],
+      "skill": [
+        {
+          "label": "보호막",
+          "type": "shield",
+          "components": [
+            {
+              "kind": "HP%",
+              "values": [
+                10,
+                10,
+                10
+              ]
+            },
+            {
+              "kind": "AP",
+              "values": [
+                300,
+                350,
+                550
+              ]
+            }
+          ],
+          "note": "4초"
+        },
+        {
+          "label": "최고 피해 적 피해",
+          "type": "magic",
+          "components": [
+            {
+              "kind": "AP",
+              "values": [
+                120,
+                180,
+                300
+              ]
+            }
+          ],
+          "note": "1초 기절"
+        }
+      ]
+    },
+    {
+      "id": "DA_KSante19",
+      "nameKo": "크산테",
+      "nameEn": "K'Sante",
+      "cost": 3,
+      "traitsKo": [
+        "HEARTSTEEL",
+        "경호대"
+      ],
+      "roleKo": "물리 탱커",
+      "hpByStar": [
+        1100,
+        1980,
+        3564
+      ],
+      "adByStar": [
+        50,
+        75,
+        112
+      ],
+      "attackSpeed": 0.65,
+      "armor": 50,
+      "mr": 50,
+      "range": 1,
+      "startMana": 70,
+      "maxMana": 140,
+      "noMana": false,
+      "baseStatStatus": "19.2b 표와 일치",
+      "unconfirmed": [],
+      "fixedFromGame": [],
+      "skill": [
+        {
+          "label": "보호막",
+          "type": "shield",
+          "components": [
+            {
+              "kind": "AP",
+              "values": [
+                600,
+                700,
+                850
+              ]
+            }
+          ],
+          "note": "4초"
+        },
+        {
+          "label": "찍기 피해",
+          "type": "physical",
+          "components": [
+            {
+              "kind": "AD",
+              "values": [
+                150,
+                225,
+                360
+              ]
+            }
+          ],
+          "note": "돌진 1.25초 기절"
+        },
+        {
+          "label": "HEARTSTEEL 기본 공격 추가 피해",
+          "type": "physical",
+          "components": [
+            {
+              "kind": "DEF%",
+              "values": [
+                50,
+                75,
+                120
+              ]
+            }
+          ],
+          "note": "업그레이드 시에만"
+        }
+      ]
+    },
+    {
+      "id": "DA_KaiSa19",
+      "nameKo": "카이사",
+      "nameEn": "Kai'Sa",
+      "cost": 3,
+      "traitsKo": [
+        "K/DA",
+        "재주꾼"
+      ],
+      "roleKo": "물리 원거리 딜러",
+      "hpByStar": [
+        650,
+        1170,
+        2106
+      ],
+      "adByStar": [
+        30,
+        45,
+        67
+      ],
+      "attackSpeed": 0.75,
+      "armor": 35,
+      "mr": 35,
+      "range": 5,
+      "startMana": 0,
+      "maxMana": 30,
+      "noMana": false,
+      "baseStatStatus": "19.2b 표와 일치",
+      "unconfirmed": [],
+      "fixedFromGame": [],
+      "skill": [
+        {
+          "label": "투사체 1개당",
+          "type": "physical",
+          "components": [
+            {
+              "kind": "AD",
+              "values": [
+                35,
+                53,
+                85
+              ]
+            },
+            {
+              "kind": "AP",
+              "values": [
+                6,
+                9,
+                15
+              ]
+            }
+          ],
+          "note": "기본 공격 3회마다 3개(지속). 사용 시 공격 속도 +15%"
+        }
+      ]
+    },
+    {
+      "id": "DA_Malzahar19",
+      "nameKo": "말자하",
+      "nameEn": "Malzahar",
+      "cost": 3,
+      "traitsKo": [
+        "작곡가",
+        "신동"
+      ],
+      "roleKo": "마법 캐스터",
+      "hpByStar": [
+        800,
+        1440,
+        2592
+      ],
+      "adByStar": [
+        35,
+        52,
+        78
+      ],
+      "attackSpeed": 0.8,
+      "armor": 35,
+      "mr": 35,
+      "range": 4,
+      "startMana": 0,
+      "maxMana": 55,
+      "noMana": false,
+      "baseStatStatus": "19.2b 표와 일치",
+      "unconfirmed": [],
+      "fixedFromGame": [],
+      "skill": [
+        {
+          "label": "광선(2초 합계)",
+          "type": "magic",
+          "components": [
+            {
+              "kind": "AP",
+              "values": [
+                275,
+                415,
+                660
+              ]
+            }
+          ]
+        },
+        {
+          "label": "폭발 1회당 1칸",
+          "type": "magic",
+          "components": [
+            {
+              "kind": "AP",
+              "values": [
+                36,
+                54,
+                86
+              ]
+            }
+          ],
+          "note": "4회, 4초 동안 30% 파쇄"
+        }
+      ]
+    },
+    {
+      "id": "DA_Senna19",
+      "nameKo": "세나",
+      "nameEn": "Senna",
+      "cost": 3,
+      "traitsKo": [
+        "True Damage",
+        "스타 제조기"
+      ],
+      "roleKo": "물리 캐스터",
+      "hpByStar": [
+        650,
+        1170,
+        2106
+      ],
+      "adByStar": [
+        55,
+        82,
+        123
+      ],
+      "attackSpeed": 0.75,
+      "armor": 35,
+      "mr": 35,
+      "range": 4,
+      "startMana": 0,
+      "maxMana": 20,
+      "noMana": false,
+      "baseStatStatus": "19.2b 표와 일치",
+      "unconfirmed": [
+        "위키 표는 공격 속도 0.7"
+      ],
+      "fixedFromGame": [],
+      "skill": [
+        {
+          "label": "대상 피해와 표식",
+          "type": "physical",
+          "components": [
+            {
+              "kind": "AD",
+              "values": [
+                175,
+                265,
+                450
+              ]
+            },
+            {
+              "kind": "AP",
+              "values": [
+                25,
+                35,
+                60
+              ]
+            }
+          ]
+        },
+        {
+          "label": "표식 폭발",
+          "type": "physical",
+          "components": [
+            {
+              "kind": "AD",
+              "values": [
+                262.5,
+                397.5,
+                675
+              ]
+            },
+            {
+              "kind": "AP",
+              "values": [
+                37.5,
+                52.5,
+                90
+              ]
+            }
+          ],
+          "note": "피해 증폭 +8%"
+        }
+      ]
+    },
+    {
+      "id": "DA_Swain19",
+      "nameKo": "스웨인",
+      "nameEn": "Swain",
+      "cost": 3,
+      "traitsKo": [
+        "락",
+        "비전 마법사",
+        "프론트맨"
+      ],
+      "roleKo": "마법 탱커",
+      "hpByStar": [
+        1100,
+        1980,
+        3564
+      ],
+      "adByStar": [
+        40,
+        60,
+        90
+      ],
+      "attackSpeed": 0.6,
+      "armor": 50,
+      "mr": 50,
+      "range": 1,
+      "startMana": 70,
+      "maxMana": 120,
+      "noMana": false,
+      "baseStatStatus": "19.2b 표와 일치",
+      "unconfirmed": [],
+      "fixedFromGame": [],
+      "skill": [
+        {
+          "label": "최대 체력 증가",
+          "type": "maxhp",
+          "components": [
+            {
+              "kind": "AP",
+              "values": [
+                220,
+                275,
+                400
+              ]
+            }
+          ],
+          "note": "첫 사용"
+        },
+        {
+          "label": "매초 인접 적 피해",
+          "type": "magic",
+          "components": [
+            {
+              "kind": "AP",
+              "values": [
+                20,
+                30,
+                48
+              ]
+            }
+          ]
+        },
+        {
+          "label": "이후 사용 시 회복",
+          "type": "heal",
+          "components": [
+            {
+              "kind": "AP",
+              "values": [
+                275,
+                350,
+                475
+              ]
+            }
+          ]
+        },
+        {
+          "label": "이후 사용 시 매초 피해 증가",
+          "type": "buff",
+          "components": [
+            {
+              "kind": "AP",
+              "values": [
+                5,
+                8,
+                12
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DA_Syndra19",
+      "nameKo": "신드라",
+      "nameEn": "Syndra",
+      "cost": 3,
+      "traitsKo": [
+        "비치 팝",
+        "안무가"
+      ],
+      "roleKo": "마법 캐스터",
+      "hpByStar": [
+        650,
+        1170,
+        2106
+      ],
+      "adByStar": [
+        30,
+        45,
+        67
+      ],
+      "attackSpeed": 0.75,
+      "armor": 35,
+      "mr": 35,
+      "range": 4,
+      "startMana": 0,
+      "maxMana": 30,
+      "noMana": false,
+      "baseStatStatus": "19.2b 표와 일치",
+      "unconfirmed": [],
+      "fixedFromGame": [],
+      "skill": [
+        {
+          "label": "대상 피해",
+          "type": "magic",
+          "components": [
+            {
+              "kind": "AP",
+              "values": [
+                350,
+                525,
+                850
+              ]
+            }
+          ]
+        },
+        {
+          "label": "튕긴 피해",
+          "type": "magic",
+          "components": [
+            {
+              "kind": "AP",
+              "values": [
+                110,
+                165,
+                265
+              ]
+            }
+          ],
+          "note": "아이템이 가장 적은 뒤쪽 적"
+        }
+      ]
+    },
+    {
+      "id": "DA_Tibbers19",
+      "nameKo": "티버",
+      "nameEn": "Tibbers",
+      "cost": 3,
+      "traitsKo": [
+        "Ionic Spark",
+        "경호대"
+      ],
+      "roleKo": "물리 탱커",
+      "hpByStar": [
+        1000,
+        1800,
+        3240
+      ],
+      "adByStar": [
+        50,
+        75,
+        112
+      ],
+      "attackSpeed": 0.65,
+      "armor": 50,
+      "mr": 50,
+      "range": 1,
+      "startMana": 40,
+      "maxMana": 100,
+      "noMana": false,
+      "baseStatStatus": "19.2b 표와 일치",
+      "unconfirmed": [],
+      "fixedFromGame": [
+        "체력 950 → 1000"
+      ],
+      "skill": [
+        {
+          "label": "보호막",
+          "type": "shield",
+          "components": [
+            {
+              "kind": "AP",
+              "values": [
+                550,
+                650,
+                800
+              ]
+            }
+          ],
+          "note": "4초"
+        },
+        {
+          "label": "분노 시 최대 체력 증가",
+          "type": "maxhp",
+          "components": [
+            {
+              "kind": "FLAT",
+              "values": [
+                300,
+                500,
+                800
+              ]
+            }
+          ],
+          "note": "체력 30% 또는 애니 사망 시, 공격력 +100%, 공격 속도 +200%(6초에 걸쳐 감소)"
+        }
+      ]
+    },
+    {
+      "id": "DA_Viego19",
+      "nameKo": "비에고",
+      "nameEn": "Viego",
+      "cost": 3,
+      "traitsKo": [
+        "펜타킬",
+        "안무가",
+        "학살자"
+      ],
+      "roleKo": "물리 전사",
+      "hpByStar": [
+        850,
+        1530,
+        2754
+      ],
+      "adByStar": [
+        55,
+        82,
+        123
+      ],
+      "attackSpeed": 0.8,
+      "armor": 55,
+      "mr": 55,
+      "range": 1,
+      "startMana": 0,
+      "maxMana": 40,
+      "noMana": false,
+      "baseStatStatus": "19.2b 표와 일치",
+      "unconfirmed": [],
+      "fixedFromGame": [],
+      "skill": [
+        {
+          "label": "검 1개당",
+          "type": "physical",
+          "components": [
+            {
+              "kind": "AD",
+              "values": [
+                26,
+                40,
+                63
+              ]
+            },
+            {
+              "kind": "AP",
+              "values": [
+                3,
+                5,
+                7
+              ]
+            }
+          ],
+          "note": "10개, 처치 관여 8회마다 영구 +1개"
+        }
+      ]
+    },
+    {
+      "id": "DA_19_Ahri",
+      "nameKo": "아리",
+      "nameEn": "Ahri",
+      "cost": 4,
+      "traitsKo": [
+        "K/DA",
+        "안무가"
+      ],
+      "roleKo": "마법 캐스터",
+      "hpByStar": [
+        850,
+        1530,
+        2754
+      ],
+      "adByStar": [
+        30,
+        45,
+        67
+      ],
+      "attackSpeed": 0.8,
+      "armor": 40,
+      "mr": 40,
+      "range": 4,
+      "startMana": 0,
+      "maxMana": 30,
+      "noMana": false,
+      "baseStatStatus": "19.2b 표와 일치",
+      "unconfirmed": [
+        "3성 체력: 자료 한 곳은 3754로 표기",
+        "위키 표는 공격 속도 0.85"
+      ],
+      "fixedFromGame": [],
+      "skill": [
+        {
+          "label": "여우불 1개당",
+          "type": "magic",
+          "components": [
+            {
+              "kind": "AP",
+              "values": [
+                27,
+                40,
+                400
+              ]
+            }
+          ],
+          "note": "6개로 시작, 사용마다 +2/2/4(최대 14)"
+        },
+        {
+          "label": "흐름 상태 하트",
+          "type": "magic",
+          "components": [
+            {
+              "kind": "AP",
+              "values": [
+                235,
+                350,
+                2000
+              ]
+            }
+          ],
+          "note": "여우불은 2칸 내 적에게 나눠 발사"
+        }
+      ]
+    },
+    {
+      "id": "DA_Alistar19",
+      "nameKo": "알리스타",
+      "nameEn": "Alistar",
+      "cost": 4,
+      "traitsKo": [
+        "컨트리"
+      ],
+      "roleKo": "마법 탱커",
+      "hpByStar": [
+        1400,
+        2520,
+        4536
+      ],
+      "adByStar": [
+        60,
+        90,
+        135
+      ],
+      "attackSpeed": 0.65,
+      "armor": 60,
+      "mr": 60,
+      "range": 1,
+      "startMana": 70,
+      "maxMana": 155,
+      "noMana": false,
+      "baseStatStatus": "19.2b 표와 일치",
+      "unconfirmed": [
+        "3성 체력: 자료 한 곳은 5536로 표기"
+      ],
+      "fixedFromGame": [],
+      "skill": [
+        {
+          "label": "회복",
+          "type": "heal",
+          "components": [
+            {
+              "kind": "AP",
+              "values": [
+                285,
+                320,
+                2000
+              ]
+            }
+          ],
+          "note": "잃은 체력에 비례해 최대 +100%"
+        },
+        {
+          "label": "3칸 내 피해",
+          "type": "magic",
+          "components": [
+            {
+              "kind": "AP",
+              "values": [
+                100,
+                150,
+                2500
+              ]
+            }
+          ],
+          "note": "1.5/1.75/8초 공중에 띄움"
+        }
+      ]
+    },
+    {
+      "id": "DA_Alune19",
+      "nameKo": "알룬",
+      "nameEn": "Alune",
+      "cost": 4,
+      "traitsKo": [
+        "HEARTSTEEL",
+        "매니저",
+        "신동"
+      ],
+      "roleKo": "마법 캐스터",
+      "hpByStar": [
+        800,
+        1440,
+        2592
+      ],
+      "adByStar": [
+        30,
+        45,
+        67
+      ],
+      "attackSpeed": 0.75,
+      "armor": 40,
+      "mr": 40,
+      "range": 4,
+      "startMana": 20,
+      "maxMana": 65,
+      "noMana": false,
+      "baseStatStatus": "19.2b 표와 일치",
+      "unconfirmed": [
+        "3성 체력: 자료 한 곳은 3592로 표기"
+      ],
+      "fixedFromGame": [],
+      "skill": [
+        {
+          "label": "대상 피해",
+          "type": "magic",
+          "components": [
+            {
+              "kind": "AP",
+              "values": [
+                315,
+                475,
+                2250
+              ]
+            }
+          ]
+        },
+        {
+          "label": "2칸 내 적에게 나눠서",
+          "type": "magic",
+          "components": [
+            {
+              "kind": "AP",
+              "values": [
+                340,
+                510,
+                2750
+              ]
+            }
+          ]
+        },
+        {
+          "label": "HEARTSTEEL 투사체 1개당",
+          "type": "magic",
+          "components": [
+            {
+              "kind": "AP",
+              "values": [
+                35,
+                52,
+                72
+              ]
+            }
+          ],
+          "note": "업그레이드 시에만, 5개"
+        }
+      ]
+    },
+    {
+      "id": "DA_Aurora19",
+      "nameKo": "오로라",
+      "nameEn": "Aurora",
+      "cost": 4,
+      "traitsKo": [
+        "Ionic Spark",
+        "무법자"
+      ],
+      "roleKo": "마법 캐스터",
+      "hpByStar": [
+        850,
+        1530,
+        2754
+      ],
+      "adByStar": [
+        35,
+        52,
+        78
+      ],
+      "attackSpeed": 0.75,
+      "armor": 40,
+      "mr": 40,
+      "range": 4,
+      "startMana": 0,
+      "maxMana": 60,
+      "noMana": false,
+      "baseStatStatus": "19.2b 표와 일치",
+      "unconfirmed": [
+        "3성 체력: 자료 한 곳은 3754로 표기",
+        "2·3성 공격력: 같은 자료가 68/101로 표기하지만 1성×1.5 규칙과 맞지 않아 52/78 사용"
+      ],
+      "fixedFromGame": [],
+      "skill": [
+        {
+          "label": "체력 최고 적 2명",
+          "type": "magic",
+          "components": [
+            {
+              "kind": "AP",
+              "values": [
+                320,
+                480,
+                2000
+              ]
+            }
+          ]
+        },
+        {
+          "label": "일직선 나머지 적",
+          "type": "magic",
+          "components": [
+            {
+              "kind": "AP",
+              "values": [
+                95,
+                145,
+                1500
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DA_Garen19",
+      "nameKo": "가렌",
+      "nameEn": "Garen",
+      "cost": 4,
+      "traitsKo": [
+        "신스웨이브",
+        "안무가"
+      ],
+      "roleKo": "물리 탱커",
+      "hpByStar": [
+        1300,
+        2340,
+        4212
+      ],
+      "adByStar": [
+        60,
+        90,
+        135
+      ],
+      "attackSpeed": 0.65,
+      "armor": 70,
+      "mr": 70,
+      "range": 1,
+      "startMana": 30,
+      "maxMana": 100,
+      "noMana": false,
+      "baseStatStatus": "19.2b 표와 일치",
+      "unconfirmed": [
+        "3성 체력: 자료 한 곳은 5212로 표기"
+      ],
+      "fixedFromGame": [],
+      "skill": [
+        {
+          "label": "회복",
+          "type": "heal",
+          "components": [
+            {
+              "kind": "HP%",
+              "values": [
+                12,
+                12,
+                12
+              ]
+            },
+            {
+              "kind": "AP",
+              "values": [
+                375,
+                435,
+                1500
+              ]
+            }
+          ]
+        },
+        {
+          "label": "파동 피해",
+          "type": "physical",
+          "components": [
+            {
+              "kind": "AD",
+              "values": [
+                70,
+                105,
+                1500
+              ]
+            }
+          ],
+          "note": "4초 동안 10% 약화"
+        }
+      ]
+    },
+    {
+      "id": "DA_Graves19",
+      "nameKo": "그레이브즈",
+      "nameEn": "Graves",
+      "cost": 4,
+      "traitsKo": [
+        "비치 팝",
+        "무법자"
+      ],
+      "roleKo": "물리 전사",
+      "hpByStar": [
+        1100,
+        1980,
+        3564
+      ],
+      "adByStar": [
+        85,
+        127,
+        191
+      ],
+      "attackSpeed": 0.6,
+      "armor": 60,
+      "mr": 60,
+      "range": 2,
+      "startMana": 0,
+      "maxMana": 30,
+      "noMana": false,
+      "baseStatStatus": "19.2b 표와 일치",
+      "unconfirmed": [
+        "3성 체력: 자료 한 곳은 4564로 표기"
+      ],
+      "fixedFromGame": [],
+      "skill": [
+        {
+          "label": "탄환 1개당",
+          "type": "physical",
+          "components": [
+            {
+              "kind": "AD",
+              "values": [
+                42,
+                63,
+                325
+              ]
+            },
+            {
+              "kind": "AP",
+              "values": [
+                5,
+                7,
+                35
+              ]
+            }
+          ],
+          "note": "다음 기본 공격 2회, 5개씩, 공격 속도 +125%"
+        }
+      ]
+    },
+    {
+      "id": "DA_Jhin19",
+      "nameKo": "진",
+      "nameEn": "Jhin",
+      "cost": 4,
+      "traitsKo": [
+        "클래식",
+        "앙코르"
+      ],
+      "roleKo": "물리 전문가",
+      "hpByStar": [
+        804,
+        1447,
+        2605
+      ],
+      "adByStar": [
+        30,
+        45,
+        67
+      ],
+      "attackSpeed": 0.84,
+      "armor": 44,
+      "mr": 44,
+      "range": 5,
+      "startMana": 4,
+      "maxMana": 4,
+      "noMana": false,
+      "baseStatStatus": "19.2b 표와 일치",
+      "unconfirmed": [
+        "3성 체력: 자료 한 곳은 3605로 표기"
+      ],
+      "fixedFromGame": [],
+      "skill": [
+        {
+          "label": "바이올린 1대당",
+          "type": "physical",
+          "components": [
+            {
+              "kind": "AD",
+              "values": [
+                25,
+                38,
+                124
+              ]
+            }
+          ],
+          "note": "기본 공격마다 소환"
+        },
+        {
+          "label": "4번째 기본 공격",
+          "type": "physical",
+          "components": [
+            {
+              "kind": "AD",
+              "values": [
+                80,
+                120,
+                744
+              ]
+            },
+            {
+              "kind": "AP",
+              "values": [
+                14,
+                21,
+                104
+              ]
+            }
+          ],
+          "note": "추가 공격 속도 1%당 공격력 0.8%"
+        }
+      ]
+    },
+    {
+      "id": "DA_Jinx19",
+      "nameKo": "징크스",
+      "nameEn": "Jinx",
+      "cost": 4,
+      "traitsKo": [
+        "Ionic Spark",
+        "스타 제조기"
+      ],
+      "roleKo": "물리 원거리 딜러",
+      "hpByStar": [
+        850,
+        1530,
+        2754
+      ],
+      "adByStar": [
+        55,
+        82,
+        123
+      ],
+      "attackSpeed": 0.8,
+      "armor": 40,
+      "mr": 40,
+      "range": 4,
+      "startMana": 30,
+      "maxMana": 90,
+      "noMana": false,
+      "baseStatStatus": "19.2b 표와 일치",
+      "unconfirmed": [
+        "3성 체력: 자료 한 곳은 3754로 표기"
+      ],
+      "fixedFromGame": [],
+      "skill": [
+        {
+          "label": "미사일 1개당",
+          "type": "physical",
+          "components": [
+            {
+              "kind": "AD",
+              "values": [
+                45,
+                68,
+                350
+              ]
+            },
+            {
+              "kind": "AP",
+              "values": [
+                6,
+                9,
+                30
+              ]
+            }
+          ],
+          "note": "16개, 추가 공격 속도 35%마다 +1"
+        }
+      ]
+    },
+    {
+      "id": "DA_Kayle19",
+      "nameKo": "케일",
+      "nameEn": "Kayle",
+      "cost": 4,
+      "traitsKo": [
+        "펜타킬",
+        "신속타격대"
+      ],
+      "roleKo": "마법 원거리 딜러",
+      "hpByStar": [
+        850,
+        1530,
+        2754
+      ],
+      "adByStar": [
+        10,
+        15,
+        22
+      ],
+      "attackSpeed": 0.8,
+      "armor": 40,
+      "mr": 40,
+      "range": 4,
+      "startMana": 0,
+      "maxMana": 50,
+      "noMana": false,
+      "baseStatStatus": "19.2b 표와 일치",
+      "unconfirmed": [
+        "3성 체력: 자료 한 곳은 3754로 표기"
+      ],
+      "fixedFromGame": [],
+      "skill": [
+        {
+          "label": "기본 공격 추가 피해",
+          "type": "magic",
+          "components": [
+            {
+              "kind": "AP",
+              "values": [
+                45,
+                67,
+                500
+              ]
+            }
+          ],
+          "note": "지속 효과"
+        },
+        {
+          "label": "2칸 내 모든 적",
+          "type": "magic",
+          "components": [
+            {
+              "kind": "AP",
+              "values": [
+                180,
+                270,
+                2000
+              ]
+            }
+          ],
+          "note": "4초 동안 공격 속도 +80% 후 발동"
+        },
+        {
+          "label": "검 1개당 대상 추가",
+          "type": "magic",
+          "components": [
+            {
+              "kind": "AP",
+              "values": [
+                45,
+                68,
+                480
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DA_Leona19",
+      "nameKo": "레오나",
+      "nameEn": "Leona",
+      "cost": 4,
+      "traitsKo": [
+        "K/DA",
+        "경호대",
+        "매니저"
+      ],
+      "roleKo": "마법 탱커",
+      "hpByStar": [
+        1300,
+        2340,
+        4212
+      ],
+      "adByStar": [
+        60,
+        90,
+        135
+      ],
+      "attackSpeed": 0.65,
+      "armor": 60,
+      "mr": 60,
+      "range": 1,
+      "startMana": 60,
+      "maxMana": 115,
+      "noMana": false,
+      "baseStatStatus": "19.2b 표와 일치",
+      "unconfirmed": [
+        "3성 체력: 자료 한 곳은 5212로 표기"
+      ],
+      "fixedFromGame": [],
+      "skill": [
+        {
+          "label": "보호막",
+          "type": "shield",
+          "components": [
+            {
+              "kind": "AP",
+              "values": [
+                625,
+                775,
+                1500
+              ]
+            }
+          ],
+          "note": "4초"
+        },
+        {
+          "label": "빛줄기 1개당",
+          "type": "magic",
+          "components": [
+            {
+              "kind": "AP",
+              "values": [
+                50,
+                75,
+                1500
+              ]
+            }
+          ],
+          "note": "7/7/25개, 마법 저항력 -4씩"
+        }
+      ]
+    },
+    {
+      "id": "DA_Locke19",
+      "nameKo": "로크",
+      "nameEn": "Locke",
+      "cost": 4,
+      "traitsKo": [
+        "락",
+        "신속타격대"
+      ],
+      "roleKo": "마법 암살자",
+      "hpByStar": [
+        1000,
+        1800,
+        3240
+      ],
+      "adByStar": [
+        10,
+        15,
+        22
+      ],
+      "attackSpeed": 0.85,
+      "armor": 65,
+      "mr": 65,
+      "range": 1,
+      "startMana": 0,
+      "maxMana": 25,
+      "noMana": false,
+      "baseStatStatus": "19.2b 표와 일치",
+      "unconfirmed": [
+        "3성 체력: 자료 한 곳은 4240로 표기",
+        "위키 표는 공격 속도 0.9"
+      ],
+      "fixedFromGame": [
+        "체력 1100 → 1000"
+      ],
+      "skill": [
+        {
+          "label": "기본 공격 추가 피해",
+          "type": "magic",
+          "components": [
+            {
+              "kind": "AP",
+              "values": [
+                50,
+                75,
+                500
+              ]
+            }
+          ],
+          "note": "표식 하나당 피해 +15%"
+        },
+        {
+          "label": "대못 1개당",
+          "type": "magic",
+          "components": [
+            {
+              "kind": "AP",
+              "values": [
+                15,
+                22,
+                400
+              ]
+            }
+          ],
+          "note": "3개"
+        },
+        {
+          "label": "순간이동 타격",
+          "type": "magic",
+          "components": [
+            {
+              "kind": "AP",
+              "values": [
+                125,
+                185,
+                2500
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DA_Mel19",
+      "nameKo": "멜",
+      "nameEn": "Mel",
+      "cost": 4,
+      "traitsKo": [
+        "R&B",
+        "비전 마법사"
+      ],
+      "roleKo": "마법 캐스터",
+      "hpByStar": [
+        850,
+        1530,
+        2754
+      ],
+      "adByStar": [
+        30,
+        45,
+        67
+      ],
+      "attackSpeed": 0.8,
+      "armor": 40,
+      "mr": 40,
+      "range": 4,
+      "startMana": 0,
+      "maxMana": 40,
+      "noMana": false,
+      "baseStatStatus": "19.2b 표와 일치",
+      "unconfirmed": [
+        "3성 체력: 자료 한 곳은 3754로 표기",
+        "위키 표는 공격 속도 0.75"
+      ],
+      "fixedFromGame": [],
+      "skill": [
+        {
+          "label": "투사체 1개당",
+          "type": "magic",
+          "components": [
+            {
+              "kind": "AP",
+              "values": [
+                19,
+                29,
+                200
+              ]
+            }
+          ],
+          "note": "30/30/60개를 가까운 적 3명에게 나눠서. 3중첩마다 피해 +5%"
+        }
+      ]
+    },
+    {
+      "id": "DA_Shyvana19",
+      "nameKo": "쉬바나",
+      "nameEn": "Shyvana",
+      "cost": 4,
+      "traitsKo": [
+        "Ionic Spark",
+        "프론트맨"
+      ],
+      "roleKo": "마법 탱커",
+      "hpByStar": [
+        1000,
+        1800,
+        3240
+      ],
+      "adByStar": [
+        55,
+        82,
+        123
+      ],
+      "attackSpeed": 0.65,
+      "armor": 60,
+      "mr": 60,
+      "range": 1,
+      "startMana": 40,
+      "maxMana": 100,
+      "noMana": false,
+      "baseStatStatus": "19.2b 표와 일치",
+      "unconfirmed": [
+        "3성 체력: 자료 한 곳은 4240로 표기"
+      ],
+      "fixedFromGame": [
+        "체력 1100 → 1000"
+      ],
+      "skill": [
+        {
+          "label": "용 형상 기본 공격 3회마다 1칸",
+          "type": "magic",
+          "components": [
+            {
+              "kind": "AP",
+              "values": [
+                100,
+                150,
+                3000
+              ]
+            }
+          ],
+          "note": "체력 70/70/95%에서 변신, 공격 속도 +150/150/250%"
+        },
+        {
+          "label": "보호막",
+          "type": "shield",
+          "components": [
+            {
+              "kind": "HP%",
+              "values": [
+                10,
+                10,
+                10
+              ]
+            },
+            {
+              "kind": "AP",
+              "values": [
+                350,
+                400,
+                1000
+              ]
+            }
+          ],
+          "note": "4초"
+        },
+        {
+          "label": "용 형상 최대 체력 증가",
+          "type": "maxhp",
+          "components": [
+            {
+              "kind": "FLAT",
+              "values": [
+                250,
+                450,
+                2000
+              ]
+            }
+          ],
+          "note": "변신 후 마나 30/90"
+        }
+      ]
+    },
+    {
+      "id": "DA_Thresh19",
+      "nameKo": "쓰레쉬",
+      "nameEn": "Thresh",
+      "cost": 4,
+      "traitsKo": [
+        "클래식",
+        "프론트맨"
+      ],
+      "roleKo": "마법 탱커",
+      "hpByStar": [
+        1200,
+        2160,
+        3888
+      ],
+      "adByStar": [
+        50,
+        75,
+        112
+      ],
+      "attackSpeed": 0.6,
+      "armor": 60,
+      "mr": 60,
+      "range": 1,
+      "startMana": 40,
+      "maxMana": 100,
+      "noMana": false,
+      "baseStatStatus": "19.2b 표와 일치",
+      "unconfirmed": [
+        "3성 체력: 자료 한 곳은 4888로 표기"
+      ],
+      "fixedFromGame": [],
+      "skill": [
+        {
+          "label": "회복",
+          "type": "heal",
+          "components": [
+            {
+              "kind": "AP",
+              "values": [
+                340,
+                475,
+                1500
+              ]
+            }
+          ]
+        },
+        {
+          "label": "최대 체력 흡수(대상당 3초 합계)",
+          "type": "drain",
+          "components": [
+            {
+              "kind": "AP",
+              "values": [
+                50,
+                75,
+                1000
+              ]
+            }
+          ],
+          "note": "적 3명, 흡수 중 내구력 15%"
+        }
+      ]
+    },
+    {
+      "id": "DA_Vayne19",
+      "nameKo": "베인",
+      "nameEn": "Vayne",
+      "cost": 4,
+      "traitsKo": [
+        "락",
+        "재주꾼"
+      ],
+      "roleKo": "물리 원거리 딜러",
+      "hpByStar": [
+        850,
+        1530,
+        2754
+      ],
+      "adByStar": [
+        62,
+        93,
+        139
+      ],
+      "attackSpeed": 0.8,
+      "armor": 40,
+      "mr": 40,
+      "range": 5,
+      "startMana": 0,
+      "maxMana": 50,
+      "noMana": false,
+      "baseStatStatus": "19.2b 표와 일치",
+      "unconfirmed": [
+        "3성 체력: 자료 한 곳은 3754로 표기"
+      ],
+      "fixedFromGame": [],
+      "skill": [
+        {
+          "label": "강화 기본 공격 1회당",
+          "type": "physical",
+          "components": [
+            {
+              "kind": "AD",
+              "values": [
+                175,
+                265,
+                2400
+              ]
+            }
+          ],
+          "note": "3회"
+        },
+        {
+          "label": "강화 기본 공격 고정 피해",
+          "type": "true",
+          "components": [
+            {
+              "kind": "TARGETHP%",
+              "values": [
+                1.5,
+                2.5,
+                20
+              ]
+            }
+          ],
+          "note": "대상 최대 체력 비례"
+        }
+      ]
+    },
+    {
+      "id": "DA_Wukong19",
+      "nameKo": "오공",
+      "nameEn": "Wukong",
+      "cost": 4,
+      "traitsKo": [
+        "고풍"
+      ],
+      "roleKo": "물리 탱커",
+      "hpByStar": [
+        1350,
+        2430,
+        4374
+      ],
+      "adByStar": [
+        60,
+        90,
+        135
+      ],
+      "attackSpeed": 0.65,
+      "armor": 65,
+      "mr": 65,
+      "range": 1,
+      "startMana": 40,
+      "maxMana": 100,
+      "noMana": false,
+      "baseStatStatus": "19.2b 표와 일치",
+      "unconfirmed": [
+        "3성 체력: 자료 한 곳은 5374로 표기"
+      ],
+      "fixedFromGame": [],
+      "skill": [
+        {
+          "label": "회복",
+          "type": "heal",
+          "components": [
+            {
+              "kind": "HP%",
+              "values": [
+                8,
+                8,
+                8
+              ]
+            },
+            {
+              "kind": "AP",
+              "values": [
+                400,
+                500,
+                2000
+              ]
+            }
+          ]
+        },
+        {
+          "label": "분신 관통 피해",
+          "type": "physical",
+          "components": [
+            {
+              "kind": "AD",
+              "values": [
+                30,
+                45,
+                2500
+              ]
+            }
+          ],
+          "note": "분신 6명, 방어력과 마저 5 훔침"
+        }
+      ]
+    },
+    {
+      "id": "DA_Xayah19",
+      "nameKo": "자야",
+      "nameEn": "Xayah",
+      "cost": 4,
+      "traitsKo": [
+        "고풍",
+        "스타 제조기"
+      ],
+      "roleKo": "물리 캐스터",
+      "hpByStar": [
+        850,
+        1530,
+        2754
+      ],
+      "adByStar": [
+        55,
+        82,
+        123
+      ],
+      "attackSpeed": 0.8,
+      "armor": 40,
+      "mr": 40,
+      "range": 4,
+      "startMana": 0,
+      "maxMana": 60,
+      "noMana": false,
+      "baseStatStatus": "19.2b 표와 일치",
+      "unconfirmed": [
+        "3성 체력: 자료 한 곳은 3754로 표기"
+      ],
+      "fixedFromGame": [],
+      "skill": [
+        {
+          "label": "깃털 1개당",
+          "type": "physical",
+          "components": [
+            {
+              "kind": "AD",
+              "values": [
+                23,
+                35,
+                150
+              ]
+            },
+            {
+              "kind": "AP",
+              "values": [
+                3,
+                5,
+                16
+              ]
+            }
+          ],
+          "note": "30/30/60개, 방어력 -1씩"
+        }
+      ]
+    },
+    {
+      "id": "DA_Yasuo19",
+      "nameKo": "야스오",
+      "nameEn": "Yasuo",
+      "cost": 4,
+      "traitsKo": [
+        "True Damage",
+        "학살자"
+      ],
+      "roleKo": "물리 전사",
+      "hpByStar": [
+        1100,
+        1980,
+        3564
+      ],
+      "adByStar": [
+        60,
+        90,
+        135
+      ],
+      "attackSpeed": 0.85,
+      "armor": 65,
+      "mr": 65,
+      "range": 1,
+      "startMana": 0,
+      "maxMana": 30,
+      "noMana": false,
+      "baseStatStatus": "19.2b 표와 일치",
+      "unconfirmed": [
+        "3성 체력: 자료 한 곳은 4564로 표기"
+      ],
+      "fixedFromGame": [],
+      "skill": [
+        {
+          "label": "일직선 찌르기",
+          "type": "physical",
+          "components": [
+            {
+              "kind": "AD",
+              "values": [
+                180,
+                270,
+                1400
+              ]
+            }
+          ]
+        },
+        {
+          "label": "3번째 사용 대상 피해",
+          "type": "physical",
+          "components": [
+            {
+              "kind": "AD",
+              "values": [
+                400,
+                600,
+                2500
+              ]
+            }
+          ],
+          "note": "공중에 띄움"
+        },
+        {
+          "label": "3번째 사용 내리치기 범위",
+          "type": "physical",
+          "components": [
+            {
+              "kind": "AD",
+              "values": [
+                180,
+                270,
+                2000
+              ]
+            },
+            {
+              "kind": "AP",
+              "values": [
+                30,
+                45,
+                200
+              ]
+            }
+          ],
+          "note": "1/1/2칸"
+        }
+      ]
+    },
+    {
+      "id": "DA_Yone19",
+      "nameKo": "요네",
+      "nameEn": "Yone",
+      "cost": 4,
+      "traitsKo": [
+        "HEARTSTEEL",
+        "학살자"
+      ],
+      "roleKo": "물리 전사",
+      "hpByStar": [
+        1150,
+        2070,
+        3726
+      ],
+      "adByStar": [
+        58,
+        87,
+        130
+      ],
+      "attackSpeed": 0.85,
+      "armor": 70,
+      "mr": 70,
+      "range": 1,
+      "startMana": 0,
+      "maxMana": 50,
+      "noMana": false,
+      "baseStatStatus": "19.2b 표와 일치",
+      "unconfirmed": [
+        "3성 체력: 자료 한 곳은 4726로 표기"
+      ],
+      "fixedFromGame": [],
+      "skill": [
+        {
+          "label": "기본 공격 피해(대체)",
+          "type": "physical",
+          "components": [
+            {
+              "kind": "AD",
+              "values": [
+                58,
+                87,
+                130.5
+              ]
+            }
+          ],
+          "note": "공격력과 주문력 중 높은 쪽을 따름(주문력이면 같은 수치의 마법 피해)"
+        },
+        {
+          "label": "연속 타격 1회당",
+          "type": "physical",
+          "components": [
+            {
+              "kind": "AD",
+              "values": [
+                42,
+                63,
+                350
+              ]
+            }
+          ],
+          "note": "10/10/30회, 대상과 주변 적 최대 2명"
+        },
+        {
+          "label": "마무리 참격",
+          "type": "physical",
+          "components": [
+            {
+              "kind": "AD",
+              "values": [
+                235,
+                350,
+                1500
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DA_Yorick19",
+      "nameKo": "요릭",
+      "nameEn": "Yorick",
+      "cost": 4,
+      "traitsKo": [
+        "펜타킬",
+        "전쟁기계"
+      ],
+      "roleKo": "마법 탱커",
+      "hpByStar": [
+        1300,
+        2340,
+        4212
+      ],
+      "adByStar": [
+        65,
+        97,
+        146
+      ],
+      "attackSpeed": 0.6,
+      "armor": 60,
+      "mr": 60,
+      "range": 1,
+      "startMana": 50,
+      "maxMana": 100,
+      "noMana": false,
+      "baseStatStatus": "19.2b 표와 일치",
+      "unconfirmed": [
+        "3성 체력: 자료 한 곳은 5212로 표기"
+      ],
+      "fixedFromGame": [],
+      "skill": [
+        {
+          "label": "회복",
+          "type": "heal",
+          "components": [
+            {
+              "kind": "HP%",
+              "values": [
+                8,
+                8,
+                8
+              ]
+            },
+            {
+              "kind": "AP",
+              "values": [
+                475,
+                565,
+                1500
+              ]
+            }
+          ]
+        },
+        {
+          "label": "2칸 구역 매초 피해",
+          "type": "magic",
+          "components": [
+            {
+              "kind": "AP",
+              "values": [
+                25,
+                40,
+                1250
+              ]
+            }
+          ]
+        },
+        {
+          "label": "마지막 음 피해",
+          "type": "magic",
+          "components": [
+            {
+              "kind": "AP",
+              "values": [
+                100,
+                150,
+                2400
+              ]
+            }
+          ],
+          "note": "4초 동안 20% 둔화"
+        }
+      ]
+    },
+    {
+      "id": "DA_Yuumi19",
+      "nameKo": "유미",
+      "nameEn": "Yuumi",
+      "cost": 4,
+      "traitsKo": [
+        "일류 비트",
+        "앙코르"
+      ],
+      "roleKo": "마법 캐스터",
+      "hpByStar": [
+        850,
+        1530,
+        2754
+      ],
+      "adByStar": [
+        30,
+        45,
+        67
+      ],
+      "attackSpeed": 0.8,
+      "armor": 40,
+      "mr": 40,
+      "range": 4,
+      "startMana": 0,
+      "maxMana": 20,
+      "noMana": false,
+      "baseStatStatus": "19.2b 표와 일치",
+      "unconfirmed": [
+        "3성 체력: 자료 한 곳은 3754로 표기"
+      ],
+      "fixedFromGame": [],
+      "skill": [
+        {
+          "label": "디스크 피해",
+          "type": "magic",
+          "components": [
+            {
+              "kind": "AP",
+              "values": [
+                200,
+                300,
+                1500
+              ]
+            }
+          ],
+          "note": "5개가 쌓이면 누적 피해의 45%를 대상에게, 45%를 주변 4명에게 나눠서"
+        }
+      ]
+    },
+    {
+      "id": "DA_Zac19",
+      "nameKo": "자크",
+      "nameEn": "Zac",
+      "cost": 4,
+      "traitsKo": [
+        "비치 팝",
+        "전쟁기계"
+      ],
+      "roleKo": "마법 탱커",
+      "hpByStar": [
+        1300,
+        2340,
+        4212
+      ],
+      "adByStar": [
+        65,
+        97,
+        146
+      ],
+      "attackSpeed": 0.6,
+      "armor": 60,
+      "mr": 60,
+      "range": 1,
+      "startMana": 60,
+      "maxMana": 110,
+      "noMana": false,
+      "baseStatStatus": "19.2b 표와 일치",
+      "unconfirmed": [
+        "3성 체력: 자료 한 곳은 5212로 표기"
+      ],
+      "fixedFromGame": [],
+      "skill": [
+        {
+          "label": "회복",
+          "type": "heal",
+          "components": [
+            {
+              "kind": "AP",
+              "values": [
+                475,
+                525,
+                1500
+              ]
+            },
+            {
+              "kind": "HP%",
+              "values": [
+                12,
+                12,
+                12
+              ]
+            }
+          ],
+          "note": "2/2/1초 동안 내구력 15/15/50%"
+        },
+        {
+          "label": "착지 인접 피해",
+          "type": "magic",
+          "components": [
+            {
+              "kind": "AP",
+              "values": [
+                250,
+                375,
+                3500
+              ]
+            }
+          ],
+          "note": "잠시 공중에 띄움"
+        }
+      ]
+    },
+    {
+      "id": "DA_AkaliKDA19",
+      "nameKo": "아칼리 (K/DA)",
+      "nameEn": "Akali (K/DA)",
+      "cost": 5,
+      "traitsKo": [
+        "K/DA"
+      ],
+      "roleKo": "물리 암살자",
+      "hpByStar": [
+        1200,
+        2160,
+        3888
+      ],
+      "adByStar": [
+        60,
+        90,
+        135
+      ],
+      "attackSpeed": 0.85,
+      "armor": 60,
+      "mr": 60,
+      "range": 1,
+      "startMana": 0,
+      "maxMana": 45,
+      "noMana": false,
+      "baseStatStatus": "19.2b 표와 일치",
+      "unconfirmed": [
+        "3성 체력: 자료 한 곳은 8888로 표기"
+      ],
+      "fixedFromGame": [],
+      "skill": [
+        {
+          "label": "일직선 질주",
+          "type": "physical",
+          "components": [
+            {
+              "kind": "AD",
+              "values": [
+                70,
+                105,
+                5000
+              ]
+            },
+            {
+              "kind": "AP",
+              "values": [
+                10,
+                15,
+                999
+              ]
+            }
+          ],
+          "note": "페인트칠된 적 8% 취약"
+        },
+        {
+          "label": "3번째 사용 페인트 점화",
+          "type": "physical",
+          "components": [
+            {
+              "kind": "AD",
+              "values": [
+                227.5,
+                341.25,
+                16250
+              ]
+            },
+            {
+              "kind": "AP",
+              "values": [
+                32.5,
+                48.75,
+                3246.75
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DA_Akali_TrueDamage19",
+      "nameKo": "아칼리 (True Damage)",
+      "nameEn": "Akali (True Damage)",
+      "cost": 5,
+      "traitsKo": [
+        "True Damage",
+        "프리스타일"
+      ],
+      "roleKo": "마법 전사",
+      "hpByStar": [
+        1200,
+        2160,
+        3888
+      ],
+      "adByStar": [
+        50,
+        75,
+        112
+      ],
+      "attackSpeed": 0.9,
+      "armor": 65,
+      "mr": 65,
+      "range": 1,
+      "startMana": 0,
+      "maxMana": 50,
+      "noMana": false,
+      "baseStatStatus": "19.2b 표와 일치",
+      "unconfirmed": [
+        "3성 체력: 자료 한 곳은 8888로 표기"
+      ],
+      "fixedFromGame": [],
+      "skill": [
+        {
+          "label": "대상 피해",
+          "type": "magic",
+          "components": [
+            {
+              "kind": "AP",
+              "values": [
+                550,
+                835,
+                9999
+              ]
+            }
+          ],
+          "note": "탱커에게 +50%, 사용 중 내구력 30%"
+        },
+        {
+          "label": "폭탄(나눠서)",
+          "type": "magic",
+          "components": [
+            {
+              "kind": "AP",
+              "values": [
+                560,
+                875,
+                9999
+              ]
+            }
+          ],
+          "note": "2/2/8칸"
+        }
+      ]
+    },
+    {
+      "id": "DA_Aphelios19",
+      "nameKo": "아펠리오스",
+      "nameEn": "Aphelios",
+      "cost": 5,
+      "traitsKo": [
+        "HEARTSTEEL"
+      ],
+      "roleKo": "물리 원거리 딜러",
+      "hpByStar": [
+        900,
+        1620,
+        2916
+      ],
+      "adByStar": [
+        65,
+        97,
+        146
+      ],
+      "attackSpeed": 0.8,
+      "armor": 45,
+      "mr": 45,
+      "range": 5,
+      "startMana": 50,
+      "maxMana": 180,
+      "noMana": false,
+      "baseStatStatus": "19.2b 표와 일치",
+      "unconfirmed": [
+        "3성 체력: 자료 한 곳은 7916로 표기"
+      ],
+      "fixedFromGame": [],
+      "skill": [
+        {
+          "label": "투척 무기 1개당 기본 공격 추가",
+          "type": "physical",
+          "components": [
+            {
+              "kind": "AD",
+              "values": [
+                9,
+                14,
+                200
+              ]
+            }
+          ],
+          "note": "기본 공격 4회마다 1개, 최대 15개. 15개면 공격력 +30/30/500%"
+        },
+        {
+          "label": "탄환 대상 피해",
+          "type": "physical",
+          "components": [
+            {
+              "kind": "AD",
+              "values": [
+                315,
+                475,
+                8000
+              ]
+            },
+            {
+              "kind": "AP",
+              "values": [
+                60,
+                90,
+                300
+              ]
+            }
+          ],
+          "note": "가장 가까운 적 3명. 4초 동안 공격 속도 +75%"
+        },
+        {
+          "label": "갈라진 탄환 1개당",
+          "type": "physical",
+          "components": [
+            {
+              "kind": "AD",
+              "values": [
+                47.25,
+                71.25,
+                8000
+              ]
+            },
+            {
+              "kind": "AP",
+              "values": [
+                9,
+                13.5,
+                300
+              ]
+            }
+          ],
+          "note": "16개"
+        }
+      ]
+    },
+    {
+      "id": "DA_DrMundo19",
+      "nameKo": "문도 박사",
+      "nameEn": "Dr. Mundo",
+      "cost": 5,
+      "traitsKo": [
+        "음반계 거물",
+        "매니저"
+      ],
+      "roleKo": "마법 탱커",
+      "hpByStar": [
+        1300,
+        2340,
+        4212
+      ],
+      "adByStar": [
+        80,
+        120,
+        180
+      ],
+      "attackSpeed": 0.6,
+      "armor": 65,
+      "mr": 65,
+      "range": 1,
+      "startMana": 20,
+      "maxMana": 80,
+      "noMana": false,
+      "baseStatStatus": "19.2b 표와 일치",
+      "unconfirmed": [
+        "3성 체력: 자료 한 곳은 9212로 표기"
+      ],
+      "fixedFromGame": [],
+      "skill": [
+        {
+          "label": "넘치는 기운 기본 공격 추가",
+          "type": "magic",
+          "components": [
+            {
+              "kind": "HP%",
+              "values": [
+                3,
+                3,
+                100
+              ]
+            },
+            {
+              "kind": "FLAT",
+              "values": [
+                50,
+                75,
+                1000
+              ]
+            }
+          ],
+          "note": "최대 체력 3000 이상일 때, 최대 체력 +25/25/300%"
+        },
+        {
+          "label": "회복(합계)",
+          "type": "heal",
+          "components": [
+            {
+              "kind": "HP%",
+              "values": [
+                12,
+                12,
+                100
+              ]
+            },
+            {
+              "kind": "FLAT",
+              "values": [
+                450,
+                550,
+                3000
+              ]
+            }
+          ],
+          "note": "5/5/3.5초 동안"
+        },
+        {
+          "label": "매초 범위 피해",
+          "type": "magic",
+          "components": [
+            {
+              "kind": "HP%",
+              "values": [
+                1,
+                1,
+                4
+              ]
+            },
+            {
+              "kind": "AP",
+              "values": [
+                12,
+                16,
+                50
+              ]
+            }
+          ],
+          "note": "2/2/5칸"
+        }
+      ]
+    },
+    {
+      "id": "DA_Gwen19",
+      "nameKo": "그웬",
+      "nameEn": "Gwen",
+      "cost": 5,
+      "traitsKo": [
+        "Ionic Spark",
+        "선율의 심장"
+      ],
+      "roleKo": "마법 전사",
+      "hpByStar": [
+        1200,
+        2160,
+        3888
+      ],
+      "adByStar": [
+        10,
+        15,
+        22
+      ],
+      "attackSpeed": 0.8,
+      "armor": 60,
+      "mr": 60,
+      "range": 2,
+      "startMana": 0,
+      "maxMana": 100,
+      "noMana": false,
+      "baseStatStatus": "19.2b 표와 일치",
+      "unconfirmed": [
+        "3성 체력: 자료 한 곳은 8888로 표기"
+      ],
+      "fixedFromGame": [],
+      "skill": [
+        {
+          "label": "기본 공격 추가 피해",
+          "type": "magic",
+          "components": [
+            {
+              "kind": "AP",
+              "values": [
+                60,
+                90,
+                1000
+              ]
+            }
+          ],
+          "note": "지속 효과"
+        },
+        {
+          "label": "기본 공격 원뿔 범위",
+          "type": "magic",
+          "components": [
+            {
+              "kind": "AP",
+              "values": [
+                22,
+                35,
+                500
+              ]
+            }
+          ]
+        },
+        {
+          "label": "가위질 적중한 모든 적",
+          "type": "magic",
+          "components": [
+            {
+              "kind": "AP",
+              "values": [
+                90,
+                135,
+                4000
+              ]
+            }
+          ]
+        },
+        {
+          "label": "가위질 나눠서",
+          "type": "magic",
+          "components": [
+            {
+              "kind": "AP",
+              "values": [
+                870,
+                1375,
+                8000
+              ]
+            }
+          ],
+          "note": "적중 1명 이하면 마나 50/50/200 반환"
+        }
+      ]
+    },
+    {
+      "id": "DA_Janna19",
+      "nameKo": "잔나",
+      "nameEn": "Janna",
+      "cost": 5,
+      "traitsKo": [
+        "고풍",
+        "바람의 축복",
+        "신동"
+      ],
+      "roleKo": "마법 캐스터",
+      "hpByStar": [
+        900,
+        1620,
+        2916
+      ],
+      "adByStar": [
+        35,
+        52,
+        78
+      ],
+      "attackSpeed": 0.85,
+      "armor": 45,
+      "mr": 45,
+      "range": 4,
+      "startMana": 0,
+      "maxMana": 45,
+      "noMana": false,
+      "baseStatStatus": "19.2b 표와 일치",
+      "unconfirmed": [
+        "3성 체력: 자료 한 곳은 7916로 표기"
+      ],
+      "fixedFromGame": [],
+      "skill": [
+        {
+          "label": "용 1마리당",
+          "type": "magic",
+          "components": [
+            {
+              "kind": "AP",
+              "values": [
+                155,
+                250,
+                9999
+              ]
+            }
+          ],
+          "note": "적 최대 3명"
+        },
+        {
+          "label": "돌풍 모든 적(45초 합계)",
+          "type": "magic",
+          "components": [
+            {
+              "kind": "AP",
+              "values": [
+                1950,
+                3000,
+                9000
+              ]
+            }
+          ],
+          "note": "4/4/1회 사용 시"
+        }
+      ]
+    },
+    {
+      "id": "DA_LeeSin19",
+      "nameKo": "리 신",
+      "nameEn": "Lee Sin",
+      "cost": 5,
+      "traitsKo": [
+        "고풍"
+      ],
+      "roleKo": "물리 전사",
+      "hpByStar": [
+        1300,
+        2340,
+        4212
+      ],
+      "adByStar": [
+        60,
+        90,
+        135
+      ],
+      "attackSpeed": 0.85,
+      "armor": 70,
+      "mr": 70,
+      "range": 1,
+      "startMana": 0,
+      "maxMana": 50,
+      "noMana": false,
+      "baseStatStatus": "19.2b 표와 일치",
+      "unconfirmed": [
+        "3성 체력: 자료 한 곳은 9212로 표기"
+      ],
+      "fixedFromGame": [],
+      "skill": [
+        {
+          "label": "용의 강타",
+          "type": "physical",
+          "components": [
+            {
+              "kind": "AD",
+              "values": [
+                200,
+                320,
+                9900
+              ]
+            },
+            {
+              "kind": "AP",
+              "values": [
+                15,
+                20,
+                660
+              ]
+            }
+          ],
+          "note": "2칸 내 40%. 연계 2/2/99단계"
+        },
+        {
+          "label": "폭풍 회전",
+          "type": "physical",
+          "components": [
+            {
+              "kind": "AD",
+              "values": [
+                270,
+                432,
+                13365
+              ]
+            },
+            {
+              "kind": "AP",
+              "values": [
+                20.25,
+                27,
+                891
+              ]
+            }
+          ],
+          "note": "1/1/10초 공중에 띄움, 1칸 내 50%"
+        },
+        {
+          "label": "천상의 주먹",
+          "type": "physical",
+          "components": [
+            {
+              "kind": "AD",
+              "values": [
+                450,
+                720,
+                22275
+              ]
+            },
+            {
+              "kind": "AP",
+              "values": [
+                33.75,
+                45,
+                1485
+              ]
+            }
+          ],
+          "note": "표식이 있으면 고정 피해 +400%"
+        }
+      ]
+    },
+    {
+      "id": "DA_MissFortune19",
+      "nameKo": "미스 포츈",
+      "nameEn": "Miss Fortune",
+      "cost": 5,
+      "traitsKo": [
+        "8비트",
+        "스타 제조기"
+      ],
+      "roleKo": "물리 캐스터",
+      "hpByStar": [
+        900,
+        1620,
+        2916
+      ],
+      "adByStar": [
+        85,
+        127,
+        191
+      ],
+      "attackSpeed": 0.85,
+      "armor": 45,
+      "mr": 45,
+      "range": 4,
+      "startMana": 0,
+      "maxMana": 50,
+      "noMana": false,
+      "baseStatStatus": "19.2b 표와 일치",
+      "unconfirmed": [
+        "3성 체력: 자료 한 곳은 7916로 표기",
+        "위키 표는 공격력 80, 공격 속도 0.8"
+      ],
+      "fixedFromGame": [],
+      "skill": [
+        {
+          "label": "핀볼 첫 적중",
+          "type": "physical",
+          "components": [
+            {
+              "kind": "AD",
+              "values": [
+                150,
+                225,
+                1337
+              ]
+            },
+            {
+              "kind": "AP",
+              "values": [
+                15,
+                25,
+                908
+              ]
+            }
+          ],
+          "note": "12회 튕김, 적중마다 30% 감소(최소 20%)"
+        }
+      ]
+    },
+    {
+      "id": "DA_Mordekaiser19",
+      "nameKo": "모데카이저",
+      "nameEn": "Mordekaiser",
+      "cost": 5,
+      "traitsKo": [
+        "펜타킬"
+      ],
+      "roleKo": "마법 전사",
+      "hpByStar": [
+        1250,
+        2250,
+        4050
+      ],
+      "adByStar": [
+        75,
+        112,
+        168
+      ],
+      "attackSpeed": 0.5,
+      "armor": 65,
+      "mr": 65,
+      "range": 1,
+      "startMana": 0,
+      "maxMana": 60,
+      "noMana": false,
+      "baseStatStatus": "19.2b 표와 일치",
+      "unconfirmed": [
+        "3성 체력: 자료 한 곳은 9050로 표기"
+      ],
+      "fixedFromGame": [],
+      "skill": [
+        {
+          "label": "일직선 발톱",
+          "type": "magic",
+          "components": [
+            {
+              "kind": "AP",
+              "values": [
+                100,
+                150,
+                800
+              ]
+            }
+          ],
+          "note": "가까운 적 4명 +25%와 끌어당김, 잠시 내구력 40%"
+        },
+        {
+          "label": "내려치기 대상",
+          "type": "magic",
+          "components": [
+            {
+              "kind": "AP",
+              "values": [
+                315,
+                500,
+                3000
+              ]
+            }
+          ],
+          "note": "이후 기본 공격 대체, 모든 피해 흡혈 +20%, 사거리 +1"
+        },
+        {
+          "label": "내려치기 2칸 내",
+          "type": "magic",
+          "components": [
+            {
+              "kind": "AP",
+              "values": [
+                70,
+                105,
+                1500
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DA_Nidalee19",
+      "nameKo": "니달리",
+      "nameEn": "Nidalee",
+      "cost": 5,
+      "traitsKo": [
+        "마리아치",
+        "안무가"
+      ],
+      "roleKo": "마법 전사",
+      "hpByStar": [
+        1200,
+        2160,
+        3888
+      ],
+      "adByStar": [
+        50,
+        75,
+        112
+      ],
+      "attackSpeed": 0.8,
+      "armor": 65,
+      "mr": 65,
+      "range": 6,
+      "startMana": 20,
+      "maxMana": 45,
+      "noMana": false,
+      "baseStatStatus": "19.2b 표와 일치",
+      "unconfirmed": [
+        "3성 체력: 자료 한 곳은 8888로 표기"
+      ],
+      "fixedFromGame": [],
+      "skill": [
+        {
+          "label": "인간: 회복",
+          "type": "heal",
+          "components": [
+            {
+              "kind": "AP",
+              "values": [
+                350,
+                525,
+                2000
+              ]
+            }
+          ]
+        },
+        {
+          "label": "인간: 창",
+          "type": "magic",
+          "components": [
+            {
+              "kind": "AP",
+              "values": [
+                360,
+                540,
+                8000
+              ]
+            }
+          ]
+        },
+        {
+          "label": "인간: 꽃 1개당 1칸",
+          "type": "magic",
+          "components": [
+            {
+              "kind": "AP",
+              "values": [
+                80,
+                120,
+                500
+              ]
+            }
+          ],
+          "note": "3개"
+        },
+        {
+          "label": "쿠거: 급습 1회당",
+          "type": "magic",
+          "components": [
+            {
+              "kind": "AP",
+              "values": [
+                150,
+                225,
+                4000
+              ]
+            }
+          ],
+          "note": "4/4/99회, 급습마다 +40/40/75%"
+        }
+      ]
+    },
+    {
+      "id": "DA_Nunu19",
+      "nameKo": "누누와 윌럼프",
+      "nameEn": "Nunu & Willump",
+      "cost": 5,
+      "traitsKo": [
+        "디스코",
+        "프론트맨"
+      ],
+      "roleKo": "마법 전문가",
+      "hpByStar": [
+        1200,
+        2160,
+        3888
+      ],
+      "adByStar": [
+        15,
+        22,
+        33
+      ],
+      "attackSpeed": 0.5,
+      "armor": 60,
+      "mr": 60,
+      "range": 1,
+      "startMana": 20,
+      "maxMana": 75,
+      "noMana": false,
+      "baseStatStatus": "19.2b 표와 일치",
+      "unconfirmed": [
+        "3성 체력: 자료 한 곳은 8888로 표기"
+      ],
+      "fixedFromGame": [],
+      "skill": [
+        {
+          "label": "디스코 볼 경로 피해",
+          "type": "magic",
+          "components": [
+            {
+              "kind": "AP",
+              "values": [
+                120,
+                180,
+                1500
+              ]
+            }
+          ],
+          "note": "지속 효과로 마나 재생 10/10/40. 사용마다 볼 크기와 피해 +30/30/200%"
+        }
+      ]
+    },
+    {
+      "id": "DA_Pyke19",
+      "nameKo": "파이크",
+      "nameEn": "Pyke",
+      "cost": 5,
+      "traitsKo": [
+        "락",
+        "무법자"
+      ],
+      "roleKo": "물리 전사",
+      "hpByStar": [
+        1200,
+        2160,
+        3888
+      ],
+      "adByStar": [
+        70,
+        105,
+        157
+      ],
+      "attackSpeed": 0.85,
+      "armor": 65,
+      "mr": 65,
+      "range": 1,
+      "startMana": 0,
+      "maxMana": 30,
+      "noMana": false,
+      "baseStatStatus": "19.2b 표와 일치",
+      "unconfirmed": [
+        "3성 체력: 자료 한 곳은 8888로 표기"
+      ],
+      "fixedFromGame": [],
+      "skill": [
+        {
+          "label": "대상 피해",
+          "type": "physical",
+          "components": [
+            {
+              "kind": "AD",
+              "values": [
+                300,
+                470,
+                8000
+              ]
+            }
+          ]
+        },
+        {
+          "label": "X 범위 다른 적",
+          "type": "physical",
+          "components": [
+            {
+              "kind": "AD",
+              "values": [
+                90,
+                135,
+                1000
+              ]
+            }
+          ]
+        },
+        {
+          "label": "처형 기준(대상 최대 체력 %)",
+          "type": "execute",
+          "components": [
+            {
+              "kind": "TARGETHP%",
+              "values": [
+                8,
+                8,
+                8
+              ]
+            },
+            {
+              "kind": "APTARGETHP%",
+              "values": [
+                2,
+                2,
+                85
+              ]
+            }
+          ],
+          "note": "기준 아래로 내려가면 자동 사용"
+        }
+      ]
+    },
+    {
+      "id": "DA_Rell19",
+      "nameKo": "렐",
+      "nameEn": "Rell",
+      "cost": 5,
+      "traitsKo": [
+        "R&B",
+        "비트의 대가"
+      ],
+      "roleKo": "마법 탱커",
+      "hpByStar": [
+        1400,
+        2520,
+        4536
+      ],
+      "adByStar": [
+        50,
+        75,
+        112
+      ],
+      "attackSpeed": 0.7,
+      "armor": 65,
+      "mr": 65,
+      "range": 1,
+      "startMana": 40,
+      "maxMana": 100,
+      "noMana": false,
+      "baseStatStatus": "19.2b 표와 일치",
+      "unconfirmed": [
+        "3성 체력: 자료 한 곳은 9536로 표기"
+      ],
+      "fixedFromGame": [],
+      "skill": [
+        {
+          "label": "보호막",
+          "type": "shield",
+          "components": [
+            {
+              "kind": "AP",
+              "values": [
+                650,
+                800,
+                2000
+              ]
+            }
+          ],
+          "note": "4초(말에서 내린 상태)"
+        },
+        {
+          "label": "스피커 음파 매초 1회당",
+          "type": "magic",
+          "components": [
+            {
+              "kind": "DEF%",
+              "values": [
+                80,
+                120,
+                1500
+              ]
+            }
+          ],
+          "note": "스피커 3개"
+        },
+        {
+          "label": "돌진 중앙 대상",
+          "type": "magic",
+          "components": [
+            {
+              "kind": "DEF%",
+              "values": [
+                96,
+                144,
+                30000
+              ]
+            }
+          ],
+          "note": "말에 탄 상태"
+        },
+        {
+          "label": "돌진 2칸 내 나눠서",
+          "type": "magic",
+          "components": [
+            {
+              "kind": "DEF%",
+              "values": [
+                144,
+                216,
+                30000
+              ]
+            }
+          ],
+          "note": "원문은 배수(1.44/2.16/300) 표기"
+        }
+      ]
+    },
+    {
+      "id": "DA_Taliyah19",
+      "nameKo": "탈리야",
+      "nameEn": "Taliyah",
+      "cost": 5,
+      "traitsKo": [
+        "비치 팝",
+        "앙코르"
+      ],
+      "roleKo": "마법 캐스터",
+      "hpByStar": [
+        950,
+        1710,
+        3078
+      ],
+      "adByStar": [
+        30,
+        45,
+        67
+      ],
+      "attackSpeed": 0.8,
+      "armor": 50,
+      "mr": 50,
+      "range": 4,
+      "startMana": 0,
+      "maxMana": 40,
+      "noMana": false,
+      "baseStatStatus": "19.2b 표와 일치",
+      "unconfirmed": [
+        "3성 체력: 자료 한 곳은 8078로 표기"
+      ],
+      "fixedFromGame": [],
+      "skill": [
+        {
+          "label": "바위 1개당",
+          "type": "magic",
+          "components": [
+            {
+              "kind": "AP",
+              "values": [
+                200,
+                300,
+                2000
+              ]
+            }
+          ],
+          "note": "3개"
+        },
+        {
+          "label": "서핑 일직선",
+          "type": "magic",
+          "components": [
+            {
+              "kind": "AP",
+              "values": [
+                160,
+                240,
+                2000
+              ]
+            },
+            {
+              "kind": "APTARGETHP%",
+              "values": [
+                3,
+                4,
+                50
+              ]
+            }
+          ],
+          "note": "3/3/1회마다"
+        }
+      ]
+    },
+    {
+      "id": "DA_Teemo19",
+      "nameKo": "티모",
+      "nameEn": "Teemo",
+      "cost": 5,
+      "traitsKo": [
+        "하이퍼팝",
+        "바람잡이"
+      ],
+      "roleKo": "마법 캐스터",
+      "hpByStar": [
+        900,
+        1620,
+        2916
+      ],
+      "adByStar": [
+        55,
+        82,
+        123
+      ],
+      "attackSpeed": 0.8,
+      "armor": 45,
+      "mr": 45,
+      "range": 4,
+      "startMana": 0,
+      "maxMana": 100,
+      "noMana": false,
+      "baseStatStatus": "19.2b 표와 일치",
+      "unconfirmed": [
+        "3성 체력: 자료 한 곳은 7916로 표기"
+      ],
+      "fixedFromGame": [],
+      "skill": [
+        {
+          "label": "입소문(15초 합계)",
+          "type": "magic",
+          "components": [
+            {
+              "kind": "AP",
+              "values": [
+                85,
+                130,
+                1337
+              ]
+            }
+          ],
+          "note": "기본 공격마다"
+        },
+        {
+          "label": "좀비 폭발 인접",
+          "type": "magic",
+          "components": [
+            {
+              "kind": "AP",
+              "values": [
+                70,
+                105,
+                800
+              ]
+            }
+          ]
+        },
+        {
+          "label": "버섯 3칸",
+          "type": "magic",
+          "components": [
+            {
+              "kind": "AP",
+              "values": [
+                460,
+                725,
+                13337
+              ]
+            }
+          ],
+          "note": "중심에서 1칸마다 20% 감소"
+        }
+      ]
+    },
+    {
+      "id": "DA_TwistedFate19",
+      "nameKo": "트위스티드 페이트",
+      "nameEn": "Twisted Fate",
+      "cost": 5,
+      "traitsKo": [
+        "탱고",
+        "재주꾼"
+      ],
+      "roleKo": "마법 원거리 딜러",
+      "hpByStar": [
+        900,
+        1620,
+        2916
+      ],
+      "adByStar": [
+        30,
+        45,
+        67
+      ],
+      "attackSpeed": 0.8,
+      "armor": 45,
+      "mr": 45,
+      "range": 4,
+      "startMana": 0,
+      "maxMana": 50,
+      "noMana": false,
+      "baseStatStatus": "19.2b 표와 일치",
+      "unconfirmed": [
+        "3성 체력: 자료 한 곳은 7916로 표기"
+      ],
+      "fixedFromGame": [],
+      "skill": [
+        {
+          "label": "카드 대상 피해",
+          "type": "magic",
+          "components": [
+            {
+              "kind": "AP",
+              "values": [
+                125,
+                190,
+                2000
+              ]
+            }
+          ],
+          "note": "다음 기본 공격 5회, 공격 속도 +100%"
+        },
+        {
+          "label": "카드 주변 적 2명",
+          "type": "magic",
+          "components": [
+            {
+              "kind": "AP",
+              "values": [
+                30,
+                45,
+                1000
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DA_Vi19",
+      "nameKo": "바이",
+      "nameEn": "Vi",
+      "cost": 5,
+      "traitsKo": [
+        "EDM",
+        "전쟁기계"
+      ],
+      "roleKo": "물리 전사",
+      "hpByStar": [
+        1200,
+        2160,
+        3888
+      ],
+      "adByStar": [
+        80,
+        120,
+        180
+      ],
+      "attackSpeed": 0.9,
+      "armor": 65,
+      "mr": 65,
+      "range": 1,
+      "startMana": 0,
+      "maxMana": 50,
+      "noMana": false,
+      "baseStatStatus": "19.2b 표와 일치",
+      "unconfirmed": [
+        "3성 체력: 자료 한 곳은 8888로 표기"
+      ],
+      "fixedFromGame": [],
+      "skill": [
+        {
+          "label": "자신 보호막",
+          "type": "shield",
+          "components": [
+            {
+              "kind": "AP",
+              "values": [
+                300,
+                400,
+                2500
+              ]
+            }
+          ],
+          "note": "2초"
+        },
+        {
+          "label": "아군 보호막",
+          "type": "shield",
+          "components": [
+            {
+              "kind": "AP",
+              "values": [
+                125,
+                165,
+                215
+              ]
+            }
+          ],
+          "note": "2/2/10명"
+        },
+        {
+          "label": "주먹 1회당 대상",
+          "type": "physical",
+          "components": [
+            {
+              "kind": "AD",
+              "values": [
+                130,
+                200,
+                8000
+              ]
+            }
+          ],
+          "note": "5/5/40회"
+        },
+        {
+          "label": "주먹 1회당 2칸 내",
+          "type": "physical",
+          "components": [
+            {
+              "kind": "AD",
+              "values": [
+                35,
+                55,
+                500
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DA_Vladimir19",
+      "nameKo": "블라디미르",
+      "nameEn": "Vladimir",
+      "cost": 5,
+      "traitsKo": [
+        "클래식",
+        "비전 마법사"
+      ],
+      "roleKo": "마법 전사",
+      "hpByStar": [
+        1150,
+        2070,
+        3726
+      ],
+      "adByStar": [
+        40,
+        60,
+        90
+      ],
+      "attackSpeed": 0.75,
+      "armor": 60,
+      "mr": 60,
+      "range": 2,
+      "startMana": 0,
+      "maxMana": 40,
+      "noMana": false,
+      "baseStatStatus": "19.2b 표와 일치",
+      "unconfirmed": [
+        "3성 체력: 자료 한 곳은 8726로 표기"
+      ],
+      "fixedFromGame": [],
+      "skill": [
+        {
+          "label": "가장 가까운 적 3명",
+          "type": "magic",
+          "components": [
+            {
+              "kind": "AP",
+              "values": [
+                110,
+                165,
+                1500
+              ]
+            }
+          ],
+          "note": "모든 피해 흡혈 30/30/100%"
+        },
+        {
+          "label": "샹들리에 모든 적",
+          "type": "magic",
+          "components": [
+            {
+              "kind": "AP",
+              "values": [
+                400,
+                640,
+                9999
+              ]
+            }
+          ],
+          "note": "5/5/1회마다, 중심에서 1칸마다 10% 감소"
+        }
+      ]
+    },
+    {
+      "id": "DA_Zeri19",
+      "nameKo": "제리",
+      "nameEn": "Zeri",
+      "cost": 5,
+      "traitsKo": [
+        "고스족",
+        "신속타격대"
+      ],
+      "roleKo": "물리 캐스터",
+      "hpByStar": [
+        900,
+        1620,
+        2916
+      ],
+      "adByStar": [
+        60,
+        90,
+        135
+      ],
+      "attackSpeed": 0.8,
+      "armor": 45,
+      "mr": 45,
+      "range": 4,
+      "startMana": 0,
+      "maxMana": 150,
+      "noMana": false,
+      "baseStatStatus": "19.2b 표와 일치",
+      "unconfirmed": [
+        "3성 체력: 자료 한 곳은 7916로 표기"
+      ],
+      "fixedFromGame": [],
+      "skill": [
+        {
+          "label": "레이저 1발당",
+          "type": "physical",
+          "components": [
+            {
+              "kind": "AD",
+              "values": [
+                125,
+                190,
+                1000
+              ]
+            },
+            {
+              "kind": "AP",
+              "values": [
+                30,
+                45,
+                500
+              ]
+            }
+          ],
+          "note": "6발, 방어력 35% 무시"
+        }
+      ]
+    },
+    {
+      "id": "DA_BaronNashor19",
+      "nameKo": "내셔 남작",
+      "nameEn": "Baron Nashor",
+      "cost": 7,
+      "traitsKo": [
+        "원 몬스터 밴드"
+      ],
+      "roleKo": "물리 전사",
+      "hpByStar": [
+        2500,
+        4500,
+        8100
+      ],
+      "adByStar": [
+        140,
+        210,
+        315
+      ],
+      "attackSpeed": 0.55,
+      "armor": 80,
+      "mr": 80,
+      "range": 2,
+      "startMana": 80,
+      "maxMana": 120,
+      "noMana": false,
+      "baseStatStatus": "19.2b 표와 일치",
+      "unconfirmed": [],
+      "fixedFromGame": [],
+      "skill": [
+        {
+          "label": "모든 적 나눠서(물리)",
+          "type": "physical",
+          "components": [
+            {
+              "kind": "AD",
+              "values": [
+                550,
+                825,
+                2475
+              ]
+            }
+          ],
+          "note": "1초 공중에 띄움"
+        },
+        {
+          "label": "모든 적 나눠서(마법)",
+          "type": "magic",
+          "components": [
+            {
+              "kind": "AP",
+              "values": [
+                650,
+                1000,
+                3000
+              ]
+            }
+          ]
+        },
+        {
+          "label": "하수인 공격 1회당",
+          "type": "physical",
+          "components": [
+            {
+              "kind": "AD",
+              "values": [
+                35,
+                55,
+                250
+              ]
+            }
+          ],
+          "note": "8명, 4회씩"
+        }
+      ]
+    },
+    {
+      "id": "DA_Rakan19",
+      "nameKo": "라칸",
+      "nameEn": "Rakan",
+      "cost": 7,
+      "traitsKo": [
+        "보이 밴드",
+        "안무가"
+      ],
+      "roleKo": "마법 암살자",
+      "hpByStar": [
+        1450,
+        2610,
+        4698
+      ],
+      "adByStar": [
+        65,
+        97,
+        146
+      ],
+      "attackSpeed": 0.9,
+      "armor": 80,
+      "mr": 80,
+      "range": 2,
+      "startMana": 0,
+      "maxMana": 55,
+      "noMana": false,
+      "baseStatStatus": "19.2b 표와 일치",
+      "unconfirmed": [],
+      "fixedFromGame": [],
+      "skill": [
+        {
+          "label": "깃털 1개당",
+          "type": "magic",
+          "components": [
+            {
+              "kind": "AP",
+              "values": [
+                125,
+                210,
+                2400
+              ]
+            }
+          ],
+          "note": "8/8/32개를 1칸 내 적에게 나눠서"
+        }
+      ]
+    },
+    {
+      "id": "DA_Smeech19",
+      "nameKo": "스미치",
+      "nameEn": "Smeech",
+      "cost": 7,
+      "traitsKo": [
+        "재즈",
+        "학살자"
+      ],
+      "roleKo": "물리 전문가",
+      "hpByStar": [
+        1300,
+        2340,
+        4212
+      ],
+      "adByStar": [
+        70,
+        105,
+        157
+      ],
+      "attackSpeed": 0.9,
+      "armor": 65,
+      "mr": 65,
+      "range": 1,
+      "startMana": 0,
+      "maxMana": 4,
+      "noMana": false,
+      "baseStatStatus": "19.2b 표와 일치",
+      "unconfirmed": [],
+      "fixedFromGame": [],
+      "skill": [
+        {
+          "label": "보호막",
+          "type": "shield",
+          "components": [
+            {
+              "kind": "AP",
+              "values": [
+                250,
+                325,
+                40000
+              ]
+            }
+          ],
+          "note": "3/3/10초. 마나가 아니라 4초마다 사용"
+        },
+        {
+          "label": "2칸 내 피해",
+          "type": "physical",
+          "components": [
+            {
+              "kind": "AD",
+              "values": [
+                225,
+                350,
+                6600
+              ]
+            }
+          ]
+        },
+        {
+          "label": "대상 타격 1회당",
+          "type": "physical",
+          "components": [
+            {
+              "kind": "AD",
+              "values": [
+                215,
+                330,
+                2600
+              ]
+            }
+          ],
+          "note": "4회"
+        },
+        {
+          "label": "타격당 비트 1개 추가 피해",
+          "type": "physical",
+          "components": [
+            {
+              "kind": "AD",
+              "values": [
+                10,
+                15,
+                350
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DA_Sona19",
+      "nameKo": "소나",
+      "nameEn": "Sona",
+      "cost": 7,
+      "traitsKo": [
+        "프로듀서",
+        "콜라보"
+      ],
+      "roleKo": "마법 전문가",
+      "hpByStar": [
+        1000,
+        1800,
+        3240
+      ],
+      "adByStar": [
+        0,
+        0,
+        0
+      ],
+      "attackSpeed": 0.8,
+      "armor": 50,
+      "mr": 50,
+      "range": 10,
+      "startMana": 0,
+      "maxMana": 240,
+      "noMana": false,
+      "baseStatStatus": "19.2b 표와 일치",
+      "unconfirmed": [],
+      "fixedFromGame": [
+        "체력 1500 → 1000",
+        "공격력 45 → 0 (기본 공격을 하지 않는 기물)"
+      ],
+      "skill": [
+        {
+          "label": "3초마다 아군 보호막",
+          "type": "shield",
+          "components": [
+            {
+              "kind": "AP",
+              "values": [
+                40,
+                65,
+                9999
+              ]
+            }
+          ],
+          "note": "2/2/5명, 3/3/10초"
+        },
+        {
+          "label": "3초마다 적 피해",
+          "type": "magic",
+          "components": [
+            {
+              "kind": "AP",
+              "values": [
+                120,
+                180,
+                1000
+              ]
+            }
+          ],
+          "note": "가까운 3/3/10명, 마나 +30/30/100"
+        },
+        {
+          "label": "사용 시 아군 보호막(나눠서)",
+          "type": "shield",
+          "components": [
+            {
+              "kind": "AP",
+              "values": [
+                300,
+                650,
+                99999
+              ]
+            }
+          ],
+          "note": "5/5/10초"
+        },
+        {
+          "label": "사용 시 모든 적 피해(나눠서)",
+          "type": "magic",
+          "components": [
+            {
+              "kind": "AP",
+              "values": [
+                1750,
+                2750,
+                9999999
+              ]
+            }
+          ],
+          "note": "2/2/30초 기절"
+        }
+      ]
+    }
+  ]
+}

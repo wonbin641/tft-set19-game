@@ -71,6 +71,10 @@ export interface ChampionDef {
   isTankManaOnHit?: boolean;
   isFighterStageAs?: boolean;
   isAssassinOffTargetDr?: boolean;
+  noMana?: boolean;
+  isAttackStackMana?: boolean;
+  isTimerMana?: boolean;
+  noBasicAttack?: boolean;
   castSeconds?: number;
   accentColor: string;
   skill: ChampionSkillSpec;
