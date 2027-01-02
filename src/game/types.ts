@@ -321,7 +321,7 @@ export interface PlayerState {
   pendingChoices: PendingChoice[];
   /** 대기석이 가득 차 아직 들어오지 못한 챔피언 */
   pendingUnits: { defId: string; star: StarLevel; items?: string[] }[];
-  /** 자가학습 AI 에이전트 식별자 (`agent_alpha` ~ `agent_theta`) */
+  /** 자가학습 AI 에이전트 식별자 (`agent_gamma_1~3`, `agent_alpha_1~3`, `agent_epsilon_1~2`) */
   agentId?: string;
   /** 현재 학습된 ELO 레이팅 */
   elo?: number;

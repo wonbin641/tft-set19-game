@@ -294,17 +294,27 @@ describe("TFT 세트 19 (19.2b) 데이터베이스 및 게임 엔진 검증", ()
     expect(jinx.manaPerAttack).toBe(10);
   });
 
-  it("8인 AI 에이전트가 자가 대결을 수행하며 플레이 기록·ELO·메타덱 Q값·6차원 정책을 실제로 진화시킨다", () => {
+  it("514세대 감마·알파·엡실론 정예 8인 에이전트만 존재하며(베타·델타·제타·에타·세타 삭제), 자가 대결로 플레이 기록·ELO·Q값·정책을 진화시킨다", () => {
     const initial = resetLeagueDb();
+    expect(initial.agents.length).toBe(8);
+    // 삭제 대상 에이전트(베타·델타·제타·에타·세타)가 완전히 제거되고 감마·알파·엡실론 계보만 8인으로 구성되었는지 검증
+    for (const ag of initial.agents) {
+      expect(ag.id).toMatch(/^agent_(gamma|alpha|epsilon)_[123]$/);
+      expect(ag.name).toMatch(/^(감마|알파|엡실론)-/);
+      expect(ag.name).not.toMatch(/(베타|델타|제타|에타|세타)/);
+      expect(Object.keys(ag.compMemory).length).toBeGreaterThanOrEqual(35);
+      expect(Object.keys(ag.augmentQ).length).toBeGreaterThanOrEqual(340);
+    }
+
     const seedPolicies = new Map(
       initial.agents.map((a) => [a.id, { ...a.policy }]),
     );
 
     const { db, records } = runFastSelfPlayTraining(3);
     expect(records.length).toBe(3);
-    expect(db.totalMatches).toBe(3);
-    expect(db.generation).toBe(4);
-    expect(db.matchHistory.length).toBe(3);
+    expect(db.totalMatches).toBe(initial.totalMatches + 3);
+    expect(db.generation).toBe(initial.generation + 3);
+    expect(db.matchHistory.length).toBeGreaterThanOrEqual(3);
 
     // 1~8위 전원의 순위, ELO 변화 및 최종 배치 챔피언·장착 아이템·시너지·증강 상세 정보가 기록되어야 함
     const latest = records[2];
@@ -314,6 +324,7 @@ describe("TFT 세트 19 (19.2b) 데이터베이스 및 게임 엔진 검증", ()
     for (const st of latest.standings) {
       expect((st.finalBoard ?? []).length).toBeGreaterThan(0);
       expect(st.finalBoard![0].nameKo.length).toBeGreaterThan(0);
+      expect(st.agentName).toMatch(/^(감마|알파|엡실론)-/);
       expect(Array.isArray(st.augmentsDetail)).toBe(true);
     }
     const totalEquippedRecorded = latest.standings.reduce(
@@ -329,7 +340,8 @@ describe("TFT 세트 19 (19.2b) 데이터베이스 및 게임 엔진 검증", ()
       return (
         ag.policy.econGreed !== seed.econGreed ||
         ag.policy.levelAggression !== seed.levelAggression ||
-        ag.policy.flexPivot !== seed.flexPivot
+        ag.policy.rollDiscipline !== seed.rollDiscipline ||
+        ag.policy.positioningCare !== seed.positioningCare
       );
     }).length;
     expect(evolvedCount).toBeGreaterThan(0);
@@ -338,8 +350,8 @@ describe("TFT 세트 19 (19.2b) 데이터베이스 및 게임 엔진 검증", ()
     const exported = exportLeagueDbJson();
     resetLeagueDb();
     const restored = importLeagueDbJson(exported);
-    expect(restored.totalMatches).toBe(3);
-    expect(restored.generation).toBe(4);
+    expect(restored.totalMatches).toBe(initial.totalMatches + 3);
+    expect(restored.generation).toBe(initial.generation + 3);
   });
 
   it("8인 AI 관전 모드에서 3×3 오버뷰, 8전장 동시 실시간 전투(PvE 8개·PvP 4매치 8관점) 및 전 페이즈 자유 관전이 작동한다", () => {

@@ -99,8 +99,8 @@ export const AILearningModal: React.FC = () => {
 
   const confirmReset = () =>
     askConfirm({
-      title: "AI 학습 기록을 초기화할까요?",
-      text: `${db.totalMatches}판 동안 배운 ELO, 정책, 경기 기록이 모두 지워지고 1세대부터 다시 시작합니다. 되돌릴 수 없으니 남겨 두려면 먼저 "기록 저장"을 눌러 주세요.`,
+      title: "정예 8인 기본 학습 상태로 되돌릴까요?",
+      text: `추가로 학습한 기록이 초기화되고 514세대 정예 8인(감마·알파·엡실론 계승) 기준 상태로 돌아갑니다. 지금 기록을 남겨 두려면 먼저 "기록 저장"을 눌러 주세요.`,
       okLabel: "초기화",
       danger: true,
       onOk: resetLearningLeague,
@@ -729,7 +729,7 @@ export const AILearningModal: React.FC = () => {
                 1. 다중 에이전트 경험 기록 & 8인 쌍대 ELO 평가
               </strong>
               <div>
-                8개의 독립 AI 에이전트(알파~세타)가 동일한 상점 기물 풀과 실제 19.2b 물리 전투 엔진 위에서 대결하며, 매 판 최종 순위(1~8위), 선택한 은하계·메타 덱·증강 조합을{" "}
+                514세대 실전 학습에서 최상위 성적을 입증한 <strong>감마·알파·엡실론 3대 정예 계보 8개 AI 에이전트</strong>가 동일한 상점 기물 풀과 실제 19.2b 물리 전투 엔진 위에서 대결하며, 매 판 최종 순위(1~8위), 선택한 은하계·메타 덱·증강 조합을{" "}
                 <code>localStorage</code> 및 내보내기 가능한 JSON DB에 영구 기록합니다. 매치 종료 시 8명 전원의 상대 등수를 28쌍 쌍대 비교하여 정밀 ELO 레이팅을 갱신합니다.
               </div>
             </div>

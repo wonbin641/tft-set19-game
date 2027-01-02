@@ -170,7 +170,8 @@ describe("보통 8: AI 학습 기록", () => {
     const before = ai.exportLeagueDbJson();
     for (const bad of [
       JSON.stringify({ agents: Array.from({ length: 8 }, () => ({})) }), "[]", "{", '{"agents":[]}',
-      before.replace(/"elo": 1200/, '"elo": "높음"'),
+      before.replace(/"elo": \d+/, '"elo": "높음"'),
+      before.replace(/"agent_gamma_1"/, '"agent_beta"'),
     ]) {
       expect(() => ai.importLeagueDbJson(bad)).toThrow();
     }
