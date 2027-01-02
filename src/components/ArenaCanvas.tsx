@@ -1,6 +1,8 @@
 import React, { useEffect, useRef, useState } from "react";
+import { COST_COLOR } from "@/components/common/theme";
+import { useElementSize } from "@/hooks/useElementSize";
 import { useGameStore } from "@/store/gameStore";
-import { getChampionDef } from "@/game/champions";
+import { getChampionDef, getStarScaledHpAd, threeStarBonusHp } from "@/game/champions";
 import { getItemDef } from "@/game/items";
 import {
   getCachedCanvasImage,
@@ -8,7 +10,7 @@ import {
   getUnitImageUrl,
   subscribeAssetLoads,
 } from "@/game/assets";
-import { getKdaSpotlightHexes } from "@/game/traits";
+import { getBoardTraitHexes } from "@/game/traits";
 import {
   ARENA_COLS,
   ARENA_ROWS,
@@ -17,16 +19,7 @@ import {
   playerBoardToAllyArena,
   playerBoardToEnemyArena,
 } from "@/game/hex";
-import type { ArenaHex, OwnedUnit, UnitCost } from "@/game/types";
-
-const COST_COLOR: Record<UnitCost, string> = {
-  1: "#94a3b8",
-  2: "#22c55e",
-  3: "#38bdf8",
-  4: "#c084fc",
-  5: "#f59e0b",
-  7: "#fde047",
-};
+import type { ArenaHex, OwnedUnit } from "@/game/types";
 
 interface ScreenPt {
   sx: number;
@@ -86,7 +79,11 @@ export const ArenaCanvas: React.FC = () => {
     team: "ally" | "enemy";
     mouseX: number;
     mouseY: number;
+    /** 누르기 시작한 칸. 같은 칸에서 떼면 옮기지 않고 선택만 한다 */
+    from: ArenaHex;
   } | null>(null);
+  // 창 크기를 바꾸거나 휴대폰을 돌리면 다시 그린다
+  const size = useElementSize(canvasRef);
 
   useEffect(() => {
     return subscribeAssetLoads(() => {
@@ -112,6 +109,7 @@ export const ArenaCanvas: React.FC = () => {
   const moveUnitToBoard = useGameStore((s) => s.moveUnitToBoard);
   const selectUnit = useGameStore((s) => s.selectUnit);
   const equipItemOnUnit = useGameStore((s) => s.equipItemOnUnit);
+  const quickToggleUnitBoardBench = useGameStore((s) => s.quickToggleUnitBoardBench);
   const collectLootOrb = useGameStore((s) => s.collectLootOrb);
   const sellUnit = useGameStore((s) => s.sellUnit);
   const sandboxMoveUnit = useGameStore((s) => s.sandboxMoveUnit);
@@ -187,6 +185,17 @@ export const ArenaCanvas: React.FC = () => {
     return null;
   };
 
+  /** 준비 시간에 보여 줄 매니저 칸과 악기 칸 */
+  const planningTraitHexes = (): ArenaHex[] => {
+    const { allyUnits, enemyUnits } = getPlanningDisplayUnits();
+    const owner = mode === "sandbox" ? undefined : players.find((p) => p.id === scoutingPlayerId);
+    const opts = { traitState: owner?.traitState, augments: owner?.augments };
+    return [
+      ...getBoardTraitHexes(allyUnits, opts).map(playerBoardToAllyArena),
+      ...getBoardTraitHexes(enemyUnits).map(playerBoardToEnemyArena),
+    ];
+  };
+
   const handlePointerDown = (e: React.PointerEvent<HTMLCanvasElement>) => {
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -244,7 +253,11 @@ export const ArenaCanvas: React.FC = () => {
       return;
     }
 
-    if (selectedUnitUid && !isScoutingOther) {
+    // 보드의 다른 기물을 누르면 자리를 바꾸지 않고 그 기물을 고른다.
+    // 대기석에서 고른 기물은 누른 칸의 기물과 바꾼다
+    const { allyUnits, enemyUnits } = getPlanningDisplayUnits();
+    const selectedIsPlaced = [...allyUnits, ...enemyUnits].some((u) => u.uid === selectedUnitUid);
+    if (selectedUnitUid && !isScoutingOther && !(found && selectedIsPlaced)) {
       if (mode === "tournament" && phase === "planning" && hex.row >= 4) {
         if (!found || found.unit.uid !== selectedUnitUid) {
           moveUnitToBoard(selectedUnitUid, { row: hex.row - 4, col: hex.col });
@@ -272,6 +285,7 @@ export const ArenaCanvas: React.FC = () => {
           team: found.team,
           mouseX: mx,
           mouseY: my,
+          from: hex,
         });
       }
     } else {
@@ -299,7 +313,8 @@ export const ArenaCanvas: React.FC = () => {
       const mx = e.clientX - rect.left;
       const my = e.clientY - rect.top;
       const dropHex = pickHexAt(mx, my);
-      if (dropHex) {
+      const moved = dropHex && (dropHex.row !== draggingUnit.from.row || dropHex.col !== draggingUnit.from.col);
+      if (dropHex && moved) {
         if (mode === "tournament" && phase === "planning" && dropHex.row >= 4) {
           moveUnitToBoard(draggingUnit.uid, { row: dropHex.row - 4, col: dropHex.col });
         } else if (mode === "sandbox" && !combat) {
@@ -315,6 +330,15 @@ export const ArenaCanvas: React.FC = () => {
       }
     }
     setDraggingUnit(null);
+  };
+
+  /** 보드 위 기물을 두 번 누르면 대기석으로 내린다 */
+  const handleDoubleClick = (e: React.MouseEvent<HTMLCanvasElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const hex = pickHexAt(e.clientX - rect.left, e.clientY - rect.top);
+    const found = hex && findPlanningUnitAtHex(hex);
+    if (!found || mode !== "tournament" || phase !== "planning" || getPlanningDisplayUnits().isScoutingOther) return;
+    quickToggleUnitBoardBench(found.unit.uid);
   };
 
   const handleDragOver = (e: React.DragEvent<HTMLCanvasElement>) => {
@@ -353,12 +377,10 @@ export const ArenaCanvas: React.FC = () => {
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
-    const parent = canvas.parentElement;
-    if (!parent) return;
+    const { width, height } = size;
+    if (width === 0 || height === 0) return;
 
     const dpr = window.devicePixelRatio || 1;
-    const width = parent.clientWidth;
-    const height = parent.clientHeight;
     if (canvas.width !== Math.floor(width * dpr) || canvas.height !== Math.floor(height * dpr)) {
       canvas.width = Math.floor(width * dpr);
       canvas.height = Math.floor(height * dpr);
@@ -449,7 +471,7 @@ export const ArenaCanvas: React.FC = () => {
     const MAX_LX = 6.5;
     const MAX_LY = 7 * 0.8660254;
 
-    const rawSpotlights = combat?.spotlightHexes ?? getKdaSpotlightHexes(stage);
+    const rawSpotlights = combat?.spotlightHexes ?? planningTraitHexes();
     const spotlights = isMirroredCombat
       ? rawSpotlights.map((s) => ({ row: 7 - s.row, col: 6 - s.col }))
       : rawSpotlights;
@@ -544,7 +566,9 @@ export const ArenaCanvas: React.FC = () => {
         const pt = projectLogicalToScreen(log.x, log.y, width, height);
         const r = 18 * pt.scale;
         const orbColor =
-          orb.rarity === "gold" ? "#fde047" : orb.rarity === "blue" ? "#38bdf8" : "#cbd5e1";
+          orb.rarity === "prismatic" ? "#f0abfc"
+          : orb.rarity === "gold" ? "#fde047"
+          : orb.rarity === "blue" ? "#38bdf8" : "#cbd5e1";
 
         ctx.save();
         const g = ctx.createRadialGradient(pt.sx - 4, pt.sy - 10, 2, pt.sx, pt.sy - 6, r * 1.4);
@@ -573,7 +597,7 @@ export const ArenaCanvas: React.FC = () => {
       uid: string;
       defId: string;
       team: "ally" | "enemy";
-      star: 1 | 2 | 3;
+      star: number;
       items: string[];
       lx: number;
       ly: number;
@@ -593,7 +617,7 @@ export const ArenaCanvas: React.FC = () => {
       if (!def) return;
 
       const pt = projectLogicalToScreen(params.lx, params.ly, width, height);
-      const starSizeMult = params.star === 3 ? 1.22 : params.star === 2 ? 1.1 : 1.0;
+      const starSizeMult = params.star >= 3 ? 1.22 : params.star === 2 ? 1.1 : 1.0;
       const s = pt.scale * starSizeMult;
 
       const lungeX = (params.attackAnim ?? 0) * (params.facingLeft ? -9 : 9) * s;
@@ -620,7 +644,7 @@ export const ArenaCanvas: React.FC = () => {
       }
 
       // 3성 황금 오라 / 스킬 시전 파동
-      if (params.star === 3 || (params.castAnim ?? 0) > 0.05) {
+      if (params.star >= 3 || (params.castAnim ?? 0) > 0.05) {
         ctx.beginPath();
         ctx.arc(cx, cy, 27 * s + (params.castAnim ?? 0) * 10, 0, Math.PI * 2);
         ctx.strokeStyle =
@@ -660,7 +684,7 @@ export const ArenaCanvas: React.FC = () => {
       // 코스트 메탈릭 테두리 링
       ctx.beginPath();
       ctx.arc(cx, cy, radius, 0, Math.PI * 2);
-      ctx.lineWidth = params.star === 3 ? 3.5 : params.star === 2 ? 2.7 : 2.1;
+      ctx.lineWidth = params.star >= 3 ? 3.5 : params.star === 2 ? 2.7 : 2.1;
       ctx.strokeStyle = borderCol;
       ctx.stroke();
 
@@ -687,13 +711,13 @@ export const ArenaCanvas: React.FC = () => {
       const barX = cx - barW * 0.5;
       const barY = cy - radius - 14 * pt.scale;
 
-      const starsStr = params.star === 3 ? "★★★" : params.star === 2 ? "★★" : "★";
+      const starsStr = "★".repeat(params.star);
       ctx.font = `900 ${Math.max(9, Math.round(10.5 * pt.scale))}px sans-serif`;
       ctx.textAlign = "center";
       ctx.strokeStyle = "rgba(0,0,0,0.9)";
       ctx.lineWidth = 2.5;
       ctx.strokeText(starsStr, cx, barY - 5 * pt.scale);
-      ctx.fillStyle = params.star === 3 ? "#fde047" : params.star === 2 ? "#e2e8f0" : "#f59e0b";
+      ctx.fillStyle = params.star >= 3 ? "#fde047" : params.star === 2 ? "#e2e8f0" : "#f59e0b";
       ctx.fillText(starsStr, cx, barY - 5 * pt.scale);
 
       ctx.fillStyle = "rgba(9, 13, 24, 0.92)";
@@ -923,7 +947,7 @@ export const ArenaCanvas: React.FC = () => {
           ly: log.y,
           hpRatio: 1,
           shieldRatio: 0,
-          maxHp: def.hp * (item.u.star === 3 ? 3.24 : item.u.star === 2 ? 1.8 : 1),
+          maxHp: getStarScaledHpAd(def, item.u.star).hp + threeStarBonusHp(def, item.u.star),
           manaRatio: def.maxMana > 0 ? def.startMana / def.maxMana : 0,
           maxMana: def.maxMana,
         });
@@ -978,6 +1002,7 @@ export const ArenaCanvas: React.FC = () => {
     hoverHex,
     draggingUnit,
     assetVer,
+    size,
   ]);
 
   return (
@@ -989,6 +1014,7 @@ export const ArenaCanvas: React.FC = () => {
       onPointerDown={handlePointerDown}
       onPointerMove={handlePointerMove}
       onPointerUp={handlePointerUp}
+      onDoubleClick={handleDoubleClick}
       onPointerCancel={() => {
         setHoverHex(null);
         setDraggingUnit(null);

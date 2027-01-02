@@ -3,6 +3,7 @@ import { useGameStore } from "@/store/gameStore";
 import {
   type AgentPolicy,
   exportLeagueDbJson,
+  isOldRulesDb,
   type LearnedAgentProfile,
   loadLeagueDb,
 } from "@/ai/learningLeague";
@@ -51,19 +52,20 @@ export const AILearningModal: React.FC = () => {
   const trainLeagueBatch = useGameStore((s) => s.trainLeagueBatch);
   const resetLearningLeague = useGameStore((s) => s.resetLearningLeague);
   const importLearningLeague = useGameStore((s) => s.importLearningLeague);
+  const training = useGameStore((s) => s.training);
+  const askConfirm = useGameStore((s) => s.askConfirm);
 
   const [tab, setTab] = useState<"leaderboard" | "history" | "architecture">("leaderboard");
   const [expandedMatchIds, setExpandedMatchIds] = useState<Record<string, boolean>>({});
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
-  const db = useMemo(() => {
-    void leagueRevision;
-    return loadLeagueDb();
-  }, [leagueRevision, aiLabOpen]);
+  const [importError, setImportError] = useState<string | null>(null);
 
-  const rankedAgents = useMemo(() => {
-    return [...db.agents].sort((a, b) => b.elo - a.elo);
-  }, [db]);
+  const { db, rankedAgents } = useMemo(() => {
+    void leagueRevision;
+    const now = loadLeagueDb();
+    return { db: now, rankedAgents: [...now.agents].sort((a, b) => b.elo - a.elo) };
+  }, [leagueRevision, aiLabOpen]);
 
   if (!aiLabOpen) return null;
 
@@ -83,17 +85,26 @@ export const AILearningModal: React.FC = () => {
     if (!file) return;
     const reader = new FileReader();
     reader.onload = () => {
+      setImportError(null);
       try {
-        if (typeof reader.result === "string") {
-          importLearningLeague(reader.result);
-        }
+        if (typeof reader.result === "string") importLearningLeague(reader.result);
       } catch (err) {
-        alert(err instanceof Error ? err.message : "JSON 파일 파싱에 실패했습니다.");
+        setImportError(err instanceof Error ? err.message : "파일을 읽지 못했습니다.");
       }
     };
+    reader.onerror = () => setImportError("파일을 읽지 못했습니다.");
     reader.readAsText(file);
     e.target.value = "";
   };
+
+  const confirmReset = () =>
+    askConfirm({
+      title: "AI 학습 기록을 초기화할까요?",
+      text: `${db.totalMatches}판 동안 배운 ELO, 정책, 경기 기록이 모두 지워지고 1세대부터 다시 시작합니다. 되돌릴 수 없으니 남겨 두려면 먼저 "기록 저장"을 눌러 주세요.`,
+      okLabel: "초기화",
+      danger: true,
+      onOk: resetLearningLeague,
+    });
 
   return (
     <div className="modal-backdrop" style={{ zIndex: 65 }}>
@@ -185,15 +196,15 @@ export const AILearningModal: React.FC = () => {
 
           <div style={{ display: "flex", alignItems: "center", gap: 6, flexWrap: "wrap" }}>
             <span style={{ fontSize: 11.5, fontWeight: 800, color: "#c084fc" }}>
-              ⚡ 고속 자가학습 훈련:
+              {training ? `⚡ 학습하는 중... ${training.done}/${training.total}판` : "⚡ 고속 자가학습 훈련:"}
             </span>
-            <button className="hex-btn hex-btn-cyan" onClick={() => trainLeagueBatch(1)}>
+            <button className="hex-btn hex-btn-cyan" disabled={training !== null} onClick={() => void trainLeagueBatch(1)}>
               +1판 학습
             </button>
-            <button className="hex-btn hex-btn-cyan" onClick={() => trainLeagueBatch(5)}>
+            <button className="hex-btn hex-btn-cyan" disabled={training !== null} onClick={() => void trainLeagueBatch(5)}>
               +5판 연속 학습
             </button>
-            <button className="hex-btn hex-btn-cyan" onClick={() => trainLeagueBatch(15)}>
+            <button className="hex-btn hex-btn-cyan" disabled={training !== null} onClick={() => void trainLeagueBatch(15)}>
               +15판 집중 진화
             </button>
 
@@ -216,13 +227,37 @@ export const AILearningModal: React.FC = () => {
             />
             <button
               className="hex-btn hex-btn-crimson"
-              onClick={resetLearningLeague}
+              onClick={confirmReset}
+              disabled={training !== null}
               title="모든 에이전트 ELO·정책을 1세대로 초기화"
             >
               ♻ 초기화
             </button>
           </div>
         </div>
+
+        {importError && (
+          <div
+            role="alert"
+            style={{
+              marginTop: 10, padding: "8px 12px", borderRadius: 8, fontSize: 12.5, color: "#fecdd3",
+              background: "rgba(159, 18, 57, 0.28)", border: "1px solid #fb7185",
+            }}
+          >
+            불러오지 못했습니다. 지금 기록은 그대로입니다. ({importError})
+          </div>
+        )}
+        {isOldRulesDb(db) && (
+          <div
+            style={{
+              marginTop: 10, padding: "8px 12px", borderRadius: 8, fontSize: 12.5, color: "#fde68a", lineHeight: 1.55,
+              background: "rgba(120, 83, 9, 0.28)", border: "1px solid #fbbf24",
+            }}
+          >
+            이 기록에는 고치기 전의 전투에서 배운 내용이 들어 있습니다. 그대로 써도 게임은 되지만, AI가 새 전투에 맞게 배우게
+            하려면 "기록 저장"으로 남겨 둔 뒤 "초기화"를 누르고 다시 학습시켜 주세요.
+          </div>
+        )}
 
         {/* 서브 탭 */}
         <div style={{ display: "flex", gap: 8, marginTop: 14 }}>
@@ -711,7 +746,7 @@ export const AILearningModal: React.FC = () => {
                 3. 6차원 연속 전술 정책(Policy) 진화 & 실시간 정찰 피벗
               </strong>
               <div>
-                에이전트마다 <strong>이자 보존·레벨 템포·리롤 집중·아이템 슬램·비경합 피벗·배치 정밀도</strong> 6개 파라미터로 실제 인게임 골드 소비, 스테이지 2~3 경합 덱 회피 피벗, K/DA 스포트라이트 배치를 수행합니다. 매 판 하위권(5~8위) 에이전트는 당해 매치 1·2위 우승 에이전트의 성공 정책 방향으로 학습률 이동 및 미세 변이를 거쳐 세대를 거듭할수록 실력이 개선됩니다.
+                에이전트마다 <strong>이자 보존·레벨 템포·리롤 집중·아이템 슬램·비경합 피벗·배치 정밀도</strong> 6개 파라미터로 실제 인게임 골드 소비, 스테이지 2~3 경합 덱 회피 피벗, 매니저 칸 배치를 수행합니다. 매 판 하위권(5~8위) 에이전트는 당해 매치 1·2위 우승 에이전트의 성공 정책 방향으로 학습률 이동 및 미세 변이를 거쳐 세대를 거듭할수록 실력이 개선됩니다.
               </div>
             </div>
           </div>

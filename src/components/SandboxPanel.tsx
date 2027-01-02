@@ -9,16 +9,8 @@ import {
 } from "@/game/items";
 import { getItemImageUrl, getUnitImageUrl } from "@/game/assets";
 import { META_COMPS } from "@/game/metaComps";
+import { COST_COLOR } from "@/components/common/theme";
 import type { StarLevel, UnitCost } from "@/game/types";
-
-const COST_COLOR: Record<UnitCost, string> = {
-  1: "#94a3b8",
-  2: "#22c55e",
-  3: "#38bdf8",
-  4: "#c084fc",
-  5: "#f59e0b",
-  7: "#fde047",
-};
 
 export const SandboxPanel: React.FC = () => {
   const [editTeam, setEditTeam] = useState<"ally" | "enemy">("ally");
@@ -29,7 +21,8 @@ export const SandboxPanel: React.FC = () => {
   const [itemCat, setItemCat] = useState<"item" | "emblem" | "artifact" | "radiant">("item");
 
   const combat = useGameStore((s) => s.combat);
-  const combatTickVersion = useGameStore((s) => s.combatTickVersion);
+  const damageBeat = useGameStore((s) => (subTab === "meter" ? Math.floor(s.combatTickVersion / 6) : 0));
+  const winner = useGameStore((s) => (s.combat?.finished ? s.combat.winner : null));
   const selectedUnitUid = useGameStore((s) => s.selectedUnitUid);
   const sandboxAllyUnits = useGameStore((s) => s.sandboxAllyUnits);
   const sandboxEnemyUnits = useGameStore((s) => s.sandboxEnemyUnits);
@@ -74,7 +67,7 @@ export const SandboxPanel: React.FC = () => {
   }, [selectedUnitUid, sandboxAllyUnits, sandboxEnemyUnits]);
 
   const damageSummary = useMemo(() => {
-    void combatTickVersion;
+    void damageBeat;
     if (!combat) return [];
     return [...combat.units]
       .map((u) => ({
@@ -85,7 +78,7 @@ export const SandboxPanel: React.FC = () => {
         total: u.damageDealtPhysical + u.damageDealtMagic + u.damageDealtTrue,
       }))
       .sort((a, b) => b.total - a.total);
-  }, [combat, combatTickVersion]);
+  }, [combat, damageBeat, winner]);
 
   return (
     <aside className="side-panel side-right">
@@ -437,25 +430,25 @@ export const SandboxPanel: React.FC = () => {
 
         {subTab === "meter" && (
           <>
-            {combat?.finished && (
+            {winner && (
               <div
                 style={{
                   padding: "8px 10px",
                   borderRadius: 7,
                   background:
-                    combat.winner === "ally"
+                    winner === "ally"
                       ? "rgba(34, 197, 94, 0.2)"
                       : "rgba(244, 63, 94, 0.2)",
-                  border: `1px solid ${combat.winner === "ally" ? "#4ade80" : "#fb7185"}`,
+                  border: `1px solid ${winner === "ally" ? "#4ade80" : "#fb7185"}`,
                   fontWeight: 800,
                   fontSize: 12.5,
                   textAlign: "center",
                 }}
               >
                 전투 종료:{" "}
-                {combat.winner === "ally"
+                {winner === "ally"
                   ? "🏆 아군 승리!"
-                  : combat.winner === "enemy"
+                  : winner === "enemy"
                     ? "💀 적군 승리!"
                     : "무승부"}
               </div>

@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from "react";
-import { getPlayerMaxInterest, useGameStore } from "@/store/gameStore";
+import { interestFor, useGameStore } from "@/store/gameStore";
 import { getChampionDef } from "@/game/champions";
 import { getItemDef } from "@/game/items";
 import { getItemImageUrl, getUnitImageUrl } from "@/game/assets";
@@ -18,7 +18,8 @@ export const ScoreboardSidebar: React.FC = () => {
   const combat = useGameStore((s) => s.combat);
   const combatPerspective = useGameStore((s) => s.combatPerspective);
   const playerCombats = useGameStore((s) => s.playerCombats);
-  const combatTickVersion = useGameStore((s) => s.combatTickVersion);
+  // 피해량 표는 1초에 열 번쯤만 다시 계산하고, 순위 탭에서는 아예 다시 그리지 않는다
+  const damageBeat = useGameStore((s) => (tab === "damage" ? Math.floor(s.combatTickVersion / 6) : 0));
   const scoutPlayer = useGameStore((s) => s.scoutPlayer);
   const setCameraView = useGameStore((s) => s.setCameraView);
   const setRosterModalOpen = useGameStore((s) => s.setRosterModalOpen);
@@ -35,8 +36,8 @@ export const ScoreboardSidebar: React.FC = () => {
   }, [players]);
 
   const damageRows = useMemo(() => {
-    void combatTickVersion;
-    if (!combat) return [];
+    void damageBeat;
+    if (!combat || tab !== "damage") return [];
     const effectiveSide =
       combatPerspective === "enemy" ? (dmgTeam === "ally" ? "enemy" : "ally") : dmgTeam;
     const filtered = combat.units.filter((u) => u.team === effectiveSide);
@@ -52,7 +53,7 @@ export const ScoreboardSidebar: React.FC = () => {
         heal: u.healingDone,
       }))
       .sort((a, b) => b.total - a.total);
-  }, [combat, combatPerspective, combatTickVersion, dmgTeam]);
+  }, [combat, combatPerspective, damageBeat, dmgTeam, tab]);
 
   const maxTotalDmg = Math.max(1, damageRows[0]?.total ?? 1);
 
@@ -100,7 +101,7 @@ export const ScoreboardSidebar: React.FC = () => {
             const isScouting = scoutingPlayerId === p.id;
             const isFightingNow = phase === "combat" && currentOpponentId === p.id;
             const binding = playerCombats[p.id];
-            const interest = Math.min(getPlayerMaxInterest(p), Math.floor(Math.max(0, p.gold) / 10));
+            const interest = interestFor(p);
             const unitSource = p.units.length > 0 ? p.units : p.finalUnitsSnapshot ?? [];
             const topUnits = unitSource
               .filter((u) => u.boardPos !== null)
@@ -298,7 +299,7 @@ export const ScoreboardSidebar: React.FC = () => {
                                   top: -2,
                                   fontSize: 7.5,
                                   fontWeight: 900,
-                                  color: u.star === 3 ? "#fde047" : "#f8fafc",
+                                  color: u.star >= 3 ? "#fde047" : "#f8fafc",
                                   textShadow: "0 1px 2px #000",
                                 }}
                               >

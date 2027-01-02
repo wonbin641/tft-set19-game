@@ -1,0 +1,736 @@
+import React, { useMemo } from "react";
+import { COST_COLOR } from "@/components/common/theme";
+import { getItemImageUrl, getTraitImageUrl, getUnitImageUrl, getUnitSplashUrl } from "@/game/assets";
+import { getChampionDef, SHOP_ODDS_BY_LEVEL } from "@/game/champions";
+import { BENCH_SLOTS } from "@/game/hex";
+import { getCraftedItemForComponents, getItemDef } from "@/game/items";
+import { isShopClosed } from "@/game/match/augmentRules";
+import {
+  getMaxTeamSize, getXpRequired, interestFor, MAX_LEVEL, usedTeamSlots, xpBuyCost,
+} from "@/game/match/economy";
+import { REROLL_COST } from "@/game/match/shop";
+import { evaluateBoardTraits } from "@/game/traits";
+import type { PlayerState } from "@/game/types";
+import { useGameStore } from "@/store/gameStore";
+import { PendingBadges } from "./PendingBadges";
+import { useInspectedUnit } from "./useInspectedUnit";
+
+/** 내 대기석, 아이템, 상점, 선택한 기물 정보 */
+export const PlayerHud: React.FC<{ human: PlayerState }> = ({ human }) => {
+  const shopLocked = useGameStore((s) => s.shopLocked);
+  const toggleShopLock = useGameStore((s) => s.toggleShopLock);
+  const quickToggleUnitBoardBench = useGameStore((s) => s.quickToggleUnitBoardBench);
+  const galaxyId = useGameStore((s) => s.galaxyId);
+  const shop = useGameStore((s) => s.shop);
+  const selectedUnitUid = useGameStore((s) => s.selectedUnitUid);
+  const selectedItemBenchIndex = useGameStore((s) => s.selectedItemBenchIndex);
+  const buyShopSlot = useGameStore((s) => s.buyShopSlot);
+  const rerollShop = useGameStore((s) => s.rerollShop);
+  const buyXp = useGameStore((s) => s.buyXp);
+  const sellUnit = useGameStore((s) => s.sellUnit);
+  const moveUnitToBench = useGameStore((s) => s.moveUnitToBench);
+  const selectUnit = useGameStore((s) => s.selectUnit);
+  const selectItemBench = useGameStore((s) => s.selectItemBench);
+  const equipItemOnUnit = useGameStore((s) => s.equipItemOnUnit);
+  const combineBenchItems = useGameStore((s) => s.combineBenchItems);
+  const inspectedUnit = useInspectedUnit(human);
+
+  const xpCost = xpBuyCost(human, galaxyId);
+  const canLevel = human.level < MAX_LEVEL && human.gold >= xpCost;
+  const shopClosed = isShopClosed(human);
+  const canReroll = !shopClosed && (human.freeRerolls > 0 || human.gold >= REROLL_COST);
+  const maxTeam = getMaxTeamSize(human);
+  const boardCount = usedTeamSlots(human);
+  const interest = interestFor(human);
+  const selectedBenchItemId = selectedItemBenchIndex !== null ? human.itemBench[selectedItemBenchIndex] : null;
+  const selectedBenchItemDef = selectedBenchItemId ? getItemDef(selectedBenchItemId) : undefined;
+  const xpReq = getXpRequired(human.level);
+  const odds = SHOP_ODDS_BY_LEVEL[human.level] ?? SHOP_ODDS_BY_LEVEL[1];
+
+  const activeTraitNamesEn = useMemo(() => {
+    const board = human.units.filter((u) => u.boardPos !== null);
+    const traits = evaluateBoardTraits(board, { traitState: human.traitState, augments: human.augments });
+    return new Set(traits.filter((t) => t.activeBreakpoint > 0).map((t) => t.nameEn));
+  }, [human]);
+
+  return (
+    <footer className="tft-bottom">
+      {/* 상단 스트립: 좌측 실제 아이템 아이콘 랙 | 중앙 9칸 초상화 대기석 | 우측 상태 바 */}
+      <div className="bench-strip">
+        <div className="item-rack">
+          {human.itemBench.length === 0 ? (
+            <span style={{ fontSize: 11, color: "#64748b", paddingLeft: 8 }}>
+              보유 아이템 없음 (크립 구슬·초밥집에서 획득)
+            </span>
+          ) : (
+            human.itemBench.map((itemId, idx) => {
+              const def = getItemDef(itemId);
+              if (!def) return null;
+              const isSelected = selectedItemBenchIndex === idx;
+              const combinableResult =
+                selectedBenchItemId &&
+                selectedItemBenchIndex !== idx &&
+                selectedBenchItemDef?.category === "component" &&
+                def.category === "component"
+                  ? getCraftedItemForComponents(selectedBenchItemId, itemId)
+                  : undefined;
+
+              return (
+                <div
+                  key={`${itemId}_${idx}`}
+                  draggable
+                  onDragStart={(e) => {
+                    e.dataTransfer.setData("application/tft-item-index", String(idx));
+                  }}
+                  onClick={() => {
+                    if (combinableResult && selectedItemBenchIndex !== null) {
+                      combineBenchItems(selectedItemBenchIndex, idx);
+                    } else {
+                      selectItemBench(isSelected ? null : idx);
+                    }
+                  }}
+                  className={`item-slot ${isSelected ? "item-slot-selected" : ""} ${
+                    combinableResult ? "item-slot-combinable" : ""
+                  }`}
+                  style={{ borderColor: def.color }}
+                  title={
+                    combinableResult
+                      ? `클릭 시 즉시 조합 → [${combinableResult.nameKo}] (${combinableResult.descKo})`
+                      : `${def.nameKo}\n${def.descKo}\n(클릭 후 챔피언 클릭 또는 드래그하여 장착)`
+                  }
+                >
+                  <img
+                    src={getItemImageUrl(def.id)}
+                    alt={def.nameKo}
+                    style={{
+                      width: 26,
+                      height: 26,
+                      borderRadius: 4,
+                      objectFit: "cover",
+                      marginBottom: 1,
+                    }}
+                  />
+                  <span
+                    style={{
+                      color: "#f8fafc",
+                      fontSize: 9.5,
+                      textAlign: "center",
+                      lineHeight: 1.05,
+                      whiteSpace: "nowrap",
+                      overflow: "hidden",
+                      textOverflow: "ellipsis",
+                      maxWidth: "100%",
+                    }}
+                  >
+                    {def.shortTag}
+                  </span>
+                </div>
+              );
+            })
+          )}
+        </div>
+
+        {/* 9칸 챔피언 대기석 (실제 초상화 + 장착 아이템 아이콘) */}
+        <div className="unit-bench">
+          {Array.from({ length: BENCH_SLOTS }).map((_, slotIdx) => {
+            const unit = human.units.find((u) => u.benchSlot === slotIdx);
+            const def = unit ? getChampionDef(unit.defId) : undefined;
+            const isSelected = Boolean(unit && selectedUnitUid === unit.uid);
+
+            return (
+              <div
+                key={slotIdx}
+                className={`bench-cell ${unit ? "bench-cell-filled" : ""} ${
+                  isSelected ? "bench-cell-selected" : ""
+                }`}
+                style={{
+                  borderColor: def ? COST_COLOR[def.cost] : undefined,
+                  overflow: "hidden",
+                  padding: 0,
+                }}
+                draggable={Boolean(unit)}
+                onDragStart={(e) => {
+                  if (unit) e.dataTransfer.setData("application/tft-unit", unit.uid);
+                }}
+                onDragOver={(e) => e.preventDefault()}
+                onDrop={(e) => {
+                  e.preventDefault();
+                  const draggedUid = e.dataTransfer.getData("application/tft-unit");
+                  const draggedItemStr = e.dataTransfer.getData("application/tft-item-index");
+                  if (draggedUid) {
+                    moveUnitToBench(draggedUid, slotIdx);
+                  } else if (draggedItemStr !== "" && unit) {
+                    equipItemOnUnit(unit.uid, Number(draggedItemStr));
+                  }
+                }}
+                onContextMenu={(e) => {
+                  e.preventDefault();
+                  if (unit) sellUnit(unit.uid);
+                }}
+                onDoubleClick={() => {
+                  if (unit) quickToggleUnitBoardBench(unit.uid);
+                }}
+                onClick={() => {
+                  if (unit && selectedItemBenchIndex !== null) {
+                    equipItemOnUnit(unit.uid, selectedItemBenchIndex);
+                    return;
+                  }
+                  if (!unit && selectedUnitUid) {
+                    moveUnitToBench(selectedUnitUid, slotIdx);
+                    return;
+                  }
+                  selectUnit(unit ? (isSelected ? null : unit.uid) : null);
+                }}
+              >
+                {unit && def ? (
+                  <>
+                    <img
+                      src={getUnitImageUrl(def.id)}
+                      alt={def.nameKo}
+                      style={{
+                        position: "absolute",
+                        inset: 0,
+                        width: "100%",
+                        height: "100%",
+                        objectFit: "cover",
+                        opacity: 0.78,
+                      }}
+                    />
+                    <div
+                      style={{
+                        position: "absolute",
+                        inset: 0,
+                        background:
+                          "linear-gradient(180deg, rgba(6,10,20,0.45) 0%, rgba(6,10,20,0.15) 45%, rgba(6,10,20,0.92) 100%)",
+                      }}
+                    />
+                    <div
+                      style={{
+                        position: "relative",
+                        zIndex: 2,
+                        width: "100%",
+                        height: "100%",
+                        display: "flex",
+                        flexDirection: "column",
+                        justifyContent: "space-between",
+                        alignItems: "center",
+                        padding: "2px 3px",
+                      }}
+                    >
+                      <div
+                        style={{
+                          width: "100%",
+                          display: "flex",
+                          justifyContent: "space-between",
+                          alignItems: "center",
+                        }}
+                      >
+                        <span
+                          style={{
+                            fontSize: 9.5,
+                            fontWeight: 900,
+                            color:
+                              unit.star === 3
+                                ? "#fde047"
+                                : unit.star === 2
+                                  ? "#e2e8f0"
+                                  : "#f59e0b",
+                            textShadow: "0 1px 3px #000",
+                          }}
+                        >
+                          {"★".repeat(unit.star)}
+                        </span>
+                        {unit.items.length > 0 && (
+                          <div style={{ display: "flex", gap: 1 }}>
+                            {unit.items.map((iid, i) => (
+                              <img
+                                key={i}
+                                src={getItemImageUrl(iid)}
+                                alt=""
+                                style={{
+                                  width: 12,
+                                  height: 12,
+                                  borderRadius: 2,
+                                  border: "1px solid rgba(255,255,255,0.6)",
+                                }}
+                              />
+                            ))}
+                          </div>
+                        )}
+                      </div>
+
+                      <div
+                        style={{
+                          fontSize: 10.5,
+                          fontWeight: 800,
+                          color: "#ffffff",
+                          textShadow: "0 1px 3px #000",
+                          whiteSpace: "nowrap",
+                          overflow: "hidden",
+                          textOverflow: "ellipsis",
+                          maxWidth: "100%",
+                        }}
+                      >
+                        {def.nameKo}
+                      </div>
+                    </div>
+                  </>
+                ) : (
+                  <span style={{ fontSize: 10, color: "#334155" }}>{slotIdx + 1}</span>
+                )}
+              </div>
+            );
+          })}
+        </div>
+
+        <div
+          style={{
+            height: 60,
+            padding: "6px 10px",
+            borderRadius: 7,
+            background: "rgba(11, 17, 30, 0.9)",
+            border: "1px solid rgba(218, 173, 76, 0.3)",
+            display: "flex",
+            alignItems: "center",
+            gap: 8,
+            fontSize: 11.5,
+          }}
+        >
+          {selectedBenchItemDef ? (
+            <>
+              <img
+                src={getItemImageUrl(selectedBenchItemDef.id)}
+                alt={selectedBenchItemDef.nameKo}
+                style={{
+                  width: 34,
+                  height: 34,
+                  borderRadius: 6,
+                  border: `1.5px solid ${selectedBenchItemDef.color}`,
+                }}
+              />
+              <div style={{ minWidth: 0 }}>
+                <div style={{ fontWeight: 800, color: "#38bdf8" }}>
+                  [{selectedBenchItemDef.nameKo}] 선택됨
+                </div>
+                <div style={{ fontSize: 10.5, color: "#cbd5e1", marginTop: 1 }}>
+                  장착할 기물 또는 조합 재료를 클릭하세요.
+                </div>
+              </div>
+            </>
+          ) : (
+            <div style={{ width: "100%" }}>
+              <div style={{ display: "flex", justifyContent: "space-between", fontWeight: 800 }}>
+                <span style={{ color: boardCount > maxTeam ? "#fb7185" : "#fde68a" }}>
+                  전장 배치: {boardCount} / {maxTeam}명
+                </span>
+                <span style={{ color: "#94a3b8", fontSize: 10.5 }}>단축키 D/F/E/W</span>
+              </div>
+              {human.pendingChoices.length + human.pendingUnits.length > 0 ? (
+                <div style={{ display: "flex", gap: 6, alignItems: "center", marginTop: 3 }}>
+                  <PendingBadges human={human} />
+                </div>
+              ) : (
+                <div style={{ fontSize: 10.5, color: "#94a3b8", marginTop: 3 }}>
+                  기물 드래그·클릭 배치 | 더블클릭 승하차 | 우클릭 판매
+                </div>
+              )}
+            </div>
+          )}
+        </div>
+      </div>
+
+      {/* 하단 메인 상점 행 */}
+      <div className="shop-bar">
+        <div className="xp-reroll-col">
+          <div
+            style={{
+              display: "flex",
+              justifyContent: "space-between",
+              alignItems: "center",
+              fontSize: 12,
+              fontWeight: 800,
+              padding: "0 2px",
+            }}
+          >
+            <span style={{ color: "#fde047" }}>레벨 {human.level}</span>
+            <span style={{ color: "#94a3b8", fontSize: 11 }}>
+              {human.level >= MAX_LEVEL ? "MAX" : `XP ${human.xp} / ${xpReq}`}
+            </span>
+          </div>
+
+          <button
+            className="shop-action-btn btn-xp"
+            onClick={buyXp}
+            disabled={!canLevel}
+          >
+            <span>경험치 구매 (F)</span>
+            <span style={{ color: "#fde047" }}>{xpCost}G</span>
+          </button>
+
+          <button
+            className="shop-action-btn btn-reroll"
+            onClick={rerollShop}
+            disabled={!canReroll}
+          >
+            <span>새로고침 (D)</span>
+            <span style={{ color: "#fef08a" }}>
+              {shopClosed ? "상점 닫힘" : human.freeRerolls > 0 ? `무료 (${human.freeRerolls})` : `${REROLL_COST}G`}
+            </span>
+          </button>
+        </div>
+
+        <div className="shop-center-col">
+          <div className="shop-meta-strip">
+            <div style={{ display: "flex", gap: 8, alignItems: "center", fontWeight: 700 }}>
+              <span style={{ color: "#94a3b8" }}>● {odds[0]}%</span>
+              <span style={{ color: "#22c55e" }}>● {odds[1]}%</span>
+              <span style={{ color: "#38bdf8" }}>● {odds[2]}%</span>
+              <span style={{ color: "#c084fc" }}>● {odds[3]}%</span>
+              <span style={{ color: "#f59e0b" }}>● {odds[4]}%</span>
+              {odds[5] > 0 && <span style={{ color: "#fde047" }}>★7코 {odds[5]}%</span>}
+            </div>
+
+            <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+              {human.heartsteelHearts > 0 && (
+                <span style={{ color: "#fb7185", fontWeight: 800 }}>
+                  ♥ {human.heartsteelHearts}/80
+                </span>
+              )}
+              <span style={{ color: "#fde047", fontWeight: 900, fontSize: 13.5 }}>
+                🪙 {human.gold} G{" "}
+                <span style={{ fontSize: 11, color: "#94a3b8", fontWeight: 700 }}>
+                  (이자 +{interest})
+                </span>
+              </span>
+              <button
+                className={`hex-btn ${shopLocked ? "hex-btn-active" : ""}`}
+                style={{ padding: "2px 8px", fontSize: 11 }}
+                onClick={toggleShopLock}
+              >
+                {shopLocked ? "🔒 잠김" : "🔓 잠금"}
+              </button>
+            </div>
+          </div>
+
+          {/* 실제 TFT 초상화 아트워크가 꽉 차는 5칸 상점 카드 */}
+          <div className="shop-cards-grid">
+            {Array.from({ length: 5 }).map((_, idx) => {
+              const slot = shop[idx];
+              const def = slot?.defId && !slot.purchased ? getChampionDef(slot.defId) : undefined;
+              if (!def) {
+                return <div key={idx} className="shop-card shop-card-empty" />;
+              }
+
+              const oneStarCount = human.units.filter(
+                (u) => u.defId === def.id && u.star === 1,
+              ).length;
+              const twoStarCount = human.units.filter(
+                (u) => u.defId === def.id && u.star === 2,
+              ).length;
+              const willThreeStar = twoStarCount >= 2 && oneStarCount >= 2;
+              const willTwoStar = oneStarCount >= 2;
+              const hasPair = oneStarCount === 1 || twoStarCount >= 1;
+              const sharesActiveTrait = def.traitsEn.some((t) => activeTraitNamesEn.has(t));
+              const canAfford = human.gold >= def.cost;
+
+              return (
+                <div
+                  key={idx}
+                  onClick={() => buyShopSlot(idx)}
+                  className={`shop-card cost-border-${def.cost}`}
+                  style={{
+                    opacity: canAfford ? 1 : 0.56,
+                    padding: 0,
+                  }}
+                >
+                  {/* 배경 Riot 공식 16.24.1 세트 19 와이드 스플래시 카드 */}
+                  <img
+                    src={getUnitSplashUrl(def.id)}
+                    alt={def.nameKo}
+                    style={{
+                      position: "absolute",
+                      inset: 0,
+                      width: "100%",
+                      height: "100%",
+                      objectFit: "cover",
+                      objectPosition: "center 18%",
+                    }}
+                  />
+                  {/* 가독성 그라데이션 오버레이 */}
+                  <div
+                    style={{
+                      position: "absolute",
+                      inset: 0,
+                      background:
+                        "linear-gradient(95deg, rgba(8,12,24,0.88) 0%, rgba(8,12,24,0.42) 52%, rgba(8,12,24,0.08) 100%), linear-gradient(180deg, rgba(8,12,22,0.04) 52%, rgba(5,8,16,0.92) 100%)",
+                    }}
+                  />
+
+                  <div
+                    style={{
+                      position: "relative",
+                      zIndex: 2,
+                      height: "100%",
+                      padding: "5px 7px",
+                      display: "flex",
+                      flexDirection: "column",
+                      justifyContent: "space-between",
+                    }}
+                  >
+                    <div
+                      style={{
+                        display: "flex",
+                        justifyContent: "space-between",
+                        alignItems: "flex-start",
+                      }}
+                    >
+                      <div style={{ display: "flex", flexDirection: "column", gap: 2 }}>
+                        {def.traitsKo.map((tk, tIdx) => {
+                          const tIcon = getTraitImageUrl(def.traitsEn[tIdx]);
+                          return (
+                            <span
+                              key={tk}
+                              style={{
+                                display: "inline-flex",
+                                alignItems: "center",
+                                gap: 3,
+                                fontSize: 9.5,
+                                fontWeight: 700,
+                                color: "#f1f5f9",
+                                background: "rgba(6, 10, 20, 0.78)",
+                                padding: "1px 5px",
+                                borderRadius: 4,
+                                width: "fit-content",
+                              }}
+                            >
+                              {tIcon && (
+                                <img
+                                  src={tIcon}
+                                  alt=""
+                                  style={{ width: 10, height: 10, opacity: 0.9 }}
+                                />
+                              )}
+                              {tk}
+                            </span>
+                          );
+                        })}
+                      </div>
+
+                      {(willThreeStar || willTwoStar) && (
+                        <span
+                          style={{
+                            fontSize: 9.5,
+                            fontWeight: 900,
+                            padding: "2px 6px",
+                            borderRadius: 99,
+                            background: willThreeStar ? "#fde047" : "#38bdf8",
+                            color: "#090d16",
+                            boxShadow: "0 2px 6px rgba(0,0,0,0.6)",
+                          }}
+                        >
+                          {willThreeStar ? "★★★ 합성!" : "★★ 합성!"}
+                        </span>
+                      )}
+                      {!willTwoStar && hasPair && (
+                        <span
+                          style={{
+                            fontSize: 9.5,
+                            fontWeight: 800,
+                            padding: "1px 5px",
+                            borderRadius: 99,
+                            background: "rgba(15, 23, 42, 0.88)",
+                            border: "1px solid #fde047",
+                            color: "#fde047",
+                          }}
+                        >
+                          보유 중
+                        </span>
+                      )}
+                      {!hasPair && sharesActiveTrait && (
+                        <span
+                          style={{
+                            fontSize: 9.5,
+                            fontWeight: 800,
+                            padding: "1px 5px",
+                            borderRadius: 99,
+                            background: "rgba(15, 23, 42, 0.88)",
+                            border: "1px solid #4ade80",
+                            color: "#4ade80",
+                          }}
+                        >
+                          시너지
+                        </span>
+                      )}
+                    </div>
+
+                    <div
+                      style={{
+                        display: "flex",
+                        justifyContent: "space-between",
+                        alignItems: "center",
+                      }}
+                    >
+                      <span
+                        style={{
+                          fontSize: 12.5,
+                          fontWeight: 900,
+                          color: "#ffffff",
+                          textShadow: "0 1px 4px #000",
+                          whiteSpace: "nowrap",
+                          overflow: "hidden",
+                          textOverflow: "ellipsis",
+                        }}
+                      >
+                        {def.nameKo}
+                      </span>
+                      <span
+                        style={{
+                          fontSize: 12,
+                          fontWeight: 900,
+                          color: COST_COLOR[def.cost],
+                          textShadow: "0 1px 4px #000",
+                          marginLeft: 4,
+                        }}
+                      >
+                        🪙{def.cost}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* 우측 선택된 기물 상세 초상화 & 장착 아이템 & 판매 인스펙터 */}
+        <div
+          style={{
+            borderRadius: 8,
+            background: "rgba(13, 20, 36, 0.94)",
+            border: "1px solid rgba(148, 163, 184, 0.24)",
+            padding: "6px 9px",
+            display: "flex",
+            alignItems: "center",
+            gap: 9,
+            fontSize: 11,
+          }}
+        >
+          {inspectedUnit ? (
+            <>
+              <img
+                src={getUnitImageUrl(inspectedUnit.def.id)}
+                alt={inspectedUnit.def.nameKo}
+                style={{
+                  width: 54,
+                  height: 54,
+                  minWidth: 54,
+                  borderRadius: 8,
+                  objectFit: "cover",
+                  border: `2px solid ${COST_COLOR[inspectedUnit.def.cost]}`,
+                }}
+              />
+              <div
+                style={{
+                  flex: 1,
+                  minWidth: 0,
+                  display: "flex",
+                  flexDirection: "column",
+                  justifyContent: "space-between",
+                  gap: 3,
+                }}
+              >
+                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                  <div
+                    style={{
+                      fontWeight: 900,
+                      fontSize: 12,
+                      color: "#fde68a",
+                      whiteSpace: "nowrap",
+                      overflow: "hidden",
+                      textOverflow: "ellipsis",
+                    }}
+                  >
+                    {inspectedUnit.def.nameKo} {"★".repeat(inspectedUnit.star)}
+                  </div>
+                  {inspectedUnit.canSell && (
+                    <button
+                      className="hex-btn hex-btn-crimson"
+                      style={{ padding: "2px 7px", fontSize: 10 }}
+                      onClick={() => sellUnit(inspectedUnit.uid)}
+                    >
+                      판매 +{inspectedUnit.sellGold}G
+                    </button>
+                  )}
+                </div>
+
+                <div style={{ display: "flex", alignItems: "center", gap: 5, flexWrap: "wrap" }}>
+                  <span style={{ color: "#cbd5e1", fontSize: 9.8 }}>
+                    HP {inspectedUnit.hp} · AD {inspectedUnit.ad} · AP {inspectedUnit.ap} · 공속{" "}
+                    {inspectedUnit.as}
+                  </span>
+                </div>
+                <div style={{ display: "flex", alignItems: "center", gap: 5 }}>
+                  <span style={{ color: "#94a3b8", fontSize: 9.8 }}>
+                    방/마 {inspectedUnit.armor}/{inspectedUnit.mr} · 마나 {inspectedUnit.mana} · 치명{" "}
+                    <strong style={{ color: "#fde047" }}>
+                      {inspectedUnit.critChance}%/{inspectedUnit.critDamage}%
+                    </strong>
+                  </span>
+                  {inspectedUnit.items.length > 0 && (
+                    <div style={{ display: "flex", gap: 2, marginLeft: "auto" }}>
+                      {inspectedUnit.items.map((iid, i) => (
+                        <img
+                          key={i}
+                          src={getItemImageUrl(iid)}
+                          alt=""
+                          title={getItemDef(iid)?.nameKo}
+                          style={{
+                            width: 15,
+                            height: 15,
+                            borderRadius: 3,
+                            border: "1px solid rgba(255,255,255,0.45)",
+                          }}
+                        />
+                      ))}
+                    </div>
+                  )}
+                </div>
+
+                <div
+                  style={{
+                    color: "#cbd5e1",
+                    fontSize: 10,
+                    whiteSpace: "nowrap",
+                    overflow: "hidden",
+                    textOverflow: "ellipsis",
+                  }}
+                  title={`${inspectedUnit.def.skill.nameKo}: ${inspectedUnit.def.skill.descKo}`}
+                >
+                  <strong style={{ color: "#38bdf8" }}>[{inspectedUnit.def.skill.nameKo}]</strong>{" "}
+                  {inspectedUnit.def.skill.descKo}
+                </div>
+              </div>
+            </>
+          ) : (
+            <div
+              style={{
+                width: "100%",
+                height: "100%",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                color: "#64748b",
+                textAlign: "center",
+                lineHeight: 1.45,
+              }}
+            >
+              전장 또는 대기석의 챔피언을 클릭하면
+              <br />
+              초상화·능력치·스킬·판매 버튼이 표시됩니다.
+            </div>
+          )}
+        </div>
+      </div>
+    </footer>
+  );
+};

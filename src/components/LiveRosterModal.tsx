@@ -1,5 +1,5 @@
 import React, { useMemo } from "react";
-import { getPlayerMaxInterest, useGameStore } from "@/store/gameStore";
+import { interestFor, useGameStore } from "@/store/gameStore";
 import { buildDetailedStandingSnapshot } from "@/ai/learningLeague";
 import { ChampionLoadoutStrip } from "@/components/ChampionLoadoutStrip";
 import { useMobileViewport } from "@/hooks/useMobileViewport";
@@ -84,10 +84,7 @@ export const LiveRosterModal: React.FC = () => {
             const isDead = p.eliminatedRank !== null;
             const isWatching = scoutingPlayerId === p.id;
             const binding = playerCombats[p.id];
-            const interest = Math.min(
-              getPlayerMaxInterest(p),
-              Math.floor(Math.max(0, p.gold) / 10),
-            );
+            const interest = interestFor(p);
             const unitsSource =
               p.units.length > 0 ? p.units : p.finalUnitsSnapshot ?? [];
             const itemSource =

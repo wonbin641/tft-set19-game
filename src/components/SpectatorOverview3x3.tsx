@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import {
   type ArenaPairingBinding,
-  getPlayerMaxInterest,
+  interestFor,
   useGameStore,
 } from "@/store/gameStore";
 import type { CombatRuntime } from "@/game/combat";
@@ -13,7 +13,7 @@ import {
   getUnitImageUrl,
   subscribeAssetLoads,
 } from "@/game/assets";
-import { getKdaSpotlightHexes } from "@/game/traits";
+import { getBoardTraitHexes } from "@/game/traits";
 import {
   ARENA_COLS,
   ARENA_ROWS,
@@ -22,16 +22,9 @@ import {
   playerBoardToAllyArena,
 } from "@/game/hex";
 import { useMobileViewport } from "@/hooks/useMobileViewport";
-import type { PlayerState, UnitCost } from "@/game/types";
-
-const COST_COLOR: Record<UnitCost, string> = {
-  1: "#94a3b8",
-  2: "#22c55e",
-  3: "#38bdf8",
-  4: "#c084fc",
-  5: "#f59e0b",
-  7: "#fde047",
-};
+import { COST_COLOR } from "@/components/common/theme";
+import { useElementSize } from "@/hooks/useElementSize";
+import type { PlayerState } from "@/game/types";
 
 /**
  * 3×3 9칸 그리드 매핑:
@@ -113,7 +106,6 @@ function projectHighOverview(
 interface MiniArenaCellProps {
   player: PlayerState;
   slotNumber: number;
-  stage: number;
   phase: string;
   isSelected: boolean;
   compactMobile: boolean;
@@ -129,7 +121,6 @@ interface MiniArenaCellProps {
 const MiniArenaCell: React.FC<MiniArenaCellProps> = ({
   player,
   slotNumber,
-  stage,
   phase,
   isSelected,
   compactMobile,
@@ -142,22 +133,24 @@ const MiniArenaCell: React.FC<MiniArenaCellProps> = ({
   onFocusZoom,
 }) => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const size = useElementSize(canvasRef);
+  const traitHexes = useMemo(
+    () =>
+      getBoardTraitHexes(player.units.filter((u) => u.boardPos), {
+        traitState: player.traitState, augments: player.augments,
+      }).map(playerBoardToAllyArena),
+    [player],
+  );
   const isDead = player.eliminatedRank !== null;
   const isMirrored = binding?.perspective === "enemy";
-  const interest = Math.min(
-    getPlayerMaxInterest(player),
-    Math.floor(Math.max(0, player.gold) / 10),
-  );
+  const interest = interestFor(player);
 
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
-    const parent = canvas.parentElement;
-    if (!parent) return;
-
     const dpr = Math.min(2, window.devicePixelRatio || 1);
-    const width = Math.max(120, parent.clientWidth);
-    const height = Math.max(80, parent.clientHeight);
+    const width = Math.max(120, size.width);
+    const height = Math.max(80, size.height);
     if (
       canvas.width !== Math.floor(width * dpr) ||
       canvas.height !== Math.floor(height * dpr)
@@ -186,7 +179,7 @@ const MiniArenaCell: React.FC<MiniArenaCellProps> = ({
     ctx.fillStyle = bg;
     ctx.fillRect(0, 0, width, height);
 
-    const rawSpotlights = runtime?.spotlightHexes ?? getKdaSpotlightHexes(stage);
+    const rawSpotlights = runtime?.spotlightHexes ?? traitHexes;
     const spotlights = isMirrored
       ? rawSpotlights.map((h) => ({ row: 7 - h.row, col: 6 - h.col }))
       : rawSpotlights;
@@ -242,7 +235,7 @@ const MiniArenaCell: React.FC<MiniArenaCellProps> = ({
     const drawMiniUnit = (params: {
       defId: string;
       team: "ally" | "enemy";
-      star: 1 | 2 | 3;
+      star: number;
       items: string[];
       lx: number;
       ly: number;
@@ -255,10 +248,10 @@ const MiniArenaCell: React.FC<MiniArenaCellProps> = ({
       if (!def) return;
       const pt = projectHighOverview(params.lx, params.ly, width, height);
       const r =
-        pt.hexR * (params.star === 3 ? 0.95 : params.star === 2 ? 0.87 : 0.8);
+        pt.hexR * (params.star >= 3 ? 0.95 : params.star === 2 ? 0.87 : 0.8);
 
       // 스킬 시전 파동
-      if ((params.castAnim ?? 0) > 0.05 || params.star === 3) {
+      if ((params.castAnim ?? 0) > 0.05 || params.star >= 3) {
         ctx.beginPath();
         ctx.arc(pt.sx, pt.sy, r + 3, 0, Math.PI * 2);
         ctx.strokeStyle =
@@ -314,7 +307,7 @@ const MiniArenaCell: React.FC<MiniArenaCellProps> = ({
         ctx.lineWidth = 2;
         ctx.strokeText("★".repeat(params.star), pt.sx, by - 1.5);
         ctx.fillStyle =
-          params.star === 3 ? "#fde047" : params.star === 2 ? "#e2e8f0" : "#f59e0b";
+          params.star >= 3 ? "#fde047" : params.star === 2 ? "#e2e8f0" : "#f59e0b";
         ctx.fillText("★".repeat(params.star), pt.sx, by - 1.5);
       }
 
@@ -473,7 +466,8 @@ const MiniArenaCell: React.FC<MiniArenaCellProps> = ({
     ctx.restore();
   }, [
     player,
-    stage,
+    size,
+    traitHexes,
     phase,
     runtime,
     binding,
@@ -841,7 +835,6 @@ export const SpectatorOverview3x3: React.FC = () => {
   }, []);
 
   const players = useGameStore((s) => s.players);
-  const stage = useGameStore((s) => s.stage);
   const phase = useGameStore((s) => s.phase);
   const scoutingPlayerId = useGameStore((s) => s.scoutingPlayerId);
   const activeCombats = useGameStore((s) => s.activeCombats);
@@ -1165,7 +1158,6 @@ export const SpectatorOverview3x3: React.FC = () => {
               key={p.id}
               player={p}
               slotNumber={playerIndex + 1}
-              stage={stage}
               phase={phase}
               isSelected={scoutingPlayerId === p.id}
               compactMobile={isMobile}

@@ -3,7 +3,10 @@ import { useGameStore } from "@/store/gameStore";
 import { evaluateBoardTraits } from "@/game/traits";
 import { getAugmentDef } from "@/game/augmentsAndGalaxies";
 import { getAugmentImageUrl, getTraitImageUrl } from "@/game/assets";
+import { augmentProgress } from "@/game/match/augmentRules";
+import { traitProgress } from "@/game/match/traitRewards";
 import type { ActiveTraitSummary } from "@/game/types";
+import { BandControls } from "./BandControls";
 
 export const TraitSidebar: React.FC = () => {
   const mode = useGameStore((s) => s.mode);
@@ -33,7 +36,13 @@ export const TraitSidebar: React.FC = () => {
     return src.filter((u) => u.boardPos !== null);
   }, [mode, sandboxAllyUnits, viewedPlayer]);
 
-  const traits = useMemo(() => evaluateBoardTraits(boardUnits), [boardUnits]);
+  const traits = useMemo(
+    () =>
+      evaluateBoardTraits(boardUnits, {
+        traitState: viewedPlayer?.traitState, augments: viewedPlayer?.augments,
+      }),
+    [boardUnits, viewedPlayer],
+  );
 
   return (
     <aside className="side-panel side-left">
@@ -59,10 +68,11 @@ export const TraitSidebar: React.FC = () => {
           }}
         >
           <div style={{ fontSize: 10.5, color: "#c084fc", fontWeight: 800 }}>
-            마법공학 증강 ({viewedPlayer.augments.length}/3)
+            마법공학 증강 ({viewedPlayer.augments.length})
           </div>
           {viewedPlayer.augments.map((augId) => {
             const def = getAugmentDef(augId);
+            const progress = augmentProgress(viewedPlayer, augId);
             const tierColor =
               def?.tier === "prismatic"
                 ? "#e879f9"
@@ -84,6 +94,7 @@ export const TraitSidebar: React.FC = () => {
                   border: `1px solid ${tierColor}`,
                   color: "#f1f5f9",
                   fontWeight: 700,
+                  flexWrap: "wrap",
                 }}
               >
                 <img
@@ -94,6 +105,9 @@ export const TraitSidebar: React.FC = () => {
                 <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
                   {def?.nameKo ?? augId}
                 </span>
+                {progress && (
+                  <span style={{ width: "100%", fontSize: 10, color: "#7dd3fc", fontWeight: 600 }}>{progress}</span>
+                )}
               </div>
             );
           })}
@@ -116,6 +130,7 @@ export const TraitSidebar: React.FC = () => {
         ) : (
           traits.map((t) => {
             const iconUrl = getTraitImageUrl(t.id) || getTraitImageUrl(t.nameEn);
+            const progress = viewedPlayer ? traitProgress(viewedPlayer, t.nameEn) : null;
             const darkIcon =
               t.tier === "gold" || t.tier === "silver" || t.tier === "prismatic";
 
@@ -201,12 +216,17 @@ export const TraitSidebar: React.FC = () => {
                       </React.Fragment>
                     ))}
                   </div>
+                  {progress && <div style={{ fontSize: 10, color: "#7dd3fc", lineHeight: 1.35 }}>{progress}</div>}
                 </div>
               </div>
             );
           })
         )}
       </div>
+
+      {viewedPlayer?.isHuman && viewedPlayer.eliminatedRank === null && (
+        <BandControls me={viewedPlayer} traits={traits} />
+      )}
 
       {hoveredTrait && (
         <div

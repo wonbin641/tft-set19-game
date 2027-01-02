@@ -8,16 +8,8 @@ import {
   getTraitImageUrl,
   getUnitImageUrl,
 } from "@/game/assets";
+import { COST_COLOR } from "@/components/common/theme";
 import type { OwnedUnit, UnitCost } from "@/game/types";
-
-export const UNIT_COST_COLOR: Record<UnitCost, string> = {
-  1: "#94a3b8",
-  2: "#22c55e",
-  3: "#38bdf8",
-  4: "#c084fc",
-  5: "#f59e0b",
-  7: "#fde047",
-};
 
 export function ownedUnitsToRecorded(units: OwnedUnit[]): RecordedUnitInfo[] {
   return units
@@ -147,7 +139,7 @@ export const ChampionLoadoutStrip: React.FC<ChampionLoadoutStripProps> = ({
       ) : (
         <div style={{ display: "flex", flexWrap: "wrap", gap: size === "sm" ? 5 : 7 }}>
           {units.map((u, idx) => {
-            const borderCol = UNIT_COST_COLOR[u.cost] ?? "#94a3b8";
+            const borderCol = COST_COLOR[u.cost] ?? "#94a3b8";
             const isFocused = focusedIdx === idx;
             return (
               <div
@@ -345,7 +337,7 @@ export const ChampionLoadoutStrip: React.FC<ChampionLoadoutStripProps> = ({
             padding: "8px 10px",
             borderRadius: 8,
             background: "rgba(7, 12, 24, 0.96)",
-            border: `1.5px solid ${UNIT_COST_COLOR[focusedUnit.cost] ?? "#38bdf8"}`,
+            border: `1.5px solid ${COST_COLOR[focusedUnit.cost] ?? "#38bdf8"}`,
             fontSize: 11.5,
             display: "flex",
             flexDirection: "column",
