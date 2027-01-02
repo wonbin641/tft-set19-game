@@ -98,6 +98,10 @@ export interface ItemStatsBonus {
   damageReduction?: number;
   rangeBonus?: number;
   teamSizeBonus?: number;
+  /** 초당 마나 재생 */
+  manaRegen?: number;
+  /** 주는 체력 회복·보호막 증가(%) */
+  healShieldPower?: number;
 }
 
 export interface ItemDef {
@@ -110,6 +114,8 @@ export interface ItemDef {
   grantedTraitEn?: string;
   grantedTraitKo?: string;
   radiantBaseId?: string;
+  /** 증강으로만 얻는 아이템(모루·초밥집에 나오지 않음) */
+  augmentOnly?: boolean;
   stats: ItemStatsBonus;
   descKo: string;
   color: string;
@@ -156,8 +162,10 @@ export interface OwnedUnit {
   boardPos: BoardCoord | null;
   /** 대기석 슬롯 0..8 / 보드인 경우 null */
   benchSlot: number | null;
-  /** 세라핀/성장형 영구 중첩 등 */
-  permanentStacks?: number;
+  /** 전투가 끝나도 남는 영구 성장치 (예: ap, adPct, hp, viegoSwords) */
+  growth?: Record<string, number>;
+  /** 훈련 봇·즈롯 생물처럼 챔피언이 아닌 기물 */
+  isDummy?: boolean;
 }
 
 export type AugmentTier = "silver" | "gold" | "prismatic";
@@ -212,6 +220,76 @@ export interface CarouselEntry {
   pickedByPlayerId: string | null;
 }
 
+export type AnvilKind =
+  | "component"
+  | "completed"
+  | "artifact"
+  | "goldArtifact"
+  | "radiant"
+  | "lucky"
+  | "luckyRadiant";
+
+/** 보상 한 줄. 저장할 수 있도록 함수 없이 값으로만 적는다 */
+export type Grant =
+  | { t: "gold"; n: number }
+  | { t: "xp"; n: number }
+  | { t: "reroll"; n: number }
+  /** 플레이어 체력 (음수면 잃는다) */
+  | { t: "hp"; n: number }
+  | { t: "item"; id: string; n?: number }
+  | {
+      t: "random";
+      kind: "component" | "completed" | "emblem" | "artifact" | "radiant" | "tankItem" | "boost" | "duplicator";
+      n?: number;
+      /** 뽑을 후보(없으면 그 종류 전체) */
+      from?: string[];
+      /** 서로 다른 것으로 */
+      distinct?: boolean;
+    }
+  /** 이 조합 아이템이 들어가는 무작위 완성 아이템 */
+  | { t: "craftedFrom"; id: string; n?: number }
+  | { t: "anvil"; kind: AnvilKind; n?: number; then?: Grant[] }
+  | { t: "unit"; id: string; star?: StarLevel; n?: number }
+  /** 무작위 챔피언. same 이면 같은 챔피언으로 n명 */
+  | { t: "cost"; cost: UnitCost; star?: StarLevel; n?: number; trait?: string; same?: boolean; nonTank?: boolean }
+  /** 이 특성을 가진 서로 다른 챔피언 n명 */
+  | { t: "traitUnits"; trait: string; n: number; maxCost?: UnitCost }
+  | { t: "dummy"; id: string; star?: StarLevel; items?: string[] }
+  /** 경기 내내 남는 값 (열광, 반짝이, 고른 두루마리 등) */
+  | { t: "state"; key: string; n: number; add?: boolean; labelKo: string }
+  /** 나중에 받는 보상을 예약한다 */
+  | { t: "later"; timer: PlayerTimer }
+  /** 전장의 챔피언 모두에게 영구 성장치 */
+  | { t: "fielded"; key: string; n: number; labelKo: string }
+  /** 여러 보상 묶음 중 하나를 고르는 선택창 */
+  | { t: "choice"; titleKo: string; options: ChoiceOption[] };
+
+export interface ChoiceOption {
+  labelKo: string;
+  grants: Grant[];
+}
+
+/** 모루·상자처럼 사람이 고를 때까지 기다리는 선택 */
+export interface PendingChoice {
+  id: string;
+  titleKo: string;
+  options: ChoiceOption[];
+  /** 고른 뒤 이어서 받는 것 */
+  then?: Grant[];
+}
+
+/** 몇 라운드(전투, 스테이지) 뒤에 받는 보상 */
+export interface PlayerTimer {
+  when: "round" | "pvp" | "stage";
+  left: number;
+  grants: Grant[];
+  /** 받은 뒤 다시 기다릴 횟수(없으면 한 번만) */
+  repeat?: number;
+  /** 남은 반복 횟수(없으면 끝없이) */
+  times?: number;
+  labelKo: string;
+}
+
 export interface PlayerState {
   id: string;
   name: string;
@@ -235,6 +313,14 @@ export interface PlayerState {
   heartsteelHearts: number;
   /** 무료 상점 새로고침 횟수 */
   freeRerolls: number;
+  /** 증강별 누적값: 증강 id(소문자) → 이름 → 수치 */
+  augState: Record<string, Record<string, number>>;
+  /** 특성별 누적값 (열광, 반짝이, 선물 수, 퀘스트 진행 등) */
+  traitState: Record<string, number>;
+  timers: PlayerTimer[];
+  pendingChoices: PendingChoice[];
+  /** 대기석이 가득 차 아직 들어오지 못한 챔피언 */
+  pendingUnits: { defId: string; star: StarLevel; items?: string[] }[];
   /** 자가학습 AI 에이전트 식별자 (`agent_alpha` ~ `agent_theta`) */
   agentId?: string;
   /** 현재 학습된 ELO 레이팅 */
@@ -337,6 +423,32 @@ export interface FloatingText {
   isCrit: boolean;
   age: number;
   duration: number;
+}
+
+/** 전투에 들어갈 때 그 팀 플레이어의 상태(특성·증강 계산용) */
+export interface CombatContext {
+  level: number;
+  gold: number;
+  playerHp: number;
+  augments: string[];
+  /** 증강별 누적값: 증강 id(소문자) → 이름 → 수치 */
+  augState: Record<string, Record<string, number>>;
+  /** 특성별 누적값 (열광, 반짝이, 선물 수 등) */
+  traitState: Record<string, number>;
+}
+
+/** 전투가 끝난 뒤 그 팀 플레이어에게 반영할 결과 */
+export interface CombatTeamReport {
+  gold: number;
+  xp: number;
+  items: string[];
+  units: { defId: string; star: StarLevel }[];
+  /** 누적 통계 (attacks, physical, magic, mitigated, healed, manaSpent, damageTaken, kills ...) */
+  counters: Record<string, number>;
+  /** 기물 uid → 이번 전투에서 더해진 영구 성장치 */
+  growth: Record<string, Record<string, number>>;
+  /** 처음 처치한 적 챔피언 */
+  firstKillDefId: string | null;
 }
 
 export interface CombatState {

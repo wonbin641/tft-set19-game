@@ -127,7 +127,8 @@ export function getSpecialManaProfile192b(unitId: string): SpecialManaProfile192
       isAttackStackMana: true,
       isTimerMana: false,
       noBasicAttack: false,
-      startMana: 0,
+      // 19.2b: 4/4 — 첫 공격부터 네 번째 탄환이다
+      startMana: 4,
       maxMana: 4,
       manaPerAttack: 1,
       passiveManaRegen: 0,

@@ -9,6 +9,7 @@ import type {
   UnitRole,
 } from "./types";
 import { getMonsterDef } from "./monsters";
+import { getSummonDef } from "./summons";
 import {
   buildChampionSkillSpec192b,
   getSpecialManaProfile192b,
@@ -800,7 +801,7 @@ for (const u of raw.units) {
 }
 
 export function getChampionDef(id: string): ChampionDef | undefined {
-  return CHAMPIONS_BY_ID.get(id) ?? getMonsterDef(id);
+  return CHAMPIONS_BY_ID.get(id) ?? getMonsterDef(id) ?? getSummonDef(id);
 }
 
 /** 상점·풀·초밥집·챔피언 도감 전용: 몬스터를 제외한 순수 세트 19 플레이어블 챔피언 94종만 반환 */
@@ -818,6 +819,17 @@ export function getChampionCollabBaseNameKo(def: ChampionDef): string {
 }
 
 /** 별 등급(1★/2★/3★)에 따른 공식 19.2b 체력(1.8x / 3.24x) 및 공격력(floor 1.5x / 2.25x) 반환 */
+/**
+ * 비싼 챔피언이 3성일 때 더 붙는 체력.
+ * 4단계 +1000, 5단계 +5000 은 저장소 자료(exact-192b-stats.json)와 19.2b 제리의 체력 900/1620/7916 을 따랐다.
+ * 7단계는 확인된 자료가 없어 이 게임이 쓰던 +4000 을 그대로 둔다.
+ */
+const THREE_STAR_BONUS_HP: Partial<Record<UnitCost, number>> = { 4: 1000, 5: 5000, 7: 4000 };
+
+export function threeStarBonusHp(def: Pick<ChampionDef, "id" | "cost">, star: StarLevel): number {
+  return star >= 3 && !def.id.startsWith("PVE_") ? (THREE_STAR_BONUS_HP[def.cost] ?? 0) : 0;
+}
+
 export function getStarScaledHpAd(def: ChampionDef, star: StarLevel): { hp: number; ad: number } {
   const idx = Math.min(2, Math.max(0, star - 1));
   if (def.hpByStar && def.adByStar) {
