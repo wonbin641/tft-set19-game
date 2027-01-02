@@ -4,7 +4,7 @@
  * 아래 BUILD 값은 빌드할 때 vite.config.ts 의 swPrecache 플러그인이 채웁니다.
  * 파일 내용으로 만든 번호라서 내용이 바뀌면 저절로 바뀌고, 손으로 올릴 필요가 없습니다.
  */
-const BUILD = {"shellVersion":"381737ce799a","mediaVersion":"8f7b13c87a86","shellFiles":["./","./apple-touch-icon.png","./assets/index-CCnXrMle.css","./assets/index-EDKjwFFL.js","./assets/training.worker-CB5eyqZo.js","./index.html","./manifest.webmanifest","./pwa-192.png","./pwa-512.png"]};
+const BUILD = {"shellVersion":"bc6c5b0366ce","mediaVersion":"8f7b13c87a86","shellFiles":["./","./apple-touch-icon.png","./assets/index-CCnXrMle.css","./assets/index-i1fKJTQP.js","./assets/training.worker-CB5eyqZo.js","./index.html","./manifest.webmanifest","./pwa-192.png","./pwa-512.png"]};
 
 /** 게임을 여는 데 꼭 필요한 파일(HTML·JS·CSS·앱 아이콘). 첫 방문 때 모두 받아 둡니다. */
 const SHELL_CACHE = `tft-set19-shell-${BUILD.shellVersion}`;
