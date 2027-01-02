@@ -5,14 +5,12 @@
  */
 import fs from "node:fs";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
+import { mergeManifest } from "./lib/manifest.mjs";
+import { ROOT } from "./lib/paths.mjs";
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const ROOT = path.resolve(__dirname, "..");
 const SNAPSHOT_PATH = path.join(ROOT, "src", "data", "snapshot.json");
 const KODICT_PATH = path.join(ROOT, "src", "data", "ko-dict.json");
 const PUBLIC_ASSETS = path.join(ROOT, "public", "assets");
-const MANIFEST_OUT = path.join(ROOT, "src", "data", "asset-manifest.json");
 const DDRAGON_VER = "16.24.1";
 
 const snapshot = JSON.parse(fs.readFileSync(SNAPSHOT_PATH, "utf-8"));
@@ -201,8 +199,8 @@ async function main() {
     }
   }
 
+  // 이 스크립트가 맡은 목록만 만들고, 나머지(증강·몬스터·큰 그림)는 저장할 때 그대로 둡니다.
   const manifest = {
-    generatedAt: new Date().toISOString(),
     units: {},
     items: {},
     traits: {},
@@ -352,7 +350,7 @@ async function main() {
     }
   }
 
-  fs.writeFileSync(MANIFEST_OUT, JSON.stringify(manifest, null, 2), "utf-8");
+  mergeManifest(manifest);
   console.log(
     JSON.stringify(
       {

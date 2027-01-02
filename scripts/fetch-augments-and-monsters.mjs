@@ -8,22 +8,18 @@
  */
 import fs from "node:fs";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
+import { mergeManifest, readManifest } from "./lib/manifest.mjs";
+import { ROOT } from "./lib/paths.mjs";
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const ROOT = path.resolve(__dirname, "..");
 const SNAPSHOT_PATH = path.join(ROOT, "src", "data", "snapshot.json");
 const KODICT_PATH = path.join(ROOT, "src", "data", "ko-dict.json");
-const MANIFEST_PATH = path.join(ROOT, "src", "data", "asset-manifest.json");
 const AUG_FULL_OUT = path.join(ROOT, "src", "data", "augments-ko-full.json");
 const PUBLIC_ASSETS = path.join(ROOT, "public", "assets");
 const DDRAGON_VER = "16.24.1";
 
 const snapshot = JSON.parse(fs.readFileSync(SNAPSHOT_PATH, "utf-8"));
 const koDict = JSON.parse(fs.readFileSync(KODICT_PATH, "utf-8"));
-const manifest = JSON.parse(fs.readFileSync(MANIFEST_PATH, "utf-8"));
-manifest.augments = manifest.augments || {};
-manifest.monsters = manifest.monsters || {};
+const manifest = readManifest();
 
 for (const sub of ["augments", "monsters"]) {
   fs.mkdirSync(path.join(PUBLIC_ASSETS, sub), { recursive: true });
@@ -355,7 +351,12 @@ async function main() {
   }
 
   const augFullRecord = {};
+  // 인터넷에서 설명문을 못 받은 증강은 지금 들어 있는 설명문을 그대로 둡니다.
+  const previous = fs.existsSync(AUG_FULL_OUT)
+    ? JSON.parse(fs.readFileSync(AUG_FULL_OUT, "utf-8"))
+    : {};
   let officialDescCount = 0;
+  let keptDescCount = 0;
   let augIconRaster = 0;
   let augIconFallback = 0;
 
@@ -409,6 +410,13 @@ async function main() {
     manifest.augments[aug.id] = savedRel;
     manifest.augments[aug.id.toLowerCase()] = savedRel;
 
+    const kept = previous[aug.id.toLowerCase()];
+    if (!ddMatch && !cdMatch && kept?.descKo) {
+      augFullRecord[aug.id.toLowerCase()] = { ...kept, icon: savedRel };
+      keptDescCount++;
+      return;
+    }
+
     augFullRecord[aug.id.toLowerCase()] = {
       id: aug.id,
       nameEn: aug.name,
@@ -422,11 +430,22 @@ async function main() {
   // 2) PvE 몬스터 13종 공식 초상화 다운로드
   let monsterRaster = 0;
   let monsterSvg = 0;
+  /** 전장에서 몬스터도 유닛 초상화 목록으로 찾으므로 같은 그림을 함께 올립니다. */
+  const monsterUnits = {};
   const monDir = path.join(PUBLIC_ASSETS, "monsters");
 
   for (const m of MONSTER_ASSET_SPECS) {
     let savedRel = null;
-    for (const url of m.urls) {
+    // 이미 받아 둔 진짜 그림이 있으면 그대로 씁니다. 인터넷이 막혀도 대체 그림으로 바뀌지 않습니다.
+    for (const ext of ["png", "jpg", "webp"]) {
+      const existing = path.join(monDir, `${m.id}.${ext}`);
+      if (fs.existsSync(existing) && fs.statSync(existing).size > 200) {
+        savedRel = `./assets/monsters/${m.id}.${ext}`;
+        monsterRaster++;
+        break;
+      }
+    }
+    for (const url of savedRel ? [] : m.urls) {
       const res = await fetchBuffer(url);
       if (res) {
         const fn = `${m.id}.${res.ext}`;
@@ -447,17 +466,22 @@ async function main() {
       monsterSvg++;
     }
     manifest.monsters[m.id] = savedRel;
-    manifest.units[m.id] = savedRel;
+    monsterUnits[m.id] = savedRel;
   }
 
   fs.writeFileSync(AUG_FULL_OUT, JSON.stringify(augFullRecord, null, 2), "utf-8");
-  fs.writeFileSync(MANIFEST_PATH, JSON.stringify(manifest, null, 2), "utf-8");
+  mergeManifest({
+    augments: manifest.augments,
+    monsters: manifest.monsters,
+    units: monsterUnits,
+  });
 
   console.log(
     JSON.stringify(
       {
         augmentsTotal: snapshot.augments.length,
         officialDescMatched: officialDescCount,
+        keptPreviousDesc: keptDescCount,
         augIcons: { raster: augIconRaster, fallbackSvg: augIconFallback },
         monsters: { raster: monsterRaster, fallbackSvg: monsterSvg },
       },

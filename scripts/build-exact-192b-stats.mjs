@@ -4,43 +4,28 @@
  * 2) EchoKong24/hadestft: public_data_champion-details.json (사거리·시작마나·1/2/3성 배열·치명타 25%/140%)
  * 3) moreda-a/tft-simulator: data_19.2b_calculator_items.json & data_19.2b_items.json (19.2b 아이템 정밀 수치)
  * 을 병합하여 src/data/exact-192b-stats.json 을 생성합니다.
+ *
+ * 쓰는 법: node scripts/build-exact-192b-stats.mjs --research <원본 자료 폴더> [--out <저장할 파일>]
+ * 손으로 바로잡은 값은 scripts/data/overrides.json 에 두고 마지막에 덮어씁니다.
  */
-import fs from "node:fs";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
+import { ROOT, readArg, readJson, resolveResearchDir, writeJson } from "./lib/paths.mjs";
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const ROOT = path.resolve(__dirname, "..");
-const RESEARCH_DIR =
-  "C:/Users/user/.gemini/antigravity/scratch/tft-ai-overlay/data/community-research/github/set19-data";
+const SOURCES = {
+  champions: "moreda-a__tft-simulator__data_19.2b_champions.json",
+  details: "EchoKong24__hadestft__public_data_champion-details.json",
+  calculatorItems: "moreda-a__tft-simulator__data_19.2b_calculator_items.json",
+  items: "moreda-a__tft-simulator__data_19.2b_items.json",
+};
+const RESEARCH_DIR = resolveResearchDir(Object.values(SOURCES));
+const readSource = (name) => readJson(path.join(RESEARCH_DIR, SOURCES[name]));
 
-const snapshot = JSON.parse(
-  fs.readFileSync(path.join(ROOT, "src", "data", "snapshot.json"), "utf-8"),
-);
-const mc = JSON.parse(
-  fs.readFileSync(
-    path.join(RESEARCH_DIR, "moreda-a__tft-simulator__data_19.2b_champions.json"),
-    "utf-8",
-  ),
-);
-const cd = JSON.parse(
-  fs.readFileSync(
-    path.join(RESEARCH_DIR, "EchoKong24__hadestft__public_data_champion-details.json"),
-    "utf-8",
-  ),
-);
-const calcItems = JSON.parse(
-  fs.readFileSync(
-    path.join(RESEARCH_DIR, "moreda-a__tft-simulator__data_19.2b_calculator_items.json"),
-    "utf-8",
-  ),
-);
-const items192b = JSON.parse(
-  fs.readFileSync(
-    path.join(RESEARCH_DIR, "moreda-a__tft-simulator__data_19.2b_items.json"),
-    "utf-8",
-  ),
-);
+const snapshot = readJson(path.join(ROOT, "src", "data", "snapshot.json"));
+const overrides = readJson(path.join(ROOT, "scripts", "data", "overrides.json"));
+const mc = readSource("champions");
+const cd = readSource("details");
+const calcItems = readSource("calculatorItems");
+const items192b = readSource("items");
 
 const cdLowerMap = new Map();
 for (const [k, val] of Object.entries(cd.champions)) {
@@ -147,24 +132,42 @@ for (const u of snapshot.units) {
   matchedAll++;
 }
 
-const outPath = path.join(ROOT, "src", "data", "exact-192b-stats.json");
-fs.writeFileSync(
-  outPath,
-  JSON.stringify(
-    {
-      patch: "19.2b",
-      ddragonVersion: "16.24.1",
-      championsCount: matchedAll,
-      champions: championsOut,
-      calculatorItems: calcItems,
-      items192b,
-    },
-    null,
-    2,
-  ),
-  "utf-8",
+/** 손으로 바로잡은 값을 마지막에 덮어씁니다. 체력과 공격력은 성급별 값도 함께 다시 계산합니다. */
+function applyOverrides(champions) {
+  let applied = 0;
+  for (const [id, fix] of Object.entries(overrides.champions ?? {})) {
+    const target = champions[id];
+    if (!target) throw new Error(`overrides.json 의 ${id} 를 찾을 수 없습니다.`);
+    Object.assign(target, fix);
+    if (fix.hp !== undefined && !fix.hpByStar) {
+      target.hpByStar = [fix.hp, Math.round(fix.hp * 1.8), Math.round(fix.hp * 3.24)];
+    }
+    if (fix.ad !== undefined && !fix.adByStar) {
+      target.adByStar = [fix.ad, Math.floor(fix.ad * 1.5), Math.floor(fix.ad * 2.25)];
+    }
+    applied++;
+  }
+  for (const [id, scalings] of Object.entries(overrides.abilityScalings ?? {})) {
+    if (!champions[id]) throw new Error(`overrides.json 의 ${id} 를 찾을 수 없습니다.`);
+    champions[id].abilityScalings = scalings;
+  }
+  return applied;
+}
+const overridden = applyOverrides(championsOut);
+
+const outPath = path.resolve(
+  readArg("out") ?? path.join(ROOT, "src", "data", "exact-192b-stats.json"),
 );
+writeJson(outPath, {
+  patch: "19.2b",
+  ddragonVersion: "16.24.1",
+  championsCount: matchedAll,
+  champions: championsOut,
+  calculatorItems: calcItems,
+  items192b,
+  _dataNotes: overrides.dataNotes,
+});
 
 console.log(
-  `19.2b 공식 정밀 스탯 테이블 생성 완료: ${matchedAll}/94 챔피언 매칭 (예: Ahri HP=${championsOut.DA_19_Ahri.hpByStar}, AD=${championsOut.DA_19_Ahri.adByStar}, Mana=${championsOut.DA_19_Ahri.startMana}/${championsOut.DA_19_Ahri.maxMana}, Crit=${championsOut.DA_19_Ahri.critChance}%/${championsOut.DA_19_Ahri.critDamage}%)`,
+  `19.2b 공식 정밀 스탯 테이블 생성 완료: ${matchedAll}/94 챔피언 매칭, 손으로 바로잡은 값 ${overridden}종 적용 (예: Ahri HP=${championsOut.DA_19_Ahri.hpByStar}, AD=${championsOut.DA_19_Ahri.adByStar}, Mana=${championsOut.DA_19_Ahri.startMana}/${championsOut.DA_19_Ahri.maxMana}, Crit=${championsOut.DA_19_Ahri.critChance}%/${championsOut.DA_19_Ahri.critDamage}%)`,
 );

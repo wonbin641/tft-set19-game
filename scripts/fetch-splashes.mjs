@@ -1,28 +1,20 @@
 /**
  * Riot 공식 TFT Data Dragon 16.24.1의 세트 19 와이드 상점 스플래시 아트(94종 전체)를
  * public/assets/splashes/ 에 다운로드하고 asset-manifest.json 에 등록합니다.
+ *
+ * 쓰는 법: node scripts/fetch-splashes.mjs --research <원본 자료 폴더>
  */
 import fs from "node:fs";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
+import { mergeManifest, readManifest } from "./lib/manifest.mjs";
+import { ROOT, readJson, resolveResearchDir } from "./lib/paths.mjs";
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const ROOT = path.resolve(__dirname, "..");
-const RESEARCH_DIR =
-  "C:/Users/user/.gemini/antigravity/scratch/tft-ai-overlay/data/community-research/github/set19-data";
+const DETAILS = "EchoKong24__hadestft__public_data_champion-details.json";
+const RESEARCH_DIR = resolveResearchDir([DETAILS]);
 
-const snapshot = JSON.parse(
-  fs.readFileSync(path.join(ROOT, "src", "data", "snapshot.json"), "utf-8"),
-);
-const cd = JSON.parse(
-  fs.readFileSync(
-    path.join(RESEARCH_DIR, "EchoKong24__hadestft__public_data_champion-details.json"),
-    "utf-8",
-  ),
-);
-const manifestPath = path.join(ROOT, "src", "data", "asset-manifest.json");
-const manifest = JSON.parse(fs.readFileSync(manifestPath, "utf-8"));
-manifest.splashes = manifest.splashes || {};
+const snapshot = readJson(path.join(ROOT, "src", "data", "snapshot.json"));
+const cd = readJson(path.join(RESEARCH_DIR, DETAILS));
+const manifest = readManifest();
 
 const splashDir = path.join(ROOT, "public", "assets", "splashes");
 fs.mkdirSync(splashDir, { recursive: true });
@@ -88,7 +80,7 @@ async function main() {
   });
 
   await Promise.all(workers);
-  fs.writeFileSync(manifestPath, JSON.stringify(manifest, null, 2), "utf-8");
+  mergeManifest({ splashes: manifest.splashes });
   console.log(JSON.stringify({ splashesDownloaded: ok, fallbackToPortrait: fallback }));
 }
 
