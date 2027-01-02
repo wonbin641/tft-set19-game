@@ -263,12 +263,14 @@ export function encodeQrMatrix(text: string): boolean[][] {
   const formatBits = ((formatData << 10) | fRem) ^ 0x5412;
   const fBit = (i: number) => ((formatBits >>> i) & 1) === 1;
 
-  for (let i = 0; i <= 5; i++) modules[8][i] = fBit(i);
-  modules[8][7] = fBit(6);
+  // 첫 벌: 왼쪽 위 무늬를 세로(위→아래)로 내려간 뒤 가로(오른쪽→왼쪽)로 돕니다.
+  for (let i = 0; i <= 5; i++) modules[i][8] = fBit(i);
+  modules[7][8] = fBit(6);
   modules[8][8] = fBit(7);
-  modules[7][8] = fBit(8);
-  for (let i = 9; i < 15; i++) modules[14 - i][8] = fBit(i);
+  modules[8][7] = fBit(8);
+  for (let i = 9; i < 15; i++) modules[8][14 - i] = fBit(i);
 
+  // 둘째 벌: 오른쪽 위와 왼쪽 아래에 나눠 적습니다.
   for (let i = 0; i < 8; i++) modules[8][size - 1 - i] = fBit(i);
   for (let i = 8; i < 15; i++) modules[size - 15 + i][8] = fBit(i);
   modules[size - 8][8] = true;

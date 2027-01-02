@@ -1,10 +1,11 @@
 import path from "node:path";
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
+import { swPrecache } from "./build-tools/swPrecache";
 
 export default defineConfig({
   base: "./",
-  plugins: [react()],
+  plugins: [react(), swPrecache()],
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "./src"),

@@ -92,6 +92,12 @@ function getLocalLanIpv4List() {
   return ips;
 }
 
+/**
+ * 다음 포트로 넘어가도 되는 오류.
+ * EADDRINUSE 는 다른 프로그램이 쓰는 중, EACCES 는 윈도우가 예약해 막아 둔 포트입니다.
+ */
+const TRY_NEXT_PORT = new Set(["EADDRINUSE", "EACCES"]);
+
 async function startStaticServer(distDir, preferredPorts = [51800, 51801, 51802, 0], host = "127.0.0.1") {
   const server = createStaticServer(distDir);
   let boundPort = null;
@@ -102,7 +108,7 @@ async function startStaticServer(distDir, preferredPorts = [51800, 51801, 51802,
       break;
     } catch (err) {
       lastError = err;
-      if (err && err.code !== "EADDRINUSE") throw err;
+      if (!TRY_NEXT_PORT.has(err?.code)) throw err;
     }
   }
   if (boundPort === null) {
