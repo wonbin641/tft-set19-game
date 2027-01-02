@@ -408,13 +408,14 @@ export const SpectateHud: React.FC<SpectateHudProps> = ({ sp, human }) => {
               display: "flex",
               flexDirection: "column",
               minWidth: 0,
+              minHeight: 0,
               overflowY: "auto",
               borderLeft: "1px solid rgba(148,163,184,0.18)",
               paddingLeft: 10,
-              gap: 2.5,
+              gap: 3,
             }}
           >
-            <div style={{ fontSize: 10.5, fontWeight: 900, color: "#38bdf8" }}>
+            <div style={{ fontSize: 10.5, fontWeight: 900, color: "#38bdf8", flexShrink: 0, lineHeight: 1.35 }}>
               📜 실시간 AI 전술 판단 & 학습 로그
             </div>
             {(sp.decisionLog && sp.decisionLog.length > 0
@@ -425,6 +426,8 @@ export const SpectateHud: React.FC<SpectateHudProps> = ({ sp, human }) => {
                 key={i}
                 style={{
                   fontSize: 10.8,
+                  lineHeight: 1.35,
+                  flexShrink: 0,
                   color: i === 0 ? "#fde68a" : "#cbd5e1",
                   fontWeight: i === 0 ? 800 : 500,
                   whiteSpace: "nowrap",
