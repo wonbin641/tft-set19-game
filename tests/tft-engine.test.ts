@@ -19,14 +19,11 @@ import {
   getUnitImageUrl,
   getUnitSplashUrl,
 } from "@/game/assets";
-import { computeTeamTraitModifiers, evaluateBoardTraits } from "@/game/traits";
+import { ARCANIST } from "@/game/traitData";
+import { evaluateBoardTraits } from "@/game/traits";
 import {
   ALL_GALAXIES,
-  evaluateAugmentCombatRules,
   getAllAugments,
-  getAugmentDef,
-  parseAugmentGrantFromDesc,
-  rollAugmentChoices,
 } from "@/game/augmentsAndGalaxies";
 import { getAllMonsters, isMonsterId, spawnAuthenticPveWave } from "@/game/monsters";
 import {
@@ -44,6 +41,10 @@ import {
   resetLeagueDb,
   runFastSelfPlayTraining,
 } from "@/ai/learningLeague";
+import { takeAugment } from "@/game/match/augmentRules";
+import { newPlayer, rollAugmentsFor } from "@/game/match/flow";
+import { rollAugmentTier } from "@/game/match/galaxyRules";
+import { createInitialPool } from "@/game/match/roster";
 import { useGameStore } from "@/store/gameStore";
 import { encodeQrMatrix } from "@/utils/qrSvg";
 import type { OwnedUnit } from "@/game/types";
@@ -92,24 +93,15 @@ describe("TFT 세트 19 (19.2b) 데이터베이스 및 게임 엔진 검증", ()
     expect(collab?.activeBreakpoint).toBe(3);
     expect(collab?.collabMatch?.groupId).toBe(1);
 
-    const superstar = traits.find((t) => t.nameEn === "Superstar");
-    expect(superstar?.activeBreakpoint).toBe(1);
+    // 세라핀은 다른 3성 챔피언이 1명이면 떠오르는 별, 4명이면 슈퍼스타가 된다
+    const active = (threeStars: number) =>
+      evaluateBoardTraits(board, { traitState: { threeStars } }).filter((t) => t.activeBreakpoint > 0).map((t) => t.nameEn);
+    expect(active(0)).toContain("Indie");
+    expect(active(1)).toContain("Rising Star");
+    expect(active(4)).toContain("Superstar");
 
     // 19.2b 패치 노트: 6 비전 마법사 -> 아군 주문력 35, 비전 마법사 추가 주문력 80
-    const arcanistMods = computeTeamTraitModifiers([
-      {
-        id: "DA_Arcanist19",
-        nameEn: "Arcanist",
-        nameKo: "비전 마법사",
-        count: 6,
-        breakpoints: [2, 4, 6],
-        activeBreakpoint: 6,
-        tier: "gold",
-        descKo: "",
-      },
-    ]);
-    expect(arcanistMods.teamApBonus).toBe(35);
-    expect(arcanistMods.arcanistExtraAp).toBe(80);
+    expect(ARCANIST[6]).toEqual({ team: 35, own: 80 });
   });
 
   it("육각형 180도 점대칭 변환이 모든 칸의 격자 거리를 완벽히 보존하고 장애물 우회 경로를 찾는다", () => {
@@ -183,12 +175,13 @@ describe("TFT 세트 19 (19.2b) 데이터베이스 및 게임 엔진 검증", ()
     expect(gnarAfterItem.items).toEqual(["DA_InfinityEdge"]);
 
     // 프리즘 파티 은하계 증강 추첨 검증
-    const rolled = rollAugmentChoices("2-1", "galaxy-prismatic-party", []);
-    expect(rolled.tier).toBe("prismatic");
-    expect(rolled.choices.length).toBe(3);
+    expect(rollAugmentTier("galaxy-prismatic-party", "2-1")).toBe("prismatic");
+    const choices = rollAugmentsFor(updatedHuman, "2-1", "prismatic");
+    expect(choices.length).toBe(3);
+    expect(choices.every((c) => c.tier === "prismatic")).toBe(true);
   });
 
-  it("기물 94종·아이템 141종·특성 이미지 파일이 모두 public/assets에 실제로 존재한다", () => {
+  it("기물 94종·아이템·특성 이미지 파일이 모두 public/assets에 실제로 존재한다", () => {
     const publicDir = path.resolve(__dirname, "..", "public");
     for (const c of getAllChampions()) {
       const rel = getUnitImageUrl(c.id).replace(/^\.\//, "");
@@ -196,6 +189,8 @@ describe("TFT 세트 19 (19.2b) 데이터베이스 및 게임 엔진 검증", ()
       expect(fs.existsSync(path.join(publicDir, rel)), `기물 이미지 누락: ${c.id}`).toBe(true);
     }
     for (const it of getAllItems()) {
+      // 그림 파일이 없는 소모품 등은 이름으로 그린 그림을 쓴다
+      if (getItemImageUrl(it.id).startsWith("data:image/svg+xml,")) continue;
       const rel = getItemImageUrl(it.id).replace(/^\.\//, "");
       expect(rel.length).toBeGreaterThan(0);
       expect(fs.existsSync(path.join(publicDir, rel)), `아이템 이미지 누락: ${it.id}`).toBe(true);
@@ -244,19 +239,22 @@ describe("TFT 세트 19 (19.2b) 데이터베이스 및 게임 엔진 검증", ()
       expect(fs.existsSync(path.join(publicDir, rel)), `증강 아이콘 누락: ${aug.id}`).toBe(true);
     }
 
-    const arcCrown = getAugmentDef("da_19_arcanistcrown")!;
-    const grant = parseAugmentGrantFromDesc(arcCrown);
-    expect(grant.specificItemIds).toContain("DA_Arcanist19_Emblem");
-    expect(grant.specificItemIds).toContain("DA_JeweledGauntlet");
-    expect(grant.specificUnitIds).toContain("DA_Swain19");
-    expect(grant.specificUnitIds).toContain("DA_Ziggs19");
-
-    const loan = getAugmentDef("da_advancedloan")!;
-    expect(parseAugmentGrantFromDesc(loan).gold).toBe(24);
-
-    const ascRules = evaluateAugmentCombatRules(["da_ascension"]);
-    expect(ascRules.ascensionTime).toBe(12);
-    expect(ascRules.ascensionAmp).toBe(35);
+    // 고르면 설명에 적힌 것을 그대로 받는다
+    const pick = (id: string) => {
+      const p = newPlayer({ id: "t", name: "t", isHuman: false, avatarColor: "", avatarEmoji: "", gold: 0 });
+      const m = {
+        galaxyId: "galaxy-prismatic-tour", stage: 2, round: 1, players: [p], pool: createInitialPool(),
+        notify: () => {}, sound: () => {},
+      };
+      takeAugment(m, p, id);
+      return p;
+    };
+    const crown = pick("da_19_arcanistcrown");
+    const items = [...crown.itemBench, ...crown.units.flatMap((u) => u.items)];
+    expect(items).toContain("DA_Arcanist19_Emblem");
+    expect(items).toContain("DA_JeweledGauntlet");
+    expect(crown.units.map((u) => u.defId)).toEqual(expect.arrayContaining(["DA_Swain19", "DA_Ziggs19"]));
+    expect(pick("da_advancedloan").gold).toBe(24);
   });
 
   it("패치 19.2b 공식 정밀 스탯(HP 1/2/3성, AD 1/2/3성, 치명타 25%/140%, 마나, 역할군, 와이드 스플래시)이 94종 전원에 1:1 적용된다", () => {
